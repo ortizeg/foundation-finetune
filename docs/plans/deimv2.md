@@ -77,7 +77,7 @@ How to read this, given 94 test images:
   Freezing DINOv3 mostly costs ball AP (0.82 vs 0.89 for M, 0.76 vs 0.87 for L). Small, fast objects
   need the backbone to adapt.
 - **L does not beat M on test.** Val would pick L `full` (0.705 vs 0.688). Test reverses it
-  (0.695 vs 0.701). That is within noise in both directions. The 4x larger DINOv3 ViT-S backbone
+  (0.695 vs 0.701). That is within noise in both directions. The real (larger) DINOv3 ViT-S backbone, about 1.8x the total params,
   buys no measurable accuracy here, and it costs latency (below).
 
 ## Latency (Tesla T4, vast.ai)

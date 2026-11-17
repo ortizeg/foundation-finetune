@@ -133,3 +133,16 @@ The `train_hours` figure in each meta.json is that run's wall-clock time on the 
   plus predict and HF push), `run_arms.sh`, `watch_s1.sh`, `UPSTREAM`.
 - `results/llmdet/{peft,full,peft_s1}/`: `valid.json`, `test.json`, `meta.json`, `train.log`,
   `history.json`, `valid_metrics.json`, `test_metrics.json`. Also `results/llmdet/latency_t4.json`.
+
+## Seed 2 (follow-up queue item 4)
+
+Identical `peft` recipe, `--seed 2`, alone on its own A100 80GB PCIe (`ffm-llmdet-s2`, $0.889/h, ~0.8 h train, ~$0.9 total). Ran the full 20 epochs (best at 20). Test predicted once by the on-box finisher; scored locally with `common/score.sh`. Private HF: `ortizeg/ffm-llmdet-peft_s2`. Box destroyed 04:32 EST.
+
+| peft seed | Val mAP@50:95 | Test mAP@50:95 |
+|---|---|---|
+| 0 | 0.7393 | 0.7756 |
+| 1 | 0.7306 | 0.7695 |
+| 2 | 0.7345 | 0.7856 |
+| mean ± sd | 0.735 ± 0.004 | 0.777 ± 0.008 |
+
+Seed spread on test (1.6 pt range) is smaller than the gap to YOLO26m (0.716), but larger than the peft-vs-full gap (0.785 full), so the two arms are indistinguishable.

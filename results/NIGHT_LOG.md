@@ -62,3 +62,4 @@
 
 ## 2026-11-17 04:15 EST — $25.44 spent, burn $5.16/h; no stalls
 - llmdet-s2 ep16; sam3 ep9; mmgdino full(lr5e-5) ep7; owlv2 final_full running; qwen3vl full-4B ep5/6; smolvlm2 training; deimv2 T4 TRT build.
+- 04:32 llmdet peft seed 2 DONE (lead finished it): val 0.735, test 0.786; seeds 0/1/2 test 0.776/0.770/0.786 (mean 0.777 ± 0.008). Box destroyed. deimv2 T4 done (finisher writing up). NOTE: unlabelled RTX PRO 6000 comfy box 61049246 ($1.59/h) is NOT ours — left alone; inflates credit-based spend.
