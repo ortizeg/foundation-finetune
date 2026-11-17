@@ -19,3 +19,11 @@
 - paligemma2: peft ep15 (best 0.284). yoloe: full ep47/80. smolvlm2: training, first val at ep2.
 - DINOv3 gate OPEN → spawned DEIMv2-L run (box ffm-deimv2l). sam3 still 403. anchor-t4 still pulling TRT image.
 - Reference: fine-tuned detectors scored on val (results/reference_detectors_valid_merged5.json): DEIM-M 0.695 best.
+
+## 2026-11-17 01:55 EST — $10.73 spent, burn $7.11/h; 12 boxes, no stalls
+- yoloe: yoloe_full val **0.774** (official scorer) at imgsz=1280 — resolution confound vs 640 detectors; asked for 640 control runs. yoloworld_full ep27/80.
+- paligemma2: peft DONE — val 0.293, **test 0.278** (ball AP50 0.21; 448px squash). zero-shot mix-448 val 0.008. full arm ep5; T4 latency box running.
+- llmdet full ep10; mmgdino peft ep28; owlv2 sweep3; florence2 new peft1024 run (1024 px) ep2; qwen3vl 8B ep4; smolvlm2 training.
+- deimv2-M training (GPU 0% at sample, log advancing); deimv2-L full ep21 val 0.603.
+- anchor-t4 (pip TRT 10.3): YOLOX-M 5.84 ms vs published 5.68 (+2.6%); DEIM-M engine building.
+- sam3 still 403.

@@ -90,6 +90,7 @@ def main() -> None:
     p.add_argument("--max-steps", type=int, default=0, help="smoke test: stop after N steps")
     p.add_argument("--eval-limit", type=int, default=0)
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--accum", type=int, default=1, help="gradient accumulation steps")
     p.add_argument("--size", type=int, default=768, help="square input size (native 768)")
     args = p.parse_args()
     if args.lr is None:
@@ -118,7 +119,7 @@ def main() -> None:
         persistent_workers=True)
 
     opt = torch.optim.AdamW(groups, betas=(0.9, 0.999))
-    steps_total = args.epochs * len(loader)
+    steps_total = args.epochs * (len(loader) // args.accum)
     warm = max(1, int(args.warmup * steps_total))
 
     def lr_lambda(s: int) -> float:
@@ -129,7 +130,7 @@ def main() -> None:
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_lambda)
     params = [q for gr in groups for q in gr["params"]]
 
-    best, best_ep, bad, step = -1.0, -1, 0, 0
+    best, best_ep, bad, step, micro = -1.0, -1, 0, 0, 0
     history = []
     t0 = time.time()
     for ep in range(1, args.epochs + 1):
@@ -139,12 +140,15 @@ def main() -> None:
             batch = {k: v.cuda(non_blocking=True) for k, v in batch.items()}
             with torch.autocast("cuda", dtype=torch.bfloat16):
                 loss = model(**batch).loss
-            loss.backward()
+            (loss / args.accum).backward()
+            losses.append(loss.item())
+            micro += 1
+            if micro % args.accum:
+                continue
             torch.nn.utils.clip_grad_norm_(params, 1.0)
             opt.step()
             sched.step()
             opt.zero_grad(set_to_none=True)
-            losses.append(loss.item())
             step += 1
             if step % 10 == 0:
                 logger.info(f"ep {ep} step {step} loss {np.mean(losses[-10:]):.4f} "

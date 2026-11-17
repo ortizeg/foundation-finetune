@@ -1,0 +1,20 @@
+# `peft` arm: identical to L `full`, except the DINOv3 ViT-S/16 is frozen
+# (requires_grad False via upstream's finetune: False). Trainable: the STA
+# spatial-prior convs + projection convs of the adapter, the hybrid encoder,
+# and the decoder/heads. The two dinov3 optimizer groups are dropped (no params).
+__include__: ['./deimv2_l_bball_full.yml']
+
+output_dir: /workspace/out/l_peft
+
+DINOv3STAs:
+  finetune: False
+
+optimizer:
+  type: AdamW
+  params:
+    -
+      params: '^(?=.*(?:sta|encoder|decoder))(?=.*(?:norm|bn|bias)).*$'
+      weight_decay: 0.
+  lr: 0.0005
+  betas: [0.9, 0.999]
+  weight_decay: 0.000125

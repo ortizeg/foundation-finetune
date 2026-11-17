@@ -1,0 +1,297 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 24.04it/s]
+arm=peft trainable=9046272 total=3042173424 frac=0.0030
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+ep 1 step 10/870 loss 2.8440 lr 5.12e-05 22s
+ep 1 step 20/870 loss 2.6680 lr 9.77e-05 42s
+ep 1 step 30/870 loss 2.5478 lr 1.44e-04 63s
+ep 1 step 40/870 loss 2.4646 lr 1.91e-04 84s
+ep 1 step 50/870 loss 2.3997 lr 2.00e-04 104s
+ep 2 step 60/870 loss 1.9979 lr 2.00e-04 125s
+ep 2 step 70/870 loss 1.9956 lr 1.99e-04 145s
+ep 2 step 80/870 loss 1.9877 lr 1.99e-04 165s
+ep 2 step 90/870 loss 1.9829 lr 1.98e-04 185s
+ep 2 step 100/870 loss 1.9701 lr 1.98e-04 205s
+ep 2 step 110/870 loss 1.9629 lr 1.97e-04 225s
+ep 3 step 120/870 loss 1.8972 lr 1.96e-04 245s
+ep 3 step 130/870 loss 1.9035 lr 1.95e-04 265s
+ep 3 step 140/870 loss 1.8935 lr 1.93e-04 285s
+ep 3 step 150/870 loss 1.8969 lr 1.92e-04 305s
+ep 3 step 160/870 loss 1.8886 lr 1.90e-04 325s
+ep 3 step 170/870 loss 1.8835 lr 1.89e-04 345s
+EVAL ep 3: {"map": 0.20796086071622027, "map50": 0.4221107222423917, "n_boxes": 1692, "ap50_per_class": [0.800367690826169, 0.1398558821399381, 0.5869612353343694, 0.42862108814668587, 0.15474771476479618]}
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+ep 4 step 180/870 loss 1.8240 lr 1.87e-04 462s
+ep 4 step 190/870 loss 1.8197 lr 1.85e-04 482s
+ep 4 step 200/870 loss 1.8170 lr 1.83e-04 502s
+ep 4 step 210/870 loss 1.8153 lr 1.81e-04 522s
+ep 4 step 220/870 loss 1.8185 lr 1.78e-04 542s
+ep 4 step 230/870 loss 1.8172 lr 1.76e-04 563s
+EVAL ep 4: {"map": 0.2256493015728784, "map50": 0.45127375832959016, "n_boxes": 1724, "ap50_per_class": [0.851416348272278, 0.20279837691358776, 0.5808437613825057, 0.4855545639166432, 0.13575574116293618]}
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+ep 5 step 240/870 loss 1.8011 lr 1.73e-04 682s
+ep 5 step 250/870 loss 1.7929 lr 1.71e-04 701s
+ep 5 step 260/870 loss 1.7941 lr 1.68e-04 721s
+ep 5 step 270/870 loss 1.7790 lr 1.65e-04 742s
+ep 5 step 280/870 loss 1.7766 lr 1.62e-04 762s
+ep 5 step 290/870 loss 1.7702 lr 1.59e-04 782s
+EVAL ep 5: {"map": 0.21810104856034826, "map50": 0.4302175262000997, "n_boxes": 1838, "ap50_per_class": [0.8117475179614395, 0.13666947213339053, 0.5554454909200202, 0.4489043295996914, 0.19832082038595666]}
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+ep 6 step 300/870 loss 1.7652 lr 1.56e-04 931s
+ep 6 step 310/870 loss 1.7404 lr 1.53e-04 951s
+ep 6 step 320/870 loss 1.7435 lr 1.50e-04 971s
+ep 6 step 330/870 loss 1.7408 lr 1.46e-04 991s
+ep 6 step 340/870 loss 1.7425 lr 1.43e-04 1011s
+EVAL ep 6: {"map": 0.24181411531752442, "map50": 0.4921145456839869, "n_boxes": 1667, "ap50_per_class": [0.8466420373767097, 0.14774703514492604, 0.555497873216055, 0.5808796661587134, 0.3298061165235303]}
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+ep 7 step 350/870 loss 1.6877 lr 1.39e-04 1128s
+ep 7 step 360/870 loss 1.7428 lr 1.36e-04 1148s
+ep 7 step 370/870 loss 1.7231 lr 1.32e-04 1168s
+ep 7 step 380/870 loss 1.7164 lr 1.29e-04 1188s
+ep 7 step 390/870 loss 1.7116 lr 1.25e-04 1208s
+ep 7 step 400/870 loss 1.7114 lr 1.21e-04 1227s
+EVAL ep 7: {"map": 0.253943767540474, "map50": 0.5236887489561798, "n_boxes": 1825, "ap50_per_class": [0.8435747990113073, 0.17538719285771065, 0.6690816355569486, 0.6074656738100144, 0.32293444354491774]}
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+ep 8 step 410/870 loss 1.6442 lr 1.18e-04 1356s
+ep 8 step 420/870 loss 1.6809 lr 1.14e-04 1376s
+ep 8 step 430/870 loss 1.6823 lr 1.10e-04 1396s
+ep 8 step 440/870 loss 1.6745 lr 1.06e-04 1416s
+ep 8 step 450/870 loss 1.6762 lr 1.02e-04 1436s
+ep 8 step 460/870 loss 1.6725 lr 9.87e-05 1456s
+EVAL ep 8: {"map": 0.2519921159138367, "map50": 0.4973745195880859, "n_boxes": 1816, "ap50_per_class": [0.8824722088726064, 0.12091529952590402, 0.6010871183052159, 0.5944796218453514, 0.2879183493913518]}
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+ep 9 step 470/870 loss 1.6665 lr 9.49e-05 1584s
+ep 9 step 480/870 loss 1.6384 lr 9.11e-05 1604s
+ep 9 step 490/870 loss 1.6415 lr 8.73e-05 1624s
+ep 9 step 500/870 loss 1.6434 lr 8.36e-05 1644s
+ep 9 step 510/870 loss 1.6456 lr 7.98e-05 1664s
+ep 9 step 520/870 loss 1.6462 lr 7.61e-05 1684s
+EVAL ep 9: {"map": 0.2721871994312783, "map50": 0.5504648616901848, "n_boxes": 1883, "ap50_per_class": [0.8818522445141279, 0.17034572970742304, 0.7274706114419935, 0.6781506708022363, 0.2945050519851434]}
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+ep 10 step 530/870 loss 1.6392 lr 7.24e-05 1807s
+ep 10 step 540/870 loss 1.6159 lr 6.88e-05 1827s
+ep 10 step 550/870 loss 1.6124 lr 6.52e-05 1847s
+ep 10 step 560/870 loss 1.6183 lr 6.17e-05 1867s
+ep 10 step 570/870 loss 1.6136 lr 5.82e-05 1887s
+ep 10 step 580/870 loss 1.6093 lr 5.48e-05 1907s
+EVAL ep 10: {"map": 0.2722337774924829, "map50": 0.5377760743922572, "n_boxes": 1823, "ap50_per_class": [0.8643866785508767, 0.13729467782685606, 0.7292941388041151, 0.6311485644760021, 0.3267563123034359]}
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+ep 11 step 590/870 loss 1.5906 lr 5.14e-05 2031s
+ep 11 step 600/870 loss 1.6041 lr 4.81e-05 2051s
+ep 11 step 610/870 loss 1.5977 lr 4.49e-05 2071s
+ep 11 step 620/870 loss 1.5891 lr 4.18e-05 2091s
+ep 11 step 630/870 loss 1.5880 lr 3.88e-05 2111s
+EVAL ep 11: {"map": 0.2794834676926723, "map50": 0.5479405956574345, "n_boxes": 1854, "ap50_per_class": [0.8851007158338131, 0.18620700013697816, 0.7457836079921443, 0.6236299279146578, 0.29898172640957926]}
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+ep 12 step 640/870 loss 1.5525 lr 3.58e-05 2234s
+ep 12 step 650/870 loss 1.5620 lr 3.29e-05 2254s
+ep 12 step 660/870 loss 1.5723 lr 3.02e-05 2274s
+ep 12 step 670/870 loss 1.5709 lr 2.75e-05 2295s
+ep 12 step 680/870 loss 1.5685 lr 2.49e-05 2315s
+ep 12 step 690/870 loss 1.5714 lr 2.25e-05 2335s
+EVAL ep 12: {"map": 0.28436115490749214, "map50": 0.5638880673376147, "n_boxes": 1819, "ap50_per_class": [0.8850908571578551, 0.15661212316858153, 0.7290906714988982, 0.7122490976602673, 0.3363975872024715]}
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+ep 13 step 700/870 loss 1.5374 lr 2.01e-05 2461s
+ep 13 step 710/870 loss 1.5691 lr 1.79e-05 2481s
+ep 13 step 720/870 loss 1.5641 lr 1.58e-05 2501s
+ep 13 step 730/870 loss 1.5575 lr 1.38e-05 2521s
+ep 13 step 740/870 loss 1.5509 lr 1.19e-05 2542s
+ep 13 step 750/870 loss 1.5526 lr 1.02e-05 2562s
+EVAL ep 13: {"map": 0.29300442622223605, "map50": 0.5770314524874951, "n_boxes": 1856, "ap50_per_class": [0.8950939792471595, 0.19355395642364662, 0.7480768046322781, 0.7020760087072284, 0.34635651342716317]}
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+ep 14 step 760/870 loss 1.5223 lr 8.60e-06 2687s
+ep 14 step 770/870 loss 1.5438 lr 7.13e-06 2707s
+ep 14 step 780/870 loss 1.5454 lr 5.79e-06 2727s
+ep 14 step 790/870 loss 1.5424 lr 4.58e-06 2748s
+ep 14 step 800/870 loss 1.5452 lr 3.51e-06 2768s
+ep 14 step 810/870 loss 1.5420 lr 2.59e-06 2788s
+EVAL ep 14: {"map": 0.29280961307815545, "map50": 0.5645498363608936, "n_boxes": 1855, "ap50_per_class": [0.8862539092551348, 0.1755859226475643, 0.7334245375146513, 0.7017698387796699, 0.32571497360744783]}
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+ep 15 step 820/870 loss 1.5460 lr 1.80e-06 2911s
+ep 15 step 830/870 loss 1.5514 lr 1.15e-06 2931s
+ep 15 step 840/870 loss 1.5583 lr 6.49e-07 2951s
+ep 15 step 850/870 loss 1.5489 lr 2.88e-07 2971s
+ep 15 step 860/870 loss 1.5489 lr 7.21e-08 2991s
+ep 15 step 870/870 loss 1.5480 lr 0.00e+00 3011s
+EVAL ep 15: {"map": 0.29049250734809423, "map50": 0.5629405513819372, "n_boxes": 1843, "ap50_per_class": [0.8857103379386184, 0.18981410077347258, 0.7238731959979436, 0.6894455486405087, 0.32585957355914275]}
+DONE best val map 0.2930
