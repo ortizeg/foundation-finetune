@@ -1,0 +1,25 @@
+{
+  "trainable_params": 29972790,
+  "total_params": 58820118,
+  "train_hours": 0.1075205534696579,
+  "model": "yoloe",
+  "arm": "mid",
+  "lr0": 0.0002,
+  "epochs": 80,
+  "batch": 16,
+  "imgsz": 640,
+  "names": [
+    "basketball player in a team uniform",
+    "orange basketball",
+    "referee in a striped shirt",
+    "basketball hoop and backboard",
+    "number"
+  ],
+  "freeze": 11,
+  "patience": 20,
+  "close_mosaic": 10,
+  "warmup_epochs": 3.0,
+  "epoch_scale": 1.0,
+  "subset": null,
+  "subset_dir": null
+}

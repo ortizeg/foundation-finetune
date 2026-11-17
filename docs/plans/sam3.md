@@ -184,3 +184,18 @@ Per-arm wall-clock (shared GPU): peft 1.05 h, full 1.90 h (in `meta.json`).
   architecture and the same inference graph (peft only differs in which weights were trained),
   so peft latency is the same.
 - Upstream's `patch_vit_mlp` workaround (Problem 1) is part of every train, predict and latency run.
+
+## Round 2 (E4 `mid`, in flight)
+
+Status at 2026-11-17 17:20 UTC: training on vast 61098062 (A100 SXM4 80 GB, $1.21/h), on-box
+finisher `models/sam3/run_mid.sh` (train -> predict valid + test once -> private HF
+`ortizeg/ffm-sam3-mid`). Remaining steps: `results/sam3/HANDOFF_r2.md`.
+
+- Arm `mid`: the `peft` freeze, plus the last 8 of the 32 PE ViT trunk blocks (`blocks.24`-`31`)
+  trainable at upstream's vision lr 2.5e-5 with its layer-wise decay 0.9 (config unchanged).
+  The text encoder stays frozen, and no trunk params outside those blocks train.
+  **149,771,573 / 838,210,869 trainable (17.87%)**. Same config, seed 0, full train set,
+  20 epochs max, patience 5.
+- Code change: `ffm_sam3/build.py` (`mid` freeze). Nothing else changed.
+- Results: to be filled (val/test mAP, selected epoch, cost), giving the peft / mid / full ladder
+  (test 0.7020 / ? / 0.7367).

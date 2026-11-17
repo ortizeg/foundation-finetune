@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # One-time box setup: pinned Ultralytics + the COCO-pretrained yolo26m.pt.
 set -euo pipefail
-pip install -q "ultralytics==8.4.21" huggingface_hub onnx onnxslim 2>&1 | tail -2
+curl -sSf --max-time 20 -o /dev/null https://pypi.org/simple/ultralytics/ || { echo "NO PYPI ACCESS"; exit 9; }
+pip install -q --timeout 30 "ultralytics==8.4.21" huggingface_hub onnx onnxslim 2>&1 | tail -2
 # The pytorch image has no X libs: swap in headless OpenCV (same cv2 API, no libxcb).
 V=$(pip show opencv-python 2>/dev/null | awk '/^Version/{print $2}')
 pip uninstall -q -y opencv-python opencv-python-headless 2>/dev/null || true

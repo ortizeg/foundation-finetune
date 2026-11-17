@@ -21,7 +21,7 @@ PY
 log "split-forward check ok"
 python cache.py --prefix-layers $NF > /workspace/cache.log 2>&1 || { log "FAILED cache"; exit 1; }
 log "cache done"
-python train.py --arm $ARM --mid-layers 6 --out /workspace/runs/$ARM --epochs 60 --bs 8 --lr-head 1e-3 \
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python train.py --arm $ARM --mid-layers 6 --mid-chunk 4 --out /workspace/runs/$ARM --epochs 60 --bs 8 --lr-head 1e-3 \
   --lr-backbone 5e-6 --wd-head 1e-4 --wd-backbone 0.05 --eval-every 2 --seed 0 > /workspace/$ARM.log 2>&1 \
   || { log "FAILED train (see /workspace/$ARM.log)"; exit 1; }
 log "train done: $(tail -1 /workspace/$ARM.log | cut -c1-300)"

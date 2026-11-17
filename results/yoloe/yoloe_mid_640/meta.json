@@ -1,0 +1,67 @@
+{
+  "slug": "yoloe",
+  "arm": "yoloe_mid_640",
+  "upstream": {
+    "repo": "https://github.com/ultralytics/ultralytics",
+    "version": "8.4.163 (PyPI wheel, same version as object-detection-eval's vlm env)"
+  },
+  "model_id": "yoloe-26x-seg.pt -> yoloe-26x.yaml (detection head)",
+  "arm_definition": "Round 2 E4 middle level: YOLOEPETrainer, image backbone (yoloe-26.yaml layers 0-10, Conv..SPPF+C2PSA) frozen via Ultralytics freeze=11; neck (11-22) + YOLOEDetect head train at the full arm's lr. BN running stats in frozen layers still update (Ultralytics freeze).",
+  "class_prompts": [
+    "basketball player in a team uniform",
+    "orange basketball",
+    "referee in a striped shirt",
+    "basketball hoop and backboard",
+    "number"
+  ],
+  "trainable_params": 29972790,
+  "total_params": 58820118,
+  "trainable_fraction": 0.5095669818275441,
+  "image_size": 640,
+  "epochs_max": 80,
+  "epochs_run": 80,
+  "selected_epoch": 71,
+  "selection": "Ultralytics best.pt = max val fitness (0.9*mAP50-95 + 0.1*mAP50, Ultralytics validator on valid)",
+  "lr0": 0.0002,
+  "optimizer": "AdamW, wd 0.025, momentum 0.9, cosine off (linear lrf=0.01), warmup 3 ep, close_mosaic 10, AMP",
+  "batch": 16,
+  "batch_note": "nbs=64: gradients accumulate to a nominal batch of 64 whatever the per-step batch",
+  "augmentation": "Ultralytics defaults (mosaic, hsv, fliplr 0.5, scale 0.5, translate 0.1)",
+  "seed": 0,
+  "gpu": "RTX 4090 (vast.ai)",
+  "train_hours": 0.108,
+  "cost_usd": 0.051,
+  "cost_note": "train wall-clock x box $/h; setup/predict overhead is in the plan doc total",
+  "predict": "conf 0.001, max_det 300, imgsz 640, per-class NMS IoU 0.7 (YOLOE-26 is end2end, NMS-free); boxes only",
+  "confidence": "native detector class score",
+  "hf_repo_private": "ortizeg/ffm-yoloe-yoloe-mid-640",
+  "patience": 20,
+  "close_mosaic": 10,
+  "warmup_epochs": 3.0,
+  "optimizer_steps_per_epoch": 29,
+  "optimizer_steps_run": 2320,
+  "optimizer_steps_note": "dataloader iterations (per-step batch); nbs=64 accumulation means ~1/4 as many weight updates",
+  "valid_metrics": {
+    "mAP_50_95": 0.6759976148605347,
+    "mAP_50": 0.9338402152061462,
+    "per_class_ap50": {
+      "player": 0.9819732308387756,
+      "ball": 0.7657941579818726,
+      "referee": 0.980163037776947,
+      "rim": 0.9996938109397888,
+      "number": 0.9415768384933472
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.6839355230331421,
+    "mAP_50": 0.9295636415481567,
+    "per_class_ap50": {
+      "player": 0.9876889586448669,
+      "ball": 0.7659889459609985,
+      "referee": 0.9582205414772034,
+      "rim": 1.0,
+      "number": 0.9359197020530701
+    }
+  },
+  "notes": "Round 2, seed 0. imgsz 640, batch 16."
+}

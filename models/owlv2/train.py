@@ -52,6 +52,7 @@ def main():
     ap.add_argument("--max-steps", type=int, default=0, help="smoke test: stop after N steps")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--mid-layers", type=int, default=6, help="mid: trainable last N encoder layers")
+    ap.add_argument("--mid-chunk", type=int, default=4, help="mid: images per checkpointed suffix chunk")
     ap.add_argument("--tokens-on-cpu", action="store_true", help="peft: keep cached train tokens in pinned RAM")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
@@ -132,8 +133,12 @@ def main():
         if a.arm == "mid":
             h = src[torch.as_tensor(rows, device=src.device)].to(dev, non_blocking=True).float()
             if train_mode:
+                # Per-chunk checkpointed suffix: backward recomputes one chunk's attention at a
+                # time (eager fp32 softmax over 5185 tokens OOMs at 8 images on 48 GB). The heads
+                # and the loss still see the whole batch, so this is exactly batch --bs.
                 with torch.autocast("cuda", dtype=torch.bfloat16):
-                    return owl.vision_suffix(model, h, n_frozen, checkpoint=True)
+                    return torch.cat([owl.vision_suffix(model, c, n_frozen, checkpoint=True)
+                                      for c in h.split(a.mid_chunk)])
             return owl.vision_suffix(model, h, n_frozen)
         x = torch.from_numpy(np.ascontiguousarray(src[np.sort(rows)])).to(dev).float()
         order = np.argsort(np.argsort(rows))  # undo the sort used for memmap reads

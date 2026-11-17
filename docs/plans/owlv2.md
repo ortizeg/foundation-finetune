@@ -173,3 +173,21 @@ sweeps).
   `results/owlv2/latency_breakdown_t4.json`.
 - HF (private): `ortizeg/ffm-owlv2-peft`, `ortizeg/ffm-owlv2-full`. Each holds a full
   `Owlv2ForObjectDetection` dir plus `ffm_owlv2.json` (recipe and NMS choice).
+
+## Round 2 (E4 `mid`, in flight)
+
+Status at 2026-11-17 17:20 UTC: training on vast 61098063 (RTX A6000, $0.526/h), on-box
+finisher `models/owlv2/run_mid.sh` (prefix cache -> train -> predict valid + test once ->
+private HF `ortizeg/ffm-owlv2-mid`). Remaining steps: `results/owlv2/HANDOFF_r2.md`.
+
+- Arm `mid`: the selected `peft` config (heads + detector final LN, head lr 1e-3, wd 1e-4,
+  batch 8, 60 epochs, eval every 2 epochs) plus the last 6 of the 24 ViT encoder layers (18-23)
+  and the vision post-LN at lr 5e-6, wd 0.05 (the `full` tower settings). The text tower is frozen.
+  **80,574,215 / 437,610,760 trainable (18.41%)**. Seed 0.
+- Implementation: the frozen prefix (embeddings, pre-LN, layers 0-17) is constant, so its output
+  is cached once (`cache.py --prefix-layers 18`: fp32 forward stored as fp16, like the peft tokens).
+  `owl.vision_prefix` + `owl.vision_suffix` reproduce `owl.backbone_tokens` exactly (max abs
+  diff 0.0, checked on the box). The suffix trains under bf16 autocast with checkpointing, in
+  4-image chunks: one 8-image batch OOMs in the eager fp32 softmax. The heads and the loss see the
+  whole batch, so this is still batch 8. Eval and predict run in fp32.
+- Results: to be filled, giving the peft / mid / full ladder (test 0.5408 / ? / 0.6121).

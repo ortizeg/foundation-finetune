@@ -122,15 +122,44 @@ def time_real_input(runner: Runner, img: Image.Image, warmup: int, iters: int) -
     return {"median_ms": statistics.median(ts), "p99_ms": ts[int(0.99 * (len(ts) - 1))], "iters": iters}
 
 
+def build_fp32(onnx_path: Path, shapes: dict) -> trt.ICudaEngine:
+    """Same as common.trt_time.build but without the FP16 flag (diagnostic only)."""
+    logger = trt.Logger(trt.Logger.WARNING)
+    builder = trt.Builder(logger)
+    network = builder.create_network(0)
+    parser = trt.OnnxParser(network, logger)
+    if not parser.parse(onnx_path.read_bytes()):
+        raise RuntimeError("ONNX parse failed")
+    config = builder.create_builder_config()
+    profile = builder.create_optimization_profile()
+    for i in range(network.num_inputs):
+        inp = network.get_input(i)
+        shp = shapes.get(inp.name, tuple(inp.shape))
+        profile.set_shape(inp.name, shp, shp, shp)
+    config.add_optimization_profile(profile)
+    return trt.Runtime(logger).deserialize_cuda_engine(builder.build_serialized_network(network, config))
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--onnx", type=Path, required=True)
     p.add_argument("--imgsz", type=int, required=True)
     p.add_argument("--kind", choices=["topk", "nms", "raw"], required=True)
     p.add_argument("--out-dir", type=Path, required=True)
+    p.add_argument("--precision", choices=["fp16", "fp32"], default="fp16",
+                   help="fp32: accuracy-only diagnostic (valid dump, no timing)")
     a = p.parse_args()
     trt.init_libnvinfer_plugins(None, "")  # EfficientNMS_TRT (trtexec loads it implicitly)
     shapes = {"images": (1, 3, a.imgsz, a.imgsz)}
+    if a.precision == "fp32":
+        engine = build_fp32(a.onnx, shapes)
+        runner = Runner(engine, a.imgsz, a.kind)
+        coco = json.loads((MERGED5 / "valid" / "_annotations.coco.json").read_text())
+        dump = {im["file_name"]: runner.predict(
+            Image.open(MERGED5 / "valid" / im["file_name"]).convert("RGB"), 0.001) for im in coco["images"]}
+        (a.out_dir / f"{a.onnx.stem}_trt_fp32_valid.json").write_text(json.dumps(dump))
+        print("fp32 dump written")  # noqa: T201
+        return
     engine = build(a.onnx, shapes)
     stem = a.onnx.stem
     runs = [time_engine(engine, shapes, {}, 200, 1000) for _ in range(2)]

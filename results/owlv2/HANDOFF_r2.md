@@ -22,6 +22,13 @@ full train set (464 images, flip-doubled cache).
   cached once (`cache.py --prefix-layers 18`, fp32 forward stored fp16, as the peft tokens). The
   trainable suffix runs bf16 autocast with activation checkpointing (as `full`); eval and predict run fp32.
   The split forward was checked equal to `owl.backbone_tokens` (max abs diff 0.0) on the box.
+- First attempt OOMed in backward at batch 8 (eager attention's fp32 softmax over 5185 tokens,
+  12.8 GB per layer). Fix: the checkpointed suffix runs per 4-image chunk (`--mid-chunk 4`) and
+  the heads + loss see the whole 8-image batch, so the optimisation is still exactly batch 8;
+  plus `expandable_segments`. Restarted 16:56 UTC (old log `/workspace/mid_oom_bs8.log`; the
+  `FAILED train` line at 16:55 in finish.log is that attempt). ~42 GB used, 3.8 min/epoch,
+  so 60 epochs + 30 evals ends ~21:00-21:30 UTC; then predict + push ~10 min.
+  Expected box cost ~4.7 h x $0.526 = ~$2.5.
 - Post-LN (2,048 params) is included: it sits after layer 23 and the full arm trains it.
 - Trainable / total: **80,574,215 / 437,610,760 (18.41%)** (first line of `/workspace/mid.log`).
 - Code: `models/owlv2/{owl.py (vision_prefix/vision_suffix), cache.py (--prefix-layers), train.py (--arm mid), make_meta.py, run_mid.sh}`.

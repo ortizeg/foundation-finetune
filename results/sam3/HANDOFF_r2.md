@@ -19,7 +19,8 @@ at upstream's vision-backbone lr 2.5e-5 with upstream's layer-wise decay 0.9 (un
 `peft`/`full` (same config, 20 epochs max, patience 5, batch 2, seed 0).
 Trainable / total: **149,771,573 / 838,210,869 (17.87%)** (from the trainer log).
 Code: `models/sam3/ffm_sam3/build.py` (`mid` in `FROZEN_PREFIXES` + `_mid_trainable`), driver
-`models/sam3/run_mid.sh`. Speed alone on the A100: ~0.65 s/step, 232 steps/epoch, ~9 GB.
+`models/sam3/run_mid.sh`. Speed alone on the A100: ~0.65 s/step, 232 steps/epoch, ~9 GB, ~4 min/epoch incl. val, so at
+most ~1.4 h of training (20 epochs) and ~$1.8-2 for the box. Val (upstream evaluator): epoch 1 0.6304, epoch 2 0.6505.
 
 ## Logs on the box
 

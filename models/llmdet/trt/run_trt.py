@@ -110,6 +110,8 @@ def main() -> None:
     ap.add_argument("--outdir", type=Path, required=True)
     ap.add_argument("--fp32-layers", default="")
     ap.add_argument("--steps", default="build,time,valid,e2e")
+    ap.add_argument("--warmup", type=int, default=200)
+    ap.add_argument("--iters", type=int, default=1000)
     a = ap.parse_args()
     steps = a.steps.split(",")
     eng_path = a.outdir / f"{a.tag}.engine"
@@ -123,9 +125,9 @@ def main() -> None:
     engine = trt.Runtime(trt.Logger(trt.Logger.WARNING)).deserialize_cuda_engine(
         eng_path.read_bytes())
     if "time" in steps:
-        runs = [trt_time.time_engine(engine, SHAPES, DTYPES, 200, 1000) for _ in range(2)]
+        runs = [trt_time.time_engine(engine, SHAPES, DTYPES, a.warmup, a.iters) for _ in range(2)]
         res = {"onnx": a.onnx.name, "trt_version": trt.__version__, "precision": a.tag,
-               "fp32_layers": fp32, "scope": "GPU compute, device-resident IO "
+               "fp32_layers": fp32, "warmup": a.warmup, "scope": "GPU compute, device-resident IO "
                "(trtexec --noDataTransfers equivalent)",
                "gpu": torch.cuda.get_device_name(0), "runs": runs,
                "reported_median_ms": runs[-1]["median_ms"]}

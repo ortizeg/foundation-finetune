@@ -84,12 +84,64 @@ class ToBoxes(nn.Module):
         return ci[None], boxes[None], scores[None]
 
 
+def _make_static(model, wrap, px, sz) -> None:
+    """The tracer turns feature-map sizes into Shape->Gather->Range chains (reference
+    points, proposal grids, per-level value splits); TRT then treats them as runtime shape
+    tensors and the builder crawls. The input is static (750x1333), so capture the level
+    sizes once in eager mode and feed them back as python ints / constant tensors."""
+    mod = sys.modules[type(model.model).__module__]
+    enc_cls = type(model.model.encoder)
+    cap: dict = {}
+    orig_ref = enc_cls.get_reference_points
+    orig_prop = type(model.model).generate_encoder_output_proposals
+    msda = mod.MultiScaleDeformableAttention
+    orig_msda = msda.forward
+    gd_msda = mod.MMGroundingDinoMultiscaleDeformableAttention
+    orig_gd = gd_msda.forward
+
+    def ss_list(spatial_shapes):
+        if "ss" not in cap:
+            cap["ss"] = [(int(h), int(w)) for h, w in spatial_shapes.tolist()]
+        return cap["ss"]
+
+    def ss_tensor(device):
+        return torch.tensor(cap["ss"], dtype=torch.long, device=device)
+
+    enc_cls.get_reference_points = staticmethod(
+        lambda spatial_shapes, valid_ratios, device: orig_ref(ss_list(spatial_shapes),
+                                                              valid_ratios, device))
+    type(model.model).generate_encoder_output_proposals = (
+        lambda self, enc_output, padding_mask, spatial_shapes: orig_prop(
+            self, enc_output, padding_mask, ss_list(spatial_shapes)))
+
+    def msda_fwd(self, value, value_spatial_shapes, value_spatial_shapes_list, *args, **kw):
+        return orig_msda(self, value, ss_tensor(value.device), list(cap["ss"]), *args, **kw)
+
+    def gd_fwd(self, *args, **kw):
+        if kw.get("spatial_shapes") is not None:
+            kw["spatial_shapes"] = ss_tensor(kw["spatial_shapes"].device)
+        if kw.get("spatial_shapes_list") is not None:
+            kw["spatial_shapes_list"] = list(cap["ss"])
+        if kw.get("level_start_index") is not None:
+            t = ss_tensor(kw["level_start_index"].device)
+            kw["level_start_index"] = torch.cat((t.new_zeros((1,)), t.prod(1).cumsum(0)[:-1]))
+        return orig_gd(self, *args, **kw)
+
+    with torch.no_grad():
+        wrap(px, sz)  # eager pass captures the level sizes
+    msda.forward = msda_fwd
+    gd_msda.forward = gd_fwd
+    print("static level sizes:", cap["ss"])
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--opset", type=int, default=17)
+    ap.add_argument("--static", action="store_true",
+                    help="replace traced feature-map sizes with python-int constants")
     a = ap.parse_args()
     model, processor = load(a.ckpt, device=a.device, use_kernels=False)
     model.eval()
@@ -105,11 +157,21 @@ def main() -> None:
                                      token_type_ids=tok["token_type_ids"], position_ids=pos,
                                      return_dict=True).last_hidden_state
     inner.text_backbone = _ConstText(hidden)
+    if a.static:
+        # The phrase-mask builder loops over NonZero(special tokens) with tensor-valued
+        # slice bounds; for the fixed prompt its result is a constant.
+        mod.generate_masks_with_special_tokens_and_transfer_map = (
+            lambda input_ids, _m=masks, _p=pos: (_m.clone(), _p.clone()))
     wrap = ToBoxes(model, tok).eval()
     px = torch.randn(1, 3, H, W, device=a.device)
     sz = torch.tensor([[1920, 1080]], dtype=torch.long, device=a.device)
     with torch.no_grad():
         ref = wrap(px, sz)
+    if a.static:
+        _make_static(model, wrap, px, sz)
+        with torch.no_grad():
+            chk = wrap(px, sz)
+        print("static patch max |d score|:", float((chk[2] - ref[2]).abs().max()))
     a.out.parent.mkdir(parents=True, exist_ok=True)
     torch.save({"px": px.cpu(), "labels": ref[0].cpu(), "boxes": ref[1].cpu(),
                 "scores": ref[2].cpu()}, a.out.with_suffix(".ref.pt"))

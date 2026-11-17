@@ -19,6 +19,8 @@ arm_def = {
             "feature enhancer (deformable self-attn + text self-attn + bi-directional image-text fusion), "
             "text projection, query-selection head, 6-layer decoder, contrastive class heads and box heads.",
     "full": "All parameters trained (Swin-B and BERT at lr x 0.1 of the head lr, AdamW, grad clip 0.1).",
+    "mid": "peft + the last Swin-B stage (encoder.layers[3] and its stage4 output norm) trainable at "
+           "lr x 0.1; BERT-base text encoder and Swin stages 1-3 frozen.",
 }[base]
 meta = {
     "slug": "mmgdino",
@@ -38,7 +40,7 @@ meta = {
     "epochs_max": int(a["epochs"]),
     "selected_epoch": sel["epoch"],
     "lr": float(a["lr"]),
-    "backbone_text_lr_mult": float(a["lr_mult"]) if base == "full" else None,
+    "backbone_text_lr_mult": float(a["lr_mult"]) if base in ("full", "mid") else None,
     "batch_size": int(a["bs"]) * int(a["accum"]),
     "optimizer": f"AdamW wd {a['wd']}, warmup {a['warmup_iters']} iters, cosine, clip {a['clip']}, bf16 autocast, "
                  "aux decoder losses on, two-stage encoder loss on",

@@ -24,6 +24,9 @@ ARM_DEF = {
                        "text embeddings of the 5 class prompts fused into the classifier; only the last "
                        "1x1 conv of each class branch trains (cv3.{0,1,2}.2 and one2one_cv3.{0,1,2}.2).",
     ("yoloe", "full"): "Full fine-tune, YOLOEPETrainer with nothing frozen (docs fine-tune recipe).",
+    ("yoloe", "mid"): "Round 2 E4 middle level: YOLOEPETrainer, image backbone (yoloe-26.yaml layers 0-10, "
+                      "Conv..SPPF+C2PSA) frozen via Ultralytics freeze=11; neck (11-22) + YOLOEDetect head train "
+                      "at the full arm's lr. BN running stats in frozen layers still update (Ultralytics freeze).",
     ("yoloworld", "peft"): "WorldTrainer; backbone + neck (layers 0-21) frozen, CLIP text encoder frozen, "
                            "WorldDetect head (box branch, class-embedding branch, contrastive heads) trains. "
                            "Text embeddings = CLIP ViT-B/32 of the 5 class names.",
@@ -67,10 +70,24 @@ def main() -> None:
         "train_hours": round(tm["train_hours"], 3),
         "cost_usd": round(tm["train_hours"] * a.dph, 3),
         "cost_note": "train wall-clock x box $/h; setup/predict overhead is in the plan doc total",
-        "predict": "conf 0.001, max_det 300, imgsz 1280, per-class NMS IoU 0.7 (YOLOE-26 is end2end, NMS-free); boxes only",
+        "predict": f"conf 0.001, max_det 300, imgsz {tm['imgsz']}, per-class NMS IoU 0.7 (YOLOE-26 is end2end, NMS-free); boxes only",
         "confidence": "native detector class score",
         "hf_repo_private": "ortizeg/ffm-yoloe-" + a.arm_dir.name.replace("_", "-"),
     }
+    if tm.get("subset"):
+        meta["subset"] = tm["subset"]
+        meta["subset_id"] = Path(tm["subset_dir"]).name
+        meta["image_fraction"] = tm["subset"]["image_fraction"]
+        meta["epoch_scale"] = tm["epoch_scale"]
+        meta["schedule_note"] = ("E3: epochs, patience, close_mosaic and warmup_epochs divided by the actual image "
+                                 "fraction, so total optimizer steps match the full-data 80-epoch run")
+    for k in ("patience", "close_mosaic", "warmup_epochs"):
+        if k in tm:
+            meta[k] = tm[k]
+    nb = -(-(tm["subset"]["n_images"] if tm.get("subset") else 464) // tm["batch"])
+    meta["optimizer_steps_per_epoch"] = nb
+    meta["optimizer_steps_run"] = nb * len(rows)
+    meta["optimizer_steps_note"] = "dataloader iterations (per-step batch); nbs=64 accumulation means ~1/4 as many weight updates"
     for split in ("valid", "test"):
         f = a.arm_dir / f"{split}_metrics.json"
         if f.exists():

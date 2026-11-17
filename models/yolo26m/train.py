@@ -30,6 +30,9 @@ def main() -> None:
     p.add_argument("--batch", type=int, default=8)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--project", default="/workspace/runs")
+    # cache='disk' stores decoded, resized images as .npy: same pixels, deterministic, and it removes
+    # the JPEG-decode bottleneck that held the 4090 at ~40% util in the E1 sweep (which ran uncached).
+    p.add_argument("--cache", default="false", choices=["false", "disk", "ram"])
     args = p.parse_args()
 
     # The AMP self-check downloads yolo26n.pt; skip it (AMP is known-good on these GPUs).
@@ -55,7 +58,7 @@ def main() -> None:
         project=args.project, name=args.name, exist_ok=True, verbose=True,
         seed=args.seed, deterministic=True,
         optimizer="AdamW", lr0=lr0, momentum=0.9, warmup_bias_lr=0.0,
-        close_mosaic=args.close_mosaic,
+        close_mosaic=args.close_mosaic, cache=False if args.cache == "false" else args.cache,
     )
     counts["train_hours"] = (time.time() - t0) / 3600
     counts.update(vars(args), lr0=lr0)

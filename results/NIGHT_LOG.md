@@ -123,3 +123,7 @@
 ## 2026-11-17 12:00 EST — round 2 launched (31 boxes, $16.4/h); project spend ~$37
 - FIX: new boxes lacked pycocotools → mmgdino frac25_d0 crashed at first val. Installed pycocotools on all 24 reachable ffm boxes; launch.sh now installs it; mmgdino thread told to relaunch its runs. Boxes still loading at that moment get checked next watch.
 - owlv2 TRT fp16: 424 ms GPU compute (vs 1826 ms PyTorch e2e); val -0.43..-0.50 pt (monitor); e2e + score.sh pending on box.
+
+## 2026-11-17 12:35 EST — $55.7 credit-spent (~$43 project), burn $16.2/h; no stalls
+- owlv2 TRT T4DONE → finisher spawned. owlv2 audit: REAL (train fit 0.693 vs val 0.557; capacity-limited).
+- yoloe r2: frac50_d1 done; 3 China boxes never booted → relaunched US. Others running. llmdet/mmgdino/sam3/owlv2-mid/yolo26m/deimm r2 training. Audits running: smolvlm2, paligemma2, yoloe, florence2+qwen3vl.
