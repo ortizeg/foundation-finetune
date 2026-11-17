@@ -1,0 +1,7 @@
+vast/instances/
+results/**/checkpoints/
+__pycache__/
+models/*/upstream/
+*.pt
+*.pth
+*.safetensors
