@@ -1,0 +1,112 @@
+{
+  "slug": "smolvlm2",
+  "upstream": {
+    "repo": "https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+    "commit": "be92141c8d0ceb98596a923c308ac2bbb4a7c466",
+    "code": "transformers==5.2.0, peft==0.18.1, bitsandbytes==0.49.2, accelerate==1.12.0, torch 2.5.1+cu124"
+  },
+  "model_id": "HuggingFaceTB/SmolVLM2-2.2B-Instruct",
+  "prompt": "Detect all instances of: player, ball, referee, rim, number. Return a JSON array where each element is {\"label\": <class>, \"bbox\": [x1, y1, x2, y2]} with integer coordinates normalised to 0-1000. Return ONLY the JSON array.",
+  "target_format": "JSON array of {label, bbox:[x1,y1,x2,y2]} on a 0-1000 integer grid",
+  "batch_size": "4 x grad-accum 4 (effective 16)",
+  "schedule": "cosine per optimizer step, eta_min 1% lr (Q1 recipe)",
+  "seed": 0,
+  "gpu": "NVIDIA RTX A6000 48GB (vast.ai, $0.422/h); both arms concurrently",
+  "selection": "val mAP@50:95 (pycocotools monitor) every 2 epochs from epoch 2, best kept; val-only",
+  "stop_rule": "manual stop: 4 val passes all < 0.002",
+  "decoding": "greedy, max_new_tokens=1024",
+  "confidence": "exp(mean log-prob) of the generated tokens spanning each box's JSON element (real per-box score)",
+  "score_threshold": "none (max 300/image)",
+  "zero_shot_val_map5095": 0.0,
+  "zero_shot_note": "same checkpoint and prompt, val only; no SmolVLM2 row in object-detection-eval (removed 2026-07-30, 0.000 test)",
+  "deviations": [
+    "manual stop at epoch 8 (peft reached epoch 9 mid-epoch): rule 'manual stop: 4 val passes all < 0.002' -- val mAP@50:95 at the floor with no trend; patience-3 early stop would not have triggered before epoch 12",
+    "connector (vision-to-text projection) unfrozen and unquantised in peft; the Q1 recipe declared it unfrozen but never actually unfroze it",
+    "LoRA on text-model q,k,v,o only; the Q1 recipe's regex also hit SigLIP attention",
+    "manual gradient checkpointing instead of prepare_model_for_kbit_training (breaks inputs_merger on transformers 5.2)",
+    "inputs_merger dtype patch (image features cast to text-embedding dtype)",
+    "llm_int8_skip_modules given as full module path so the connector stays unquantised",
+    "full arm: fp32 master weights + bf16 autocast + bitsandbytes AdamW8bit; vision tower frozen, LLM + connector trainable",
+    "selection on the pycocotools val monitor (the first launch's monitor returned -1.0 under pycocotools 2.0.11 and saved no best/; restarted with a fixed monitor, aborted run kept on the box in /workspace/aborted_v1)",
+    "T4 latency with passes=1 (protocol default 3), peft arm only, autoregressive JSON output up to 1024 tokens inside the timer",
+    "single seed (0); the Q1 OCR recipe showed a 58.5-94.5% seed range",
+    "0-1000 integer coordinate grid: quantisation ceiling 0.964 val mAP@50:95",
+    "zero-shot reference: val only, same prompt; every box degenerate (zero area), 0 dets kept -> 0.000"
+  ],
+  "arm": "peft",
+  "arm_definition": "QLoRA: base 4-bit NF4; LoRA r=16 alpha=32 dropout 0.05 on text_model q/k/v/o; connector trainable, unquantised; SigLIP frozen",
+  "lr": 0.0002,
+  "weight_decay": 0.01,
+  "trainable_params": 27525120,
+  "total_params": 2274310000,
+  "hf_repo": "ortizeg/ffm-smolvlm2-peft (private; LoRA adapter)",
+  "epochs_run": 8,
+  "selected_epoch": 4,
+  "train_hours": 3.0,
+  "max_epochs": 12,
+  "trainable_fraction": 0.012102624532275723,
+  "val_metrics": {
+    "mAP_50_95": 0.0011758435284718871,
+    "mAP_50": 0.005273753311485052,
+    "mAP_75": 0.0003496769058983773,
+    "per_class_ap50": {
+      "player": 0.007340169977396727,
+      "ball": 0.0,
+      "referee": 0.019028596580028534,
+      "rim": 0.0,
+      "number": 0.0
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.0002737275790423155,
+    "mAP_50": 0.0012897156411781907,
+    "mAP_75": 4.917033948004246e-05,
+    "per_class_ap50": {
+      "player": 0.005594678223133087,
+      "ball": 0.0,
+      "referee": 0.0006209354614838958,
+      "rim": 0.00023296447761822492,
+      "number": 0.0
+    }
+  },
+  "val_monitor_history": [
+    {
+      "epoch": 2,
+      "train_loss": 0.6317257310809761,
+      "val_map5095": 0.0002632138854407437,
+      "val_map50": 0.0010077590504663063,
+      "val_n_dets": 2114,
+      "eval_min": 11.40801301797231,
+      "saved": true
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5704209398606728,
+      "val_map5095": 0.0011758435826118496,
+      "val_map50": 0.005273753319949971,
+      "val_n_dets": 2086,
+      "eval_min": 11.23039625485738,
+      "saved": true
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.517323087001669,
+      "val_map5095": 0.0004757473778825498,
+      "val_map50": 0.0024033859389760675,
+      "val_n_dets": 2012,
+      "eval_min": 10.804673345883687
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.46643513441085815,
+      "val_map5095": 0.0008734262931163299,
+      "val_map50": 0.003993015913694236,
+      "val_n_dets": 2021,
+      "eval_min": 10.949016825358074
+    }
+  ],
+  "cost_usd": 1.27,
+  "cost_note": "arm training hours x dph; both arms shared one A6000 box concurrently, so the box cost is not the sum",
+  "total_model_cost_usd": 2.26,
+  "total_model_cost_note": "A6000 box $2.11 (setup, aborted v1, both arms, predicts) + T4 $0.15"
+}

@@ -41,7 +41,8 @@ def main() -> None:
     def predict(img, conf):
         px = to_tensor(img, args.short, args.max_size).unsqueeze(0).to(dev, torch.float16)
         mask = torch.ones(1, px.shape[2], px.shape[3], dtype=torch.long, device=dev)
-        out = model(pixel_values=px, pixel_mask=mask, **txt)
+        with torch.autocast("cuda", dtype=torch.float16):  # HF port builds some fp32 tensors internally
+            out = model(pixel_values=px, pixel_mask=mask, **txt)
         if "cmap" not in state:
             state["cmap"] = class_token_map(txt["input_ids"], out.logits.shape[-1])
         dets = decode(out.logits, out.pred_boxes, state["cmap"], [img.size], conf)[0]
@@ -49,7 +50,7 @@ def main() -> None:
         return dets
 
     res = time_predictor(predict, args.test_dir, model_name=args.name, dtype="fp16",
-                         notes=f"HF transformers MMGroundingDinoForObjectDetection, fp16 weights, "
+                         notes=f"HF transformers MMGroundingDinoForObjectDetection, fp16 weights + fp16 autocast, "
                                f"short side {args.short} (max {args.max_size}), fixed 5-phrase prompt "
                                f"tokenised once outside the timer, top-300 decode + conf filter inside.")
     args.out.write_text(json.dumps(res, indent=2))

@@ -1,0 +1,50 @@
+{
+  "upstream": "none (plain HF transformers 5.22.2 + peft 0.21.3 train loop; vLLM 0.34.0 inference) -- see models/qwen3vl/UPSTREAM",
+  "prompt": "object-detection-eval qwen3_vl zero-shot prompt, verbatim (vocab: basketball player, orange basketball, referee, basketball hoop and backboard, jersey number on a uniform)",
+  "image_size": "native 1920x1080 -> 1920x1088 (image_processor longest_edge=2,100,000 px; 2040 visual tokens; 2090 prompt tokens). Zero-shot row used 2x upscale (min_pixels 4.096M).",
+  "decoding": "greedy (temperature 0), max_new_tokens 2048, vLLM",
+  "confidence": "exp(mean token log-prob) over each box's tokens from the first coordinate to the end of the label string (vLLM logprobs of the greedy tokens). Not a constant.",
+  "score_threshold": "none (every parsed box kept, <=300/image, exact-duplicate boxes dropped)",
+  "batch": "1 image per micro-step, grad accumulation 8 (58 optimizer steps/epoch)",
+  "schedule": "AdamW, linear warmup 5% then cosine to 0, grad clip 1.0, bf16 autocast, gradient checkpointing",
+  "loss": "CE on assistant answer tokens only",
+  "gpu": "1x A100-SXM4-80GB (vast.ai, $1.362/h)",
+  "seed": 0,
+  "data": "merged5 train (464 images), selection on valid (96), test predicted once",
+  "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+  "arm": "full",
+  "arm_definition": "full fine-tune of the whole language model (embeddings, 36 decoder layers, tied lm_head); vision tower + merger + deepstack mergers frozen. fp32 master weights + fp32 AdamW states, bf16 autocast. 4B, not 8B: 8B full FT with fp32 master weights/Adam (~140 GB) does not fit one 80 GB GPU, and bf16-only weights would round away lr=1e-5 updates.",
+  "lr": 1e-05,
+  "weight_decay": 0.05,
+  "epochs": 4,
+  "selected_epoch": 4,
+  "trainable_params": 4022468096,
+  "total_params": 4437815808,
+  "train_hours_wallclock": 0.63,
+  "selection": "Two full runs (seed 0): 4-epoch cosine (val by epoch 0.4487/0.5037/0.5171/0.5387) and a 6-epoch cosine run launched because val was still rising at epoch 4 (0.3728/0.3921/0.4548/0.4990/0.5274/0.5196). Selected by val: 4-epoch run, epoch 4 (0.5387). Extra 6-epoch run cost 0.93 GPU-h. Test predicted once, on the selected checkpoint only.",
+  "val_metrics": {
+    "mAP_50_95": 0.5386635065078735,
+    "mAP_50": 0.8445453643798828,
+    "mAP_75": 0.5401536226272583,
+    "per_class_ap50": {
+      "player": 0.9380761981010437,
+      "ball": 0.6879762411117554,
+      "referee": 0.8369988203048706,
+      "rim": 0.908210277557373,
+      "number": 0.8514654636383057
+    }
+  },
+  "zero_shot_val_same_resolution": {
+    "mAP_50_95": 0.22383363544940948,
+    "mAP_50": 0.33853593468666077,
+    "mAP_75": 0.23224925994873047,
+    "per_class_ap50": {
+      "player": 0.8688082098960876,
+      "ball": 0.3566514849662781,
+      "referee": 0.4609774947166443,
+      "rim": 0.0,
+      "number": 0.006242453586310148
+    }
+  },
+  "hf_repo": "ortizeg/ffm-qwen3vl-full"
+}

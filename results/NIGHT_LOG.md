@@ -79,3 +79,8 @@
 - **sam3: peft (4.6% trainable) val 0.668 / test 0.702; full val 0.709 / test 0.737** (zero-shot val 0.479). A100 destroyed; T4 latency running.
 - smolvlm2 finisher running (T4 latency + predictions). qwen3vl T4 still pip-installing (slow CUDA-13 wheel downloads, driver 580 OK). mmgdino full(lr5e-5) ep29; owlv2 peft seeds.
 - 05:45 sam3 DONE ($2.75, boxes destroyed): T4 fp16 full @1008px 1137 ms median.
+
+## 2026-11-17 05:55 EST — $33.26 spent (incl. non-project comfy box), burn $2.67/h
+- **mmgdino main DONE: peft val 0.713 / test 0.749; full val 0.713 / test 0.744** (zero-shot val 0.396). T4 latency running. Spawned peft seeds 1–2 (queue item 3 [~]).
+- smolvlm2: peft test 0.0003, full test 0.0002, zero-shot val 0.000 (format without localisation). T4 latency running.
+- qwen3vl T4 box gone; latency file not yet in results (thread still alive). owlv2 peft seeds running (~0.556).
