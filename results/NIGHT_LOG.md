@@ -127,3 +127,8 @@
 ## 2026-11-17 12:35 EST — $55.7 credit-spent (~$43 project), burn $16.2/h; no stalls
 - owlv2 TRT T4DONE → finisher spawned. owlv2 audit: REAL (train fit 0.693 vs val 0.557; capacity-limited).
 - yoloe r2: frac50_d1 done; 3 China boxes never booted → relaunched US. Others running. llmdet/mmgdino/sam3/owlv2-mid/yolo26m/deimm r2 training. Audits running: smolvlm2, paligemma2, yoloe, florence2+qwen3vl.
+
+## 2026-11-17 13:15 EST — ~$47 project spend, burn $14.6/h
+- 6 r2 boxes FINISHED+idle (llmdet frac50_d0/frac25_d1/frac50_d1; mmgdino frac50_d1/frac25_d1/frac50_d0) → spawned llmdet + mmgdino finishers.
+- Audits: owlv2 REAL, yoloe REAL, florence2 REAL (qwen3vl part still running on shared box); smolvlm2 + paligemma2 running.
+- TRT: owlv2 done; sam3/llmdet/mmgdino/yoloe running. yolo26m/deimm E1 sweeps training; sam3/owlv2/llmdet/mmgdino mid training.

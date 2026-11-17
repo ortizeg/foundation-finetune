@@ -1,4 +1,4 @@
-"""Find where the TensorRT fp16 engine diverges: expose intermediate tensors and compare to ORT fp32.
+"""(PROBE_FP32=1 builds without the FP16 flag.) Find where the TensorRT fp16 engine diverges: expose intermediate tensors and compare to ORT fp32.
 
     python models/sam3/trt/diag_probe.py model.onnx image.jpg probes.onnx tensor_name [tensor_name ...]
 
@@ -36,7 +36,9 @@ net = b.create_network(0)
 p = trt.OnnxParser(net, log)
 assert p.parse_from_file(dst)
 cfg = b.create_builder_config()
-cfg.set_flag(trt.BuilderFlag.FP16)
+import os
+if os.environ.get("PROBE_FP32") != "1":
+    cfg.set_flag(trt.BuilderFlag.FP16)
 cfg.set_memory_pool_limit(trt.MemoryPoolType.WORKSPACE, 8 << 30)
 eng = trt.Runtime(log).deserialize_cuda_engine(b.build_serialized_network(net, cfg))
 ctx = eng.create_execution_context()
