@@ -1,0 +1,89 @@
+{
+  "slug": "yoloe",
+  "arm": "yoloe_full_640_frac50_d0",
+  "upstream": {
+    "repo": "https://github.com/ultralytics/ultralytics",
+    "version": "8.4.163 (PyPI wheel, same version as object-detection-eval's vlm env)"
+  },
+  "model_id": "yoloe-26x-seg.pt -> yoloe-26x.yaml (detection head)",
+  "arm_definition": "Full fine-tune, YOLOEPETrainer with nothing frozen (docs fine-tune recipe).",
+  "class_prompts": [
+    "basketball player in a team uniform",
+    "orange basketball",
+    "referee in a striped shirt",
+    "basketball hoop and backboard",
+    "number"
+  ],
+  "trainable_params": 58820118,
+  "total_params": 58820118,
+  "trainable_fraction": 1.0,
+  "image_size": 640,
+  "epochs_max": 146,
+  "epochs_run": 146,
+  "selected_epoch": 127,
+  "selection": "Ultralytics best.pt = max val fitness (0.9*mAP50-95 + 0.1*mAP50, Ultralytics validator on valid)",
+  "lr0": 0.0002,
+  "optimizer": "AdamW, wd 0.025, momentum 0.9, cosine off (linear lrf=0.01), warmup 3 ep, close_mosaic 10, AMP",
+  "batch": 16,
+  "batch_note": "nbs=64: gradients accumulate to a nominal batch of 64 whatever the per-step batch",
+  "augmentation": "Ultralytics defaults (mosaic, hsv, fliplr 0.5, scale 0.5, translate 0.1)",
+  "seed": 0,
+  "gpu": "RTX 4090 (vast.ai)",
+  "train_hours": 0.222,
+  "cost_usd": 0.106,
+  "cost_note": "train wall-clock x box $/h; setup/predict overhead is in the plan doc total",
+  "predict": "conf 0.001, max_det 300, imgsz 640, per-class NMS IoU 0.7 (YOLOE-26 is end2end, NMS-free); boxes only",
+  "confidence": "native detector class score",
+  "hf_repo_private": "ortizeg/ffm-yoloe-yoloe-full-640-frac50-d0",
+  "subset": {
+    "fraction_target": 0.5,
+    "draw_seed": 0,
+    "clips": [
+      "boston-celtics-new-york-knicks-game-1-q1-04_28-04_20",
+      "boston-celtics-new-york-knicks-game-1-q1-06_00-05_54",
+      "boston-celtics-new-york-knicks-game-1-q2-08_43-08_38",
+      "boston-celtics-new-york-knicks-game-4-q1-00_05-00_01",
+      "boston-celtics-new-york-knicks-game-4-q1-01_22-01_16",
+      "boston-celtics-new-york-knicks-game-4-q1-10_10-10_02",
+      "boston-celtics-new-york-knicks-game-4-q2-06_31-06_22",
+      "boston-celtics-new-york-knicks-game-4-q2-07_01-06_53"
+    ],
+    "n_clips": 8,
+    "n_images": 254,
+    "n_annotations": 5303,
+    "image_fraction": 0.5474137931034483
+  },
+  "subset_id": "frac50_draw0",
+  "image_fraction": 0.5474137931034483,
+  "epoch_scale": 1.826771653543307,
+  "schedule_note": "E3: epochs, patience, close_mosaic and warmup_epochs divided by the actual image fraction, so total optimizer steps match the full-data 80-epoch run",
+  "patience": 37,
+  "close_mosaic": 18,
+  "warmup_epochs": 5.48031496062992,
+  "optimizer_steps_per_epoch": 16,
+  "optimizer_steps_run": 2336,
+  "optimizer_steps_note": "dataloader iterations (per-step batch); nbs=64 accumulation means ~1/4 as many weight updates",
+  "valid_metrics": {
+    "mAP_50_95": 0.7021472454071045,
+    "mAP_50": 0.9609622955322266,
+    "per_class_ap50": {
+      "player": 0.9865499138832092,
+      "ball": 0.8538541197776794,
+      "referee": 0.9960747957229614,
+      "rim": 1.0,
+      "number": 0.9683325290679932
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.7374406456947327,
+    "mAP_50": 0.9399727582931519,
+    "per_class_ap50": {
+      "player": 0.9779913425445557,
+      "ball": 0.8005700707435608,
+      "referee": 0.9871982336044312,
+      "rim": 1.0,
+      "number": 0.9341040253639221
+    }
+  },
+  "notes": "Round 2, seed 0. imgsz 640, batch 16."
+}

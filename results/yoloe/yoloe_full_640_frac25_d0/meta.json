@@ -1,0 +1,86 @@
+{
+  "slug": "yoloe",
+  "arm": "yoloe_full_640_frac25_d0",
+  "upstream": {
+    "repo": "https://github.com/ultralytics/ultralytics",
+    "version": "8.4.163 (PyPI wheel, same version as object-detection-eval's vlm env)"
+  },
+  "model_id": "yoloe-26x-seg.pt -> yoloe-26x.yaml (detection head)",
+  "arm_definition": "Full fine-tune, YOLOEPETrainer with nothing frozen (docs fine-tune recipe).",
+  "class_prompts": [
+    "basketball player in a team uniform",
+    "orange basketball",
+    "referee in a striped shirt",
+    "basketball hoop and backboard",
+    "number"
+  ],
+  "trainable_params": 58820118,
+  "total_params": 58820118,
+  "trainable_fraction": 1.0,
+  "image_size": 640,
+  "epochs_max": 228,
+  "epochs_run": 204,
+  "selected_epoch": 147,
+  "selection": "Ultralytics best.pt = max val fitness (0.9*mAP50-95 + 0.1*mAP50, Ultralytics validator on valid)",
+  "lr0": 0.0002,
+  "optimizer": "AdamW, wd 0.025, momentum 0.9, cosine off (linear lrf=0.01), warmup 3 ep, close_mosaic 10, AMP",
+  "batch": 16,
+  "batch_note": "nbs=64: gradients accumulate to a nominal batch of 64 whatever the per-step batch",
+  "augmentation": "Ultralytics defaults (mosaic, hsv, fliplr 0.5, scale 0.5, translate 0.1)",
+  "seed": 0,
+  "gpu": "RTX 4090 (vast.ai)",
+  "train_hours": 0.209,
+  "cost_usd": 0.091,
+  "cost_note": "train wall-clock x box $/h; setup/predict overhead is in the plan doc total",
+  "predict": "conf 0.001, max_det 300, imgsz 640, per-class NMS IoU 0.7 (YOLOE-26 is end2end, NMS-free); boxes only",
+  "confidence": "native detector class score",
+  "hf_repo_private": "ortizeg/ffm-yoloe-yoloe-full-640-frac25-d0",
+  "subset": {
+    "fraction_target": 0.25,
+    "draw_seed": 0,
+    "clips": [
+      "boston-celtics-new-york-knicks-game-1-q1-04_28-04_20",
+      "boston-celtics-new-york-knicks-game-4-q1-00_05-00_01",
+      "boston-celtics-new-york-knicks-game-4-q1-10_10-10_02",
+      "boston-celtics-new-york-knicks-game-4-q2-06_31-06_22",
+      "boston-celtics-new-york-knicks-game-4-q2-07_01-06_53"
+    ],
+    "n_clips": 5,
+    "n_images": 163,
+    "n_annotations": 3412,
+    "image_fraction": 0.35129310344827586
+  },
+  "subset_id": "frac25_draw0",
+  "image_fraction": 0.35129310344827586,
+  "epoch_scale": 2.8466257668711656,
+  "schedule_note": "E3: epochs, patience, close_mosaic and warmup_epochs divided by the actual image fraction, so total optimizer steps match the full-data 80-epoch run",
+  "patience": 57,
+  "close_mosaic": 28,
+  "warmup_epochs": 8.539877300613497,
+  "optimizer_steps_per_epoch": 11,
+  "optimizer_steps_run": 2244,
+  "optimizer_steps_note": "dataloader iterations (per-step batch); nbs=64 accumulation means ~1/4 as many weight updates",
+  "valid_metrics": {
+    "mAP_50_95": 0.6944602727890015,
+    "mAP_50": 0.9555187821388245,
+    "per_class_ap50": {
+      "player": 0.9774863123893738,
+      "ball": 0.8407475352287292,
+      "referee": 0.9953458309173584,
+      "rim": 0.9994927644729614,
+      "number": 0.9645214080810547
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.7388373017311096,
+    "mAP_50": 0.9404156804084778,
+    "per_class_ap50": {
+      "player": 0.9788727760314941,
+      "ball": 0.8294358253479004,
+      "referee": 0.9706763029098511,
+      "rim": 1.0,
+      "number": 0.9230934381484985
+    }
+  },
+  "notes": "Round 2, seed 0. imgsz 640, batch 16."
+}

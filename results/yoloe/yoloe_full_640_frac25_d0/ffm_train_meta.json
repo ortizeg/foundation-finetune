@@ -1,0 +1,39 @@
+{
+  "trainable_params": 58820118,
+  "total_params": 58820118,
+  "train_hours": 0.20860737813843622,
+  "model": "yoloe",
+  "arm": "full",
+  "lr0": 0.0002,
+  "epochs": 228,
+  "batch": 16,
+  "imgsz": 640,
+  "names": [
+    "basketball player in a team uniform",
+    "orange basketball",
+    "referee in a striped shirt",
+    "basketball hoop and backboard",
+    "number"
+  ],
+  "freeze": null,
+  "patience": 57,
+  "close_mosaic": 28,
+  "warmup_epochs": 8.539877300613497,
+  "epoch_scale": 2.8466257668711656,
+  "subset": {
+    "fraction_target": 0.25,
+    "draw_seed": 0,
+    "clips": [
+      "boston-celtics-new-york-knicks-game-1-q1-04_28-04_20",
+      "boston-celtics-new-york-knicks-game-4-q1-00_05-00_01",
+      "boston-celtics-new-york-knicks-game-4-q1-10_10-10_02",
+      "boston-celtics-new-york-knicks-game-4-q2-06_31-06_22",
+      "boston-celtics-new-york-knicks-game-4-q2-07_01-06_53"
+    ],
+    "n_clips": 5,
+    "n_images": 163,
+    "n_annotations": 3412,
+    "image_fraction": 0.35129310344827586
+  },
+  "subset_dir": "/workspace/data/subsets/frac25_draw0"
+}

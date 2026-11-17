@@ -35,9 +35,15 @@ echo "created $ID from offer $OFFER" >&2
 # Wait for boot (FFM_WAIT_MIN, default 15). Try the vast SSH proxy first, then the
 # direct public IP/port: the proxy sometimes refuses or drops connections.
 for _ in $(seq 1 $(( ${FFM_WAIT_MIN:-15} * 6 ))); do
-  read -r STATUS PHOST PPORT DHOST DPORT < <(vastai show instance "$ID" --raw | python3 -c "
-import json,sys;i=json.load(sys.stdin);d=(i.get('ports') or {}).get('22/tcp') or [{}]
-print(i.get('actual_status'),i.get('ssh_host'),i.get('ssh_port'),i.get('public_ipaddr') or '-',d[0].get('HostPort') or '-')")
+  # Tolerate vast API errors (e.g. HTTP 429 rate limits): an unparsable reply just
+  # means "not ready yet", never a crash that would orphan an already-created box.
+  read -r STATUS PHOST PPORT DHOST DPORT < <(vastai show instance "$ID" --raw 2>/dev/null | python3 -c "
+import json,sys
+try:
+    i=json.load(sys.stdin); d=(i.get('ports') or {}).get('22/tcp') or [{}]
+    print(i.get('actual_status'),i.get('ssh_host'),i.get('ssh_port'),i.get('public_ipaddr') or '-',d[0].get('HostPort') or '-')
+except Exception:
+    print('api_error - - - -')") || true
   if [ "$STATUS" = "running" ]; then
     HOST=""
     for HP in "$PHOST:$PPORT" "$DHOST:$DPORT"; do

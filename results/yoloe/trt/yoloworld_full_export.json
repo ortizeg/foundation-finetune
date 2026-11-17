@@ -1,0 +1,116 @@
+{
+  "arm": "yoloworld_full",
+  "imgsz": 1280,
+  "names": {
+    "0": "person",
+    "1": "basketball",
+    "2": "referee",
+    "3": "basketball hoop",
+    "4": "jersey number on a uniform"
+  },
+  "model_class": "WorldModel",
+  "head_class": "WorldDetect",
+  "end2end": false,
+  "onnx": {
+    "file": "yoloworld_full.onnx",
+    "opset": 17,
+    "inputs": {
+      "images": [
+        1,
+        3,
+        1280,
+        1280
+      ]
+    },
+    "outputs": {
+      "output0": [
+        1,
+        9,
+        33600
+      ]
+    },
+    "n_nodes": 422,
+    "op_counts": {
+      "Conv": 108,
+      "Mul": 105,
+      "Sigmoid": 102,
+      "Add": 27,
+      "Concat": 19,
+      "Reshape": 17,
+      "Slice": 10,
+      "Einsum": 7,
+      "Split": 5,
+      "Div": 5,
+      "ReduceMax": 4,
+      "Unsqueeze": 4,
+      "MaxPool": 3,
+      "Resize": 2,
+      "Sub": 2,
+      "Transpose": 1,
+      "Softmax": 1
+    },
+    "size_mb": 276.5
+  },
+  "onnx_nms": {
+    "file": "yoloworld_full_nms.onnx",
+    "opset": 17,
+    "inputs": {
+      "images": [
+        1,
+        3,
+        1280,
+        1280
+      ]
+    },
+    "outputs": {
+      "num_detections": [
+        1,
+        1
+      ],
+      "detection_boxes": [
+        1,
+        300,
+        4
+      ],
+      "detection_scores": [
+        1,
+        300
+      ],
+      "detection_classes": [
+        1,
+        300
+      ]
+    },
+    "n_nodes": 426,
+    "op_counts": {
+      "Conv": 108,
+      "Mul": 105,
+      "Sigmoid": 102,
+      "Add": 27,
+      "Concat": 19,
+      "Reshape": 17,
+      "Slice": 12,
+      "Einsum": 7,
+      "Split": 5,
+      "Div": 5,
+      "ReduceMax": 4,
+      "Unsqueeze": 4,
+      "MaxPool": 3,
+      "Resize": 2,
+      "Transpose": 2,
+      "Sub": 2,
+      "Softmax": 1,
+      "EfficientNMS_TRT": 1
+    },
+    "size_mb": 276.5
+  },
+  "nms_graft": {
+    "plugin": "EfficientNMS_TRT v1",
+    "iou": 0.7,
+    "score_threshold": 0.01,
+    "max_output_boxes": 300,
+    "box_coding": 1,
+    "score_activation": 0,
+    "class_agnostic": 0
+  }
+}

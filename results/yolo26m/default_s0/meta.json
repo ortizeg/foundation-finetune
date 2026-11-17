@@ -1,0 +1,49 @@
+{
+  "slug": "yolo26m",
+  "arm": "default_s0",
+  "role": "default-recipe reference (not trained in round 2)",
+  "source": "YOLOX/training_results/taxonomy_ablation/yolo26m/5c_seed0/best.pt (taxonomy ablation, merged5)",
+  "recipe": {
+    "weights": "yolo26m.pt",
+    "epochs": 300,
+    "imgsz": 640,
+    "batch": 8,
+    "optimizer": "AdamW",
+    "lr0": 0.000714,
+    "momentum": 0.9,
+    "warmup_bias_lr": 0.0,
+    "close_mosaic": 10,
+    "patience": 100,
+    "deterministic": true,
+    "aug": "Ultralytics defaults"
+  },
+  "stack": "ultralytics 8.4.21, torch 2.10.0+cu128, RTX 4090 48GB, ~44 min/run",
+  "seed": 0,
+  "epochs_run": 300,
+  "selected_epoch": 222,
+  "native_val_mAP50_95_at_selected": 0.73561,
+  "predict": "round-2 predict.py on vast 4090 (ultralytics 8.4.21), conf 0.001, max_det 300, imgsz 640",
+  "test_from_onnx_harness_taxonomy_ablation_merged5.json": 0.7118,
+  "valid_metrics": {
+    "mAP_50_95": 0.7034888863563538,
+    "mAP_50": 0.9577943682670593,
+    "per_class_ap50": {
+      "player": 0.9763804078102112,
+      "ball": 0.8717699646949768,
+      "referee": 0.9867919683456421,
+      "rim": 0.9994927644729614,
+      "number": 0.9545368552207947
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.7133973836898804,
+    "mAP_50": 0.9389856457710266,
+    "per_class_ap50": {
+      "player": 0.9778591394424438,
+      "ball": 0.8114261627197266,
+      "referee": 0.969344437122345,
+      "rim": 1.0,
+      "number": 0.9362985491752625
+    }
+  }
+}

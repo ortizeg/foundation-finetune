@@ -11,11 +11,11 @@ run to private `ortizeg/ffm-yoloe-<arm with - for _>` (asserts private), and wri
 
 | Arm | Box id | Label | $/h | ssh (use `-p` for ssh, `-P` for scp) | Status |
 |---|---|---|---|---|---|
-| yoloe_full_640_frac25_d0 | 61100262 | ffm-yoloe-r2-full_640_frac25_d0 | 0.436 | `-p 38766 root@ssh2.vast.ai` | running |
-| yoloe_full_640_frac25_d1 | 61098217 | ffm-yoloe-r2-full_640_frac25_d1 | 0.456 | `-p 26274 root@ssh7.vast.ai` | running (China box: watch the HF push) |
-| yoloe_full_640_frac50_d0 | 61100311 | ffm-yoloe-r2-full_640_frac50_d0 | 0.476 | `-p 33342 root@ssh1.vast.ai` | starting |
+| yoloe_full_640_frac25_d0 | 61100262 | ffm-yoloe-r2-full_640_frac25_d0 | 0.436 | `-p 38766 root@ssh2.vast.ai` | DONE, scored, box destroyed |
+| yoloe_full_640_frac25_d1 | 61098217 | ffm-yoloe-r2-full_640_frac25_d1 | 0.456 | `-p 26274 root@ssh7.vast.ai` | DONE, scored, box destroyed |
+| yoloe_full_640_frac50_d0 | 61100311 | ffm-yoloe-r2-full_640_frac50_d0 | 0.476 | `-p 33342 root@ssh1.vast.ai` | DONE, scored, box destroyed |
 | yoloe_full_640_frac50_d1 | 61098280 | ffm-yoloe-r2-full_640_frac50_d1 | 0.408 | - | DONE, scored, box destroyed |
-| yoloe_mid_640 | 61100363 | ffm-yoloe-r2-mid_640 | 0.476 | `-p 32486 root@ssh7.vast.ai` | running |
+| yoloe_mid_640 | 61100363 | ffm-yoloe-r2-mid_640 | 0.476 | `-p 32486 root@ssh7.vast.ai` | DONE, scored, box destroyed |
 
 Three earlier boxes (61098176, 61098253, 61098320, all in China) sat in `loading` for 15 min and
 were destroyed unused; they were relaunched with `geolocation=US`.
@@ -40,7 +40,8 @@ E4: `freeze=11` = yoloe-26.yaml backbone layers 0-10 (Conv .. SPPF, C2PSA); trai
 
 ## Remaining local steps (from the foundation-finetune repo root on the Mac)
 
-A local loop (`finish_r2_local.sh` per arm) was left running; if it died, per arm:
+All five arms are done (2026-11-17 ~17:30 UTC): scored, meta.json written, boxes destroyed,
+plan doc updated. Nothing is left. For reference, the per-arm local step was:
 
 ```bash
 bash models/yoloe/finish_r2_local.sh <label-suffix> <arm>

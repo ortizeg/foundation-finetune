@@ -193,3 +193,47 @@ Trainable 29,972,790 / 58,820,118 (51.0%). Ultralytics' freeze sets requires_gra
 running stats in the frozen backbone still update.
 
 Results table: see below (filled from results/yoloe/<arm>/meta.json).
+
+### Round 2 results (merged5, mAP@50:95, seed 0, imgsz 640)
+
+| Arm | Train subset | Image fraction | Trainable params | Val | Test | Test AP50 | Test per-class AP50 (player / ball / referee / rim / number) | Epochs run / cap | Selected epoch | Iterations run | Train h | Train $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| yoloe_full_640 (round 1) | full | 1.000 | 58.8M | 0.708 | 0.737 | 0.955 | 0.99 / 0.86 / 0.98 / 1.00 / 0.95 | 80/80 | 70 | 2320 | 0.178 | 0.075 |
+| yoloe_full_640_frac25_d0 | frac25_draw0 | 0.351 (163 img) | 58.8M | 0.694 | 0.739 | 0.940 | 0.98 / 0.83 / 0.97 / 1.00 / 0.92 | 204/228 | 147 | 2244 | 0.209 | 0.091 |
+| yoloe_full_640_frac25_d1 | frac25_draw1 | 0.304 (141 img) | 58.8M | 0.656 | 0.673 | 0.934 | 0.98 / 0.82 / 0.96 / 1.00 / 0.92 | 207/263 | 141 | 1863 | 0.282 | 0.129 |
+| yoloe_full_640_frac50_d0 | frac50_draw0 | 0.547 (254 img) | 58.8M | 0.702 | 0.737 | 0.940 | 0.98 / 0.80 / 0.99 / 1.00 / 0.93 | 146/146 | 127 | 2336 | 0.222 | 0.106 |
+| yoloe_full_640_frac50_d1 | frac50_draw1 | 0.539 (250 img) | 58.8M | 0.663 | 0.690 | 0.944 | 0.99 / 0.82 / 0.98 / 1.00 / 0.94 | 142/148 | 105 | 2272 | 0.232 | 0.094 |
+| **yoloe_mid_640** | full | 1.000 | 29.97M / 58.8M (51.0%) | 0.676 | 0.684 | 0.930 | 0.99 / 0.77 / 0.96 / 1.00 / 0.94 | 80/80 | 71 | 2320 | 0.108 | 0.051 |
+
+Iterations = dataloader steps at batch 16 (nbs 64 accumulation, so ~1/4 as many weight updates).
+Every run reached at least 80% of the full run's 2320 iterations (frac25_d1 early-stopped at 1863).
+
+Reading:
+- Data scaling is flat within the draw-to-draw spread. Mean test over draws: 25% → 0.706
+  (0.739, 0.673), 50% → 0.714 (0.737, 0.690), 100% → 0.737. Draw 0 matches the full run at
+  both fractions; draw 1 is ~5 pt lower at both. With 94 test images from 3 clips, which clips
+  are in the subset matters more than how many images there are.
+- The middle level (backbone frozen, neck + head trained) scores 0.684 test, between the linear
+  probe (0.315) and full fine-tuning (0.737), and much closer to full. Most of the lost points
+  are on `ball` (AP50 0.77 vs 0.86).
+- Selection is still Ultralytics best.pt (val fitness). Test was predicted once per arm.
+
+### Round 2 cost and problems
+
+| Item | $ (approx.) |
+|---|---|
+| 5 RTX 4090 run boxes (~0.25-0.7 h each, $0.41-0.48/h, setup + train + predict + push) | ~0.90 |
+| 3 China 4090 boxes stuck in `loading` ~15 min, destroyed unused (+1 created during a 429 failure) | ~0.35 |
+| **Total** | **~$1.25** (budget $8) |
+
+1. `vast/launch.sh` died on a vast API 429 ("API requests too frequent") after creating the
+   instance, because the status poll's JSON parse runs under `set -e`. The instance was kept and
+   finished by hand. Launching 5 at once needs >20 s between calls.
+2. Three boxes placed in China never left `loading` (image pull); destroyed after ~15 min and
+   relaunched with `geolocation=US`.
+3. The one China box that did come up (frac25_d1) trained and predicted fine but could not reach
+   HF's xet write endpoint (`xet-write-token` connection error). The checkpoint was scp'd to the
+   Mac (sha256 checked) and pushed from there to the same private repo.
+
+Checkpoints (private HF): `ortizeg/ffm-yoloe-yoloe-full-640-frac{25,50}-d{0,1}`,
+`ortizeg/ffm-yoloe-yoloe-mid-640`.
