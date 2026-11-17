@@ -6,6 +6,8 @@ Two RTX A6000 boxes, rented 10:53 UTC 2026-11-17; first launch died (scipy missi
 - s1: instance 61059387 (ffm-mmgdino-s1), $0.422/h, `ssh -i ~/.ssh/id_rsa -p 22989 root@209.137.198.14`
 - s2: instance 61059666 (ffm-mmgdino-s2), $0.517/h, `ssh -i ~/.ssh/id_rsa -p 45425 root@82.76.166.173`
 Healthy: ep2 val 0.626 (s1) / 0.623 (s2) vs seed 0 0.638; ~38 GB, ~2.7 min/epoch, same pace as seed 0.
+Note: s2 had a loss spike in epoch 14 (epoch loss 24.9 vs ~6, no nonfinite iters; val 0.009 at ep14) and recovered
+(ep16 0.708, ep18 0.717). Kept as-is (same recipe, no restart); mention it in the plan doc.
 Seed 0 took 1.6 h (36 epochs); expect the end around 12:50 UTC.
 After training, run_seed.sh itself predicts valid AND test once into /workspace/runs/peft_s<N>/{valid,test}.json
 and pushes best/ to private `ortizeg/ffm-mmgdino-peft_s<N>`. Wait for `FINISHED peft_s<N>` in /workspace/run_s<N>.log.

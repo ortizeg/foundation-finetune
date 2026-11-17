@@ -98,3 +98,6 @@
 
 ## 2026-11-17 06:55 EST — $36.61 spent (incl. non-project comfy box), burn $3.26/h; no stalls
 - mmgdino seeds ep17 / ep16; owlv2 full seeds ep7; qwen3vl T4 latency running (generation, 23 min).
+
+## 2026-11-17 07:15 EST — $37.72 spent (incl. non-project comfy box), burn $3.26/h; no stalls
+- mmgdino seeds ep25 / ep24 (on-box auto-finishers per HANDOFF_seeds.md); owlv2 full seed best 0.635 @8; qwen3vl T4 latency running 43 min (generation).
