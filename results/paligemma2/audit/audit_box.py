@@ -22,16 +22,17 @@ for arm in sys.argv[1:]:
         # teacher-forced per-token loss (no aug)
         tot, n = 0.0, 0
         with torch.inference_mode():
-            for i in range(0, len(recs), 4):
-                ch = recs[i:i+4]
+            for i in range(0, len(recs), 1):  # bs 1: full-vocab logits OOM'd at bs 4 on 24 GB
+                ch = recs[i:i+1]
                 ims = [Image.open(r["image"]).convert("RGB") for r in ch]
                 b = proc(text=["<image>"+PREFIX]*len(ch), images=ims,
                          suffix=[encode_suffix(r["boxes"], r["width"], r["height"]) for r in ch],
                          return_tensors="pt", padding="longest").to("cuda")
                 b["pixel_values"] = b["pixel_values"].to(torch.bfloat16)
-                logits = model(**{k: v for k, v in b.items() if k != "labels"}).logits.float()
-                lab = b["labels"][:, 1:]; lg = logits[:, :-1]
-                l = torch.nn.functional.cross_entropy(lg.reshape(-1, lg.shape[-1]), lab.reshape(-1), ignore_index=-100, reduction="sum")
+                logits = model(**{k: v for k, v in b.items() if k != "labels"}).logits
+                lab = b["labels"][:, 1:]; m = lab != -100
+                lg = logits[:, :-1][m].float(); del logits  # upcast only supervised positions
+                l = torch.nn.functional.cross_entropy(lg, lab[m], reduction="sum")
                 tot += l.item(); n += (lab != -100).sum().item()
         print(arm, name, "teacher-forced loss/token %.4f" % (tot / n), flush=True)
     del model; torch.cuda.empty_cache()

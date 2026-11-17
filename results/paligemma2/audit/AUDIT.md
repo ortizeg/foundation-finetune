@@ -3,9 +3,9 @@
 Reported: `peft` val 0.293 / test 0.278, `full` val 0.268 / test 0.265 mAP@50:95.
 AP50 is about 0.57, and ball AP50 is about 0.21.
 
-## Verdict: RECIPE (no pipeline bug found)
+## Verdict: RECIPE (no pipeline bug), confirmed by train-fit (train60 0.518 vs val 0.293)
 
-This verdict is **provisional: the decisive train-fit check (item 2) was NOT run.** The vast
+Train-fit (item 2) has now run and **confirms** the pipeline: `peft` train60 0.518 vs val 0.293. Earlier note: The vast
 launch was denied by the session's permission classifier. A local Apple-MPS fallback
 thrashed swap (23 of 24 GB used; another 9.5 GB python process was resident), never got
 past the first batch, and was killed. Every check that can run without a GPU says the
@@ -53,6 +53,9 @@ longest val target is 160 tokens with EOS (23 objects).
 
 ## 2. Train-set fit
 
+**Done (RTX 4090, 2026-11-17).** `peft`, 60 seeded train images, unchanged `predict_records`: **train60 mAP@50:95 0.518, AP50 0.799, AP75 0.556** (`score_train60.py`, matching the box's own coco_map), vs **val 0.293, AP50 0.574**. Per-class train AP50: player 0.97, ball 0.42, referee 0.98, rim 0.98, number 0.65. Train is well above val, so the model fits its own data and the pipeline is wired correctly. Ball stays weak even on train, which fits a 448 px resolution limit. Not completed: the `full` arm and the val teacher-forced loss. The first run OOM'd casting full-vocab logits to fp32; the script now uses bs 1 and upcasts only supervised positions. The rerun was stopped when the box was destroyed. Teacher-forced train loss/token was 2.82 (augmentation-free, `model.eval()`). It is not directly comparable to the 1.55 training-log value, and no val counterpart exists. Dumps are in `train60/`.
+
+_Earlier attempt:_ 
 **Not completed.** See the verdict section. Attempted with a local MPS run (`trainfit_local.py` in the session
 scratchpad) that uses `predict.predict_records` unchanged on 60 random train images
 (seed 0, no augmentation), plus the teacher-forced loss per suffix token. The vast box was
@@ -131,7 +134,7 @@ COCO, 448 px gives about 38 mAP; specialist detectors get 50+.
 
 ## 6. Verdict and proposed change
 
-**RECIPE** (provisional until the train-fit check runs). There is no defect in
+**RECIPE**, confirmed by train-fit (train60 0.518 ≫ val 0.293). There is no defect in
 encode/decode, masking, class mapping or truncation. The recipe is under-powered
 compared with the published PaliGemma 2 detection transfer in ways that hit exactly our
 weak spots:
@@ -151,5 +154,5 @@ The test numbers stand (no bug, so no re-predict).
 
 ## Cost
 
-$0. No vast box was rented; the launch was blocked by the permission classifier. The
+About $0.25: the RTX 4090 audit box (61107949, $0.36/h, about 40 min) is destroyed. Earlier: No vast box was rented; the launch was blocked by the permission classifier. The
 train-fit check ran locally on Apple-silicon MPS.
