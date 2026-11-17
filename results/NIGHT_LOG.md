@@ -91,3 +91,6 @@
 - mmgdino peft seeds 1–2 training (ep3 / ep1).
 - smolvlm2 T4 latency still running (slow 1-pass generation). qwen3vl latency missing → asked thread.
 - Report build running in object-detection-eval worktree.
+
+## 2026-11-17 06:35 EST — $35.51 spent (incl. non-project comfy box), burn $3.49/h; no stalls
+- mmgdino seeds ep10 / ep9; owlv2 full seeds (best 0.603 @6); qwen3vl T4 latency running (new T4); smolvlm2 T4 latency running 69 min (1-pass, ~40 s/img generation; process alive).
