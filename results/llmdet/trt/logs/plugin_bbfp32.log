@@ -1,0 +1,9 @@
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:604] Reading dangerously large protocol message.  If the message turns out to be larger than 2147483647 bytes, parsing will be halted for security reasons.  To increase the limit (or to disable these warnings), see CodedInputStream::SetTotalBytesLimit() in google/protobuf/io/coded_stream.h.
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:81] The total number of bytes read was 998052676
+[11/17/2026-19:01:44] [TRT] [W] ModelImporter.cpp:420: Make sure input orig_target_sizes has Int64 binding.
+[11/17/2026-19:01:45] [TRT] [W] ModelImporter.cpp:797: Make sure output labels has Int64 binding.
+pinned 1670 layers to fp32 (['backbone', 'input_proj'])
+built /workspace/t4/plugin_bbfp32.engine in 319s
+{"onnx": "llmdet_folded.onnx", "trt_version": "10.3.0", "precision": "plugin_bbfp32", "fp32_layers": ["backbone", "input_proj"], "warmup": 50, "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent)", "gpu": "Tesla T4", "runs": [{"median_ms": 344.3349609375, "p99_ms": 351.1319580078125, "iters": 300}, {"median_ms": 351.3612976074219, "p99_ms": 353.9700012207031, "iters": 300}], "reported_median_ms": 351.3612976074219}
+valid: 96 images, 28800 boxes
+ALLDONE

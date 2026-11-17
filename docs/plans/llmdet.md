@@ -196,3 +196,77 @@ All five boxes destroyed. Checkpoints in private HF repos `ortizeg/ffm-llmdet-<r
 `train.py` gains `--train-root` (subset training data), `--min-epochs`, and the `mid` arm;
 `auto_finish.sh` takes cap/min-epoch args; new `run_r2.sh` (launch train + finisher) and
 `setup_box.sh`; `make_meta.py` records round, subset id and actual image fraction.
+
+## TensorRT fp16 on T4
+
+The `peft` arm (seed 0, `ortizeg/ffm-llmdet-peft`) was built as a TensorRT 10.3 fp16 engine (pip
+`tensorrt-cu12==10.3.0`) on a vast T4 and timed the same way as the published detector table:
+GPU compute with device-resident IO, the `trtexec --noDataTransfers` equivalent. The `full` arm
+has the same architecture, so its compute is the same. Full numbers are in
+`results/llmdet/latency_trt_t4.json`, and the per-variant dumps, metrics and logs are in
+`results/llmdet/trt/`.
+
+| Engine (T4, TRT 10.3) | GPU compute median / p99 (ms) | End-to-end median / p90 (ms) | Val mAP@50:95 | Δ vs PyTorch |
+|---|---|---|---|---|
+| PyTorch fp16 autocast (reference) | — | 734.9 / 743.7 | 0.7393 (bf16) | — |
+| **fp16, MSDA plugin (reported)** | **334.8 / 338.1** | **344.4 / 346.3** | **0.7271** | **−1.22** |
+| fp16, MSDA plugin + LN/softmax fp32 | 362.9 / 366.2 | — | 0.7253 | −1.40 |
+| fp16, deformable/fusion/decoder fp32 | 392.7 / 397.2 | — | 0.7262 | −1.31 |
+| fp16, Swin-L backbone fp32 | 351.4 / 354.0 | — | 0.7297 | −0.96 |
+| fp16, GridSample (no plugin) | 1454.4 / 1461.2 | — | 0.7339 | −0.54 |
+| fp32, MSDA plugin (diagnostic) | 1164.9 / 1171.6 | — | 0.7375 | −0.18 |
+
+**Inside the engine:** pixels (1x3x750x1333, already resized and normalised) plus `orig_target_sizes`
+go in, and labels, boxes and scores for the top 300 come out. In between: the Swin-L backbone,
+the neck, the text projection, the fusion encoder, two-stage query selection, the decoder, the
+heads, and the closed-set decode (sigmoid over the prompt tokens, mean per class phrase, top 300
+(query, class) pairs, cxcywh to xyxy scaled to the original size and clamped). These stay outside
+the engine: PIL decode, the resize/normalise (torch on the GPU, the same code as PyTorch), and the
+score threshold (0.01 for the val dump, 0.25 for latency), which runs on the host. **Baked in as
+constants:** BERT's output for `"player . ball . referee . rim . number ."`, the token and phrase
+masks, and the class-to-token map. The text encoder is not in the engine. All frames are 1920x1080,
+so a static 750x1333 input covers every image.
+
+**Result.** The fp16 engine runs at 335 ms GPU compute and 344 ms end to end, about 2.1x faster
+than PyTorch fp16 (735 ms). It is still about 50x slower than the published detectors (about
+6-7 ms). fp16 costs 1.2 pt of val mAP@50:95, which is over the 0.5-pt bar. mAP@50 is unchanged
+(0.974 vs 0.975). The export itself is faithful: the same graph built in fp32 scores 0.7375
+(−0.18 pt). I pinned three candidate blocks to fp32 one at a time: the MSDA plugin plus
+LayerNorm/softmax, the whole encoder-deformable/fusion/decoder stack, and the backbone. None of
+them recovers the loss, so the fp16 error is spread across the network. A full fp32 engine
+(1165 ms) is slower than PyTorch. Test was not touched.
+
+**How it was made to work** (scripts in `models/llmdet/trt/`):
+
+1. `export_onnx.py` loads the model without the kernels-community kernel, so it uses HF's
+   pure-PyTorch grid_sample MSDA. It swaps the text backbone for a module that returns the
+   precomputed BERT output, wraps the model with the in-graph decode, and exports opset 17 on
+   CPU. A CUDA export failed in constant folding with a cuda/cpu device mismatch.
+2. The first engine (GridSample) parsed and built, but ran at 1454 ms, 2x slower than PyTorch.
+   `profile_layers.py` showed that about 1.2 s of that goes to six Myelin gather/select kernels.
+   These are the encoder's GridSample over about 47k queries x 5 levels
+   (`results/llmdet/trt/gridsample_fp16_profile.json`).
+3. `--static` replaces the traced feature-map sizes (Shape→Gather→Range chains) and the phrase-mask
+   builder (a NonZero loop) with constants captured in eager mode. Outputs are bit-identical.
+   `polygraphy surgeon sanitize --fold-constants` then shrinks the graph from 30.5k to 3.8k nodes
+   (12.5k with the plugin, because ORT can't fold through the custom op).
+4. `--msda-plugin` exports each `MultiScaleDeformableAttention` as
+   `MultiscaleDeformableAttnPlugin_TRT`. That plugin ships in the pip wheel's
+   `libnvinfer_plugin`, so no custom build was needed. `check_msda_plugin.py` checks it against
+   the PyTorch op (max abs diff 2.4e-7, fp32 and fp16). This cut GPU compute from 1454 to 335 ms.
+5. `run_trt.py` builds the engine (the `trt_time.build` flags, plus plugin registration and
+   optional `--fp32-layers` pinning), times it with `trt_time.time_engine` (two runs), writes the
+   val dump and runs the `common/latency.py` end-to-end protocol through the TRT Python runtime.
+   `assemble.py` writes the JSON.
+
+**Deviations.** GPU compute uses 50 warmup and 300 iterations per run (the fp32 diagnostic uses
+20 and 100), not 200 and 1000, because one iteration takes 0.35-1.5 s. The two runs agree within
+1%. End-to-end timing ran only for the reported engine. Under this load the T4 sits at its 70 W
+software power cap (SM clock about 1.3 GHz). Cost: one T4 (`ffm-llmdet-trt`, $0.170/h, about
+2.9 h), about **$0.49**, destroyed 19:13 UTC.
+
+**What would unblock fp16 accuracy:** layer-wise fp16 vs fp32 output diffing (Polygraphy
+`run --trt --onnxrt --validate` per subgraph, or `--mark all`). This would find where the drift
+starts, likely the fusion encoder's 47k-token attention or the two-stage top-900 proposal
+selection, where small score changes switch which queries get picked. Another option is a
+strongly-typed network with selected fp32 islands. Both need several 5-15 minute rebuilds.

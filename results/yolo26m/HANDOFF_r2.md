@@ -15,8 +15,11 @@ Round-2 stack on vast: ultralytics 8.4.21 + torch 2.15.0/cu13 (pip resolved it; 
 | default_s0/1/2 (taxonomy-ablation merged5 seeds, default recipe) | 0.7035 / 0.6994 / 0.7042 | 0.7134 / 0.7200 / 0.7150 | reference, meta.json written |
 | yolo26m_e1_lr05 (lr0 x0.5) | 0.6866 | - | HF pushed |
 | yolo26m_e1_lr1 (lr0 x1, = default recipe on new stack) | 0.6880 | - | HF pushed |
-| yolo26m_e1_lr2 (lr0 x2) | 0.6941 | - | HF pushed |
-| yolo26m_e1_ep450 (lr x1, 450 ep) | running | - | box 61104159 |
+| yolo26m_e1_lr2 (lr0 x2) | 0.6941 | - | HF pushed; **E1 winner (lead decision, made before ep450 finished)** |
+| yolo26m_e1_ep450 (lr x1, 450 ep) | 0.6906 | - | early-stopped ep374 (best 229); below lr2 so decision holds; meta written, box destroyed |
+| yolo26m_e1_s0 (= lr2 run, seed 0) | 0.6941 | 0.7112 | test predicted once from _ckpt/yolo26m_e1_lr2.pt; meta written |
+| yolo26m_frac50_d0 | 0.6798 | 0.7172 | 327 ep budget, best ep261; meta written, box destroyed |
+| yolo26m_frac25_d1 | 0.6151 | 0.6304 | 580 ep budget, early-stopped 276 (best 176); meta written, box destroyed |
 Checkpoints of finished sweep arms: results/yolo26m/_ckpt/<arm>.pt (also on private HF ortizeg/ffm-yolo26m-<arm>).
 Note: lr1 on the new stack scores 1.5 pt under the same recipe's old-stack seeds on val; flag in the report.
 

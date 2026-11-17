@@ -1,0 +1,25 @@
+{
+  "onnx": "llmdet_folded.onnx",
+  "trt_version": "10.3.0",
+  "precision": "plugin_bbfp32",
+  "fp32_layers": [
+    "backbone",
+    "input_proj"
+  ],
+  "warmup": 50,
+  "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent)",
+  "gpu": "Tesla T4",
+  "runs": [
+    {
+      "median_ms": 344.3349609375,
+      "p99_ms": 351.1319580078125,
+      "iters": 300
+    },
+    {
+      "median_ms": 351.3612976074219,
+      "p99_ms": 353.9700012207031,
+      "iters": 300
+    }
+  ],
+  "reported_median_ms": 351.3612976074219
+}

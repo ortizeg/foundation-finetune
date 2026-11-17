@@ -1,0 +1,8 @@
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:604] Reading dangerously large protocol message.  If the message turns out to be larger than 2147483647 bytes, parsing will be halted for security reasons.  To increase the limit (or to disable these warnings), see CodedInputStream::SetTotalBytesLimit() in google/protobuf/io/coded_stream.h.
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:81] The total number of bytes read was 998052676
+[11/17/2026-18:20:03] [TRT] [W] ModelImporter.cpp:420: Make sure input orig_target_sizes has Int64 binding.
+[11/17/2026-18:20:05] [TRT] [W] ModelImporter.cpp:797: Make sure output labels has Int64 binding.
+pinned 200 layers to fp32 (['multiscaledeformableattnplugin', 'layernorm', 'softmax'])
+built /workspace/t4/plugin_mixed.engine in 321s
+{"onnx": "llmdet_folded.onnx", "trt_version": "10.3.0", "precision": "plugin_mixed", "fp32_layers": ["multiscaledeformableattnplugin", "layernorm", "softmax"], "warmup": 50, "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent)", "gpu": "Tesla T4", "runs": [{"median_ms": 355.1040954589844, "p99_ms": 363.8479309082031, "iters": 300}, {"median_ms": 362.91908264160156, "p99_ms": 366.213134765625, "iters": 300}], "reported_median_ms": 362.91908264160156}
+valid: 96 images, 28800 boxes
