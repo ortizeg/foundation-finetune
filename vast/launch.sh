@@ -32,14 +32,23 @@ ID=$(vastai create instance "$OFFER" --image "$IMAGE" --disk "$DISK" --ssh --dir
   | python3 -c "import json,sys;print(json.load(sys.stdin)['new_contract'])")
 echo "created $ID from offer $OFFER" >&2
 
-for _ in $(seq 1 90); do
-  read -r STATUS HOST PORT < <(vastai show instance "$ID" --raw | python3 -c "
-import json,sys;i=json.load(sys.stdin);print(i.get('actual_status'),i.get('ssh_host'),i.get('ssh_port'))")
-  if [ "$STATUS" = "running" ] && ssh -i "$KEY" -o StrictHostKeyChecking=no -o ConnectTimeout=10 -p "$PORT" "root@$HOST" true 2>/dev/null; then
-    break
+# Wait for boot (FFM_WAIT_MIN, default 15). Try the vast SSH proxy first, then the
+# direct public IP/port: the proxy sometimes refuses or drops connections.
+for _ in $(seq 1 $(( ${FFM_WAIT_MIN:-15} * 6 ))); do
+  read -r STATUS PHOST PPORT DHOST DPORT < <(vastai show instance "$ID" --raw | python3 -c "
+import json,sys;i=json.load(sys.stdin);d=(i.get('ports') or {}).get('22/tcp') or [{}]
+print(i.get('actual_status'),i.get('ssh_host'),i.get('ssh_port'),i.get('public_ipaddr') or '-',d[0].get('HostPort') or '-')")
+  if [ "$STATUS" = "running" ]; then
+    HOST=""
+    for HP in "$PHOST:$PPORT" "$DHOST:$DPORT"; do
+      H=${HP%%:*}; P=${HP##*:}; [ "$H" = "-" ] || [ "$P" = "-" ] && continue
+      if ssh -i "$KEY" -o StrictHostKeyChecking=no -o ConnectTimeout=10 -o BatchMode=yes -p "$P" "root@$H" true 2>/dev/null; then HOST=$H; PORT=$P; break; fi
+    done
+    [ -n "$HOST" ] && break
   fi
   sleep 10
 done
+[ -n "${HOST:-}" ] || STATUS="unreachable:$STATUS"
 [ "$STATUS" = "running" ] || { echo "instance $ID never came up (status=$STATUS); destroying" >&2; vastai destroy instance "$ID" -y >/dev/null 2>&1 || echo y | vastai destroy instance "$ID"; exit 3; }
 
 printf 'INSTANCE_ID=%s\nSSH_HOST=%s\nSSH_PORT=%s\nSSH_KEY=%s\n' "$ID" "$HOST" "$PORT" "$KEY" > "$HERE/instances/$LABEL.env"
