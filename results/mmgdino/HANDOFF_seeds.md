@@ -1,4 +1,6 @@
-# mmgdino peft seeds 1, 2 handoff (queue item 3; use only if the seeds thread dies)
+# mmgdino peft seeds 1, 2 handoff
+**s2 DONE 12:27 UTC** (collected, scored val 0.7173 / test 0.7465, box destroyed, meta written). Only s1 remains.
+ (queue item 3; use only if the seeds thread dies)
 Two RTX A6000 boxes, rented 10:53 UTC 2026-11-17; first launch died (scipy missing for the Hungarian matcher;
 `pip install transformers==4.57.3 pycocotools scipy` -> scipy 1.17.1); relaunched s1 11:05, s2 11:08 UTC by `models/mmgdino/run_seed.sh <seed>`
 (exact run_all.sh peft command, only `--seed` changes: `train.py --arm peft --out /workspace/runs/peft_s<N>
@@ -14,9 +16,11 @@ and pushes best/ to private `ortizeg/ffm-mmgdino-peft_s<N>`. Wait for `FINISHED 
 Do NOT touch ffm-mmgdino-t4 (another thread).
 
 Remaining steps per seed N (foundation-finetune repo root, on the Mac):
-1. `source vast/instances/ffm-mmgdino-sN.env; S="-i $SSH_KEY -P $SSH_PORT root@$SSH_HOST"; D=results/mmgdino/peft_sN; mkdir -p $D`
-   `scp $S:/workspace/runs/peft_sN/{valid.json,test.json,train_log.jsonl} $D/`;
-   `scp $S:/workspace/runs/peft_sN/best/selection.json $D/`; `scp $S:/workspace/peft_sN.log $D/train.log`.
+1. `source vast/instances/ffm-mmgdino-sN.env; O="-i $SSH_KEY -P $SSH_PORT"; R=root@$SSH_HOST; D=results/mmgdino/peft_sN; mkdir -p $D`
+   `scp $O $R:/workspace/runs/peft_sN/{valid.json,test.json,train_log.jsonl} $D/`;
+   `scp $O $R:/workspace/runs/peft_sN/best/selection.json $D/`; `scp $O $R:/workspace/peft_sN.log $D/train.log`.
+   (Do NOT fold the options and host into one "$S:" variable: scp then treats the key file as a local source
+   and copies ~/.ssh/id_rsa into $D. Check `ls $D` has no id_rsa.)
    Check `grep pushed $D/train.log` shows `ortizeg/ffm-mmgdino-peft_sN`. Do NOT re-run predict on test.
 2. `common/score.sh $D/valid.json valid $D/valid_metrics.json`; `common/score.sh $D/test.json test $D/test_metrics.json`.
 3. `vastai destroy instance <id> -y`; confirm with `vastai show instances --raw`.
