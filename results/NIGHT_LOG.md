@@ -39,3 +39,10 @@
 - llmdet full ep17; deimv2-L peft 0.668 @86; deimv2-M training; owlv2 sweep3; qwen3vl eval 8B; yoloe 640 control (yoloe_full_640 ep40/80); smolvlm2 restarted run training.
 - sam3 still 403.
 - 03:00 yoloe DONE (all 6 arms, boxes destroyed, $1.11): test yoloe_full@1280 0.775, yoloe_full@640 0.737, yoloworld_full@1280 0.776, yoloworld_peft@1280 0.711, yoloe_peft(linear probe)@1280 0.414, @640 0.315. T4 fp16 PyTorch: YOLOE full 28.9 ms@640 / 57.3 ms@1280; YOLO-World full 80.6 ms@1280.
+
+## 2026-11-17 03:15 EST — $19.20 spent, burn $5.15/h
+- **llmdet DONE main arms: peft val 0.739 / TEST 0.776; full val 0.739 / TEST 0.785.** Thread now running peft seed 1 (queue item 4 [~]).
+- deimv2 M (peft 0.682, full 0.688 val) + L (peft ~0.668, full 0.683 val) training FINISHED, boxes idle → spawned one deimv2 finisher (both variants, T4 PyTorch + TRT).
+- **sam3 gate OPEN (sam3.pt 200)** → spawned sam3 launcher (queue item 5 [~]).
+- florence2 main done → spawned lora_all64 middle-level run (queue item 1 [~]).
+- mmgdino full ep15; owlv2 full ep6 (0.545); qwen3vl eval full; smolvlm2 training; paligemma2-t4 latency still running (82 min, slow generation); florence2-t4 latency running; owlv2-t4 booting.

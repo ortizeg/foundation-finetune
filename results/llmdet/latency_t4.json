@@ -1,0 +1,119 @@
+{
+  "model": "LLMDet-large fine-tuned (peft, val-selected arm; same architecture as full)",
+  "protocol": {
+    "batch": 1,
+    "conf": 0.25,
+    "warmup_images": 10,
+    "passes": 3,
+    "images": 94,
+    "path": "PIL RGB in -> merged5 boxes out",
+    "runtime": "native PyTorch"
+  },
+  "runs": [
+    {
+      "median_ms": 755.8189559786115,
+      "p90_ms": 769.8431910248473,
+      "mean_ms": 738.3688266982707,
+      "n": 282
+    },
+    {
+      "median_ms": 734.9300895002671,
+      "p90_ms": 743.7203149893321,
+      "mean_ms": 735.5978617036768,
+      "n": 282
+    }
+  ],
+  "stable_within_10pct": true,
+  "reported_median_ms": 734.9300895002671,
+  "reported_p90_ms": 743.7203149893321,
+  "environment": {
+    "python": "3.11.10",
+    "dtype": "fp16-autocast",
+    "torch": "2.5.1+cu124",
+    "cuda": "12.4",
+    "gpu": "Tesla T4",
+    "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+  },
+  "measured_at": "2026-11-17T08:00:33.324264+00:00",
+  "notes": "native PyTorch, fp16 autocast with fp32 master weights; deformable attention via kernels-community/deformable-detr CUDA kernel in fp32; input short side 800 / cap 1333. Both arms timed (identical architecture/compute path); top-level numbers are the peft arm. Weights pulled from private HF repos ortizeg/ffm-llmdet-{peft,full}. No quantization needed (fp32 weights ~1.4 GB).",
+  "per_arm": {
+    "peft": {
+      "model": "LLMDet-large fine-tuned (peft)",
+      "protocol": {
+        "batch": 1,
+        "conf": 0.25,
+        "warmup_images": 10,
+        "passes": 3,
+        "images": 94,
+        "path": "PIL RGB in -> merged5 boxes out",
+        "runtime": "native PyTorch"
+      },
+      "runs": [
+        {
+          "median_ms": 755.8189559786115,
+          "p90_ms": 769.8431910248473,
+          "mean_ms": 738.3688266982707,
+          "n": 282
+        },
+        {
+          "median_ms": 734.9300895002671,
+          "p90_ms": 743.7203149893321,
+          "mean_ms": 735.5978617036768,
+          "n": 282
+        }
+      ],
+      "stable_within_10pct": true,
+      "reported_median_ms": 734.9300895002671,
+      "reported_p90_ms": 743.7203149893321,
+      "environment": {
+        "python": "3.11.10",
+        "dtype": "fp16-autocast",
+        "torch": "2.5.1+cu124",
+        "cuda": "12.4",
+        "gpu": "Tesla T4",
+        "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+      },
+      "measured_at": "2026-11-17T08:00:33.324264+00:00",
+      "notes": "native PyTorch, fp16 autocast with fp32 master weights; deformable attention via kernels-community/deformable-detr CUDA kernel in fp32; input short side 800 / cap 1333"
+    },
+    "full": {
+      "model": "LLMDet-large fine-tuned (full)",
+      "protocol": {
+        "batch": 1,
+        "conf": 0.25,
+        "warmup_images": 10,
+        "passes": 3,
+        "images": 94,
+        "path": "PIL RGB in -> merged5 boxes out",
+        "runtime": "native PyTorch"
+      },
+      "runs": [
+        {
+          "median_ms": 735.3776099917013,
+          "p90_ms": 743.5285999672487,
+          "mean_ms": 732.9314661908693,
+          "n": 282
+        },
+        {
+          "median_ms": 743.5167924850248,
+          "p90_ms": 752.2252449998632,
+          "mean_ms": 744.4598535174861,
+          "n": 282
+        }
+      ],
+      "stable_within_10pct": true,
+      "reported_median_ms": 743.5167924850248,
+      "reported_p90_ms": 752.2252449998632,
+      "environment": {
+        "python": "3.11.10",
+        "dtype": "fp16-autocast",
+        "torch": "2.5.1+cu124",
+        "cuda": "12.4",
+        "gpu": "Tesla T4",
+        "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+      },
+      "measured_at": "2026-11-17T08:08:02.396890+00:00",
+      "notes": "native PyTorch, fp16 autocast with fp32 master weights; deformable attention via kernels-community/deformable-detr CUDA kernel in fp32; input short side 800 / cap 1333"
+    }
+  }
+}

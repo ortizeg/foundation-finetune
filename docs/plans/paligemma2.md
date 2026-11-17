@@ -1,113 +1,139 @@
-# PaliGemma 2 (3B, 448 px): fine-tuning plan and status
+# PaliGemma 2 (3B, 448 px): fine-tuning results
 
-**Status: blocked: HF gate.** `google/paligemma2-3b-pt-448` and `google/paligemma2-3b-mix-448`
-both return HTTP 403 for the account's HF token (the Gemma license has not been
-accepted on the Hub). Checked at 00:20 and 00:31 EST on 2026-11-17 (see "Gate checks" below). No GPU was rented and **$0
-was spent**. All code is written and its format logic tested offline, so the run is a
-launch-and-go once the gate opens.
+**Status: done (seed 0).** The HF gate opened at about 00:32 EST on 2026-11-17. Both arms are
+trained and selected on val. Test was predicted once per arm, and both arms are pushed to
+private HF repos. The A100 box is destroyed. T4 latency: see the Latency section.
+
+## Results (merged5, scored locally with `common/score.sh`, the published scorer)
+
+| Row | Split | mAP@50:95 | AP50 | AP50 player | ball | referee | rim | number |
+|---|---|---|---|---|---|---|---|---|
+| zero-shot `mix-448` | val | 0.008 | 0.018 | 0.037 | 0.053 | 0.000 | 0.000 | 0.000 |
+| **`peft`** (ep 13 of 15) | val | **0.293** | 0.588 | 0.896 | 0.199 | 0.758 | 0.746 | 0.343 |
+| **`peft`** | test | **0.278** | 0.564 | 0.864 | 0.209 | 0.731 | 0.674 | 0.343 |
+| `full` (ep 14 of 15) | val | 0.268 | 0.575 | 0.877 | 0.206 | 0.738 | 0.722 | 0.333 |
+| `full` | test | 0.265 | 0.545 | 0.870 | 0.214 | 0.793 | 0.602 | 0.243 |
+
+For reference, on test: the fine-tuned top tier is about 0.67–0.70 and the weakest
+fine-tuned medium detector is 0.581. LLMDet-large, the best open-weights zero-shot row,
+is 0.388. Fine-tuned PaliGemma 2 at 448 px is far below all of these. The test set has 94
+images from 3 clips, so the gap between the two arms (0.278 vs 0.265) is well inside
+noise. Only seed 0 was run.
+
+Why it is weak:
+1. **Resolution.** The 1920x1080 frame is squashed to 448x448 without keeping the
+   aspect ratio. Ball AP50 is about 0.2 and number AP50 is about 0.3. Player AP50 is about
+   0.88 and is fine.
+2. **Localisation.** AP50 is about 0.57, but mAP@50:95 is only about 0.28, so the boxes
+   are found but placed loosely. The 1024-bin format alone caps val at 0.961
+   mAP@50:95, so most of the loss comes from the model, not from quantisation.
+3. **No low-confidence tail.** Greedy generation emits about 19 boxes per image (GT has
+   about 20). There is no tail of extra low-score boxes, which mAP rewards; detectors keep
+   up to 300 boxes per image. The confidence is real: exp(mean log-prob) of each box's
+   tokens.
+4. **Zero-shot `mix-448`** with the multi-class `detect a ; b ; ...` prompt emits only
+   about 2 boxes per image, all player or ball. It is effectively non-functional for this
+   task. This zero-shot row is new; object-detection-eval had no PaliGemma row. It was run
+   on val only, with no test leak.
 
 ## Model and size
 
-- `google/paligemma2-3b-pt-448`: SigLIP-So400m (~0.4B) + Gemma-2 2B LM (~2.6B), 448 px
-  input, 1024 image tokens. The `pt` (pretrained) checkpoint is the one Google recommends
-  for fine-tuning; `-mix-448` is the fallback and the zero-shot reference.
-- 3B/448 is the brief's choice. 896 px exists (`-pt-896`) and would help small objects,
-  but it means 4096 image tokens and 4x the cost. Out of the $12 budget for two arms.
-- **No zero-shot row exists in object-detection-eval** for PaliGemma. The plan adds one:
-  `predict.py --model-id google/paligemma2-3b-mix-448 --split valid` with the same
-  prompt, scored with `common/score.sh` (val only, so no test leak).
-
-## Small-object caveat (record in the report)
-
-PaliGemma resizes the 1920x1080 frame to 448x448 **without preserving aspect ratio**
-(4.29x horizontal, 2.41x vertical downscale). A ~20 px ball becomes ~5x8 px; jersey
-numbers become a few pixels wide. Expect ball and number AP to be the weak classes and
-to cap the overall mAP. The training augmentation includes a random zoom-in crop
-(60-100% of the frame, aspect kept) partly to offset this; inference sees the full frame
-only (no tiling, to stay comparable with the other rows).
+`google/paligemma2-3b-pt-448`: SigLIP-So400m plus Gemma-2 2B, 448 px, 1024 image tokens,
+3.04B params. The `pt` checkpoint is the recommended one for fine-tuning. 896 px would
+help small objects, but it means 4x the tokens and is outside the budget for two arms.
 
 ## Format
 
-- Prefix: `detect player ; ball ; referee ; rim ; number` (passed as `<image>` + prefix; the
-  processor expands the image tokens and adds BOS and the trailing `\n`).
-- Suffix: per object `<locY1><locX1><locY2><locX2> label`, joined by ` ; `. 1024 bins,
-  encode `floor(c * 1024)` clipped to 1023, decode the bin centre `(b + 0.5) / 1024`.
-  Objects ordered by class (prompt order), then raster (y1, x1). Max 25 objects/image
-  (~8 tokens each), so `max_new_tokens=320`.
-- Confidence: `exp(mean log-prob)` of each object's 4 loc tokens plus its label tokens
-  (`compute_transition_scores(..., normalize_logits=True)` on greedy output). Separators
-  and whitespace excluded. Labels outside the five classes are dropped.
+- Prefix: `<image>detect player ; ball ; referee ; rim ; number`. The processor expands
+  the image tokens and adds `<bos>` and `\n`.
+- Suffix: `<locY1><locX1><locY2><locX2> label` joined by ` ; `, then `<eos>`. Encoding is
+  `floor(c*1024)` clipped to 1023, and decoding takes the bin centre. Objects are sorted by
+  class, then by (y1, x1). Labels mask the prompt and cover only the suffix (checked).
+- Confidence: exp(mean log-prob) of the 4 loc tokens plus the label tokens of each box,
+  computed from greedy `out.scores`.
 
 ## Arms
 
-| Arm | Trainable | Frozen | Precision | lr |
-|---|---|---|---|---|
-| `peft` | LoRA r=16 / alpha=32 / dropout 0.05 on Gemma-2 q,k,v,o (all layers) + the multi-modal projector (Q1 recipe: connector unfrozen) | SigLIP, rest of Gemma | bf16 weights, fp32 adapters | 2e-4, no weight decay |
-| `full` | all Gemma-2 LM params + projector | SigLIP | fp32 master + bf16 autocast, AdamW | 1e-5, wd 0.05 |
+| Arm | Trainable | Frozen | Trainable / total | Precision | lr |
+|---|---|---|---|---|---|
+| `peft` | LoRA r16/a32/d0.05 on Gemma-2 q,k,v,o + multi-modal projector (Q1: connector unfrozen) | SigLIP, rest of Gemma | 9.05M / 3.04B (0.30%) | bf16 base, fp32 adapters | 2e-4, wd 0 |
+| `full` | full Gemma-2 LM + projector | SigLIP (by design, not memory) | 2.62B / 3.03B (86%) | fp32 master + bf16 autocast, AdamW | 1e-5, wd 0.05 |
 
-Param counts are printed by `train.py` at start-up and go in `meta.json`.
+Settings shared by both arms:
+- Batch 4 with 2-step gradient accumulation (effective 8), cosine schedule with 5% warmup,
+  gradient clip 1.0, gradient checkpointing, eager attention in training.
+- 15 epochs.
+- Val greedy-decoded each epoch from epoch 3. Selection uses the pycocotools val
+  mAP@50:95 (monitoring only); the reported numbers come from `score.sh`.
+- Augmentation: hflip p=0.5, and a zoom-in crop (60–100% of the frame) p=0.5.
+- Seed 0.
 
-Common: batch 4 x accum 2 (effective 8), cosine with 5% warmup, grad-clip 1.0, gradient
-checkpointing, up to 15 epochs, val (96 images) generated greedily every epoch from
-epoch 3, best by val mAP@50:95 (pycocotools, monitoring only), early stop after 4 evals
-without gain. Aug: hflip p=0.5, zoom-in crop p=0.5 (boxes kept if >=50% inside).
-Seed 0.
+Neither arm early-stopped. Both were still around their peak at epochs 13–15. `peft` val
+was 0.293 at epoch 13, 0.293 at epoch 14 and 0.290 at epoch 15. `full` was 0.266 at epoch
+14. Per-epoch history is in `results/paligemma2/<arm>/history.json`.
 
-## Compute plan
-
-One A100 80GB box (`ffm-paligemma2`) running both arms concurrently (LoRA ~15 GB,
-full ~50-60 GB with fp32 AdamW states), instead of a separate A6000 for LoRA. Est.
-2-3 h at ~$1.2/h = ~$3.5, plus a T4 (`ffm-paligemma2-t4`) ~0.5 h ~$0.15. Well under $12.
-
-Steps:
-1. `vast/launch.sh ffm-paligemma2 'gpu_name=A100_SXM4 gpu_ram>=79 num_gpus=1' pytorch/pytorch:2.5.1-cuda12.4-cudnn9-devel 120`
-2. scp `models/paligemma2/*` to the box; `bash setup_box.sh` (pip deps + weight download).
-3. Smoke: `train.py --arm peft --max-steps 5 --out /workspace/runs/smoke`, then
-   `predict.py --ckpt /workspace/runs/smoke/best --arm peft --split valid`; scp the dump
-   back and run `common/score.sh` to check format and coverage.
-4. Zero-shot ref: `predict.py --model-id google/paligemma2-3b-mix-448 --split valid`.
-5. Both arms under `nohup`; poll logs.
-6. Predict `test` once per arm from `best/`; `push_hf.py best ortizeg/ffm-paligemma2-<arm>`
-   (private, asserted).
-7. Destroy; T4 box; `latency.py` on the better arm; destroy.
-
-## Offline validation (done, no GPU)
-
-- `hf-internal-testing/tiny-random-PaliGemmaForConditionalGeneration` (ungated, same
-  classes and tokenizer layout incl. `<loc0000>`..`<loc1023>`) on CPU, transformers 4.51.3 /
-  peft 0.21: both arms run `train.py` end to end (2 steps, val eval, best-checkpoint save);
-  `predict.py` reloads the peft adapter, writes a full 96-image `valid` dump, and
-  `common/score.sh` accepts it (coverage + ids OK).
-- Tokenised target checked: prompt is `<image>x1024 <bos>detect player ; ... ; number\n`, labels
-  mask the prompt and cover only the suffix + `<eos>`.
-- **Quantisation ceiling**: encoding the merged5 `valid` ground truth to loc tokens,
-  tokenising, parsing back and scoring with the published scorer gives
-  **mAP@50:95 = 0.961, AP50 = 1.000**. So the 1024-bin format alone costs ~4 pt of
-  mAP@50:95 on this data (small balls/numbers at 1920x1080), before any model error.
-- Bugs found and fixed offline: `compute_transition_scores` fails on `PaliGemmaConfig`
-  (no top-level `vocab_size`), so log-probs are computed from `out.scores` directly;
-  `convert_ids_to_tokens` returns `None` for ids past the tokenizer vocab; generation
-  forces `use_cache=True` (gradient checkpointing otherwise disables the KV cache).
-
-## Files
-
-`models/paligemma2/`: `pg_common.py` (format + parse + confidence, torch-free),
-`train.py`, `predict.py`, `latency.py`, `push_hf.py`, `setup_box.sh`, `UPSTREAM`.
-
-## Results
-
-None: not run (gate).
+Artifacts:
+- `results/paligemma2/{peft,full}/{valid,test}.json`, `{valid,test}_metrics.json`,
+  `meta.json`, `train.log`, `history.json`
+- `results/paligemma2/zeroshot_mix448/`
+- Private HF repos: `ortizeg/ffm-paligemma2-peft` (LoRA adapter + projector) and
+  `ortizeg/ffm-paligemma2-full` (12 GB fp32). `push_hf.py` asserts each repo is private.
 
 ## Cost
 
-$0.
+| Box | Time | $/h | $ |
+|---|---|---|---|
+| A100 SXM4 80GB `ffm-paligemma2` (61024066) | 00:33–02:34, 2.0 h | 1.233 | ~2.49 |
+| T4 `ffm-paligemma2-t4` (61031257) | see Latency | 0.152 | ~0.3 |
+| **Total** | | | **~$2.8** (cap $12) |
 
-## Gate checks
+## Latency
 
-| Time (EST) | pt-448 | mix-448 |
-|---|---|---|
-| 00:20 | 403 | 403 |
-| 00:31 | 403 | (not checked) |
+LATENCY_PLACEHOLDER
 
-Polling stopped at ~00:35 EST when the lead asked for the hand-back, not after the full
-2.5 h window. Re-check with the curl in the brief; on 200, follow the Compute plan steps.
+## Deviations from the PRD / brief
+
+- One A100 instead of an A6000 plus an A100. The arms ran **sequentially**: the LoRA arm
+  peaked at about 60 GB (eager attention, 257k-vocab logits, batch 4), so the `full` arm
+  OOMed when started next to it.
+- The `peft` arm also trains the projector (2.4M params), following the Q1 recipe ("connector
+  unfrozen").
+- No score threshold and no extra boxes beyond what greedy decoding emits. Generative
+  output gives no 300-box tail, which caps mAP relative to the detectors.
+- The T4 box was rented while the `full` arm was still training, to save wall time. It
+  timed `peft`, the better arm on val, which was already selected by then.
+- Training used eager attention (HF's recommendation for Gemma-2 softcapping). Inference
+  used the default sdpa. The val difference was small: `full` 0.2655 in the training loop
+  vs 0.2684 from `predict.py`; `peft` was identical.
+
+## Problems hit and fixes
+
+- **HF gate:** 403 until about 00:32. Everything was built and checked offline against
+  `hf-internal-testing/tiny-random-PaliGemmaForConditionalGeneration` in the meantime.
+- `compute_transition_scores` fails on `PaliGemmaConfig` (no `vocab_size`). Log-probs are
+  computed from `out.scores` instead.
+- `convert_ids_to_tokens` returns `None` for ids past the tokenizer vocabulary. These are
+  mapped to `""`.
+- An unpinned `pip install transformers peft accelerate` upgraded torch to 2.15. That
+  broke the transformers imports (torchvision mismatch). `setup_box.sh` now pins torch
+  2.5.1 cu124, transformers 4.51.3, peft 0.15.2 and accelerate 1.6.0.
+- The `full` arm OOMed when run concurrently with `peft`, so it was rerun alone with
+  `expandable_segments`.
+
+## Offline validation
+
+- **Quantisation ceiling:** encoding the merged5 val ground truth to loc tokens,
+  tokenising, parsing it back and scoring gives mAP@50:95 0.961, AP50 1.000.
+- **Smoke run:** 20 LoRA steps reached val 0.102 mAP@50:95 on the scorer, which confirmed
+  the format end to end before the long runs.
+
+## Files
+
+`models/paligemma2/`: `pg_common.py` (format, parsing and confidence; no torch),
+`train.py`, `predict.py`, `latency.py`, `push_hf.py`, `setup_box.sh`, `UPSTREAM`.
+
+## Open issues
+
+- Only seed 0. The SmolVLM2 precedent shows large variance between seeds.
+- Possible upgrades: 896 px, tiled inference, or sampling or beam search to get a
+  low-confidence tail. Any of these could raise mAP, but none is in the protocol tonight.
