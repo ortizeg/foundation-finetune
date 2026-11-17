@@ -137,3 +137,10 @@
 - sam3 mid + mmgdino mid FINISHED → finisher spawned. llmdet r2 complete. yolo26m: lead picked E1 winner lr0x2; seeds/1280/subsets launching. deimm sweep → seeds/1280 launching. paligemma2 user-approved train-fit check + 896 val-only retrain running.
 - Audits: owlv2/yoloe/florence2/smolvlm2 REAL; qwen3vl running; paligemma2 provisional RECIPE (pending train-fit).
 - TRT: owlv2 + yoloe done; sam3/llmdet/mmgdino running.
+
+## 2026-11-17 ~16:00 EST — HANDOFF TO NEXT SESSION (lead context nearly full)
+KEY FINDING: resolution explains most of the FM lead. YOLO26m @1280 seed1 test 0.768 (vs 0.716 @640); YOLOE/YOLO-World @1280 0.775/0.776; LLMDet (800x1333) 0.777-0.785; MM-GDINO 0.752. Equal-effort tuning barely moves baselines (YOLO26m lr2 0.711; DEIM-M 3 seeds ~0.700 vs published 0.686). FMs degrade more gracefully on weak data subsets (frac25_d1: YOLO26m 0.630 vs LLMDet 0.699 / MM-GDINO 0.699).
+Done: all TRT (SAM 3 blocked; MM-GDINO slower w/o MSDA plugin — rerun with MultiscaleDeformableAttnPlugin_TRT is a cheap follow-up), all 6 audits (4 REAL; PaliGemma2 RECIPE 896 val-only run in flight; Qwen3-VL RECIPE: merger frozen — corrected-recipe run AWAITS USER APPROVAL ~$2.75).
+Still running (watch cron finishes them): yolo26m e1_s1/e1_s2/1280_s0/1280_s2/frac50_d1, deimm 1280_s0/s1/s2 (HF push may fail — no outbound net), owlv2 mid, paligemma2 896.
+User to-dos: approve/decline Qwen3-VL corrected recipe; rotate HF token (printed in a destroyed box's log); unlabelled comfy box 61049246 is not ours.
+Next session: when runs land → extend report (round-2 tables: equal-effort, 640 vs 1280, data scaling, light/mid/full ladder, TRT table, audits, training budget, missing experiments), lead with the resolution-parity finding + 3-clip caveat, `pixi run finetune-report`, then open the PRs (plan above in this log).
