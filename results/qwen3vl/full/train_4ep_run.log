@@ -1,0 +1,12 @@
+image processor size {'longest_edge': 2100000, 'shortest_edge': 65536}
+params trainable=4022468096 total=4437815808 frac=0.90641
+epoch 1 step 1/232 loss 0.4019 lr 9.09e-07 tokens 2741 mem 62.3G elapsed 0.2m
+epoch 1 step 58/232 loss 0.2709 lr 8.97e-06 tokens 2845 mem 71.8G elapsed 8.8m
+saved /workspace/ckpt/full4b/epoch_1
+epoch 2 step 116/232 loss 0.2420 lr 5.46e-06 tokens 2850 mem 71.8G elapsed 18.2m
+saved /workspace/ckpt/full4b/epoch_2
+epoch 3 step 174/232 loss 0.2186 lr 1.66e-06 tokens 2671 mem 71.8G elapsed 27.7m
+saved /workspace/ckpt/full4b/epoch_3
+epoch 4 step 232/232 loss 0.1932 lr 5.05e-10 tokens 2889 mem 71.8G elapsed 37.1m
+saved /workspace/ckpt/full4b/epoch_4
+done in 0.63h

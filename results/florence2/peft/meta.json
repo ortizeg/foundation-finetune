@@ -154,5 +154,8 @@
   "nonstandard": [
     "peft total_params includes the 4.7M LoRA params; full total counts the tied lm_head once",
     "1024px input was explored on val for both arms and abandoned (results/florence2/explore): far behind 768 at equal epochs"
-  ]
+  ],
+  "t4_latency_median_ms": 1274.6,
+  "total_model_cost_usd": 1.04,
+  "total_model_cost_note": "A6000 2.12 h x $0.422 = $0.90 (both arms + exploration + predicts) + T4 boxes ~$0.14"
 }

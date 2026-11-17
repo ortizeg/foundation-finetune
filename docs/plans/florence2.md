@@ -97,11 +97,25 @@ Test per-class AP50:
 | A6000 training box (setup, smoke tests, both arms, 1024 exploration, val/test predicts) | 2.12 | 0.90 |
 | of which `peft` training | 0.57 | 0.24 |
 | of which `full` training | 0.57 | 0.24 |
-| T4 latency box | TBD | TBD |
+| T4 latency boxes (3 rentals, 2 failed; see problems) | ~0.9 | 0.14 |
+| **Total** | | **~1.04** (of the $12 cap) |
 
 ## Latency (T4)
 
-TBD
+`results/florence2/latency_t4.json` was measured with `common/latency.py`: batch 1, 94 test
+images, conf 0.25, fp16, native PyTorch, two runs, PIL in to merged5 boxes out. The timed
+path includes autoregressive generation and the teacher-forced re-scoring pass that
+produces the confidences.
+
+| Arm | Run 1 median | Run 2 median (reported) | Run 2 p90 | Stable within 10% |
+|---|---|---|---|---|
+| `full` (selected) | 1283.7 ms | **1298.1 ms** | 1452.7 ms | yes |
+| `peft` (LoRA merged) | 1270.3 ms | 1274.6 ms | - | yes |
+
+Both arms are the same network after the LoRA merge, so the two numbers agree. About
+1.3 s per frame is set by greedy decoding of roughly 120 tokens (about 20 boxes x 6
+tokens). That is two to three orders of magnitude slower than the detectors' TensorRT
+numbers, and the report should not compare them as like for like (native PyTorch here).
 
 ## Deviations from the PRD
 
@@ -131,3 +145,13 @@ TBD
   IP/port worked meanwhile.
 - **vast API DNS:** a local DNS failure briefly blocked `vastai destroy`, which was retried
   until it succeeded.
+- **T4 rentals:** the first T4 (machine 68004, "California") resolved huggingface.co to a
+  bogus IP and could not download the private checkpoints, so it was destroyed. The
+  second T4 (offer 13080905) had a broken GPU (`CUDA-capable device is busy or
+  unavailable`, power reading `ERR!`), so it was destroyed too. The only other T4 offer
+  (13080909, same host, different GPU) was unverified, which `vast/launch.sh`'s
+  `verified=true` filter excludes. It was rented with `vastai create instance` directly,
+  and only `common/latency.py`, `models/florence2/`, and the 94 test images were copied
+  over by hand. The shared `vast/launch.sh` was not modified.
+- **1024 exploration runs:** the first `pkill -f peft1024` killed its own ssh shell (see
+  above), but the run did stop.

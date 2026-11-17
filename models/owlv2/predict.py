@@ -26,7 +26,8 @@ class Predictor:
     def __init__(self, model_dir: str, dtype=torch.float32, nms_iou="auto"):
         from transformers import Owlv2ForObjectDetection, Owlv2Processor
 
-        self.proc = Owlv2Processor.from_pretrained(owl.MODEL_ID)
+        local = (Path(model_dir) / "preprocessor_config.json").exists()
+        self.proc = Owlv2Processor.from_pretrained(model_dir if local else owl.MODEL_ID)
         self.model = Owlv2ForObjectDetection.from_pretrained(model_dir, torch_dtype=torch.float32).cuda().eval()
         self.qemb = owl.text_queries(self.proc, self.model)
         self.dtype = dtype

@@ -36,16 +36,26 @@ import ff2  # noqa: E402
 DATA = Path("/workspace/data/merged5")
 
 
+# lora_all64 (follow-up queue item 1): every nn.Linear of the language encoder-decoder layers
+# (self/cross-attn q/k/v/out_proj + MLP fc1/fc2); lm_head and DaViT stay frozen.
+LORA_TARGET_ALL = (r".*language_model.*\.layers\.\d+\."
+                   r"((self_attn|encoder_attn)\.(q_proj|k_proj|v_proj|out_proj)|fc1|fc2)$")
+LORA_ARMS = {"peft": (16, 32, ff2.LORA_TARGET), "lora_all64": (64, 128, LORA_TARGET_ALL)}
+
+
 def build(arm: str, args: argparse.Namespace) -> tuple[torch.nn.Module, object, list[dict]]:
     model, processor = ff2.load_base()
-    if arm == "peft":
+    if arm in LORA_ARMS:
         from peft import LoraConfig, get_peft_model
 
         for p in model.parameters():
             p.requires_grad = False
-        cfg = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05, target_modules=ff2.LORA_TARGET,
+        r, alpha, target = LORA_ARMS[arm]
+        cfg = LoraConfig(r=r, lora_alpha=alpha, lora_dropout=0.05, target_modules=target,
                          bias="none")
         model = get_peft_model(model, cfg)
+        n_lora = sum(1 for n, _ in model.named_modules() if n.endswith(".lora_A"))
+        logger.info(f"{arm}: LoRA r={r} alpha={alpha} on {n_lora} linear layers")
         for n, p in model.named_parameters():
             if any(c in n for c in ff2.CONNECTOR_KEYS):
                 p.requires_grad = True
@@ -64,7 +74,7 @@ def build(arm: str, args: argparse.Namespace) -> tuple[torch.nn.Module, object, 
 def save(model: torch.nn.Module, arm: str, out: Path, size: int) -> None:
     out.mkdir(parents=True, exist_ok=True)
     (out / "ff2.json").write_text(json.dumps({"size": size, "task": ff2.TASK}))
-    if arm == "peft":
+    if arm in LORA_ARMS:
         model.save_pretrained(str(out))  # adapter only
         torch.save(ff2.connector_state(model), out / "connector.pt")
     else:
@@ -77,7 +87,7 @@ def save(model: torch.nn.Module, arm: str, out: Path, size: int) -> None:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--arm", choices=["peft", "full"], required=True)
+    p.add_argument("--arm", choices=["peft", "lora_all64", "full"], required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--epochs", type=int, default=40)
     p.add_argument("--batch", type=int, default=8)
@@ -94,7 +104,7 @@ def main() -> None:
     p.add_argument("--size", type=int, default=768, help="square input size (native 768)")
     args = p.parse_args()
     if args.lr is None:
-        args.lr = 2e-4 if args.arm == "peft" else 1.5e-5
+        args.lr = 2e-4 if args.arm in LORA_ARMS else 1.5e-5
     args.out.mkdir(parents=True, exist_ok=True)
     logger.add(args.out / "train.log")
     logger.info(f"args {vars(args)}")
