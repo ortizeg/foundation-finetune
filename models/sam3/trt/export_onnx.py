@@ -172,15 +172,16 @@ def main() -> None:
     ap.add_argument("--check-dir", default=None, help="images to compare vs the PyTorch predictor")
     ap.add_argument("--opset", type=int, default=17)
     ap.add_argument("--explicit-sdpa", action="store_true")
+    ap.add_argument("--device", default="cuda", help="cpu: trace on CPU (explicit SDPA OOMs a T4)")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 
-    wrapper, model = build(a.ckpt)
+    wrapper, model = build(a.ckpt, a.device)
     if a.explicit_sdpa:
         explicit_sdpa()
     unfuse_mlp()  # reference and export both use the plain fp32 MLP
     imgs = sorted(Path(a.check_dir).glob("*.jpg"))[:3] if a.check_dir else []
-    pred = Sam3BoxPredictor(model, CLASSES, dtype=torch.float32)
+    pred = Sam3BoxPredictor(model, CLASSES, dtype=torch.float32) if imgs else None
     refs = []
     for p in imgs:  # reference: upstream forward_grounding (complex RoPE, full geometry encoder)
         from PIL import Image
@@ -197,7 +198,8 @@ def main() -> None:
     logging.info(f"rope -> real in {rope_to_real(model)} attention blocks")
     if hasattr(model.backbone, "language_backbone"):
         model.backbone.language_backbone = None  # not in the graph
-    torch.cuda.empty_cache()
+    if a.device == "cuda":
+        torch.cuda.empty_cache()
     for x, sc, bx in refs:
         with torch.inference_mode():
             s, b = wrapper(x, raw=True)
@@ -205,7 +207,7 @@ def main() -> None:
         rb = torch.stack([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], -1).clamp(0, 1)
         logging.info(f"check (rewritten vs upstream, fp32): max|dscore| {(s - sc).abs().max():.2e} "
                      f"max|dbox| (x1008 px) {(b - rb).abs().max() * RESOLUTION:.4f}")
-    x = torch.zeros(1, 3, RESOLUTION, RESOLUTION, device="cuda")
+    x = torch.zeros(1, 3, RESOLUTION, RESOLUTION, device=a.device)
     with torch.inference_mode():
         wrapper(x)
     with torch.no_grad():

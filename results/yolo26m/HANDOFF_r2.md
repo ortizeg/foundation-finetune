@@ -1,0 +1,52 @@
+# yolo26m round 2 handoff (E1 / E2 / E3)
+
+Agent was cut off mid-run. State at handoff (2026-11-17 ~18:10Z). Budget $20; spent so far ~$3.5
+(sweep boxes, see ledger below); 10 boxes alive at ~$4.3/h total.
+
+## Published recipe (verified)
+yolo26m.pt, 300 ep, imgsz 640, batch 8 (nbs 64), AdamW lr0 0.000714, momentum 0.9, wd 5e-4,
+warmup 3 ep (warmup_bias_lr 0), lrf 0.01 linear, close_mosaic 10, patience 100, Ultralytics default aug,
+deterministic. Source: YOLOX/training_results/taxonomy_ablation/yolo26m/5c_seed*/args.yaml (Ultralytics 8.4.21).
+Round-2 stack on vast: ultralytics 8.4.21 + torch 2.15.0/cu13 (pip resolved it; now pinned in setup_box.sh).
+
+## Done (local, scored with common/score.sh, harness val mAP@50:95)
+| arm | val | test | note |
+|---|---|---|---|
+| default_s0/1/2 (taxonomy-ablation merged5 seeds, default recipe) | 0.7035 / 0.6994 / 0.7042 | 0.7134 / 0.7200 / 0.7150 | reference, meta.json written |
+| yolo26m_e1_lr05 (lr0 x0.5) | 0.6866 | - | HF pushed |
+| yolo26m_e1_lr1 (lr0 x1, = default recipe on new stack) | 0.6880 | - | HF pushed |
+| yolo26m_e1_lr2 (lr0 x2) | 0.6941 | - | HF pushed |
+| yolo26m_e1_ep450 (lr x1, 450 ep) | running | - | box 61104159 |
+Checkpoints of finished sweep arms: results/yolo26m/_ckpt/<arm>.pt (also on private HF ortizeg/ffm-yolo26m-<arm>).
+Note: lr1 on the new stack scores 1.5 pt under the same recipe's old-stack seeds on val; flag in the report.
+
+## Boxes (labels ffm-yolo26m-r2-*, env files in vast/instances/)
+- 61104159 e1_ep450: training (`/workspace/yolo26m_e1_ep450.log`, finisher `/workspace/finish.log`; predicts valid, pushes HF).
+- 61106035 e1_s1, 61106065 e1_s2, 61106092 1280_s0, 61106117 1280_s1, 61106163 1280_s2,
+  61106183 frac25_d0, 61106220 frac25_d1, 61106250 frac50_d0, 61106287 frac50_d1:
+  rented by models/yolo26m/prep_box.sh, running setup_box.sh (log /workspace/setup.log, local
+  scratchpad y26/prep_<run>.log prints SETUP_DONE). NO training started on them yet: they wait for the winner.
+  If a box never boots, destroy it and rerun `models/yolo26m/prep_box.sh <label>`.
+
+## Steps left
+1. When ep450 prints FINISHED: `models/yolo26m/fetch_arm.sh ffm-yolo26m-r2-e1_ep450 yolo26m_e1_ep450`; destroy 61104159.
+2. Winner W = max harness val among lr05 / lr1 / lr2 / ep450 (currently lr2 = `--lr-mult 2`; ep450 = `--lr-mult 1 --epochs 450`).
+3. yolo26m_e1_s0 = the winner's sweep run: predict test ONCE (copy results/yolo26m/_ckpt/<winner>.pt to a box,
+   `python predict.py --weights ... --split test --imgsz 640 --out test.json`), copy its valid.json/results.csv, score.
+4. Start (each `ENVS="PREDICT_TEST=1" models/yolo26m/start_remote.sh <label> <arm> <W flags> ...`):
+   - e1_s1 / e1_s2: `<W> --seed 1|2 --cache disk`, arms yolo26m_e1_s1/2
+   - 1280_s{0,1,2}: `ENVS="PREDICT_TEST=1 IMGSZ=1280"`, `<W> --seed k --cache disk`, arms yolo26m_1280_s{k}
+     (batch 8 at 640 used 4.8 GB; if 1280 OOMs on 24 GB use `--batch 4`, nbs 64 keeps the effective batch; record it)
+   - frac: `<W> --data /workspace/data/subsets/fracXX_drawY/yolo/data.yaml --cache disk --epochs E`,
+     E (>=60% of full-run steps; W's epochs x): frac25_d0 (163 img) 498, frac25_d1 (141) 580, frac50_d0 (254) 327,
+     frac50_d1 (250) 327 for a 300-epoch W (multiply by 1.5 if W = ep450). Arms yolo26m_frac{25,50}_d{0,1}.
+   cache disk = same pixels, deterministic, only faster (sweep ran uncached).
+5. Per arm when FINISHED: fetch_arm.sh (scores valid+test), `python models/yolo26m/make_meta.py results/yolo26m/<arm> <dph> "RTX 4090" --box-hours H [--subset fracXX_drawY]`, destroy box.
+6. E2 latency: export the best 1280 seed to ONNX (`YOLO(best).export(format="onnx", imgsz=1280, opset 17, simplify)`),
+   on a T4 box: `python common/trt_time.py model.onnx --shape images:1x3x1280x1280 --out results/yolo26m/latency_t4_1280.json`
+   (pip tensorrt-cu12==10.3.0 torch); compare to published 5.85 ms @640.
+7. Append "Round 2" section to docs/plans/yolo26m.md (file not yet created).
+
+## Cost ledger (box-hours x $/h)
+lr05 1.08h x 0.477; lr2 1.07h x 0.382; lr1 0.86h x 0.408; three dead boots (~0.3-0.4h each x ~0.43);
+ep450 61104159 0.382/h running.

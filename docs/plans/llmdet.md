@@ -146,3 +146,53 @@ Identical `peft` recipe, `--seed 2`, alone on its own A100 80GB PCIe (`ffm-llmde
 | mean ± sd | 0.735 ± 0.004 | 0.777 ± 0.008 |
 
 Seed spread on test (1.6 pt range) is smaller than the gap to YOLO26m (0.716), but larger than the peft-vs-full gap (0.785 full), so the two arms are indistinguishable.
+
+## Round 2
+
+Experiments from `docs/plans/round2.md`: E3 clip-grouped data scaling of the `peft` arm, E4 the
+middle light level `mid`. Seed 0, one vast box per run, round-1 code and pins unchanged
+(torch 2.5.1+cu124, transformers 4.57.1). Select on val; test predicted once per run, from `best/`.
+
+E3 epoch cap = ceil(2320 / steps_per_epoch), so the cap equals the full run's 20 x 116 optimizer
+steps; min epochs = ceil(0.6 x 2088 / steps_per_epoch) (>= 60% of full seed-0 peft steps).
+
+### E3 data scaling (`peft`, 38.96M trainable)
+
+| Run | Subset | Images (fraction) | Cap | Epochs run | Selected | Opt. steps | Val mAP@50:95 | Test mAP@50:95 | Test mAP@50 |
+|---|---|---|---|---|---|---|---|---|---|
+| peft_frac25_d0 | frac25_draw0 | 163 (0.351) | 58 | 36 | 31 | 1458 | 0.7149 | 0.7570 | 0.9334 |
+| peft_frac25_d1 | frac25_draw1 | 141 (0.304) | 67 | 39 | 34 | 1365 | 0.6857 | 0.6990 | 0.9405 |
+| peft_frac50_d0 | frac50_draw0 | 254 (0.547) | 37 | 28 | 23 | 1778 | 0.7284 | 0.7792 | 0.9571 |
+| peft_frac50_d1 | frac50_draw1 | 250 (0.539) | 38 | 21 | 12 | 1312 | 0.7203 | 0.7517 | 0.9535 |
+| peft (round 1, seeds 0/1/2) | full | 464 (1.0) | 20 | — | — | 2088 (s0) | 0.7393 / 0.7306 / 0.7345 | 0.7756 / 0.7695 / 0.7856 | 0.9713 / 0.9706 / 0.9695 |
+
+Fractions are of images (clip-grouped subsets do not hit 25/50% exactly). The 25% draws differ by
+5.8 test points, so subset draw variance is as large as the data effect at 25%.
+
+### E4 light-level ladder (full data, seed 0)
+
+| Arm | Trainable / total | Epochs run | Selected | Opt. steps | Val | Test mAP@50:95 | Test mAP@50 |
+|---|---|---|---|---|---|---|---|
+| peft | 38.96M / 343.05M | — | — | 2088 | 0.7393 | 0.7756 | 0.9713 |
+| mid | 100.40M / 343.05M | 20 (cap) | 15 | 2320 | 0.7387 | 0.7725 | 0.9715 |
+| full | 343.05M / 343.05M | — | — | — | 0.7391 | 0.7851 | 0.9706 |
+
+`mid` buys nothing over peft: val is a tie with peft and full, test within the peft seed spread.
+
+### Cost
+
+| Run | Box | GPU | $/h | Train h | Train $ |
+|---|---|---|---|---|---|
+| peft_frac25_d0 | 61097984 | A40 48GB | 0.502 | 0.949 | 0.48 (box 1.23 h, ~$0.62) |
+| peft_frac25_d1 | 61097985 | RTX 5880 Ada 48GB | 0.556 | 0.582 | 0.32 |
+| peft_frac50_d0 | 61097982 | RTX 6000 Ada 48GB | 0.622 | 0.594 | 0.37 |
+| peft_frac50_d1 | 61098082 | RTX 6000 Ada 48GB | 0.622 | 0.438 | 0.27 |
+| mid | 61097983 | A100 SXM4 80GB | 1.100 | 0.765 | 0.84 (box 1.23 h, ~$1.36) |
+
+All five boxes destroyed. Checkpoints in private HF repos `ortizeg/ffm-llmdet-<run>` for each run above.
+
+### Code changes
+
+`train.py` gains `--train-root` (subset training data), `--min-epochs`, and the `mid` arm;
+`auto_finish.sh` takes cap/min-epoch args; new `run_r2.sh` (launch train + finisher) and
+`setup_box.sh`; `make_meta.py` records round, subset id and actual image fraction.
