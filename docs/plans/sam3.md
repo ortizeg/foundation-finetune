@@ -2,7 +2,7 @@
 
 **Status: blocked: HF gate.** `facebook/sam3` (and `facebook/sam3.1`) return HTTP 403 for
 the account's HF token: the SAM License has not been accepted on the Hub. Polled every
-5 min from 00:18 EST on 2026-11-17 (see "Gate checks"). No GPU was rented and **$0 was
+5 min from 00:18 to 02:47 EST on 2026-11-17 (see "Gate checks"). No GPU was rented and **$0 was
 spent**. Code, config and launch commands are written; the training pipeline was
 smoke-tested on CPU with random weights (see "Offline validation"). Once the gate opens
 it is a launch-and-go.
@@ -128,7 +128,11 @@ Not testable offline: real-weight accuracy, GPU memory, it/s.
 
 ## Gate checks
 
-- 00:18, 00:27 EST: 403. Then a 5-minute poll until ~02:35 EST.
+- 00:18, 00:27 EST: 403 (`facebook/sam3/resolve/main/config.json`).
+- 5-minute poll 00:40-02:35 EST: 403 throughout. 02:35 and 02:47: 403 for both
+  `facebook/sam3` and `facebook/sam3.1`. Gave up at 2.5 h as instructed.
+- To unblock: accept the SAM License at https://huggingface.co/facebook/sam3 with the
+  account behind `HF_KEY`, then run "Launch" above.
 
 ## Results
 
