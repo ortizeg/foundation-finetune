@@ -49,6 +49,8 @@ def main():
     ap.add_argument("--out", type=Path, default=Path("/workspace/cache"))
     ap.add_argument("--splits", nargs="+", default=["train", "valid"])
     ap.add_argument("--tokens", action="store_true")
+    ap.add_argument("--prefix-layers", type=int, default=0,
+                    help="round 2 mid: also cache hidden states after the first N (frozen) ViT layers")
     ap.add_argument("--workers", type=int, default=6)
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
@@ -70,6 +72,8 @@ def main():
                         print(f"{split} pix {i}/{len(jobs)}", flush=True)
             mm.flush()
             del mm
+        if a.prefix_layers:
+            cache_prefix(pix_path, a.out / f"{split}_h{a.prefix_layers}.npy", a.prefix_layers)
         if a.tokens:
             tok_path = a.out / f"{split}_tok.npy"
             if tok_path.exists():
@@ -92,6 +96,31 @@ def main():
             tm.flush()
             del model
             torch.cuda.empty_cache()
+
+
+def cache_prefix(pix_path: Path, out_path: Path, n: int) -> None:
+    """fp32 forward of the frozen prefix, stored fp16 (as the peft tokens)."""
+    if out_path.exists():
+        return
+    torch.backends.cuda.matmul.allow_tf32 = True
+    _, model = owl.load()
+    model.eval()
+    pix = np.load(pix_path, mmap_mode="r")
+    hm = None
+    with torch.no_grad():
+        for i in range(0, len(pix), 4):
+            x = torch.from_numpy(np.ascontiguousarray(pix[i:i + 4])).cuda().float()
+            h = owl.vision_prefix(model, x, n).half().cpu().numpy()
+            if hm is None:
+                hm = np.lib.format.open_memmap(str(out_path) + ".tmp.npy", mode="w+", dtype=np.float16,
+                                               shape=(len(pix), *h.shape[1:]))
+            hm[i:i + len(h)] = h
+            if i % 100 == 0:
+                print(f"{out_path.name} {i}/{len(pix)}", flush=True)
+    hm.flush()
+    del hm, model
+    Path(str(out_path) + ".tmp.npy").rename(out_path)
+    torch.cuda.empty_cache()
 
 
 if __name__ == "__main__":

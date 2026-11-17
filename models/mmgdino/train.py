@@ -7,6 +7,12 @@ peft: Swin backbone + BERT text encoder frozen; feature enhancer/fusion, decoder
       heads, projections, query embeddings trained.
 full: everything trained; backbone and text encoder at lr * 0.1 (upstream's
       MM-GDINO fine-tune recipe: AdamW 1e-4, backbone lr_mult 0.1, clip 0.1).
+mid:  round-2 E4. peft + the LAST Swin-B stage (encoder.layers[3] and its output norm
+      hidden_states_norms["stage4"]) trainable at lr * lr_mult (0.1); BERT frozen.
+      Swin stages 1-3 and BERT stay in eval mode; stage 4 is in train mode.
+
+--train-dir (round-2 E3) swaps the training split for a clip-grouped subset
+(/workspace/data/subsets/<id>/train); val stays <data>/valid.
 """
 
 from __future__ import annotations
@@ -35,8 +41,9 @@ def log(f, **kw) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", choices=["peft", "full"], required=True)
+    ap.add_argument("--arm", choices=["peft", "full", "mid"], required=True)
     ap.add_argument("--data", type=Path, default=Path("/workspace/data/merged5"))
+    ap.add_argument("--train-dir", type=Path, default=None, help="training split dir (default <data>/train)")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--epochs", type=int, default=40)
     ap.add_argument("--lr", type=float, default=1e-4)
@@ -74,9 +81,14 @@ def main() -> None:
     backbone = list(model.model.backbone.parameters())
     text = list(model.model.text_backbone.parameters())
     bb_ids = {id(p) for p in backbone} | {id(p) for p in text}
-    if args.arm == "peft":
+    swin = model.model.backbone.conv_encoder.model
+    stage4 = list(swin.encoder.layers[3].parameters()) + list(swin.hidden_states_norms["stage4"].parameters())
+    if args.arm in ("peft", "mid"):
         for p in backbone + text:
             p.requires_grad_(False)
+    if args.arm == "mid":
+        for p in stage4:
+            p.requires_grad_(True)
     if args.grad_ckpt:
         model.model.text_backbone.gradient_checkpointing_enable()
     rest = [p for p in model.parameters() if id(p) not in bb_ids and p.requires_grad]
@@ -94,16 +106,20 @@ def main() -> None:
     pg = groups(rest, args.lr)
     if args.arm == "full":
         pg += groups(backbone + text, args.lr * args.lr_mult)
+    if args.arm == "mid":
+        pg += groups(stage4, args.lr * args.lr_mult)
     for g in pg:
         g["base_lr"] = g["lr"]
     opt = torch.optim.AdamW([g for g in pg if g["params"]])
 
     scales = [int(s) for s in args.scales.split(",")]
-    ds = CocoDet(args.data / "train", train=True, scales=scales, max_size=args.max_size)
+    ds = CocoDet(args.train_dir or args.data / "train", train=True, scales=scales, max_size=args.max_size)
     dl = torch.utils.data.DataLoader(ds, batch_size=args.bs, shuffle=True, num_workers=6, collate_fn=collate,
                                      drop_last=True, persistent_workers=True)
     steps_per_epoch = len(dl) // args.accum
     total = steps_per_epoch * args.epochs
+    log(logf, event="data", train_dir=str(args.train_dir or args.data / "train"), n_images=len(ds),
+        steps_per_epoch=steps_per_epoch, max_steps=total)
 
     def set_lr(step: int) -> None:
         if step < args.warmup_iters:
@@ -118,9 +134,12 @@ def main() -> None:
     t0 = time.time()
     for ep in range(1, args.epochs + 1):
         model.train()
-        if args.arm == "peft":
+        if args.arm in ("peft", "mid"):
             model.model.backbone.eval()
             model.model.text_backbone.eval()
+        if args.arm == "mid":
+            swin.encoder.layers[3].train()
+            swin.hidden_states_norms["stage4"].train()
         run = []
         for px, mask, tgts, _, _ in dl:
             txt = text_inputs(tok, px.shape[0], dev)

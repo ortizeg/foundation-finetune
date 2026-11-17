@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Launch one arm with upstream's trainer (run under nohup on the box).
-#   bash models/sam3/train.sh <peft|full> [epochs=20] [patience=5] [batch=2] [workers=8]
+#   bash models/sam3/train.sh <peft|mid|full> [epochs=20] [patience=5] [batch=2] [workers=8]
 set -euo pipefail
 ARM=${1:?arm}; EPOCHS=${2:-20}; PATIENCE=${3:-5}; BS=${4:-2}; WORKERS=${5:-8}
 HERE=/workspace/ffm/models/sam3

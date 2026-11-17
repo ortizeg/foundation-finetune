@@ -6,6 +6,9 @@
 peft: everything frozen except the detector's final layer_norm, class_head, box_head
       and objectness_head (trains on cached frozen-backbone tokens).
 full: peft + the whole vision tower (low lr, gradient checkpointing, bf16 autocast).
+mid (round 2, E4): peft + the LAST --mid-layers (6) of the 24 ViT encoder layers and the
+      vision post-LN at --lr-backbone; the frozen prefix's hidden states are cached once
+      (cache.py --prefix-layers 18), the trainable suffix runs bf16 autocast + checkpointing.
 The text tower is frozen in both arms; the 5 prompt embeddings are computed once.
 Selection: best val mAP@50:95 (pycocotools, monitoring only) over evals.
 """
@@ -34,7 +37,7 @@ def count(model):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", choices=["peft", "full"], required=True)
+    ap.add_argument("--arm", choices=["peft", "mid", "full"], required=True)
     ap.add_argument("--data", type=Path, default=Path("/workspace/data/merged5"))
     ap.add_argument("--cache", type=Path, default=Path("/workspace/cache"))
     ap.add_argument("--out", type=Path, required=True)
@@ -48,6 +51,7 @@ def main():
     ap.add_argument("--eval-every", type=int, default=1)
     ap.add_argument("--max-steps", type=int, default=0, help="smoke test: stop after N steps")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--mid-layers", type=int, default=6, help="mid: trainable last N encoder layers")
     ap.add_argument("--tokens-on-cpu", action="store_true", help="peft: keep cached train tokens in pinned RAM")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
@@ -65,6 +69,13 @@ def main():
     if a.arm == "full":
         model.owlv2.vision_model.requires_grad_(True)
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    vm = model.owlv2.vision_model
+    n_layers = len(vm.encoder.layers)
+    n_frozen = n_layers - a.mid_layers
+    if a.arm == "mid":
+        for layer in vm.encoder.layers[n_frozen:]:
+            layer.requires_grad_(True)
+        vm.post_layernorm.requires_grad_(True)
     tr, tot = count(model)
     print(f"arm={a.arm} trainable={tr} total={tot} frac={tr / tot:.4f}", flush=True)
 
@@ -83,6 +94,14 @@ def main():
         vt = np.load(a.cache / "valid_tok.npy", mmap_mode="r")
         valid_src = torch.from_numpy(np.ascontiguousarray(vt)).to(dev)
         del tok_mm
+    elif a.arm == "mid":
+        hm = np.load(a.cache / f"train_h{n_frozen}.npy", mmap_mode="r")
+        train_src = torch.empty(hm.shape, dtype=torch.float16, pin_memory=True)
+        for i in range(0, len(hm), 32):
+            train_src[i:i + 32] = torch.from_numpy(np.ascontiguousarray(hm[i:i + 32]))
+        valid_src = torch.from_numpy(np.ascontiguousarray(
+            np.load(a.cache / f"valid_h{n_frozen}.npy", mmap_mode="r"))).to(dev)
+        del hm
     else:
         train_src = np.load(a.cache / "train_pix.npy", mmap_mode="r")
         valid_src = np.load(a.cache / "valid_pix.npy", mmap_mode="r")
@@ -92,6 +111,9 @@ def main():
     groups = [{"params": head_params, "lr": a.lr_head, "weight_decay": a.wd_head}]
     if a.arm == "full":
         groups.append({"params": [p for p in model.owlv2.vision_model.parameters()],
+                       "lr": a.lr_backbone, "weight_decay": a.wd_backbone})
+    if a.arm == "mid":
+        groups.append({"params": [p for p in vm.parameters() if p.requires_grad],
                        "lr": a.lr_backbone, "weight_decay": a.wd_backbone})
     opt = torch.optim.AdamW(groups, betas=(0.9, 0.999))
     steps_per_epoch = math.ceil(n / a.bs)
@@ -107,6 +129,12 @@ def main():
     def tokens_for(src, rows, train_mode):
         if a.arm == "peft":
             return src[torch.as_tensor(rows, device=src.device)].to(dev, non_blocking=True)
+        if a.arm == "mid":
+            h = src[torch.as_tensor(rows, device=src.device)].to(dev, non_blocking=True).float()
+            if train_mode:
+                with torch.autocast("cuda", dtype=torch.bfloat16):
+                    return owl.vision_suffix(model, h, n_frozen, checkpoint=True)
+            return owl.vision_suffix(model, h, n_frozen)
         x = torch.from_numpy(np.ascontiguousarray(src[np.sort(rows)])).to(dev).float()
         order = np.argsort(np.argsort(rows))  # undo the sort used for memmap reads
         x = x[torch.as_tensor(order, device=dev)]
@@ -177,7 +205,9 @@ def main():
             score = max(m[None], m[0.5])
             if score > best:
                 best, best_ep = score, ep
-                if a.arm == "peft":
+                if a.arm == "mid":
+                    sd = {k: v.detach().cpu().clone() for k, v in model.named_parameters() if v.requires_grad}
+                elif a.arm == "peft":
                     sd = {f"{mn}.{k}": v.detach().cpu().clone() for mn in owl.HEAD_MODULES
                           for k, v in getattr(model, mn).state_dict().items()}
                 else:
@@ -198,8 +228,9 @@ def main():
     proc.save_pretrained(hf)
     summary = {"arm": a.arm, "trainable_params": tr, "total_params": tot, "best_epoch": best_ep,
                "best_val_map_monitor": best, "nms_iou": ck["nms"], "epochs": a.epochs, "bs": a.bs,
-               "lr_head": a.lr_head, "lr_backbone": a.lr_backbone if a.arm == "full" else None,
-               "wd_head": a.wd_head, "wd_backbone": a.wd_backbone if a.arm == "full" else None,
+               "lr_head": a.lr_head, "lr_backbone": a.lr_backbone if a.arm != "peft" else None,
+               "wd_head": a.wd_head, "wd_backbone": a.wd_backbone if a.arm != "peft" else None,
+               "mid_layers": a.mid_layers if a.arm == "mid" else None,
                "prompts": owl.PROMPTS, "base_model": owl.MODEL_ID, "steps": step,
                "train_minutes": (time.time() - t0) / 60, "seed": a.seed,
                "loss": {"cls_focal": owl.W_CLS, "l1": owl.W_L1, "giou": owl.W_GIOU, "objectness_focal": owl.W_OBJ}}

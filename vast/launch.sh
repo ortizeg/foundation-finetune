@@ -59,7 +59,7 @@ tar -C "$DATA" -czf - . | "${SSH[@]}" "tar -C /workspace/data/raw -xzf -"
 tar -C "$REPO" --exclude='./models/*/upstream' --exclude='./results' --exclude='./.git' --exclude='./vast/instances' -czf - . \
   | "${SSH[@]}" "tar -C /workspace/ffm -xzf -"
 printf '%s' "$HF_KEY" | "${SSH[@]}" "cat > /root/.hf_token && chmod 600 /root/.hf_token"
-"${SSH[@]}" "cd /workspace/ffm && python3 common/prepare_data.py --src /workspace/data/raw --out /workspace/data/merged5 >/dev/null && python3 common/make_subsets.py --merged5 /workspace/data/merged5 --out /workspace/data/subsets >/dev/null && nvidia-smi --query-gpu=name,memory.total --format=csv,noheader"
+"${SSH[@]}" "pip install -q pycocotools >/dev/null 2>&1; cd /workspace/ffm && python3 common/prepare_data.py --src /workspace/data/raw --out /workspace/data/merged5 >/dev/null && python3 common/make_subsets.py --merged5 /workspace/data/merged5 --out /workspace/data/subsets >/dev/null && nvidia-smi --query-gpu=name,memory.total --format=csv,noheader"
 
 echo "$ID"
 echo "${SSH[*]}"

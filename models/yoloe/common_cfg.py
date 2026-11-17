@@ -40,11 +40,14 @@ MODELS = {
 IMGSZ = 1280  # zero-shot rows both run at 1280
 
 
-def write_data_yaml(model: str, out: Path) -> Path:
-    """merged5/yolo/data.yaml with the zero-shot vocabulary as class names."""
+def write_data_yaml(model: str, out: Path, train: str = "images/train") -> Path:
+    """merged5/yolo/data.yaml with the zero-shot vocabulary as class names.
+
+    ``train`` may be an absolute path (round-2 clip subsets); val/test stay full.
+    """
     names = "\n".join(f"  {i}: {n}" for i, n in enumerate(MODELS[model]["names"]))
     out.write_text(
-        f"path: {MERGED5 / 'yolo'}\ntrain: images/train\nval: images/valid\n"
+        f"path: {MERGED5 / 'yolo'}\ntrain: {train}\nval: images/valid\n"
         f"test: images/test\nnames:\n{names}\n"
     )
     return out

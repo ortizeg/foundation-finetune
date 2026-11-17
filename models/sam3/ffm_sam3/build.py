@@ -11,6 +11,8 @@ loads the gated ``facebook/sam3`` checkpoint, and applies the arm's freeze:
   DETR decoder, the presence head, the dot-product scoring head and the geometry
   encoder (about 38.5M, 4.6% of 838M).
 - ``full``: nothing frozen (upstream's full fine-tune).
+- ``mid`` (round 2, E4): ``peft`` + the last 8 of the 32 ViT trunk blocks (layer decay as
+  upstream); the text encoder stays frozen.
 
 ``load_finetuned`` rebuilds a model for prediction and overlays a ``best.pt``
 written by :class:`ffm_sam3.trainer.FFMTrainer` (which holds only the trainable
@@ -60,14 +62,39 @@ def patch_vit_mlp(fused_dtype: torch.dtype | None = None) -> None:
 
 FROZEN_PREFIXES = {
     "peft": ("backbone.vision_backbone.trunk.", "backbone.language_backbone.encoder."),
+    "mid": ("backbone.vision_backbone.trunk.", "backbone.language_backbone.encoder."),
     "full": (),
 }
+# Round 2 E4 ``mid``: the ``peft`` freeze, but the LAST ``MID_TRAIN_BLOCKS`` ViT trunk blocks
+# (and any trunk params applied after the blocks, e.g. a final norm) train again, at upstream's
+# vision-backbone lr with its layer-wise decay (the config's layer_decay_param_modifier).
+MID_TRAIN_BLOCKS = 8
+TRUNK = "backbone.vision_backbone.trunk."
+
+
+def _mid_trainable(name: str, n_blocks: int) -> bool:
+    if not name.startswith(TRUNK):
+        return False
+    rest = name[len(TRUNK):]
+    if rest.startswith("blocks."):
+        return int(rest.split(".")[1]) >= n_blocks - MID_TRAIN_BLOCKS
+    return rest.startswith(("ln_post", "norm."))  # post-block trunk params only
 
 
 def apply_freeze(model: torch.nn.Module, arm: str) -> dict[str, int]:
     prefixes = FROZEN_PREFIXES[arm]
+    n_blocks = 1 + max((int(n[len(TRUNK):].split(".")[1]) for n, _ in model.named_parameters()
+                        if n.startswith(TRUNK + "blocks.")), default=-1)
     for name, p in model.named_parameters():
-        p.requires_grad_(not name.startswith(prefixes))
+        train = not name.startswith(prefixes)
+        if arm == "mid" and _mid_trainable(name, n_blocks):
+            train = True
+        p.requires_grad_(train)
+    if arm == "mid":
+        tr_trunk = sorted({n[len(TRUNK):].split(".")[0] + ("." + n[len(TRUNK):].split(".")[1]
+                           if n[len(TRUNK):].startswith("blocks.") else "")
+                           for n, p in model.named_parameters() if n.startswith(TRUNK) and p.requires_grad})
+        logging.info(f"[ffm] mid: {n_blocks} trunk blocks, trainable trunk parts: {tr_trunk}")
     total = sum(p.numel() for p in model.parameters())
     trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
     logging.info(f"[ffm] arm={arm} trainable={trainable:,} total={total:,} "

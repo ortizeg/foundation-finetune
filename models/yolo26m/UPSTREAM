@@ -1,0 +1,9 @@
+repo: https://github.com/ultralytics/ultralytics
+version: 8.4.21 (PyPI wheel `ultralytics==8.4.21`; the version the taxonomy-ablation merged5 default-recipe seeds were trained with)
+weights: yolo26m.pt (Ultralytics release asset, COCO-pretrained)
+published recipe: yolo26-basketball-training/scripts/train.py + YOLOX/training_results/taxonomy_ablation/yolo26m/5c_seed*/args.yaml:
+  yolo26m.pt, epochs 300, imgsz 640, batch 8 (nbs 64), optimizer AdamW lr0 0.000714 (Ultralytics 'auto' value for nc=10),
+  momentum 0.9, wd 0.0005, warmup 3 ep (warmup_bias_lr 0), lrf 0.01 linear, close_mosaic 10, patience 100,
+  Ultralytics default augmentation (mosaic 1.0, hsv 0.015/0.7/0.4, translate 0.1, scale 0.5, fliplr 0.5,
+  randaugment, erasing 0.4), AMP, deterministic=True.
+license: AGPL-3.0 (runtime and weights); fine-tuned checkpoints are in private HF repos only

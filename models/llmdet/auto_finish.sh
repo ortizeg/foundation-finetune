@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # On the box: enforce the lead's early-stop rule for one arm, then predict + push.
-#   nohup bash auto_finish.sh <arm> [run_dir_suffix] > /workspace/finish_<arm>.log 2>&1 &
+#   nohup bash auto_finish.sh <arm> [run_dir_suffix] [pkill pattern] [epoch cap] [min epoch] > /workspace/finish_<arm>.log 2>&1 &
 # Rule: stop once val mAP has not improved for 5 consecutive epochs, or at epoch 20.
 # best/ is saved at the best epoch by train.py, so killing the trainer is safe
 # (the check reads history.json, which is written after any save).
@@ -12,7 +12,7 @@ cd /workspace/ffm/models/llmdet
 while true; do
   if [ -f "$H" ]; then
     read -r CUR BEST <<<"$(python -c "import json;d=json.load(open('$H'));print(d['history'][-1]['epoch'],d['best_epoch'])")"
-    if [ $((CUR - BEST)) -ge 5 ] || [ "$CUR" -ge 20 ] || grep -q "^DONE best_epoch" /workspace/$RUN.log; then
+    if { [ $((CUR - BEST)) -ge 5 ] && [ "$CUR" -ge "${5:-0}" ]; } || [ "$CUR" -ge "${4:-20}" ] || grep -q "^DONE best_epoch" /workspace/$RUN.log; then
       echo "stop $RUN at epoch $CUR (best $BEST) $(date -u)"
       pkill -f "${3:-train.py --arm $ARM}" || true
       sleep 20

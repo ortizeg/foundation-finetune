@@ -50,6 +50,33 @@ def backbone_tokens(model, pixel_values: torch.Tensor) -> torch.Tensor:
     return x[:, 1:, :] * x[:, :1, :]
 
 
+def vision_prefix(model, pixel_values: torch.Tensor, n_frozen: int) -> torch.Tensor:
+    """Round 2 ``mid``: hidden states after embeddings, pre-LN and the first ``n_frozen``
+    encoder layers (the frozen part, so it can be cached). Same ops as the HF forward."""
+    vm = model.owlv2.vision_model
+    x = vm.embeddings(pixel_values)
+    x = (vm.pre_layernorm if hasattr(vm, "pre_layernorm") else vm.pre_layrnorm)(x)
+    for layer in vm.encoder.layers[:n_frozen]:
+        x = layer(x, None, None)[0]
+    return x
+
+
+def vision_suffix(model, hidden: torch.Tensor, n_frozen: int, checkpoint: bool = False) -> torch.Tensor:
+    """Round 2 ``mid``: the remaining encoder layers + post-LN + class-token merge; the
+    output equals ``backbone_tokens`` when fed ``vision_prefix``."""
+    from torch.utils.checkpoint import checkpoint as ckpt
+
+    vm = model.owlv2.vision_model
+    x = hidden
+    for layer in vm.encoder.layers[n_frozen:]:
+        if checkpoint:
+            x = ckpt(lambda h, lay=layer: lay(h, None, None)[0], x, use_reentrant=False)
+        else:
+            x = layer(x, None, None)[0]
+    x = vm.post_layernorm(x)
+    return x[:, 1:, :] * x[:, :1, :]
+
+
 def heads(model, tokens: torch.Tensor, qemb: torch.Tensor):
     """Run final layer_norm + class/box/objectness heads in fp32."""
     feats = model.layer_norm(tokens.float())

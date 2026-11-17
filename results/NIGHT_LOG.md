@@ -119,3 +119,7 @@
 - TensorRT fp16 T4 engines launched for sam3 (full), llmdet (peft), mmgdino (peft), owlv2 (full), yoloe (4 arms); brief in scratchpad trt_brief.md. VLMs excluded (need TensorRT-LLM for generation).
 - TRAINING_SUMMARY.json being built (epochs, steps, hours, full_type taxonomy).
 - PR plan: (1) object-detection-eval: push branch `foundation-finetune`, `gh pr create` against main. (2) foundation-finetune: create PRIVATE GitHub repo ortizeg/foundation-finetune; push the first scaffold commit as `main`, push everything else as branch `overnight-study`, open a PR. Never push key files; run a secret scan (grep for "PRIVATE KEY", hf_, api keys) before pushing.
+
+## 2026-11-17 12:00 EST — round 2 launched (31 boxes, $16.4/h); project spend ~$37
+- FIX: new boxes lacked pycocotools → mmgdino frac25_d0 crashed at first val. Installed pycocotools on all 24 reachable ffm boxes; launch.sh now installs it; mmgdino thread told to relaunch its runs. Boxes still loading at that moment get checked next watch.
+- owlv2 TRT fp16: 424 ms GPU compute (vs 1826 ms PyTorch e2e); val -0.43..-0.50 pt (monitor); e2e + score.sh pending on box.

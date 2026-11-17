@@ -15,6 +15,8 @@ vm = out / "valid_metrics.json"
 arm_def = {
     "peft": "ViT-L/14 vision tower and CLIP text tower frozen; trained: detector final layer_norm, "
             "class_head (dense0 + logit_shift + logit_scale), box_head, objectness_head",
+    "mid": "peft + the last 6 of the 24 ViT-L/14 encoder layers (layers 18-23) and the vision "
+           "post-layernorm at the vision lr; embeddings, pre-LN, layers 0-17 and the text tower frozen",
     "full": "peft + the entire vision tower (embeddings, 24 encoder layers, pre/post layernorm) at a "
             "low lr; text tower frozen (5 prompt embeddings fixed)",
 }[arm]

@@ -13,6 +13,13 @@ Arms:
 - yoloworld/peft: WorldTrainer (text embeddings of our 5 names from CLIP, text
   encoder frozen as always); backbone + neck frozen, the WorldDetect head trained.
 - yoloworld/full: WorldTrainer, nothing frozen.
+- yoloe/mid (round 2, E4): YOLOEPETrainer with the image backbone (layers
+  0..10 of yoloe-26.yaml, through C2PSA) frozen; neck + head train.
+
+Round 2, E3: ``--subset /workspace/data/subsets/frac25_draw0`` trains on a
+clip-grouped subset (val/test stay full). Every epoch-denominated setting
+(epochs, patience, close_mosaic, warmup_epochs) is divided by the subset's
+actual image fraction, so the total optimizer steps match the full-data run.
 
 Training is detection-only: YOLOE starts from yoloe-26x.yaml loaded with the
 yoloe-26x-seg.pt weights (masks are never scored and merged5 has no polygons).
@@ -41,10 +48,14 @@ def yoloe_probe_freeze(model) -> list[str]:
     return freeze
 
 
+# yoloe-26.yaml backbone = layers 0..10 (Conv .. SPPF, C2PSA); the neck starts at 11.
+YOLOE_BACKBONE_LAYERS = 11
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--model", choices=list(MODELS), required=True)
-    p.add_argument("--arm", choices=["peft", "full"], required=True)
+    p.add_argument("--arm", choices=["peft", "full", "mid"], required=True)
     p.add_argument("--epochs", type=int, default=60)
     p.add_argument("--batch", type=int, default=8)
     p.add_argument("--lr0", type=float, default=None)
@@ -54,6 +65,7 @@ def main() -> None:
     p.add_argument("--project", default="/workspace/runs")
     p.add_argument("--workers", type=int, default=6)
     p.add_argument("--imgsz", type=int, default=IMGSZ)
+    p.add_argument("--subset", type=Path, default=None, help="round-2 subset dir (E3)")
     args = p.parse_args()
 
     # The AMP self-check downloads yolo26n.pt from GitHub, which the box could
@@ -64,13 +76,27 @@ def main() -> None:
 
     cfg = MODELS[args.model]
     name = args.name or f"{args.model}_{args.arm}"
-    data = write_data_yaml(args.model, Path(f"/workspace/data_{args.model}.yaml"))
+    subset = None
+    if args.subset is not None:
+        subset = json.loads((args.subset / "subset.json").read_text())
+        train_dir = (args.subset / "yolo" / "images" / "train").resolve()
+        data = write_data_yaml(args.model, Path(f"/workspace/data_{args.model}_{args.subset.name}.yaml"),
+                               train=str(train_dir))
+        scale = 1.0 / subset["image_fraction"]
+    else:
+        data = write_data_yaml(args.model, Path(f"/workspace/data_{args.model}.yaml"))
+        scale = 1.0
     lr0 = args.lr0 if args.lr0 is not None else (1e-3 if args.arm == "peft" else 2e-4)
+    epochs = round(args.epochs * scale)
+    patience = round(args.patience * scale)
+    close_mosaic = round(10 * scale)
+    warmup_epochs = 3.0 * scale
 
     common = dict(
-        data=str(data), epochs=args.epochs, imgsz=args.imgsz, batch=args.batch,
+        data=str(data), epochs=epochs, imgsz=args.imgsz, batch=args.batch,
         optimizer="AdamW", lr0=lr0, weight_decay=0.025, momentum=0.9,
-        warmup_bias_lr=0.0, close_mosaic=10, patience=args.patience, seed=0,
+        warmup_bias_lr=0.0, warmup_epochs=warmup_epochs, close_mosaic=close_mosaic,
+        patience=patience, seed=0,
         deterministic=False, workers=args.workers, cache="ram", device=0,
         project=args.project, name=name, exist_ok=True, plots=False,
         fraction=args.fraction,
@@ -84,6 +110,8 @@ def main() -> None:
         extra = {"trainer": YOLOEPETrainer}
         if args.arm == "peft":
             extra["freeze"] = yoloe_probe_freeze(model)
+        elif args.arm == "mid":
+            extra["freeze"] = YOLOE_BACKBONE_LAYERS
     else:
         from ultralytics import YOLOWorld
 
@@ -105,9 +133,11 @@ def main() -> None:
     t0 = time.time()
     model.train(**common, **extra)
     counts["train_hours"] = (time.time() - t0) / 3600
-    counts.update(model=args.model, arm=args.arm, lr0=lr0, epochs=args.epochs,
+    counts.update(model=args.model, arm=args.arm, lr0=lr0, epochs=epochs,
                   batch=args.batch, imgsz=args.imgsz, names=cfg["names"],
-                  freeze=extra.get("freeze"))
+                  freeze=extra.get("freeze"), patience=patience, close_mosaic=close_mosaic,
+                  warmup_epochs=warmup_epochs, epoch_scale=scale, subset=subset,
+                  subset_dir=str(args.subset) if args.subset else None)
     out = Path(args.project) / name / "ffm_train_meta.json"
     out.write_text(json.dumps(counts, indent=2))
     print("DONE", json.dumps({k: v for k, v in counts.items() if k != "freeze"}), flush=True)  # noqa: T201

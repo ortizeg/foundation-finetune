@@ -19,6 +19,7 @@ import argparse
 import json
 import math
 import random
+import re
 import time
 from pathlib import Path
 
@@ -30,12 +31,17 @@ from torch.utils.data import DataLoader, Dataset
 from llmdet_common import CLASSES, decode, label_map, load, pil_to_u8, to_pixels, tokenize
 
 DATA = Path("/workspace/data/merged5")
+# Swin stage 4 of the image backbone (round 2, E4 `mid` arm): the stage-4 blocks, the
+# patch-merging layer that feeds them (HF Swin keeps it at the end of stage 3 as
+# layers.2.downsample), and the stage-4 output norm.
+STAGE4 = re.compile(r"^model\.backbone\..*(encoder\.layers\.3\.|encoder\.layers\.2\.downsample\."
+                    r"|hidden_states_norms\.stage4\.)")
 
 
 class CocoSplit(Dataset):
-    def __init__(self, split: str, train: bool) -> None:
-        d = json.loads((DATA / split / "_annotations.coco.json").read_text())
-        self.split, self.train = split, train
+    def __init__(self, split: str, train: bool, root: Path = DATA) -> None:
+        d = json.loads((root / split / "_annotations.coco.json").read_text())
+        self.root, self.split, self.train = root, split, train
         self.images = d["images"]
         self.anns: dict[int, list] = {}
         for a in d["annotations"]:
@@ -46,7 +52,7 @@ class CocoSplit(Dataset):
 
     def __getitem__(self, i: int):
         im = self.images[i]
-        img = Image.open(DATA / self.split / im["file_name"]).convert("RGB")
+        img = Image.open(self.root / self.split / im["file_name"]).convert("RGB")
         w, h = img.size
         boxes, labels = [], []
         for a in self.anns.get(im["id"], []):
@@ -72,7 +78,11 @@ def set_trainable(model, arm: str) -> tuple[int, int, list]:
     groups: dict[str, list] = {"base": [], "slow": []}
     for n, p in model.named_parameters():
         is_bb = n.startswith(frozen_prefixes)
-        if arm == "peft" and is_bb:
+        if arm == "mid" and is_bb and STAGE4.match(n):
+            p.requires_grad_(True)
+            groups["slow"].append(p)
+            continue
+        if arm in ("peft", "mid") and is_bb:
             p.requires_grad_(False)
             continue
         p.requires_grad_(True)
@@ -83,7 +93,7 @@ def set_trainable(model, arm: str) -> tuple[int, int, list]:
 
 
 def frozen_eval(model, arm: str) -> None:
-    if arm == "peft":
+    if arm in ("peft", "mid"):
         model.model.backbone.eval()
         model.model.text_backbone.eval()
 
@@ -136,7 +146,7 @@ def coco_map(dump: dict, split: str) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", choices=["peft", "full"], required=True)
+    ap.add_argument("--arm", choices=["peft", "mid", "full"], required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--epochs", type=int, default=36)
     ap.add_argument("--patience", type=int, default=10)
@@ -155,6 +165,10 @@ def main() -> None:
     ap.add_argument("--eval-limit", type=int, default=0)
     ap.add_argument("--grad-ckpt", action="store_true")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--min-epochs", type=int, default=0,
+                    help="patience may not stop before this epoch (E3 step floor)")
+    ap.add_argument("--train-root", type=Path, default=DATA,
+                    help="dir holding train/_annotations.coco.json (E3 subsets)")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     random.seed(args.seed)
@@ -176,6 +190,10 @@ def main() -> None:
     if args.grad_ckpt:
         model.gradient_checkpointing_enable()
     trainable, total, groups = set_trainable(model, args.arm)
+    if args.arm == "mid":
+        n4 = sum(p.numel() for n, p in model.named_parameters() if STAGE4.match(n))
+        assert n4 > 0, "no Swin stage-4 params matched"
+        print(f"mid: Swin stage 4 trainable {n4:,} params at lr x{args.slow_mult}", flush=True)
     print(f"arm={args.arm} trainable={trainable:,} total={total:,} "
           f"({100 * trainable / total:.1f}%)", flush=True)
     param_groups = [{"params": groups["base"], "lr": args.lr}]
@@ -184,7 +202,7 @@ def main() -> None:
     opt = torch.optim.AdamW(param_groups, weight_decay=args.wd)
     base_lrs = [g["lr"] for g in opt.param_groups]
 
-    ds = CocoSplit("train", train=True)
+    ds = CocoSplit("train", train=True, root=args.train_root)
     dl = DataLoader(ds, batch_size=args.batch, shuffle=True, num_workers=6, collate_fn=collate,
                     drop_last=True, persistent_workers=True)
     steps_per_epoch = len(dl) // args.accum
@@ -243,9 +261,10 @@ def main() -> None:
             (args.out / "best_valid_dump.json").write_text(json.dumps(dump))
         (args.out / "history.json").write_text(json.dumps(
             {"args": {k: str(v) for k, v in vars(args).items()}, "trainable": trainable,
-             "total": total, "best_epoch": best_ep, "best_val_map": best,
+             "total": total, "steps_per_epoch": steps_per_epoch, "opt_steps": step,
+             "n_train_images": len(ds), "best_epoch": best_ep, "best_val_map": best,
              "train_hours": (time.time() - t_start) / 3600, "history": history}, indent=2))
-        if args.max_iters or ep - best_ep >= args.patience:
+        if args.max_iters or (ep - best_ep >= args.patience and ep >= args.min_epochs):
             break
     print(f"DONE best_epoch={best_ep} best_val_map={best:.4f}", flush=True)
 

@@ -19,6 +19,10 @@ ARMS = {
             "encoder heads).",
     "full": "All parameters trainable; backbone + text encoder at 0.1x lr; AdamW wd 0.05; "
             "Swin drop-path linearly 0 -> 0.2.",
+    "mid": "peft plus Swin-L stage 4 trainable at 0.1x lr (encoder.layers.3 blocks, the "
+           "patch-merging layer feeding it = encoder.layers.2.downsample, and "
+           "hidden_states_norms.stage4); stages 1-3, patch embed and BERT frozen; backbone "
+           "kept in eval mode; AdamW wd 1e-4, no drop-path.",
 }
 
 
@@ -31,6 +35,10 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--hf-repo", required=True)
     ap.add_argument("--notes", default="")
+    ap.add_argument("--subset", default="", help="E3 subset id, e.g. frac25_draw0")
+    ap.add_argument("--subset-json", type=Path, default=None,
+                    help="local copy of /workspace/data/subsets/<id>/subset.json")
+    ap.add_argument("--round", default="1")
     a = ap.parse_args()
     d = ROOT / "results" / "llmdet" / a.run
     h = json.loads((d / "history.json").read_text())
@@ -60,8 +68,18 @@ def main() -> None:
         "epochs_max": int(args["epochs"]),
         "epochs_run": len(h["history"]),
         "early_stop_rule": "lead's rule: stop when val mAP@50:95 has not improved for 5 "
-                           "consecutive epochs, or at epoch 20 (--epochs 20 --patience 5; "
-                           "cosine schedule spans 20 epochs)",
+                           f"consecutive epochs, or at the epoch cap ({args['epochs']}; cosine "
+                           "schedule spans the cap)"
+                           + (f"; patience may not stop before epoch {args['min_epochs']} "
+                              "(E3 step floor: 60% of the full seed-0 peft run's 2088 steps)"
+                              if int(args.get("min_epochs", 0) or 0) else ""),
+        "steps_per_epoch": h.get("steps_per_epoch"),
+        "optimizer_steps": h.get("opt_steps"),
+        "n_train_images": h.get("n_train_images", 464),
+        "subset": a.subset or "full",
+        "subset_info": json.loads(a.subset_json.read_text()) if a.subset_json else None,
+        "train_image_fraction": h.get("n_train_images", 464) / 464,
+        "round": a.round,
         "selected_epoch": h["best_epoch"],
         "selection": "best val mAP@50:95 (pycocotools monitor, maxDets 300) over epochs",
         "seed": a.seed,
