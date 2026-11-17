@@ -60,3 +60,13 @@ peft seeds 0/1/2 (0.7756 / 0.7695 / 0.7856 test); E4 ladder peft / mid / full (t
 38.96M / 100.40M / 343.05M); cost table per box; HF repos; code changes (train.py `--train-root`,
 `--min-epochs`, `mid` arm; auto_finish.sh cap/min args; run_r2.sh; setup_box.sh; make_meta.py).
 Delete this file when done.
+
+## Status 2026-11-17 ~17:40 UTC (finisher round 2)
+
+DONE (scp'd, scored, meta.json written, box destroyed and confirmed absent):
+peft_frac50_d0 (61097982), peft_frac25_d1 (61097985), peft_frac50_d1 (61098082).
+
+LEFT (still running, use direct IP for ssh/scp; the env-file proxy hosts may fail):
+- peft_frac25_d0, box 61097984, direct `50.217.254.167` port 40269. At epoch 28 of cap 58 (min 32), ~97 s/epoch.
+- mid, box 61097983, direct `77.244.249.98` port 17307. Training at step 2320/2320 (epoch 20 = cap); predict + HF push pending.
+For each: wait for FINISHED in /workspace/finish.log, then run the per-run steps above (scp, score, destroy, make_meta), then the docs/plans/llmdet.md Round 2 section, then delete this file.
