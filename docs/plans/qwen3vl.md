@@ -81,7 +81,8 @@ Per-epoch val for every arm: `results/qwen3vl/val_sweep.json`.
 |---|---|---|---|---|
 | Train + all val/test predictions | A100-SXM4-80GB | 4.30 | 1.362 | 5.86 |
 | T4 #1 (bad DNS, destroyed before timing) | T4 | 1.01 | 0.127 | 0.13 |
-| T4 latency | T4 | TBD | TBD | TBD |
+| T4 latency (incl. 2.75 h killed full-protocol run) | T4 | 3.45 | 0.149 | 0.51 |
+| **Total** | | | | **6.50** (cap 12) |
 
 GPU-hours inside the A100 time:
 - peft 8B and peft_4b ran concurrently: 1.67 h and 1.41 h wallclock, overlapping.
@@ -91,7 +92,17 @@ GPU-hours inside the A100 time:
 
 ## Latency (T4)
 
-TBD.
+`results/qwen3vl/latency_t4.json`: **median 74.7 s per image** (p90 78.6 s, mean 73.7 s) for
+`full` (4B, fp16, HF transformers generate, greedy, sdpa, torch 2.6.0+cu124).
+- The timed path is PIL in to merged5 boxes out, at native 1920x1088 input.
+- Output is 738 tokens per image on average (min 560, max 830), at about 10 tok/s.
+- **Subset, not the full protocol.** Timed on the first 20 test images, warmup 3, 1 pass, 1 run,
+  with no same-config rerun. A full-protocol attempt (94 images x 1 pass x 2 runs) ran 2.75 h
+  without finishing and was killed; at this rate it needed about 3.5 h.
+- Only `full` was timed. It is the val-selected best arm and fits a T4 at fp16 (8.9 GB). The 8B
+  peft arm would need 4-bit quantization on a T4 and was not timed.
+- The detectors run at milliseconds per frame, so this is about four orders of magnitude slower.
+  Generation length, not the vision encoder, dominates.
 
 ## Deviations from the PRD / brief
 
@@ -104,7 +115,8 @@ TBD.
    0.5387), so the 4-epoch run was kept. That is two full-arm draws with run-to-run spread of
    about 0.01, consistent with the SmolVLM2 variance warning.
 4. Single seed (0) only. Budget did not allow seeds 1–2.
-5. Inference for val/test used vLLM. The T4 latency path uses HF transformers generate, because
+5. T4 latency is a 20-image, single-run subset (see Latency). Only the 4B full arm was timed.
+6. Inference for val/test used vLLM. The T4 latency path uses HF transformers generate, because
    vLLM does not target T4/fp16 well. Both are greedy with the same prompt, parsing and
    confidence.
 
@@ -119,6 +131,7 @@ TBD.
   processor output to the model.
 - The first T4 host's DNS resolved huggingface.co to a wrong IPv6 address (SSL hostname
   mismatch). That box was destroyed and the job re-rented elsewhere.
+- On the T4, transformers 5.23 needs torch>=2.6 and jinja2>=3.1.6. Installed torch 2.6.0+cu124 (cu12 wheel), removed the stale torchaudio, upgraded jinja2.
 - No shared files were edited and no shared helper was broken.
 
 ## Artifacts

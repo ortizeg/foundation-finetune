@@ -46,5 +46,10 @@
       "number": 0.006391506176441908
     }
   },
-  "hf_repo": "ortizeg/ffm-qwen3vl-peft"
+  "hf_repo": "ortizeg/ffm-qwen3vl-peft",
+  "cost_usd": {
+    "model_total_usd": 6.5,
+    "breakdown": "A100 4.30 h x 1.362 = 5.86; T4 (bad DNS) 1.01 h x 0.127 = 0.13; T4 latency 3.45 h x 0.149 = 0.51",
+    "note": "shared A100 box (all arms) $5.86; peft 8B ~1.67 h overlapped with peft_4b"
+  }
 }

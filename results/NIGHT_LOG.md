@@ -111,3 +111,6 @@
 - Report committed in object-detection-eval worktree (58ced7b); regenerate with `pixi run finetune-report` once remaining items land.
 - 08:05 mmgdino seeds DONE ($1.66): peft test s0 0.749 / s1 0.761 / s2 0.747 (mean 0.752 ± 0.008). Boxes destroyed. A stray local copy of ~/.ssh/id_rsa made by the seeds thread was deleted before commit; verified absent from both repos history+trees; .gitignore now blocks key files.
 - 08:20 owlv2 DONE ($4.64, boxes destroyed): peft test 0.541 (seeds 0.541/0.540/0.541), full test 0.612 (seed1 0.638); T4 fp16 1826 ms (600 ms CPU preprocessing).
+- 09:15 qwen3vl DONE ($6.50, boxes destroyed): peft-8B test 0.548, full-4B 0.541, peft-4B 0.533; T4 fp16 4B 74.7 s/img (20-image subset; full protocol killed after 2.75 h).
+
+## 2026-11-17 09:15 EST — ALL RUNS COMPLETE. No ffm-* instances remain.

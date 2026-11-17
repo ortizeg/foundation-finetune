@@ -13,6 +13,8 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import tempfile
+import time
 from pathlib import Path
 
 import torch
@@ -35,6 +37,9 @@ def main() -> None:
     p.add_argument("--test-dir", default="/workspace/data/merged5/test")
     p.add_argument("--out", required=True)
     p.add_argument("--passes", type=int, default=3)
+    p.add_argument("--warmup", type=int, default=10)
+    p.add_argument("--runs", type=int, default=2)
+    p.add_argument("--limit", type=int, default=0, help="time only the first N test images")
     p.add_argument("--max-pixels", type=int, default=2_100_000)
     p.add_argument("--notes", default="")
     args = p.parse_args()
@@ -59,8 +64,10 @@ def main() -> None:
             model = model.merge_and_unload()
     model.eval()
     tok = processor.tokenizer
+    stats: list[tuple[int, float]] = []  # (output tokens, seconds) per call
 
     def predict(image: Image.Image, conf: float) -> list[dict]:
+        t0 = time.perf_counter()
         msgs = [{"role": "user", "content": [{"type": "image", "image": image},
                                              {"type": "text", "text": PROMPT}]}]
         inputs = processor.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True,
@@ -79,13 +86,27 @@ def main() -> None:
         text = tok.decode(ids_l, skip_special_tokens=True)
         boxes = parse_with_confidence(text, ends, lps_l, image.width, image.height)
         torch.cuda.synchronize()
+        stats.append((len(ids_l), time.perf_counter() - t0))
+        print(f"call {len(stats)}: {len(ids_l)} tokens {stats[-1][1]:.1f}s", flush=True)
         return [b for b in boxes if b["confidence"] >= conf]
 
     # sanity: the fp16 model still produces boxes
     first = sorted(Path(args.test_dir).glob("*.jpg"))[0]
     print("sanity boxes:", len(predict(Image.open(first).convert("RGB"), 0.0)), flush=True)
-    res = time_predictor(predict, Path(args.test_dir), model_name=args.name,
-                         dtype="nf4" if args.quant4 else "fp16", passes=args.passes, notes=args.notes)
+    test_dir = Path(args.test_dir)
+    if args.limit:
+        sub = Path(tempfile.mkdtemp())
+        for f in sorted(test_dir.glob("*.jpg"))[: args.limit]:
+            (sub / f.name).symlink_to(f.resolve())
+        test_dir = sub
+    stats.clear()
+    res = time_predictor(predict, test_dir, model_name=args.name, dtype="nf4" if args.quant4 else "fp16",
+                         passes=args.passes, warmup=args.warmup, runs=args.runs, notes=args.notes)
+    toks = [t for t, _ in stats]
+    res["output_tokens_per_call"] = {"mean": sum(toks) / len(toks), "min": min(toks), "max": max(toks),
+                                     "n_calls": len(toks)}
+    res["subset"] = {"limit": args.limit or None, "warmup": args.warmup, "passes": args.passes,
+                     "runs": args.runs}
     Path(args.out).write_text(json.dumps(res, indent=2))
     print(json.dumps(res, indent=2), flush=True)
 
