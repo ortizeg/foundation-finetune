@@ -93,7 +93,7 @@ class _MSDAPlugin(torch.autograd.Function):
 
     @staticmethod
     def forward(ctx, value, spatial_shapes, level_start_index, sampling_locations,  # noqa: ANN001, ANN205
-                attention_weights):
+                attention_weights, q, h, d):
         out = _MSDAPlugin.ref(value, spatial_shapes, level_start_index, sampling_locations,
                               attention_weights)
         b, q = sampling_locations.shape[:2]
@@ -101,9 +101,11 @@ class _MSDAPlugin(torch.autograd.Function):
 
     @staticmethod
     def symbolic(g, value, spatial_shapes, level_start_index, sampling_locations,  # noqa: ANN001, ANN205
-                 attention_weights):
-        return g.op("trt::MultiscaleDeformableAttnPlugin_TRT", value, spatial_shapes,
-                    level_start_index, sampling_locations, attention_weights)
+                 attention_weights, q, h, d):
+        out = g.op("trt::MultiscaleDeformableAttnPlugin_TRT", value, spatial_shapes,
+                   level_start_index, sampling_locations, attention_weights)
+        out.setType(value.type().with_sizes([1, q, h, d]))  # static batch 1
+        return out
 
 
 def _use_msda_plugin(mod, ss: list[tuple[int, int]]) -> None:
@@ -122,8 +124,9 @@ def _use_msda_plugin(mod, ss: list[tuple[int, int]]) -> None:
         dev = value.device
         sst = torch.tensor(ss, dtype=torch.int32, device=dev)
         lsi = torch.cat((sst.new_zeros((1,)), sst.prod(1).cumsum(0)[:-1])).to(torch.int32)
-        out = _MSDAPlugin.apply(value, sst, lsi, sampling_locations, attention_weights)
         b, q = sampling_locations.shape[:2]
+        out = _MSDAPlugin.apply(value, sst, lsi, sampling_locations, attention_weights,
+                                int(q), int(value.shape[2]), int(value.shape[3]))
         return out.reshape(b, q, value.shape[2] * value.shape[3])
 
     msda.forward = fwd

@@ -159,3 +159,46 @@ tokenizer, and `selection.json`.
 - Code: `models/mmgdino/{mmgd.py,train.py,predict.py,latency.py,push_hf.py,run_all.sh,run_seed.sh,make_meta.py,UPSTREAM}`
 - Results: `results/mmgdino/{peft,full,peft_s1,peft_s2}/{valid.json,test.json,meta.json,train.log,train_log.jsonl,selection.json,valid_metrics.json,test_metrics.json}`,
   `results/mmgdino/latency_t4.json`, `results/mmgdino/zeroshot_valid{,_metrics}.json`
+
+## Round 2 (E3 data scaling, E4 `mid`)
+
+Each run got its own vast box, running `models/mmgdino/run_r2.sh` (train -> predict valid + test
+once from `best/` -> private HF `ortizeg/ffm-mmgdino-<run>`). The recipe is unchanged from
+round-1 `peft` (seed 0, bs 4, lr 1e-4, val every 2 epochs, patience 5). There are two code
+additions in `train.py`: `--train-dir` (subset train split; val stays merged5/valid) and
+`--arm mid`. All five boxes are destroyed. The first launch crashed at epoch 2 because the
+image had no pycocotools. Every run was relaunched from scratch with pycocotools added.
+
+**E3 subsets** are clip-grouped draws from `/workspace/data/subsets/` (`subset.json` is copied
+into each results dir). Epoch caps keep >= 60% of the full run's 4,640 optimizer steps.
+
+| Run | Images (fraction) | Cap (ep x steps) | Selected ep / run | val | test | $ |
+|---|---|---|---|---|---|---|
+| peft (round 1, seeds 0/1/2) | 464 (1.0) | 40 x 116 | 26 / - | 0.713 / 0.719 / 0.717 | 0.749 / 0.761 / 0.747 | 0.73-0.86 each |
+| peft_frac50_d0 | 254 (0.547) | 46 x 63 | 18 / 28 | 0.698 | 0.735 | 0.51 |
+| peft_frac50_d1 | 250 (0.539) | 46 x 62 | 16 / 26 | 0.683 | 0.694 | 0.61 |
+| peft_frac25_d0 | 163 (0.351) | 70 x 40 | 44 / 54 | 0.720 | 0.747 | 0.65 |
+| peft_frac25_d1 | 141 (0.304) | 80 x 35 | 38 / 48 | 0.681 | 0.699 | 0.45 |
+
+Draw-to-draw variation is as large as the effect of the subset size. frac25_d0 (35% of the
+images) matches the full-data peft, while frac50_d1 (54%) is 0.05 lower on test. Which clips a
+draw contains matters more than how many images it has, at least down to ~30% of train.
+Two draws per fraction cannot separate the two effects.
+
+**E4 `mid`** is peft plus the last Swin-B stage (`encoder.layers[3]` and `hidden_states_norms.stage4`)
+at lr x 0.1 = 1e-5, with BERT frozen. 62,432,867 / 232,976,283 params are trainable (26.8%).
+It ran on an RTX 6000 Ada (61098103, $0.622/h), early-stopped at epoch 38, and selected epoch 28.
+Training took 1.17 h, with 1.56 box-hours at about $0.97.
+
+| Arm | Trainable | val | test |
+|---|---|---|---|
+| peft (seed 0) | 16.0% | 0.7132 | 0.7494 |
+| **mid** | 26.8% | **0.7190** | **0.7586** |
+| full | 100% | 0.7127 | 0.7443 |
+
+`mid` is the best single run on val and the second best on test (peft seed 1 has 0.761). It
+falls inside the peft seed spread (test 0.747-0.761), so this is not evidence that unfreezing
+stage 4 helps.
+
+Files: `results/mmgdino/{peft_frac25_d0,peft_frac25_d1,peft_frac50_d0,peft_frac50_d1,mid}/`.
+

@@ -185,17 +185,27 @@ Per-arm wall-clock (shared GPU): peft 1.05 h, full 1.90 h (in `meta.json`).
   so peft latency is the same.
 - Upstream's `patch_vit_mlp` workaround (Problem 1) is part of every train, predict and latency run.
 
-## Round 2 (E4 `mid`, in flight)
+## Round 2 (E4 `mid`)
 
-Status at 2026-11-17 17:20 UTC: training on vast 61098062 (A100 SXM4 80 GB, $1.21/h), on-box
-finisher `models/sam3/run_mid.sh` (train -> predict valid + test once -> private HF
-`ortizeg/ffm-sam3-mid`). Remaining steps: `results/sam3/HANDOFF_r2.md`.
+Ran on vast 61098062 (A100 SXM4 80 GB, $1.21/h), rented 16:44 UTC and destroyed ~18:18 UTC
+once the artifacts were copied back. The on-box finisher `models/sam3/run_mid.sh` trained,
+predicted valid and test once, and pushed to private HF `ortizeg/ffm-sam3-mid`.
 
 - Arm `mid`: the `peft` freeze, plus the last 8 of the 32 PE ViT trunk blocks (`blocks.24`-`31`)
   trainable at upstream's vision lr 2.5e-5 with its layer-wise decay 0.9 (config unchanged).
-  The text encoder stays frozen, and no trunk params outside those blocks train.
-  **149,771,573 / 838,210,869 trainable (17.87%)**. Same config, seed 0, full train set,
-  20 epochs max, patience 5.
+  The text encoder stays frozen. **149,771,573 / 838,210,869 trainable (17.87%)**. Same config,
+  seed 0, full train set (464 images), 20 epochs max, patience 5.
 - Code change: `ffm_sam3/build.py` (`mid` freeze). Nothing else changed.
-- Results: to be filled (val/test mAP, selected epoch, cost), giving the peft / mid / full ladder
-  (test 0.7020 / ? / 0.7367).
+- Training ran all 20 epochs (it did not early-stop) and selected epoch 17 (upstream evaluator
+  val 0.6912). That is 4,640 optimizer steps, with val still rising slowly at the cap.
+- Cost: 1.57 box-hours, about $1.90 (including setup and prediction).
+
+| Arm | Trainable | val mAP@50:95 | test mAP@50:95 |
+|---|---|---|---|
+| peft | 4.6% | 0.6681 | 0.7020 |
+| **mid** | 17.9% | **0.6954** | **0.7068** |
+| full | 100% | 0.7085 | 0.7367 |
+
+On val, `mid` lands between peft and full. On test it gains only +0.005 over peft and stays
+0.030 below full. These are single seeds on 94 test images, so the ordering is not CI-tested.
+Files: `results/sam3/mid/` (dumps, metrics, `meta.json`, `ffm_selection.json`, `train.log`).

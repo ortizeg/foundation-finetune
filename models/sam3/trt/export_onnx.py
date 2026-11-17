@@ -74,6 +74,35 @@ def explicit_sdpa() -> None:
     F.scaled_dot_product_attention = sdpa
 
 
+def rope_matmul() -> None:
+    """RoPE without strided slices: x * cos + (x @ R) * sin, R a fixed signed pair-swap matrix.
+
+    Upstream's real path splits the interleaved (re, im) pairs with ``reshape(..., -1, 2)[..., 0]``
+    (strided slices). Same function: out[2i] = a*c - b*s, out[2i+1] = b*c + a*s.
+    """
+    import sam3.model.vitdet as vitdet
+
+    cache = {}
+
+    def consts(fr, fi, d, dev):
+        key = (fr.data_ptr(), d)
+        if key not in cache:
+            r = torch.zeros(d, d, device=dev)
+            idx = torch.arange(0, d, 2, device=dev)
+            r[idx + 1, idx] = -1.0
+            r[idx, idx + 1] = 1.0
+            cache[key] = (fr.repeat_interleave(2, -1)[None, None], fi.repeat_interleave(2, -1)[None, None], r)
+        return cache[key]
+
+    def apply(xq, xk, freqs_cis_real, freqs_cis_imag, repeat_freqs_k=False):
+        assert not repeat_freqs_k
+        c, s, r = consts(freqs_cis_real, freqs_cis_imag, xq.shape[-1], xq.device)
+        q, k = xq.float(), xk.float()
+        return (q * c + (q @ r) * s).type_as(xq), (k * c + (k @ r) * s).type_as(xk)
+
+    vitdet.apply_rotary_enc_real = apply
+
+
 def rope_to_real(model: nn.Module) -> int:
     n = 0
     for mod in model.modules():
@@ -157,6 +186,11 @@ class Sam3Boxes(nn.Module):
 
 def build(ckpt: str, device: str = "cuda") -> tuple[Sam3Boxes, nn.Module]:
     model = load_finetuned(ckpt, device=device).float()
+    for mod in model.modules():  # PositionEmbeddingSine precomputes its cache on "cuda"
+        if isinstance(getattr(mod, "cache", None), dict):
+            mod.cache = {k: v.to(device) for k, v in mod.cache.items()}
+        if getattr(mod, "compilable_cord_cache", None) is not None:  # decoder box-RPB coords
+            mod.compilable_cord_cache = tuple(t.to(device) for t in mod.compilable_cord_cache)
     with torch.inference_mode():
         text_out = model.backbone.forward_text(CLASSES, device=device)
     text_out = {k: v.float() if torch.is_floating_point(v) else v
@@ -172,6 +206,7 @@ def main() -> None:
     ap.add_argument("--check-dir", default=None, help="images to compare vs the PyTorch predictor")
     ap.add_argument("--opset", type=int, default=17)
     ap.add_argument("--explicit-sdpa", action="store_true")
+    ap.add_argument("--rope-matmul", action="store_true")
     ap.add_argument("--device", default="cuda", help="cpu: trace on CPU (explicit SDPA OOMs a T4)")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
@@ -195,6 +230,8 @@ def main() -> None:
                                           find_target=None)
         sc = (out["pred_logits"].sigmoid() * out["presence_logit_dec"].sigmoid().view(-1, 1, 1)).reshape(-1)
         refs.append((x, sc, out["pred_boxes"].reshape(-1, 4)))
+    if a.rope_matmul:
+        rope_matmul()
     logging.info(f"rope -> real in {rope_to_real(model)} attention blocks")
     if hasattr(model.backbone, "language_backbone"):
         model.backbone.language_backbone = None  # not in the graph
