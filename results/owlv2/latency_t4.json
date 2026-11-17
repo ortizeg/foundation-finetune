@@ -1,0 +1,39 @@
+{
+  "model": "OWLv2-L/14 fine-tuned (peft; full arm has the identical graph)",
+  "protocol": {
+    "batch": 1,
+    "conf": 0.25,
+    "warmup_images": 10,
+    "passes": 3,
+    "images": 94,
+    "path": "PIL RGB in -> merged5 boxes out",
+    "runtime": "native PyTorch"
+  },
+  "runs": [
+    {
+      "median_ms": 1694.6741894935258,
+      "p90_ms": 1830.6483029737137,
+      "mean_ms": 1732.0126570787625,
+      "n": 282
+    },
+    {
+      "median_ms": 1825.8681194856763,
+      "p90_ms": 1929.2345399735495,
+      "mean_ms": 1832.257856839462,
+      "n": 282
+    }
+  ],
+  "stable_within_10pct": true,
+  "reported_median_ms": 1825.8681194856763,
+  "reported_p90_ms": 1929.2345399735495,
+  "environment": {
+    "python": "3.11.10",
+    "dtype": "fp16",
+    "torch": "2.5.1+cu124",
+    "cuda": "12.4",
+    "gpu": "Tesla T4",
+    "nvidia_smi": "Tesla T4, 580.126.09, 15360 MiB, 1590 MHz"
+  },
+  "measured_at": "2026-11-17T08:58:04.973111+00:00",
+  "notes": "vision tower fp16, detection heads fp32; HF Owlv2Processor (numpy, CPU) preprocessing inside the timer; decode top-300 + optional class-wise NMS."
+}
