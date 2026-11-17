@@ -109,3 +109,4 @@
 ## 2026-11-17 07:55 EST — $39.64 spent (incl. non-project comfy box), burn $2.75/h; no stalls
 - mmgdino seed1 ep40; owlv2 full seed best 0.645 @11; qwen3vl T4 latency 86 min (passes=1, 4B fp16 generation slow; on-box waiter).
 - Report committed in object-detection-eval worktree (58ced7b); regenerate with `pixi run finetune-report` once remaining items land.
+- 08:05 mmgdino seeds DONE ($1.66): peft test s0 0.749 / s1 0.761 / s2 0.747 (mean 0.752 ± 0.008). Boxes destroyed. A stray local copy of ~/.ssh/id_rsa made by the seeds thread was deleted before commit; verified absent from both repos history+trees; .gitignore now blocks key files.
