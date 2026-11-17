@@ -53,6 +53,7 @@ def main() -> None:
     p.add_argument("--name", default=None)
     p.add_argument("--project", default="/workspace/runs")
     p.add_argument("--workers", type=int, default=6)
+    p.add_argument("--imgsz", type=int, default=IMGSZ)
     args = p.parse_args()
 
     # The AMP self-check downloads yolo26n.pt from GitHub, which the box could
@@ -67,7 +68,7 @@ def main() -> None:
     lr0 = args.lr0 if args.lr0 is not None else (1e-3 if args.arm == "peft" else 2e-4)
 
     common = dict(
-        data=str(data), epochs=args.epochs, imgsz=IMGSZ, batch=args.batch,
+        data=str(data), epochs=args.epochs, imgsz=args.imgsz, batch=args.batch,
         optimizer="AdamW", lr0=lr0, weight_decay=0.025, momentum=0.9,
         warmup_bias_lr=0.0, close_mosaic=10, patience=args.patience, seed=0,
         deterministic=False, workers=args.workers, cache="ram", device=0,
@@ -105,7 +106,7 @@ def main() -> None:
     model.train(**common, **extra)
     counts["train_hours"] = (time.time() - t0) / 3600
     counts.update(model=args.model, arm=args.arm, lr0=lr0, epochs=args.epochs,
-                  batch=args.batch, imgsz=IMGSZ, names=cfg["names"],
+                  batch=args.batch, imgsz=args.imgsz, names=cfg["names"],
                   freeze=extra.get("freeze"))
     out = Path(args.project) / name / "ffm_train_meta.json"
     out.write_text(json.dumps(counts, indent=2))

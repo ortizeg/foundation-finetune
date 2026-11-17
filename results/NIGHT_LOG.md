@@ -29,3 +29,5 @@
 - sam3 still 403.
 
 - 02:00 anchor-t4 DONE: TRT 10.3 fp16 GPU-compute on vast T4 — YOLOX-M 5.84 ms (pub 5.68, +2.6%), DEIM-M 6.67 ms (pub 6.61, +0.9%); reruns within 0.4%. Box destroyed.
+- 02:15 smolvlm2: FIXED + RESTARTED. Val monitor returned mAP -1.0 every eval (pycocotools 2.0.11 summarize() scores at maxDets=100, not in [1,10,300]) → best/ never saved, patience would have ended the run at ep6 with no checkpoint. Patched coco_map to read precision at maxDets=300 (GT self-score 0.998), restarted both arms (lost ~70 min, ~$0.5). ep2 real AP50 was ~0.001.
+- 02:15 deimv2-M full best 0.671 @72; deimv2-L peft 0.617 @52; owlv2 sweep3 ep100 0.541; llmdet peft ep15; mmgdino ep35; paligemma2 full ep10; florence2 full1024 ep3; qwen3vl eval4b; yoloe peft lr1e-2 sweep.

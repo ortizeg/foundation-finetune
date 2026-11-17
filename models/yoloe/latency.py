@@ -27,16 +27,17 @@ def main() -> None:
     p.add_argument("--weights", required=True)
     p.add_argument("--label", required=True)
     p.add_argument("--out", required=True)
+    p.add_argument("--imgsz", type=int, default=IMGSZ)
     args = p.parse_args()
     model = load_model(args.weights)
 
     def predict_fn(image, conf):
-        out = predict_image(model, image, conf, imgsz=IMGSZ, half=True)
+        out = predict_image(model, image, conf, imgsz=args.imgsz, half=True)
         torch.cuda.synchronize()
         return out
 
     res = time_predictor(predict_fn, MERGED5 / "test", model_name=args.label, dtype="fp16",
-                         notes=f"Ultralytics native PyTorch, half=True, imgsz={IMGSZ}, "
+                         notes=f"Ultralytics native PyTorch, half=True, imgsz={args.imgsz}, "
                                "predict() end to end incl. letterbox + NMS/top-k; masks not computed "
                                "(detection-only checkpoint).")
     Path(args.out).write_text(json.dumps(res, indent=2))

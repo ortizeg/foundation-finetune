@@ -1,5 +1,5 @@
 # smolvlm2 handoff (training running; finish when both logs end)
-Box 61024701 RTX A6000 $0.42/h — `ssh -p 40328 root@192.54.244.15` (proxy drops). ETA ~04:00 EST.
+Box 61024701 RTX A6000 $0.42/h — `ssh -p 40328 root@192.54.244.15` (proxy drops). RESTARTED 07:14 UTC (02:14 EST) with fixed val monitor; ETA ~05:15 EST (12 ep, eval every 2, patience 3). First attempt aborted (in /workspace/aborted_v1): coco_map returned -1.0 (pycocotools 2.0.11 summarize uses maxDets=100, not in [1,10,300]) so best/ was never saved; at ep2 the real AP50 was ~0.001 (format learned, localisation not).
 Logs /workspace/{peft,full}.log; runs /workspace/run_<arm>/{best,valid.json,history.json,best_epoch.json,train_meta.json}.
 From /workspace/ffm/models/smolvlm2 on the box:
 1. If an arm OOMed: `nohup python train.py --arm <arm> --out /workspace/run_<arm> --epochs 12 > /workspace/<arm>.log 2>&1 &` after the other ends.

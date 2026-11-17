@@ -12,7 +12,7 @@ import argparse
 import json
 from pathlib import Path
 
-from common_cfg import IMGSZ, MERGED5
+from common_cfg import IMGSZ, MERGED5  # IMGSZ = default; --imgsz overrides
 
 
 def load_model(weights: str):
@@ -39,6 +39,7 @@ def main() -> None:
     p.add_argument("--out", required=True)
     p.add_argument("--conf", type=float, default=0.001)
     p.add_argument("--limit", type=int, default=0)
+    p.add_argument("--imgsz", type=int, default=IMGSZ)
     args = p.parse_args()
 
     model = load_model(args.weights)
@@ -47,7 +48,7 @@ def main() -> None:
     images = coco["images"][: args.limit] if args.limit else coco["images"]
     dump = {}
     for im in images:
-        dump[im["file_name"]] = predict_image(model, str(MERGED5 / args.split / im["file_name"]), args.conf)
+        dump[im["file_name"]] = predict_image(model, str(MERGED5 / args.split / im["file_name"]), args.conf, imgsz=args.imgsz)
     Path(args.out).write_text(json.dumps(dump))
     print("wrote", args.out, len(dump), "images", sum(map(len, dump.values())), "boxes", flush=True)  # noqa: T201
 

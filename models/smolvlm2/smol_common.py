@@ -201,8 +201,14 @@ def coco_map(dump: dict[str, list], gt_json: Path) -> dict[str, float]:
         ev.params.maxDets = [1, 10, 300]
         ev.evaluate()
         ev.accumulate()
-        ev.summarize()
-    return {"map5095": float(ev.stats[0]), "map50": float(ev.stats[1]), "n_dets": len(dets)}
+    # Read mAP straight from the precision array at maxDets=300 (index 2, area "all").
+    # summarize() in pycocotools 2.0.x scores stats[0] at maxDets=100, which is not in
+    # [1, 10, 300], so it returned -1.0 and no checkpoint was ever kept as "best".
+    prec = ev.eval["precision"][:, :, :, 0, 2]  # [iou, recall, class]
+    valid = prec[prec > -1]
+    p50 = prec[0][prec[0] > -1]
+    return {"map5095": float(valid.mean()) if valid.size else 0.0,
+            "map50": float(p50.mean()) if p50.size else 0.0, "n_dets": len(dets)}
 
 
 def _patch_merger(model: Any) -> None:
