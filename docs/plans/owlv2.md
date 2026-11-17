@@ -174,11 +174,10 @@ sweeps).
 - HF (private): `ortizeg/ffm-owlv2-peft`, `ortizeg/ffm-owlv2-full`. Each holds a full
   `Owlv2ForObjectDetection` dir plus `ffm_owlv2.json` (recipe and NMS choice).
 
-## Round 2 (E4 `mid`, in flight)
+## Round 2 (E4 `mid`, done)
 
-Status at 2026-11-17 17:20 UTC: training on vast 61098063 (RTX A6000, $0.526/h), on-box
-finisher `models/owlv2/run_mid.sh` (prefix cache -> train -> predict valid + test once ->
-private HF `ortizeg/ffm-owlv2-mid`). Remaining steps: `results/owlv2/HANDOFF_r2.md`.
+Ran on vast 61098063 (RTX A6000, $0.526/h), on-box finisher `models/owlv2/run_mid.sh`; FINISHED
+20:58 UTC, box destroyed. ~4.6 h, ~$2.42. Checkpoint: private HF `ortizeg/ffm-owlv2-mid` (private verified).
 
 - Arm `mid`: the selected `peft` config (heads + detector final LN, head lr 1e-3, wd 1e-4,
   batch 8, 60 epochs, eval every 2 epochs) plus the last 6 of the 24 ViT encoder layers (18-23)
@@ -190,7 +189,11 @@ private HF `ortizeg/ffm-owlv2-mid`). Remaining steps: `results/owlv2/HANDOFF_r2.
   diff 0.0, checked on the box). The suffix trains under bf16 autocast with checkpointing, in
   4-image chunks: one 8-image batch OOMs in the eager fp32 softmax. The heads and the loss see the
   whole batch, so this is still batch 8. Eval and predict run in fp32.
-- Results: to be filled, giving the peft / mid / full ladder (test 0.5408 / ? / 0.6121).
+- Results (seed 0, selected epoch 48 of 60 on val, 3,480 optimizer steps): **val mAP@50:95 0.5402
+  (mAP@50 0.8928), test 0.5089 (mAP@50 0.8636)**. Ladder on test: peft 0.5408 / mid 0.5089 /
+  full 0.6121. Unfreezing the last 6 layers at the `full` tower lr did not help; mid sits below peft
+  on test (single seed, 94 images, so read it as no gain rather than a real drop).
+  Artifacts: `results/owlv2/mid/{valid,test}.json, *_metrics.json, meta.json, train.log, history.json}`.
 
 ## TensorRT fp16 on T4 (`results/owlv2/latency_trt_t4.json`)
 

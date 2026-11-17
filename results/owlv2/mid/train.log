@@ -1,0 +1,107 @@
+arm=mid trainable=80574215 total=437610760 frac=0.1841
+/workspace/ffm/models/owlv2/train.py:102: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  train_src[i:i + 32] = torch.from_numpy(np.ascontiguousarray(hm[i:i + 32]))
+data loaded: train rows 928, valid rows 96
+epoch 0 (pretrained) val mAP nonms=0.2477 nms0.5=0.2456
+epoch 1 step 58 loss=0.9752 cls=0.0954 l1=0.0167 giou=0.2732 obj=0.1547 elapsed=3.8m
+epoch 2 step 116 loss=0.9937 cls=0.0708 l1=0.0201 giou=0.3443 obj=0.0632 elapsed=7.5m
+epoch 2 val mAP nonms=0.3287 nms0.5=0.3224
+  new best 0.3287 @ epoch 2
+epoch 3 step 174 loss=1.2017 cls=0.0563 l1=0.0313 giou=0.4284 obj=0.0756 elapsed=11.6m
+epoch 4 step 232 loss=0.8958 cls=0.0432 l1=0.0200 giou=0.3334 obj=0.0428 elapsed=15.3m
+epoch 4 val mAP nonms=0.3179 nms0.5=0.3123
+epoch 5 step 290 loss=0.7800 cls=0.0416 l1=0.0162 giou=0.2869 obj=0.0421 elapsed=19.4m
+epoch 6 step 348 loss=0.7649 cls=0.0355 l1=0.0162 giou=0.2890 obj=0.0346 elapsed=23.1m
+epoch 6 val mAP nonms=0.4042 nms0.5=0.3967
+  new best 0.4042 @ epoch 6
+epoch 7 step 406 loss=0.6746 cls=0.0341 l1=0.0149 giou=0.2504 obj=0.0312 elapsed=27.1m
+epoch 8 step 464 loss=0.6599 cls=0.0297 l1=0.0140 giou=0.2510 obj=0.0286 elapsed=30.8m
+epoch 8 val mAP nonms=0.4098 nms0.5=0.4026
+  new best 0.4098 @ epoch 8
+epoch 9 step 522 loss=0.6607 cls=0.0280 l1=0.0139 giou=0.2540 obj=0.0274 elapsed=34.9m
+epoch 10 step 580 loss=0.6403 cls=0.0263 l1=0.0146 giou=0.2446 obj=0.0255 elapsed=38.6m
+epoch 10 val mAP nonms=0.3841 nms0.5=0.3750
+epoch 11 step 638 loss=0.6453 cls=0.0244 l1=0.0154 giou=0.2482 obj=0.0233 elapsed=42.6m
+epoch 12 step 696 loss=0.5757 cls=0.0223 l1=0.0125 giou=0.2239 obj=0.0207 elapsed=46.4m
+epoch 12 val mAP nonms=0.4637 nms0.5=0.4586
+  new best 0.4637 @ epoch 12
+epoch 13 step 754 loss=0.5666 cls=0.0218 l1=0.0128 giou=0.2196 obj=0.0200 elapsed=50.8m
+epoch 14 step 812 loss=0.5641 cls=0.0198 l1=0.0126 giou=0.2211 obj=0.0193 elapsed=54.6m
+epoch 14 val mAP nonms=0.5095 nms0.5=0.5028
+  new best 0.5095 @ epoch 14
+epoch 15 step 870 loss=0.5386 cls=0.0178 l1=0.0118 giou=0.2132 obj=0.0174 elapsed=59.1m
+epoch 16 step 928 loss=0.5497 cls=0.0178 l1=0.0125 giou=0.2172 obj=0.0170 elapsed=62.9m
+epoch 16 val mAP nonms=0.4920 nms0.5=0.4837
+epoch 17 step 986 loss=0.5357 cls=0.0172 l1=0.0118 giou=0.2135 obj=0.0154 elapsed=67.2m
+epoch 18 step 1044 loss=0.5277 cls=0.0163 l1=0.0120 giou=0.2094 obj=0.0164 elapsed=71.1m
+epoch 18 val mAP nonms=0.4622 nms0.5=0.4528
+epoch 19 step 1102 loss=0.5088 cls=0.0146 l1=0.0119 giou=0.2033 obj=0.0134 elapsed=75.3m
+epoch 20 step 1160 loss=0.4912 cls=0.0134 l1=0.0112 giou=0.1983 obj=0.0117 elapsed=79.2m
+epoch 20 val mAP nonms=0.5048 nms0.5=0.4955
+epoch 21 step 1218 loss=0.4919 cls=0.0111 l1=0.0113 giou=0.2012 obj=0.0108 elapsed=83.4m
+epoch 22 step 1276 loss=0.4887 cls=0.0111 l1=0.0115 giou=0.1987 obj=0.0116 elapsed=87.3m
+epoch 22 val mAP nonms=0.4777 nms0.5=0.4688
+epoch 23 step 1334 loss=0.4649 cls=0.0108 l1=0.0109 giou=0.1891 obj=0.0107 elapsed=91.4m
+epoch 24 step 1392 loss=0.4562 cls=0.0110 l1=0.0106 giou=0.1855 obj=0.0099 elapsed=95.3m
+epoch 24 val mAP nonms=0.4607 nms0.5=0.4514
+epoch 25 step 1450 loss=0.4509 cls=0.0084 l1=0.0105 giou=0.1868 obj=0.0079 elapsed=99.3m
+epoch 26 step 1508 loss=0.4528 cls=0.0089 l1=0.0106 giou=0.1872 obj=0.0078 elapsed=103.1m
+epoch 26 val mAP nonms=0.4897 nms0.5=0.4800
+epoch 27 step 1566 loss=0.4468 cls=0.0088 l1=0.0106 giou=0.1846 obj=0.0069 elapsed=107.2m
+epoch 28 step 1624 loss=0.4330 cls=0.0070 l1=0.0100 giou=0.1814 obj=0.0062 elapsed=110.9m
+epoch 28 val mAP nonms=0.5037 nms0.5=0.4964
+epoch 29 step 1682 loss=0.4280 cls=0.0054 l1=0.0103 giou=0.1804 obj=0.0053 elapsed=114.9m
+epoch 30 step 1740 loss=0.4141 cls=0.0057 l1=0.0099 giou=0.1740 obj=0.0053 elapsed=118.7m
+epoch 30 val mAP nonms=0.5117 nms0.5=0.5044
+  new best 0.5117 @ epoch 30
+epoch 31 step 1798 loss=0.4103 cls=0.0056 l1=0.0098 giou=0.1727 obj=0.0047 elapsed=122.7m
+epoch 32 step 1856 loss=0.4004 cls=0.0041 l1=0.0097 giou=0.1700 obj=0.0038 elapsed=126.4m
+epoch 32 val mAP nonms=0.5334 nms0.5=0.5248
+  new best 0.5334 @ epoch 32
+epoch 33 step 1914 loss=0.3891 cls=0.0039 l1=0.0095 giou=0.1651 obj=0.0037 elapsed=130.4m
+epoch 34 step 1972 loss=0.3964 cls=0.0036 l1=0.0098 giou=0.1685 obj=0.0033 elapsed=134.1m
+epoch 34 val mAP nonms=0.5100 nms0.5=0.5038
+epoch 35 step 2030 loss=0.3839 cls=0.0029 l1=0.0093 giou=0.1642 obj=0.0029 elapsed=138.2m
+epoch 36 step 2088 loss=0.3799 cls=0.0043 l1=0.0092 giou=0.1612 obj=0.0030 elapsed=142.0m
+epoch 36 val mAP nonms=0.5148 nms0.5=0.5072
+epoch 37 step 2146 loss=0.3728 cls=0.0023 l1=0.0093 giou=0.1597 obj=0.0023 elapsed=146.0m
+epoch 38 step 2204 loss=0.3699 cls=0.0018 l1=0.0090 giou=0.1597 obj=0.0017 elapsed=149.8m
+epoch 38 val mAP nonms=0.5094 nms0.5=0.5015
+epoch 39 step 2262 loss=0.3659 cls=0.0021 l1=0.0090 giou=0.1575 obj=0.0016 elapsed=153.9m
+epoch 40 step 2320 loss=0.3544 cls=0.0013 l1=0.0088 giou=0.1531 obj=0.0013 elapsed=157.7m
+epoch 40 val mAP nonms=0.5292 nms0.5=0.5207
+epoch 41 step 2378 loss=0.3493 cls=0.0015 l1=0.0087 giou=0.1505 obj=0.0016 elapsed=161.9m
+epoch 42 step 2436 loss=0.3495 cls=0.0012 l1=0.0087 giou=0.1510 obj=0.0014 elapsed=165.8m
+epoch 42 val mAP nonms=0.5324 nms0.5=0.5268
+epoch 43 step 2494 loss=0.3420 cls=0.0010 l1=0.0086 giou=0.1480 obj=0.0008 elapsed=169.9m
+epoch 44 step 2552 loss=0.3335 cls=0.0009 l1=0.0085 giou=0.1442 obj=0.0008 elapsed=173.8m
+epoch 44 val mAP nonms=0.5364 nms0.5=0.5294
+  new best 0.5364 @ epoch 44
+epoch 45 step 2610 loss=0.3339 cls=0.0009 l1=0.0084 giou=0.1447 obj=0.0007 elapsed=178.0m
+epoch 46 step 2668 loss=0.3314 cls=0.0006 l1=0.0084 giou=0.1437 obj=0.0006 elapsed=181.9m
+epoch 46 val mAP nonms=0.5290 nms0.5=0.5229
+epoch 47 step 2726 loss=0.3242 cls=0.0006 l1=0.0083 giou=0.1406 obj=0.0005 elapsed=186.0m
+epoch 48 step 2784 loss=0.3204 cls=0.0004 l1=0.0082 giou=0.1391 obj=0.0003 elapsed=189.9m
+epoch 48 val mAP nonms=0.5388 nms0.5=0.5313
+  new best 0.5388 @ epoch 48
+epoch 49 step 2842 loss=0.3171 cls=0.0005 l1=0.0082 giou=0.1375 obj=0.0002 elapsed=194.0m
+epoch 50 step 2900 loss=0.3139 cls=0.0004 l1=0.0082 giou=0.1360 obj=0.0002 elapsed=197.8m
+epoch 50 val mAP nonms=0.5365 nms0.5=0.5298
+epoch 51 step 2958 loss=0.3074 cls=0.0005 l1=0.0080 giou=0.1332 obj=0.0003 elapsed=201.8m
+epoch 52 step 3016 loss=0.3051 cls=0.0003 l1=0.0080 giou=0.1322 obj=0.0002 elapsed=205.5m
+epoch 52 val mAP nonms=0.5372 nms0.5=0.5305
+epoch 53 step 3074 loss=0.3047 cls=0.0004 l1=0.0080 giou=0.1319 obj=0.0004 elapsed=209.5m
+epoch 54 step 3132 loss=0.3017 cls=0.0003 l1=0.0079 giou=0.1306 obj=0.0002 elapsed=213.3m
+epoch 54 val mAP nonms=0.5341 nms0.5=0.5268
+epoch 55 step 3190 loss=0.3016 cls=0.0004 l1=0.0079 giou=0.1306 obj=0.0002 elapsed=217.3m
+epoch 56 step 3248 loss=0.2975 cls=0.0003 l1=0.0079 giou=0.1287 obj=0.0001 elapsed=221.1m
+epoch 56 val mAP nonms=0.5369 nms0.5=0.5306
+epoch 57 step 3306 loss=0.2957 cls=0.0003 l1=0.0078 giou=0.1280 obj=0.0002 elapsed=225.1m
+epoch 58 step 3364 loss=0.2955 cls=0.0003 l1=0.0078 giou=0.1279 obj=0.0001 elapsed=228.8m
+epoch 58 val mAP nonms=0.5377 nms0.5=0.5310
+epoch 59 step 3422 loss=0.2960 cls=0.0003 l1=0.0078 giou=0.1280 obj=0.0001 elapsed=232.8m
+epoch 60 step 3480 loss=0.2927 cls=0.0003 l1=0.0078 giou=0.1267 obj=0.0001 elapsed=236.6m
+epoch 60 val mAP nonms=0.5383 nms0.5=0.5318
+/workspace/ffm/models/owlv2/train.py:228: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ck = torch.load(a.out / "best.pt", map_location="cpu")
+DONE {"arm": "mid", "trainable_params": 80574215, "total_params": 437610760, "best_epoch": 48, "best_val_map_monitor": 0.5387912432122478, "nms_iou": null, "epochs": 60, "bs": 8, "lr_head": 0.001, "lr_backbone": 5e-06, "wd_head": 0.0001, "wd_backbone": 0.05, "mid_layers": 6, "prompts": ["basketball player", "basketball", "referee", "basketball hoop", "jersey number"], "base_model": "google/owlv2-large-patch14-ensemble", "steps": 3480, "train_minutes": 236.90602184136708, "seed": 0, "loss": {"cls_focal": 2.0, "l1": 5.0, "giou": 2.0, "objectness_focal": 1.0}}

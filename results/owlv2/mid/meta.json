@@ -1,0 +1,72 @@
+{
+  "upstream": "https://github.com/huggingface/transformers (Owlv2ForObjectDetection)",
+  "upstream_version": "transformers==4.51.3 (pip; same as the zero-shot row)",
+  "model_id": "google/owlv2-large-patch14-ensemble",
+  "hf_repo": "ortizeg/ffm-owlv2-mid (private)",
+  "arm": "mid",
+  "arm_definition": "peft + the last 6 of the 24 ViT-L/14 encoder layers (layers 18-23) and the vision post-layernorm at the vision lr; embeddings, pre-LN, layers 0-17 and the text tower frozen",
+  "trainable_params": 80574215,
+  "total_params": 437610760,
+  "trainable_fraction": 0.18412302064967506,
+  "prompts": [
+    "basketball player",
+    "basketball",
+    "referee",
+    "basketball hoop",
+    "jersey number"
+  ],
+  "image_size": "1008x1008 (OWLv2-L/14 native: processor pads to square bottom/right, resizes to 1008; 72x72=5184 tokens)",
+  "epochs": 60,
+  "selected_epoch": 48,
+  "batch_size": 8,
+  "lr": {
+    "heads": 0.001,
+    "vision_tower": 5e-06
+  },
+  "weight_decay": {
+    "heads": 0.0001,
+    "vision_tower": 0.05
+  },
+  "schedule": "AdamW, linear warmup 5% then cosine to 0, grad clip 1.0",
+  "loss": "Hungarian matching (cost 2*focal-cls + 5*L1 + 2*GIoU) + sigmoid focal cls (a=0.25,g=2) over the 5 text queries, L1, GIoU, focal objectness; weights {\"cls_focal\": 2.0, \"l1\": 5.0, \"giou\": 2.0, \"objectness_focal\": 1.0}",
+  "augmentation": "horizontal flip p=0.5 (applied before the processor pads)",
+  "precision": "peft: frozen fp32 backbone tokens cached as fp16; full: bf16 autocast backbone, heads fp32; predictions fp32",
+  "decode": "per (token, class) sigmoid score >= 0.01, top 300; class-wise NMS iou=None (chosen on val); boxes * max(W,H) as transformers' _scale_boxes",
+  "tiling": "none (the zero-shot row uses 2x2 tiles + full frame; fine-tuned rows use the full frame only)",
+  "gpu": "RTX A6000 48GB (vast.ai, $0.526/h)",
+  "train_hours": 4.59,
+  "cost_usd": 2.42,
+  "seed": 0,
+  "val_metrics": {
+    "mAP_50_95": 0.5402188301086426,
+    "mAP_50": 0.8928119540214539,
+    "mAP_75": 0.5975096225738525,
+    "per_class_ap50": {
+      "player": 0.9646542072296143,
+      "ball": 0.8345038294792175,
+      "referee": 0.8964695334434509,
+      "rim": 0.8537895083427429,
+      "number": 0.9146428108215332
+    }
+  },
+  "val_map_monitor_pycocotools": 0.5387912432122478,
+  "notes": "round 2 E4; frozen prefix cached at layer 18",
+  "test_metrics": {
+    "mAP_50_95": 0.5089390873908997,
+    "mAP_50": 0.8635839223861694,
+    "mAP_75": 0.5353750586509705,
+    "per_class_ap50": {
+      "player": 0.9618730545043945,
+      "ball": 0.7894271016120911,
+      "referee": 0.9532880187034607,
+      "rim": 0.7687770128250122,
+      "number": 0.844554603099823
+    }
+  },
+  "steps": 3480,
+  "subset": {
+    "id": "full",
+    "fraction": 1.0
+  },
+  "trainable_pct": 18.41
+}

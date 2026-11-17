@@ -1,0 +1,8 @@
+2026-11-17T16:46:26Z split-forward check ok
+2026-11-17T16:54:39Z cache done
+2026-11-17T16:55:20Z FAILED train (see /workspace/mid.log)
+2026-11-17T16:56:36Z split-forward check ok
+2026-11-17T16:56:40Z cache done
+2026-11-17T20:54:15Z train done: DONE {"arm": "mid", "trainable_params": 80574215, "total_params": 437610760, "best_epoch": 48, "best_val_map_monitor": 0.5387912432122478, "nms_iou": null, "epochs": 60, "bs": 8, "lr_head": 0.001, "lr_backbone": 5e-06, "wd_head": 0.0001, "wd_backbone": 0.05, "mid_layers": 6, "prompts": ["basketball 
+2026-11-17T20:58:06Z predict done
+2026-11-17T20:58:52Z FINISHED
