@@ -1,0 +1,136 @@
+# SAM 3 (detection head): fine-tuning plan and status
+
+**Status: blocked: HF gate.** `facebook/sam3` (and `facebook/sam3.1`) return HTTP 403 for
+the account's HF token: the SAM License has not been accepted on the Hub. Polled every
+5 min from 00:18 EST on 2026-11-17 (see "Gate checks"). No GPU was rented and **$0 was
+spent**. Code, config and launch commands are written; the training pipeline was
+smoke-tested on CPU with random weights (see "Offline validation"). Once the gate opens
+it is a launch-and-go.
+
+## Model and size
+
+- `facebook/sam3`, file `sam3.pt`: the SAM 3 image detector. 838.2M parameters with the
+  segmentation head off (we only score boxes): Perception Encoder ViT trunk 446.2M,
+  PE text encoder 353.5M, vision neck 7.8M, fusion encoder 9.5M, DETR decoder 11.6M
+  (200 queries + presence token), geometry encoder 8.5M, scoring head 1.2M.
+- There is one size. SAM 3.1 (`facebook/sam3.1`, also gated) changes only the video
+  tracker (Object Multiplex); the image detector is the same, so SAM 3 is the right
+  checkpoint.
+- **No zero-shot row exists in object-detection-eval** for SAM 3. The plan adds one on val
+  (no test leak): text prompts = the five merged5 class names `player, ball, referee,
+  rim, number` (same names the fine-tuning uses as its category text), score >= 0.01,
+  top 300.
+- Upstream: https://github.com/facebookresearch/sam3 at `eef6839` (2026-11-13), see
+  `models/sam3/UPSTREAM`.
+
+## Arms
+
+| Arm | Frozen | Trainable | Trainable / total |
+|---|---|---|---|
+| `peft` | PE ViT trunk (`backbone.vision_backbone.trunk`) + PE text transformer (`backbone.language_backbone.encoder`) | vision neck convs, text resizer, fusion encoder, DETR decoder + presence head, dot-product scoring, geometry encoder | 38,510,901 / 838,210,869 (4.59%) |
+| `full` | nothing | everything (upstream's full fine-tune, layer-wise lr decay 0.9 on the trunk) | 838,210,869 / 838,210,869 |
+
+Counts are from building the model offline (`enable_segmentation=False`) and from the
+trainer's own summary in the CPU smoke run. The neck and resizer are the interfaces
+between the frozen encoders and the detector, analogous to the "fusion" layers the PRD
+lets the open-vocab detectors train.
+
+## Recipe
+
+Upstream's own fine-tune recipe, `configs/roboflow_v100/roboflow_v100_full_ft_100_images.yaml`
+(the RF100-VL few-shot fine-tune), copied to `models/sam3/configs/sam3_ffm.yaml` with
+every change marked `FFM:`. Both arms use the identical config; only the freeze differs.
+
+- Box-only losses (L1 5.0, GIoU 2.0, IA-BCE focal 20.0 + presence 20.0, one-to-many
+  aux matcher weight 2.0), Hungarian matcher. 1008 px square, random resize 480-1008 +
+  pad, normalise 0.5/0.5. AdamW, wd 0.1, grad clip 0.1, bf16 AMP.
+- lr (upstream `lr_scale 0.1`): transformer/heads 8e-5, vision backbone 2.5e-5 (with layer
+  decay 0.9), text backbone 5e-6; inverse-sqrt schedule, 20-step warmup and cooldown.
+- FFM changes: all 464 train images (upstream: 100); batch 2 on one GPU (upstream: 1/GPU on
+  2 GPUs, same effective batch); 20 epochs max (upstream's 20); val on merged5 `valid`
+  every epoch (upstream validates on test every 10 epochs); seed 0; val
+  `category_chunk_size` 5 and maxdets 300.
+- Selection: `ffm_sam3.trainer.FFMTrainer` (subclass of upstream `Trainer`) reads the val
+  COCO mAP@50:95 that upstream's evaluator writes after each val pass, saves `best.pt`
+  (trainable tensors + buffers only) on improvement, early-stops after 5 val passes
+  without improvement. Upstream's `save_best_meters` does not work for detection
+  (`PredictionDumper` has no `is_better`), and its checkpoints include optimizer state.
+- Prediction (`predict.py`, `ffm_sam3/infer.py`): mirrors upstream `Sam3Processor`
+  (1008x1008 resize, score = sigmoid(logit) x sigmoid(presence), cxcywh -> xyxy in
+  original pixels). The five prompts run as one 5-query batch on one image encoding;
+  text features computed once. score >= 0.01, top 300 per image across classes, no NMS
+  (one-to-one DETR). Confidence is the model's own score.
+
+## Launch (once the gate is open)
+
+```bash
+cd foundation-finetune
+vast/launch.sh ffm-sam3 'gpu_name=A100_SXM4 gpu_ram>=79 num_gpus=1' \
+    pytorch/pytorch:2.7.1-cuda12.8-cudnn9-devel 150
+source vast/instances/ffm-sam3.env; S="ssh -i $SSH_KEY -p $SSH_PORT root@$SSH_HOST"
+$S 'bash /workspace/ffm/models/sam3/setup_box.sh'           # pinned clone + deps + sam3.pt
+# zero-shot val baseline
+$S 'cd /workspace/ffm && python models/sam3/predict.py --split valid --out /workspace/out/zeroshot/valid.json'
+# smoke: 2 images, then a 1-epoch train run of each arm (check memory / it/s)
+$S 'cd /workspace/ffm && python models/sam3/predict.py --split valid --limit 2 --out /workspace/out/smoke.json'
+# arms (concurrently if both fit in 80 GB, else peft first)
+$S 'cd /workspace/ffm && nohup bash models/sam3/train.sh peft 20 5 2 8 > /workspace/peft.log 2>&1 &'
+$S 'cd /workspace/ffm && nohup bash models/sam3/train.sh full 20 5 2 8 > /workspace/full.log 2>&1 &'
+# after selection: valid + test (once) per arm, push to private HF
+$S 'cd /workspace/ffm && for a in peft full; do for s in valid test; do python models/sam3/predict.py --ckpt /workspace/runs/$a/checkpoints/best.pt --split $s --out /workspace/out/$a/$s.json; done; done'
+$S 'cd /workspace/ffm && python models/sam3/push_hf.py --arm peft --ckpt /workspace/runs/peft/checkpoints/best.pt --extra /workspace/runs/peft/logs/ffm_selection.json /workspace/runs/peft/config_resolved.yaml'
+# T4: vast/launch.sh ffm-sam3-t4 'gpu_name=Tesla_T4 num_gpus=1' pytorch/pytorch:2.7.1-cuda12.8-cudnn9-devel 60
+#     setup_box.sh, fetch best.pt from HF, python models/sam3/latency.py --ckpt best.pt --arm <arm> --out latency_t4.json
+```
+
+Expected cost: A100 SXM4 80 GB is ~$1.07/h on vast. If both arms run concurrently in
+about 2-3 h plus setup and predictions, ~$3.5-4.5; T4 ~$0.15/h for ~1 h. Well under $12.
+Fallback if the A100 pool is empty: H100 SXM (~$2.4/h) for fewer hours, or L40S 48 GB
+(~$0.67/h) running the arms sequentially.
+
+## Problems found offline (and fixes)
+
+1. **Upstream's trainer cannot train the image trunk at this commit.** Since the SAM 3.1
+   release, `vitdet.Mlp.forward` always calls `perflib.fused.addmm_act`, which raises
+   `ValueError: Expected grad to be disabled` whenever autograd is on, and hard-codes a
+   bf16 GEMM. `ffm_sam3.build.patch_vit_mlp` replaces it: plain `act(fc1(x))` with
+   grad on, the fused kernel with grad off, in bf16 where supported else fp16 (a T4 has
+   no bf16 GEMM). Applied in both training and prediction.
+2. Undeclared dependencies: `psutil`, `einops`, `pycocotools`; `pkg_resources` is gone in
+   setuptools >= 81. `setup_box.sh` installs them.
+3. macOS is case-insensitive, so the brief's `models/sam3/UPSTREAM` file and
+   `models/sam3/upstream/` clone collide. The local clone lives outside the repo; the box
+   clones into `/workspace/sam3`.
+4. Upstream uses a triton focal loss and triton EDT (CUDA only); the CPU smoke run shims
+   them (scratch-only shim, not in the repo).
+
+## Offline validation
+
+All on the Mac, CPU, random weights (no checkpoint), scratch-only shims for triton and
+upstream's hard-coded `device="cuda"`:
+
+- **Train step**: the real `sam3_ffm.yaml` (2 train images, batch 2, peft freeze) through
+  upstream's `train.py` + `FFMTrainer`: config composes, data loads from merged5 COCO,
+  model builds (trainer summary: 838M total / 38.5M trainable), forward, loss, backward
+  and optimizer step complete. It then failed only in upstream's CUDA memory meter (no
+  CUDA on a Mac), after the step.
+- **Val pass** (`mode: val`, 2 val images): upstream evaluator writes
+  `Meters_train/val_roboflow100/detection/coco_eval_bbox_AP`, the key `FFMTrainer`
+  selects on.
+- **Selection logic**: `FFMTrainer.run_val` unit-tested with a fake val sequence: saves
+  `best.pt` (trainable tensors + buffers) on improvement, early-stops after `patience`
+  bad passes, skips the trailing re-validation.
+- **Prediction**: `Sam3BoxPredictor` (batched 5-prompt forward) on one val image -> 300
+  boxes; the dump (all 96 images present) passes `common/score.sh valid` (0.0 mAP, as
+  expected with random weights). So the dump format and coverage are right.
+
+Not testable offline: real-weight accuracy, GPU memory, it/s.
+
+## Gate checks
+
+- 00:18, 00:27 EST: 403. Then a 5-minute poll until ~02:35 EST.
+
+## Results
+
+None yet (blocked). Zero-shot val, peft and full val/test, and T4 latency to be filled
+in after the run.

@@ -1,0 +1,4 @@
+model: https://huggingface.co/microsoft/Florence-2-large
+revision: 21a599d414c4d928c9032694c424fb94458e3594
+code: the model repo's own trust_remote_code modeling/processing files at that revision (no separate GitHub repo is used)
+runtime: transformers==4.49.0, peft==0.14.0, torch 2.5.1+cu124 (pytorch/pytorch:2.5.1-cuda12.4-cudnn9-devel)

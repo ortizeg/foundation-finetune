@@ -1,0 +1,46 @@
+# DEIMv2-M (DINOv3 ViT-Tiny+ distilled backbone) on basketball merged5, 640x640.
+# `full` arm: upstream M recipe (same lrs, augs, EMA, matcher), with the schedule
+# compressed the same way the published DEIM-M row was (bs16, warmup 50 iters,
+# 120 epochs) because 464 images give only ~29 iters/epoch.
+# Lives in upstream configs/deimv2/ on the box so relative includes resolve.
+__include__: ['./deimv2_dinov3_m_coco.yml']
+
+output_dir: /workspace/out/full
+
+num_classes: 5
+remap_mscoco_category: False
+
+DINOv3STAs:
+  weights_path: /nonexistent   # backbone comes from the COCO DEIMv2 checkpoint (-t)
+  interaction_indexes: [3, 7, 11]
+
+epoches: 120
+warmup_iter: 50
+flat_epoch: 64
+no_aug_epoch: 12
+checkpoint_freq: 1000
+
+train_dataloader:
+  total_batch_size: 16
+  num_workers: 6
+  dataset:
+    img_folder: /workspace/data/merged5/train/
+    ann_file: /workspace/data/merged5/train/_annotations.coco.json
+    transforms:
+      policy:
+        epoch: [4, 64, 108]
+  collate_fn:
+    mixup_epochs: [4, 64]
+    stop_epoch: 108
+    copyblend_epochs: [4, 108]
+
+val_dataloader:
+  total_batch_size: 32
+  num_workers: 6
+  dataset:
+    img_folder: /workspace/data/merged5/valid/
+    ann_file: /workspace/data/merged5/valid/_annotations.coco.json
+
+DEIMCriterion:
+  matcher:
+    matcher_change_epoch: 96

@@ -1,0 +1,176 @@
+"""Fine-tune MM-Grounding-DINO Swin-B on merged5 (one arm), select by val mAP.
+
+    python train.py --arm peft --out /workspace/runs/peft
+    python train.py --arm full --out /workspace/runs/full
+
+peft: Swin backbone + BERT text encoder frozen; feature enhancer/fusion, decoder,
+      heads, projections, query embeddings trained.
+full: everything trained; backbone and text encoder at lr * 0.1 (upstream's
+      MM-GDINO fine-tune recipe: AdamW 1e-4, backbone lr_mult 0.1, clip 0.1).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import random
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+sys.path.insert(0, str(Path(__file__).parent))
+from mmgd import MODEL_ID, CocoDet, coco_map, collate, patch_hf_loss, predict_split, text_inputs  # noqa: E402
+
+
+def log(f, **kw) -> None:
+    line = json.dumps({"t": round(time.time()), **kw})
+    print(line, flush=True)  # noqa: T201
+    f.write(line + "\n")
+    f.flush()
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--arm", choices=["peft", "full"], required=True)
+    ap.add_argument("--data", type=Path, default=Path("/workspace/data/merged5"))
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--epochs", type=int, default=40)
+    ap.add_argument("--lr", type=float, default=1e-4)
+    ap.add_argument("--lr-mult", type=float, default=0.1, help="backbone/text lr multiplier (full)")
+    ap.add_argument("--wd", type=float, default=1e-4)
+    ap.add_argument("--bs", type=int, default=4)
+    ap.add_argument("--accum", type=int, default=1)
+    ap.add_argument("--clip", type=float, default=0.1)
+    ap.add_argument("--warmup-iters", type=int, default=200)
+    ap.add_argument("--scales", default="672,704,736,768,800,832,864,896")
+    ap.add_argument("--max-size", type=int, default=1600)
+    ap.add_argument("--eval-short", type=int, default=800)
+    ap.add_argument("--eval-every", type=int, default=2)
+    ap.add_argument("--patience", type=int, default=5, help="evals without improvement before stopping")
+    ap.add_argument("--max-iters", type=int, default=0, help="smoke test: stop after N iters")
+    ap.add_argument("--grad-ckpt", action="store_true")
+    ap.add_argument("--seed", type=int, default=0)
+    args = ap.parse_args()
+
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    args.out.mkdir(parents=True, exist_ok=True)
+    logf = (args.out / "train_log.jsonl").open("a")
+    dev = torch.device("cuda")
+
+    from transformers import AutoTokenizer, MMGroundingDinoForObjectDetection
+
+    patch_hf_loss()
+    tok = AutoTokenizer.from_pretrained(MODEL_ID)
+    model = MMGroundingDinoForObjectDetection.from_pretrained(MODEL_ID)
+    model.config.auxiliary_loss = True
+    model.to(dev)
+
+    backbone = list(model.model.backbone.parameters())
+    text = list(model.model.text_backbone.parameters())
+    bb_ids = {id(p) for p in backbone} | {id(p) for p in text}
+    if args.arm == "peft":
+        for p in backbone + text:
+            p.requires_grad_(False)
+    if args.grad_ckpt:
+        model.model.text_backbone.gradient_checkpointing_enable()
+    rest = [p for p in model.parameters() if id(p) not in bb_ids and p.requires_grad]
+    n_total = sum(p.numel() for p in model.parameters())
+    n_train = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    log(logf, event="params", arm=args.arm, trainable=n_train, total=n_total, frac=n_train / n_total,
+        args={k: str(v) for k, v in vars(args).items()})
+
+    def groups(ps, lr):
+        dec = [p for p in ps if p.ndim > 1]
+        nod = [p for p in ps if p.ndim <= 1]
+        return [{"params": dec, "lr": lr, "weight_decay": args.wd},
+                {"params": nod, "lr": lr, "weight_decay": 0.0}]
+
+    pg = groups(rest, args.lr)
+    if args.arm == "full":
+        pg += groups(backbone + text, args.lr * args.lr_mult)
+    for g in pg:
+        g["base_lr"] = g["lr"]
+    opt = torch.optim.AdamW([g for g in pg if g["params"]])
+
+    scales = [int(s) for s in args.scales.split(",")]
+    ds = CocoDet(args.data / "train", train=True, scales=scales, max_size=args.max_size)
+    dl = torch.utils.data.DataLoader(ds, batch_size=args.bs, shuffle=True, num_workers=6, collate_fn=collate,
+                                     drop_last=True, persistent_workers=True)
+    steps_per_epoch = len(dl) // args.accum
+    total = steps_per_epoch * args.epochs
+
+    def set_lr(step: int) -> None:
+        if step < args.warmup_iters:
+            f = (step + 1) / args.warmup_iters
+        else:
+            f = 0.5 * (1 + math.cos(math.pi * (step - args.warmup_iters) / max(1, total - args.warmup_iters)))
+            f = max(f, 0.01)
+        for g in opt.param_groups:
+            g["lr"] = g["base_lr"] * f
+
+    best, best_ep, bad, step, it = -1.0, -1, 0, 0, 0
+    t0 = time.time()
+    for ep in range(1, args.epochs + 1):
+        model.train()
+        if args.arm == "peft":
+            model.model.backbone.eval()
+            model.model.text_backbone.eval()
+        run = []
+        for px, mask, tgts, _, _ in dl:
+            txt = text_inputs(tok, px.shape[0], dev)
+            tgts = [{k: v.to(dev) for k, v in t.items()} for t in tgts]
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                out = model(pixel_values=px.to(dev), pixel_mask=mask.to(dev), labels=tgts, **txt)
+            loss = out.loss / args.accum
+            if not torch.isfinite(loss):
+                log(logf, event="nonfinite", ep=ep, it=it)
+                opt.zero_grad(set_to_none=True)
+                it += 1
+                continue
+            loss.backward()
+            it += 1
+            run.append(float(out.loss))
+            if it % args.accum == 0:
+                set_lr(step)
+                torch.nn.utils.clip_grad_norm_([p for g in opt.param_groups for p in g["params"]], args.clip)
+                opt.step()
+                opt.zero_grad(set_to_none=True)
+                step += 1
+            if it % 50 == 0:
+                log(logf, event="iter", ep=ep, it=it, loss=float(np.mean(run[-50:])),
+                    lr=opt.param_groups[0]["lr"], mem_gb=torch.cuda.max_memory_allocated() / 2**30)
+            if args.max_iters and it >= args.max_iters:
+                break
+        log(logf, event="epoch", ep=ep, loss=float(np.mean(run)) if run else None, hours=(time.time() - t0) / 3600)
+        if args.max_iters and it >= args.max_iters:
+            dump = predict_split(model, tok, args.data / "valid", args.eval_short, args.max_size, 0.01, dev)
+            log(logf, event="smoke_val", **coco_map(dump, args.data / "valid"))
+            (args.out / "smoke_valid.json").write_text(json.dumps(dump))
+            break
+        if ep % args.eval_every == 0 or ep == args.epochs:
+            dump = predict_split(model, tok, args.data / "valid", args.eval_short, args.max_size, 0.01, dev)
+            m = coco_map(dump, args.data / "valid")
+            log(logf, event="val", ep=ep, **m, hours=(time.time() - t0) / 3600)
+            if m["map"] > best:
+                best, best_ep, bad = m["map"], ep, 0
+                model.save_pretrained(args.out / "best")
+                tok.save_pretrained(args.out / "best")
+                (args.out / "best" / "selection.json").write_text(json.dumps(
+                    {"epoch": ep, "val_coco_map": m, "arm": args.arm, "trainable": n_train, "total": n_total,
+                     "train_hours_so_far": (time.time() - t0) / 3600, "args": {k: str(v) for k, v in vars(args).items()}}))
+            else:
+                bad += 1
+                if bad >= args.patience:
+                    log(logf, event="early_stop", ep=ep)
+                    break
+    log(logf, event="done", best_map=best, best_ep=best_ep, hours=(time.time() - t0) / 3600)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,20 @@
+# `peft` arm: identical to `full`, except the DINOv3 ViT-Tiny+ is frozen
+# (requires_grad False via upstream's finetune: False). Trainable: the STA
+# spatial-prior convs + projection convs of the adapter, the hybrid encoder,
+# and the decoder/heads.
+__include__: ['./deimv2_m_bball_full.yml']
+
+output_dir: /workspace/out/peft
+
+DINOv3STAs:
+  finetune: False
+
+optimizer:
+  type: AdamW
+  params:
+    -
+      params: '^(?=.*(?:sta|encoder|decoder))(?=.*(?:norm|bn|bias)).*$'
+      weight_decay: 0.
+  lr: 0.0005
+  betas: [0.9, 0.999]
+  weight_decay: 0.0001

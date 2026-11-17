@@ -1,0 +1,3 @@
+model: google/paligemma2-3b-pt-448 (Hugging Face, gated, Gemma license)
+code: https://github.com/huggingface/transformers (PaliGemmaForConditionalGeneration); version recorded in meta.json at run time
+reference recipe: https://github.com/google-research/big_vision (PaliGemma detection format, 1024 loc bins, y1 x1 y2 x2)

@@ -1,0 +1,4 @@
+repo: https://github.com/huggingface/transformers (Owlv2ForObjectDetection), pip transformers==4.51.3 (same version as the object-detection-eval zero-shot row)
+weights: https://huggingface.co/google/owlv2-large-patch14-ensemble
+original model: https://github.com/google-research/scenic/tree/main/scenic/projects/owl_vit
+loss: our own implementation of the OWL-ViT/DETR set loss (owl.py); HF ships no OWLv2 training loss.

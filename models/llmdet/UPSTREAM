@@ -1,0 +1,11 @@
+Model: LLMDet (iSEE-Laboratory, CVPR 2025), https://github.com/iSEE-Laboratory/LLMDet
+Weights: https://huggingface.co/iSEE-Laboratory/llmdet_large (Apache-2.0), same checkpoint as
+  object-detection-eval's zero-shot `llmdet` row.
+Code path used: the HuggingFace transformers port, not the upstream mmdet repo.
+  transformers==4.57.1 (MMGroundingDinoForObjectDetection, built-in Grounding-DINO loss)
+  kernels==0.10.5 + kernels-community/deformable-detr (CUDA multi-scale deformable attention,
+    build torch25-cxx98-cu124, snapshot a4431ff2d5767c279f0ff2335a87a6828b77c7a0)
+  torch==2.5.1+cu124, torchvision==0.20.1+cu124, pycocotools, scipy, huggingface_hub
+  (image pytorch/pytorch:2.5.1-cuda12.4-cudnn9-devel; `pip install accelerate` pulls torch>=2.6
+   and breaks torchvision -- do not install it)
+No upstream clone was needed: training, prediction and latency run from models/llmdet/*.py.
