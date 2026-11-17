@@ -148,3 +148,4 @@ Next session: when runs land → extend report (round-2 tables: equal-effort, 64
 - 17:00 deimm 1280_s0 test 0.789 (!) — DEIM-M@1280 ≥ every FM. yolo26m e1_s2 0.723, frac50_d1 0.684.
 - 17:45 owlv2 mid test 0.509 (< peft 0.541; no gain). HF TOKEN ROTATED by user: old token (on running boxes) returns 401 → remaining box HF pushes will fail; finishers must push from the Mac using the fresh token: `zsh -ic 'printf %s "$HF_KEY"'` (session env is stale).
 - 18:20 deimm 1280 3 seeds test 0.782 ± 0.011 (vs 0.700 @640); TRT T4 1280 18.2 ms. paligemma2 peft_896 VAL 0.447 (vs 0.293 @448; test not predicted — needs user OK). Remaining: yolo26m 1280_s0 only.
+- 18:45 ALL ROUND-2 RUNS DONE. yolo26m 1280 3 seeds test 0.771 ± 0.002 (T4 TRT 20.2 ms). Watch cron stopped. Pending user: paligemma2 896 test predict (~$1), qwen3vl merger-unfrozen rerun (~$2.75). Then: report rewrite + PRs in a fresh session.
