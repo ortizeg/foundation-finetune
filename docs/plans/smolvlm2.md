@@ -94,12 +94,23 @@ could change this. None of these were tried within the $8 cap.
 | Item | Hours | $ |
 |---|---|---|
 | A6000 box ($0.422/h): setup, smoke tests, aborted v1 run, both arms concurrently, val/test/zero-shot predicts, HF push | 4.99 | 2.11 |
-| T4 latency box ($0.223/h) | LAT_HOURS | LAT_COST |
-| **Total** | | **TOTAL_COST** |
+| T4 latency box ($0.223/h) | 1.39 | 0.31 |
+| **Total** | | **~2.42** (of the $8 cap) |
 
 ## Latency (T4)
 
-LATENCY_SECTION
+`results/smolvlm2/latency_t4.json` was measured with `common/latency.py` on the `peft`
+arm (LoRA merged into an fp16 base): batch 1, 94 test images, conf 0.25, 10 warmup
+images, **1 pass** (protocol default 3), two runs, native PyTorch. Greedy generation of up
+to 1024 tokens is inside the timer.
+
+| Arm | Run 1 median | Run 2 median (reported) | Run 2 p90 | Stable within 10% |
+|---|---|---|---|---|
+| `peft` | 20,591 ms | **21,423 ms** | 25,776 ms | yes |
+
+That is about 21 s per frame. Decoding about 21 boxes x roughly 20 JSON tokens each,
+autoregressively on a T4, dominates the time. `full` has the same architecture and token
+budget and was not timed separately.
 
 ## Deviations from the PRD
 

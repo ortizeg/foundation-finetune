@@ -94,3 +94,4 @@
 
 ## 2026-11-17 06:35 EST — $35.51 spent (incl. non-project comfy box), burn $3.49/h; no stalls
 - mmgdino seeds ep10 / ep9; owlv2 full seeds (best 0.603 @6); qwen3vl T4 latency running (new T4); smolvlm2 T4 latency running 69 min (1-pass, ~40 s/img generation; process alive).
+- 06:45 smolvlm2 DONE ($2.42, boxes destroyed): test 0.0003 / 0.0002; T4 21.4 s/frame.

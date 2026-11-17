@@ -1,0 +1,39 @@
+{
+  "model": "SmolVLM2-2.2B-Instruct (peft)",
+  "protocol": {
+    "batch": 1,
+    "conf": 0.25,
+    "warmup_images": 10,
+    "passes": 1,
+    "images": 94,
+    "path": "PIL RGB in -> merged5 boxes out",
+    "runtime": "native PyTorch"
+  },
+  "runs": [
+    {
+      "median_ms": 20591.44359099446,
+      "p90_ms": 23054.440758016426,
+      "mean_ms": 21028.330803194276,
+      "n": 94
+    },
+    {
+      "median_ms": 21422.830025519943,
+      "p90_ms": 25776.12430701265,
+      "mean_ms": 22305.67192918054,
+      "n": 94
+    }
+  ],
+  "stable_within_10pct": true,
+  "reported_median_ms": 21422.830025519943,
+  "reported_p90_ms": 25776.12430701265,
+  "environment": {
+    "python": "3.11.10",
+    "dtype": "fp16",
+    "torch": "2.5.1+cu124",
+    "cuda": "12.4",
+    "gpu": "Tesla T4",
+    "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+  },
+  "measured_at": "2026-11-17T11:37:13.117246+00:00",
+  "notes": "peft arm; LoRA merged into fp16 base (trained under 4-bit QLoRA); greedy generation up to 1024 tokens is inside the timer; passes=1 (protocol default 3 cut to bound T4 time: autoregressive JSON output)"
+}

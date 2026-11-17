@@ -107,6 +107,6 @@
   ],
   "cost_usd": 1.27,
   "cost_note": "arm training hours x dph; both arms shared one A6000 box concurrently, so the box cost is not the sum",
-  "total_model_cost_usd": 2.26,
-  "total_model_cost_note": "A6000 box $2.11 (setup, aborted v1, both arms, predicts) + T4 $0.15"
+  "total_model_cost_usd": 2.42,
+  "total_model_cost_note": "A6000 box $2.11 (setup, aborted v1, both arms, predicts) + T4 $0.31"
 }
