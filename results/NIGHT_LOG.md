@@ -64,3 +64,8 @@
 - llmdet-s2 ep16; sam3 ep9; mmgdino full(lr5e-5) ep7; owlv2 final_full running; qwen3vl full-4B ep5/6; smolvlm2 training; deimv2 T4 TRT build.
 - 04:32 llmdet peft seed 2 DONE (lead finished it): val 0.735, test 0.786; seeds 0/1/2 test 0.776/0.770/0.786 (mean 0.777 ± 0.008). Box destroyed. deimv2 T4 done (finisher writing up). NOTE: unlabelled RTX PRO 6000 comfy box 61049246 ($1.59/h) is NOT ours — left alone; inflates credit-based spend.
 - 04:40 deimv2 DONE ($2.49 finisher-reported, all boxes destroyed): test M peft 0.670, M full 0.701, L peft 0.668, L full 0.695. T4 TRT fp16: M 11.08 ms, L 13.16 ms (DEIM-M 6.67 on same protocol); PyTorch e2e 66 / 71 ms.
+
+## 2026-11-17 04:55 EST — $29.16 spent (incl. the non-project comfy box), burn $4.40/h; no stalls; all ffm HF repos private
+- owlv2: peft val 0.557 / test 0.541; full val 0.624 / test 0.612. Thread now running extra peft seeds.
+- qwen3vl: full (4B, LLM full FT, vision frozen) val 0.539 / test 0.541 vs LoRA-4B 0.533, LoRA-8B 0.548. T4 latency box setting up. Queue item 2 skipped (no gap).
+- sam3 ep15; mmgdino full(lr5e-5) ep18; smolvlm2 training.
