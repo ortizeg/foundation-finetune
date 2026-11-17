@@ -86,3 +86,9 @@ then `ENVS="PREDICT_TEST=1" models/yolo26m/start_remote.sh ffm-yolo26m-r2-frac50
    chosen by the lead before ep450 finished; E1 s0-s2 val/test mean±sd vs default_s0-2; E2 1280 seeds + T4 latency; E3 frac curves;
    flag that lr1 on the new stack (ultralytics 8.4.21 + torch 2.15/cu13) scores ~1.5 pt under the old-stack seeds on val.
 Budget: ~$5.2 spent on finished arms + sweep, ~$1.2 dead boots; running boxes ~$2.6/h. Projected total ~$11-12 of $20.
+
+## Finisher r2 (2026-11-17 ~19:40Z)
+- yolo26m_1280_s1 DONE: val 0.7572 / test 0.7681 mAP@50:95 (best ep271/300). Fetched+scored, meta written ($0.83, 1.70h x 0.490), box 61106117 DESTROYED.
+  (env file vast/instances/ffm-yolo26m-r2-1280_s1.env switched to direct IP 211.110.104.37:50114.)
+- Still training (finish.log only "start"): 1280_s2 61106820 (98.142.241.142:21866), e1_s2 61107910 (1.193.138.121:35187),
+  e1_s1 61112042 (1.193.138.121:36489), 1280_s0 61115094 (47.224.206.51:33725), frac50_d1 61115808 (1.193.138.121:35923, started 19:30Z).

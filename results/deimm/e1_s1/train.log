@@ -1,0 +1,104 @@
+42
+ Average Recall     (AR) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.991
+ Average Recall     (AR) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.855
+best_stat: {'epoch': 85, 'coco_eval_bbox': 0.706554926727223}
+Epoch: [117]  [ 0/29]  eta: 0:00:51  lr: 0.000040  loss: 16.4552 (16.4552)  loss_mal: 0.3938 (0.3938)  loss_bbox: 0.0293 (0.0293)  loss_giou: 0.1941 (0.1941)  loss_fgl: 0.9485 (0.9485)  loss_mal_aux_0: 0.4541 (0.4541)  loss_bbox_aux_0: 0.0364 (0.0364)  loss_giou_aux_0: 0.2208 (0.2208)  loss_fgl_aux_0: 1.0078 (1.0078)  loss_ddf_aux_0: 0.1252 (0.1252)  loss_mal_aux_1: 0.4062 (0.4062)  loss_bbox_aux_1: 0.0294 (0.0294)  loss_giou_aux_1: 0.1958 (0.1958)  loss_fgl_aux_1: 0.9519 (0.9519)  loss_ddf_aux_1: 0.0093 (0.0093)  loss_mal_aux_2: 0.3984 (0.3984)  loss_bbox_aux_2: 0.0293 (0.0293)  loss_giou_aux_2: 0.1941 (0.1941)  loss_fgl_aux_2: 0.9484 (0.9484)  loss_ddf_aux_2: 0.0002 (0.0002)  loss_mal_pre: 0.4536 (0.4536)  loss_bbox_pre: 0.0366 (0.0366)  loss_giou_pre: 0.2205 (0.2205)  loss_mal_enc_0: 0.5039 (0.5039)  loss_bbox_enc_0: 0.0454 (0.0454)  loss_giou_enc_0: 0.2891 (0.2891)  loss_mal_dn_0: 0.5674 (0.5674)  loss_bbox_dn_0: 0.0637 (0.0637)  loss_giou_dn_0: 0.3005 (0.3005)  loss_fgl_dn_0: 1.0996 (1.0996)  loss_ddf_dn_0: 0.5606 (0.5606)  loss_mal_dn_1: 0.4333 (0.4333)  loss_bbox_dn_1: 0.0405 (0.0405)  loss_giou_dn_1: 0.2143 (0.2143)  loss_fgl_dn_1: 0.9314 (0.9314)  loss_ddf_dn_1: 0.0365 (0.0365)  loss_mal_dn_2: 0.4138 (0.4138)  loss_bbox_dn_2: 0.0378 (0.0378)  loss_giou_dn_2: 0.2049 (0.2049)  loss_fgl_dn_2: 0.9225 (0.9225)  loss_ddf_dn_2: 0.0013 (0.0013)  loss_mal_dn_3: 0.4126 (0.4126)  loss_bbox_dn_3: 0.0373 (0.0373)  loss_giou_dn_3: 0.2043 (0.2043)  loss_fgl_dn_3: 0.9227 (0.9227)  loss_mal_dn_pre: 0.5659 (0.5659)  loss_bbox_dn_pre: 0.0629 (0.0629)  loss_giou_dn_pre: 0.2991 (0.2991)  time: 1.7656  data: 1.0719  max mem: 17822
+Epoch: [117]  [28/29]  eta: 0:00:00  lr: 0.000040  loss: 15.7547 (15.8683)  loss_mal: 0.3765 (0.3818)  loss_bbox: 0.0286 (0.0292)  loss_giou: 0.1851 (0.1894)  loss_fgl: 0.8956 (0.9059)  loss_mal_aux_0: 0.4434 (0.4421)  loss_bbox_aux_0: 0.0329 (0.0336)  loss_giou_aux_0: 0.2065 (0.2095)  loss_fgl_aux_0: 0.9473 (0.9537)  loss_ddf_aux_0: 0.1026 (0.1085)  loss_mal_aux_1: 0.3896 (0.3952)  loss_bbox_aux_1: 0.0291 (0.0297)  loss_giou_aux_1: 0.1878 (0.1918)  loss_fgl_aux_1: 0.8991 (0.9093)  loss_ddf_aux_1: 0.0087 (0.0088)  loss_mal_aux_2: 0.3796 (0.3851)  loss_bbox_aux_2: 0.0285 (0.0292)  loss_giou_aux_2: 0.1853 (0.1893)  loss_fgl_aux_2: 0.8957 (0.9058)  loss_ddf_aux_2: 0.0002 (0.0002)  loss_mal_pre: 0.4409 (0.4416)  loss_bbox_pre: 0.0329 (0.0334)  loss_giou_pre: 0.2036 (0.2089)  loss_mal_enc_0: 0.5073 (0.5110)  loss_bbox_enc_0: 0.0453 (0.0445)  loss_giou_enc_0: 0.2778 (0.2755)  loss_mal_dn_0: 0.5503 (0.5562)  loss_bbox_dn_0: 0.0607 (0.0613)  loss_giou_dn_0: 0.2831 (0.2859)  loss_fgl_dn_0: 1.0586 (1.0644)  loss_ddf_dn_0: 0.5319 (0.5496)  loss_mal_dn_1: 0.4180 (0.4206)  loss_bbox_dn_1: 0.0374 (0.0387)  loss_giou_dn_1: 0.1978 (0.2015)  loss_fgl_dn_1: 0.8961 (0.9025)  loss_ddf_dn_1: 0.0341 (0.0349)  loss_mal_dn_2: 0.3997 (0.4030)  loss_bbox_dn_2: 0.0347 (0.0356)  loss_giou_dn_2: 0.1886 (0.1920)  loss_fgl_dn_2: 0.8832 (0.8903)  loss_ddf_dn_2: 0.0010 (0.0011)  loss_mal_dn_3: 0.3962 (0.4000)  loss_bbox_dn_3: 0.0342 (0.0353)  loss_giou_dn_3: 0.1879 (0.1914)  loss_fgl_dn_3: 0.8831 (0.8905)  loss_mal_dn_pre: 0.5493 (0.5560)  loss_bbox_dn_pre: 0.0599 (0.0607)  loss_giou_dn_pre: 0.2803 (0.2839)  time: 0.5041  data: 0.0297  max mem: 17822
+Epoch: [117] Total time: 0:00:16 (0.5572 s / it)
+Averaged stats: lr: 0.000040  loss: 15.7547 (15.8683)  loss_mal: 0.3765 (0.3818)  loss_bbox: 0.0286 (0.0292)  loss_giou: 0.1851 (0.1894)  loss_fgl: 0.8956 (0.9059)  loss_mal_aux_0: 0.4434 (0.4421)  loss_bbox_aux_0: 0.0329 (0.0336)  loss_giou_aux_0: 0.2065 (0.2095)  loss_fgl_aux_0: 0.9473 (0.9537)  loss_ddf_aux_0: 0.1026 (0.1085)  loss_mal_aux_1: 0.3896 (0.3952)  loss_bbox_aux_1: 0.0291 (0.0297)  loss_giou_aux_1: 0.1878 (0.1918)  loss_fgl_aux_1: 0.8991 (0.9093)  loss_ddf_aux_1: 0.0087 (0.0088)  loss_mal_aux_2: 0.3796 (0.3851)  loss_bbox_aux_2: 0.0285 (0.0292)  loss_giou_aux_2: 0.1853 (0.1893)  loss_fgl_aux_2: 0.8957 (0.9058)  loss_ddf_aux_2: 0.0002 (0.0002)  loss_mal_pre: 0.4409 (0.4416)  loss_bbox_pre: 0.0329 (0.0334)  loss_giou_pre: 0.2036 (0.2089)  loss_mal_enc_0: 0.5073 (0.5110)  loss_bbox_enc_0: 0.0453 (0.0445)  loss_giou_enc_0: 0.2778 (0.2755)  loss_mal_dn_0: 0.5503 (0.5562)  loss_bbox_dn_0: 0.0607 (0.0613)  loss_giou_dn_0: 0.2831 (0.2859)  loss_fgl_dn_0: 1.0586 (1.0644)  loss_ddf_dn_0: 0.5319 (0.5496)  loss_mal_dn_1: 0.4180 (0.4206)  loss_bbox_dn_1: 0.0374 (0.0387)  loss_giou_dn_1: 0.1978 (0.2015)  loss_fgl_dn_1: 0.8961 (0.9025)  loss_ddf_dn_1: 0.0341 (0.0349)  loss_mal_dn_2: 0.3997 (0.4030)  loss_bbox_dn_2: 0.0347 (0.0356)  loss_giou_dn_2: 0.1886 (0.1920)  loss_fgl_dn_2: 0.8832 (0.8903)  loss_ddf_dn_2: 0.0010 (0.0011)  loss_mal_dn_3: 0.3962 (0.4000)  loss_bbox_dn_3: 0.0342 (0.0353)  loss_giou_dn_3: 0.1879 (0.1914)  loss_fgl_dn_3: 0.8831 (0.8905)  loss_mal_dn_pre: 0.5493 (0.5560)  loss_bbox_dn_pre: 0.0599 (0.0607)  loss_giou_dn_pre: 0.2803 (0.2839)
+Test:  [0/3]  eta: 0:00:05    time: 1.8953  data: 1.6448  max mem: 17822
+Test:  [2/3]  eta: 0:00:00    time: 0.9343  data: 0.6221  max mem: 17822
+Test: Total time: 0:00:02 (0.9797 s / it)
+Averaged stats: 
+Accumulating evaluation results...
+COCOeval_opt.accumulate() finished...
+DONE (t=0.02s).
+IoU metric: bbox
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.698
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.966
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.798
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.556
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.544
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.802
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.373
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.735
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.752
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.596
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.702
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.839
+ Average Recall     (AR) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.989
+ Average Recall     (AR) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.851
+best_stat: {'epoch': 85, 'coco_eval_bbox': 0.706554926727223}
+Load last_epoch
+Load model.state_dict
+Load criterion.state_dict
+Load postprocessor.state_dict
+Load ema.state_dict
+Load scaler.state_dict
+Load optimizer.state_dict
+Load lr_warmup_scheduler.state_dict
+Refresh EMA at epoch 117 with decay 0.9985000000000002
+Epoch: [118]  [ 0/29]  eta: 0:00:52  lr: 0.000040  loss: 17.8044 (17.8044)  loss_mal: 0.4509 (0.4509)  loss_bbox: 0.0351 (0.0351)  loss_giou: 0.2493 (0.2493)  loss_fgl: 0.9789 (0.9789)  loss_mal_aux_0: 0.5200 (0.5200)  loss_bbox_aux_0: 0.0425 (0.0425)  loss_giou_aux_0: 0.2811 (0.2811)  loss_fgl_aux_0: 1.0180 (1.0180)  loss_ddf_aux_0: 0.0940 (0.0940)  loss_mal_aux_1: 0.4675 (0.4675)  loss_bbox_aux_1: 0.0360 (0.0360)  loss_giou_aux_1: 0.2531 (0.2531)  loss_fgl_aux_1: 0.9823 (0.9823)  loss_ddf_aux_1: 0.0078 (0.0078)  loss_mal_aux_2: 0.4543 (0.4543)  loss_bbox_aux_2: 0.0350 (0.0350)  loss_giou_aux_2: 0.2494 (0.2494)  loss_fgl_aux_2: 0.9790 (0.9790)  loss_ddf_aux_2: 0.0002 (0.0002)  loss_mal_pre: 0.5186 (0.5186)  loss_bbox_pre: 0.0417 (0.0417)  loss_giou_pre: 0.2784 (0.2784)  loss_mal_enc_0: 0.6064 (0.6064)  loss_bbox_enc_0: 0.0615 (0.0615)  loss_giou_enc_0: 0.3395 (0.3395)  loss_mal_dn_0: 0.6094 (0.6094)  loss_bbox_dn_0: 0.0701 (0.0701)  loss_giou_dn_0: 0.3468 (0.3468)  loss_fgl_dn_0: 1.1071 (1.1071)  loss_ddf_dn_0: 0.5035 (0.5035)  loss_mal_dn_1: 0.4797 (0.4797)  loss_bbox_dn_1: 0.0462 (0.0462)  loss_giou_dn_1: 0.2535 (0.2535)  loss_fgl_dn_1: 0.9563 (0.9563)  loss_ddf_dn_1: 0.0298 (0.0298)  loss_mal_dn_2: 0.4661 (0.4661)  loss_bbox_dn_2: 0.0432 (0.0432)  loss_giou_dn_2: 0.2442 (0.2442)  loss_fgl_dn_2: 0.9486 (0.9486)  loss_ddf_dn_2: 0.0009 (0.0009)  loss_mal_dn_3: 0.4629 (0.4629)  loss_bbox_dn_3: 0.0430 (0.0430)  loss_giou_dn_3: 0.2438 (0.2438)  loss_fgl_dn_3: 0.9487 (0.9487)  loss_mal_dn_pre: 0.6074 (0.6074)  loss_bbox_dn_pre: 0.0689 (0.0689)  loss_giou_dn_pre: 0.3437 (0.3437)  time: 1.8205  data: 1.0798  max mem: 17822
+Epoch: [118]  [28/29]  eta: 0:00:00  lr: 0.000040  loss: 16.2485 (16.3039)  loss_mal: 0.3940 (0.4001)  loss_bbox: 0.0297 (0.0311)  loss_giou: 0.2015 (0.2025)  loss_fgl: 0.9111 (0.9256)  loss_mal_aux_0: 0.4514 (0.4571)  loss_bbox_aux_0: 0.0343 (0.0354)  loss_giou_aux_0: 0.2239 (0.2238)  loss_fgl_aux_0: 0.9604 (0.9713)  loss_ddf_aux_0: 0.1038 (0.0990)  loss_mal_aux_1: 0.4033 (0.4136)  loss_bbox_aux_1: 0.0295 (0.0317)  loss_giou_aux_1: 0.2047 (0.2050)  loss_fgl_aux_1: 0.9141 (0.9289)  loss_ddf_aux_1: 0.0079 (0.0078)  loss_mal_aux_2: 0.3958 (0.4032)  loss_bbox_aux_2: 0.0296 (0.0311)  loss_giou_aux_2: 0.2018 (0.2025)  loss_fgl_aux_2: 0.9112 (0.9255)  loss_ddf_aux_2: 0.0002 (0.0002)  loss_mal_pre: 0.4514 (0.4567)  loss_bbox_pre: 0.0340 (0.0353)  loss_giou_pre: 0.2244 (0.2235)  loss_mal_enc_0: 0.5229 (0.5357)  loss_bbox_enc_0: 0.0457 (0.0471)  loss_giou_enc_0: 0.2883 (0.2925)  loss_mal_dn_0: 0.5649 (0.5677)  loss_bbox_dn_0: 0.0615 (0.0638)  loss_giou_dn_0: 0.2963 (0.2977)  loss_fgl_dn_0: 1.0766 (1.0756)  loss_ddf_dn_0: 0.5567 (0.5394)  loss_mal_dn_1: 0.4304 (0.4325)  loss_bbox_dn_1: 0.0389 (0.0407)  loss_giou_dn_1: 0.2063 (0.2104)  loss_fgl_dn_1: 0.9081 (0.9164)  loss_ddf_dn_1: 0.0354 (0.0351)  loss_mal_dn_2: 0.4138 (0.4146)  loss_bbox_dn_2: 0.0359 (0.0374)  loss_giou_dn_2: 0.1963 (0.2003)  loss_fgl_dn_2: 0.8992 (0.9050)  loss_ddf_dn_2: 0.0010 (0.0011)  loss_mal_dn_3: 0.4082 (0.4111)  loss_bbox_dn_3: 0.0355 (0.0372)  loss_giou_dn_3: 0.1961 (0.1998)  loss_fgl_dn_3: 0.8991 (0.9051)  loss_mal_dn_pre: 0.5654 (0.5673)  loss_bbox_dn_pre: 0.0610 (0.0632)  loss_giou_dn_pre: 0.2950 (0.2961)  time: 0.5092  data: 0.0319  max mem: 17822
+Epoch: [118] Total time: 0:00:16 (0.5658 s / it)
+Averaged stats: lr: 0.000040  loss: 16.2485 (16.3039)  loss_mal: 0.3940 (0.4001)  loss_bbox: 0.0297 (0.0311)  loss_giou: 0.2015 (0.2025)  loss_fgl: 0.9111 (0.9256)  loss_mal_aux_0: 0.4514 (0.4571)  loss_bbox_aux_0: 0.0343 (0.0354)  loss_giou_aux_0: 0.2239 (0.2238)  loss_fgl_aux_0: 0.9604 (0.9713)  loss_ddf_aux_0: 0.1038 (0.0990)  loss_mal_aux_1: 0.4033 (0.4136)  loss_bbox_aux_1: 0.0295 (0.0317)  loss_giou_aux_1: 0.2047 (0.2050)  loss_fgl_aux_1: 0.9141 (0.9289)  loss_ddf_aux_1: 0.0079 (0.0078)  loss_mal_aux_2: 0.3958 (0.4032)  loss_bbox_aux_2: 0.0296 (0.0311)  loss_giou_aux_2: 0.2018 (0.2025)  loss_fgl_aux_2: 0.9112 (0.9255)  loss_ddf_aux_2: 0.0002 (0.0002)  loss_mal_pre: 0.4514 (0.4567)  loss_bbox_pre: 0.0340 (0.0353)  loss_giou_pre: 0.2244 (0.2235)  loss_mal_enc_0: 0.5229 (0.5357)  loss_bbox_enc_0: 0.0457 (0.0471)  loss_giou_enc_0: 0.2883 (0.2925)  loss_mal_dn_0: 0.5649 (0.5677)  loss_bbox_dn_0: 0.0615 (0.0638)  loss_giou_dn_0: 0.2963 (0.2977)  loss_fgl_dn_0: 1.0766 (1.0756)  loss_ddf_dn_0: 0.5567 (0.5394)  loss_mal_dn_1: 0.4304 (0.4325)  loss_bbox_dn_1: 0.0389 (0.0407)  loss_giou_dn_1: 0.2063 (0.2104)  loss_fgl_dn_1: 0.9081 (0.9164)  loss_ddf_dn_1: 0.0354 (0.0351)  loss_mal_dn_2: 0.4138 (0.4146)  loss_bbox_dn_2: 0.0359 (0.0374)  loss_giou_dn_2: 0.1963 (0.2003)  loss_fgl_dn_2: 0.8992 (0.9050)  loss_ddf_dn_2: 0.0010 (0.0011)  loss_mal_dn_3: 0.4082 (0.4111)  loss_bbox_dn_3: 0.0355 (0.0372)  loss_giou_dn_3: 0.1961 (0.1998)  loss_fgl_dn_3: 0.8991 (0.9051)  loss_mal_dn_pre: 0.5654 (0.5673)  loss_bbox_dn_pre: 0.0610 (0.0632)  loss_giou_dn_pre: 0.2950 (0.2961)
+Test:  [0/3]  eta: 0:00:07    time: 2.5546  data: 2.1074  max mem: 17822
+Test:  [2/3]  eta: 0:00:01    time: 1.1100  data: 0.7600  max mem: 17822
+Test: Total time: 0:00:03 (1.1540 s / it)
+Averaged stats: 
+Accumulating evaluation results...
+COCOeval_opt.accumulate() finished...
+DONE (t=0.02s).
+IoU metric: bbox
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.700
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.967
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.803
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.561
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.534
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.805
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.374
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.737
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.757
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.613
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.696
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.842
+ Average Recall     (AR) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.991
+ Average Recall     (AR) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.859
+best_stat: {'epoch': 85, 'coco_eval_bbox': 0.706554926727223}
+Epoch: [119]  [ 0/29]  eta: 0:00:57  lr: 0.000040  loss: 16.1713 (16.1713)  loss_mal: 0.3806 (0.3806)  loss_bbox: 0.0322 (0.0322)  loss_giou: 0.1934 (0.1934)  loss_fgl: 0.9220 (0.9220)  loss_mal_aux_0: 0.4402 (0.4402)  loss_bbox_aux_0: 0.0362 (0.0362)  loss_giou_aux_0: 0.2170 (0.2170)  loss_fgl_aux_0: 0.9692 (0.9692)  loss_ddf_aux_0: 0.1022 (0.1022)  loss_mal_aux_1: 0.3970 (0.3970)  loss_bbox_aux_1: 0.0327 (0.0327)  loss_giou_aux_1: 0.1970 (0.1970)  loss_fgl_aux_1: 0.9254 (0.9254)  loss_ddf_aux_1: 0.0081 (0.0081)  loss_mal_aux_2: 0.3838 (0.3838)  loss_bbox_aux_2: 0.0323 (0.0323)  loss_giou_aux_2: 0.1934 (0.1934)  loss_fgl_aux_2: 0.9219 (0.9219)  loss_ddf_aux_2: 0.0001 (0.0001)  loss_mal_pre: 0.4404 (0.4404)  loss_bbox_pre: 0.0365 (0.0365)  loss_giou_pre: 0.2171 (0.2171)  loss_mal_enc_0: 0.5234 (0.5234)  loss_bbox_enc_0: 0.0467 (0.0467)  loss_giou_enc_0: 0.2798 (0.2798)  loss_mal_dn_0: 0.5703 (0.5703)  loss_bbox_dn_0: 0.0704 (0.0704)  loss_giou_dn_0: 0.3037 (0.3037)  loss_fgl_dn_0: 1.0753 (1.0753)  loss_ddf_dn_0: 0.5011 (0.5011)  loss_mal_dn_1: 0.4287 (0.4287)  loss_bbox_dn_1: 0.0451 (0.0451)  loss_giou_dn_1: 0.2135 (0.2135)  loss_fgl_dn_1: 0.9239 (0.9239)  loss_ddf_dn_1: 0.0341 (0.0341)  loss_mal_dn_2: 0.4106 (0.4106)  loss_bbox_dn_2: 0.0418 (0.0418)  loss_giou_dn_2: 0.2020 (0.2020)  loss_fgl_dn_2: 0.9140 (0.9140)  loss_ddf_dn_2: 0.0009 (0.0009)  loss_mal_dn_3: 0.4099 (0.4099)  loss_bbox_dn_3: 0.0413 (0.0413)  loss_giou_dn_3: 0.2013 (0.2013)  loss_fgl_dn_3: 0.9140 (0.9140)  loss_mal_dn_pre: 0.5713 (0.5713)  loss_bbox_dn_pre: 0.0692 (0.0692)  loss_giou_dn_pre: 0.3004 (0.3004)  time: 1.9990  data: 1.3905  max mem: 17822
+Epoch: [119]  [28/29]  eta: 0:00:00  lr: 0.000040  loss: 15.7403 (15.7740)  loss_mal: 0.3745 (0.3790)  loss_bbox: 0.0273 (0.0283)  loss_giou: 0.1825 (0.1861)  loss_fgl: 0.8995 (0.9014)  loss_mal_aux_0: 0.4368 (0.4361)  loss_bbox_aux_0: 0.0320 (0.0330)  loss_giou_aux_0: 0.2048 (0.2092)  loss_fgl_aux_0: 0.9487 (0.9519)  loss_ddf_aux_0: 0.1108 (0.1103)  loss_mal_aux_1: 0.3884 (0.3928)  loss_bbox_aux_1: 0.0281 (0.0289)  loss_giou_aux_1: 0.1858 (0.1882)  loss_fgl_aux_1: 0.9048 (0.9048)  loss_ddf_aux_1: 0.0086 (0.0084)  loss_mal_aux_2: 0.3774 (0.3818)  loss_bbox_aux_2: 0.0273 (0.0283)  loss_giou_aux_2: 0.1824 (0.1861)  loss_fgl_aux_2: 0.8994 (0.9013)  loss_ddf_aux_2: 0.0002 (0.0002)  loss_mal_pre: 0.4355 (0.4351)  loss_bbox_pre: 0.0321 (0.0330)  loss_giou_pre: 0.2033 (0.2089)  loss_mal_enc_0: 0.5039 (0.5031)  loss_bbox_enc_0: 0.0407 (0.0421)  loss_giou_enc_0: 0.2680 (0.2699)  loss_mal_dn_0: 0.5566 (0.5572)  loss_bbox_dn_0: 0.0593 (0.0610)  loss_giou_dn_0: 0.2778 (0.2842)  loss_fgl_dn_0: 1.0571 (1.0614)  loss_ddf_dn_0: 0.5720 (0.5550)  loss_mal_dn_1: 0.4131 (0.4185)  loss_bbox_dn_1: 0.0366 (0.0388)  loss_giou_dn_1: 0.1931 (0.1992)  loss_fgl_dn_1: 0.8862 (0.8968)  loss_ddf_dn_1: 0.0336 (0.0341)  loss_mal_dn_2: 0.3953 (0.4011)  loss_bbox_dn_2: 0.0338 (0.0357)  loss_giou_dn_2: 0.1837 (0.1895)  loss_fgl_dn_2: 0.8719 (0.8852)  loss_ddf_dn_2: 0.0010 (0.0010)  loss_mal_dn_3: 0.3916 (0.3979)  loss_bbox_dn_3: 0.0338 (0.0353)  loss_giou_dn_3: 0.1832 (0.1888)  loss_fgl_dn_3: 0.8720 (0.8853)  loss_mal_dn_pre: 0.5557 (0.5567)  loss_bbox_dn_pre: 0.0585 (0.0605)  loss_giou_dn_pre: 0.2769 (0.2828)  time: 0.5049  data: 0.0311  max mem: 17822
+Epoch: [119] Total time: 0:00:16 (0.5650 s / it)
+Averaged stats: lr: 0.000040  loss: 15.7403 (15.7740)  loss_mal: 0.3745 (0.3790)  loss_bbox: 0.0273 (0.0283)  loss_giou: 0.1825 (0.1861)  loss_fgl: 0.8995 (0.9014)  loss_mal_aux_0: 0.4368 (0.4361)  loss_bbox_aux_0: 0.0320 (0.0330)  loss_giou_aux_0: 0.2048 (0.2092)  loss_fgl_aux_0: 0.9487 (0.9519)  loss_ddf_aux_0: 0.1108 (0.1103)  loss_mal_aux_1: 0.3884 (0.3928)  loss_bbox_aux_1: 0.0281 (0.0289)  loss_giou_aux_1: 0.1858 (0.1882)  loss_fgl_aux_1: 0.9048 (0.9048)  loss_ddf_aux_1: 0.0086 (0.0084)  loss_mal_aux_2: 0.3774 (0.3818)  loss_bbox_aux_2: 0.0273 (0.0283)  loss_giou_aux_2: 0.1824 (0.1861)  loss_fgl_aux_2: 0.8994 (0.9013)  loss_ddf_aux_2: 0.0002 (0.0002)  loss_mal_pre: 0.4355 (0.4351)  loss_bbox_pre: 0.0321 (0.0330)  loss_giou_pre: 0.2033 (0.2089)  loss_mal_enc_0: 0.5039 (0.5031)  loss_bbox_enc_0: 0.0407 (0.0421)  loss_giou_enc_0: 0.2680 (0.2699)  loss_mal_dn_0: 0.5566 (0.5572)  loss_bbox_dn_0: 0.0593 (0.0610)  loss_giou_dn_0: 0.2778 (0.2842)  loss_fgl_dn_0: 1.0571 (1.0614)  loss_ddf_dn_0: 0.5720 (0.5550)  loss_mal_dn_1: 0.4131 (0.4185)  loss_bbox_dn_1: 0.0366 (0.0388)  loss_giou_dn_1: 0.1931 (0.1992)  loss_fgl_dn_1: 0.8862 (0.8968)  loss_ddf_dn_1: 0.0336 (0.0341)  loss_mal_dn_2: 0.3953 (0.4011)  loss_bbox_dn_2: 0.0338 (0.0357)  loss_giou_dn_2: 0.1837 (0.1895)  loss_fgl_dn_2: 0.8719 (0.8852)  loss_ddf_dn_2: 0.0010 (0.0010)  loss_mal_dn_3: 0.3916 (0.3979)  loss_bbox_dn_3: 0.0338 (0.0353)  loss_giou_dn_3: 0.1832 (0.1888)  loss_fgl_dn_3: 0.8720 (0.8853)  loss_mal_dn_pre: 0.5557 (0.5567)  loss_bbox_dn_pre: 0.0585 (0.0605)  loss_giou_dn_pre: 0.2769 (0.2828)
+Test:  [0/3]  eta: 0:00:05    time: 1.8374  data: 1.5905  max mem: 17822
+Test:  [2/3]  eta: 0:00:00    time: 0.9068  data: 0.6055  max mem: 17822
+Test: Total time: 0:00:02 (0.9478 s / it)
+Averaged stats: 
+Accumulating evaluation results...
+COCOeval_opt.accumulate() finished...
+DONE (t=0.02s).
+IoU metric: bbox
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.694
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.963
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.802
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.562
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.528
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.801
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.374
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.732
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.749
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.599
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.683
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.840
+ Average Recall     (AR) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.984
+ Average Recall     (AR) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.856
+best_stat: {'epoch': 85, 'coco_eval_bbox': 0.706554926727223}
+Load last_epoch
+Load model.state_dict
+Load criterion.state_dict
+Load postprocessor.state_dict
+Load ema.state_dict
+Load scaler.state_dict
+Load optimizer.state_dict
+Load lr_warmup_scheduler.state_dict
+Refresh EMA at epoch 119 with decay 0.9984000000000002
+Training time 0:57:01
