@@ -109,6 +109,7 @@ def main() -> None:
     ap.add_argument("--fp32-norm", action="store_true")
     ap.add_argument("--data-root", type=Path, default=Path("/workspace/data/merged5"))
     ap.add_argument("--skip-e2e", action="store_true")
+    ap.add_argument("--build-only", action="store_true")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     a.outdir.mkdir(parents=True, exist_ok=True)
@@ -121,6 +122,8 @@ def main() -> None:
         blob = build(a.onnx, a.fp32_norm)
         eng_path.write_bytes(blob)
         logging.info(f"built {eng_path} in {time.time() - t0:.0f}s ({len(blob) / 2**20:.0f} MiB)")
+    if a.build_only:
+        return
     engine = trt.Runtime(LOGGER).deserialize_cuda_engine(blob)
 
     shapes = {"images": (1, 3, RES, RES)}

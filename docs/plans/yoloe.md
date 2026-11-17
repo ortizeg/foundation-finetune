@@ -237,3 +237,43 @@ Reading:
 
 Checkpoints (private HF): `ortizeg/ffm-yoloe-yoloe-full-640-frac{25,50}-d{0,1}`,
 `ortizeg/ffm-yoloe-yoloe-mid-640`.
+
+## TensorRT fp16 on T4 (`results/yoloe/latency_trt_t4.json`)
+
+TensorRT 10.3 fp16 on a vast T4 (pip `tensorrt-cu12==10.3.0`, the setup that reproduced the
+published table within 3%). GPU compute uses `common/trt_time` (`trtexec --noDataTransfers`
+equivalent, random device-resident input, 1000 iters, two runs, run 2 reported). End to end is
+`common/latency` over the 94 test images (PIL in, CPU letterbox, H2D, engine, D2H, boxes out,
+conf 0.25). Accuracy is the TRT engine on `valid`, scored with `common/score.sh`. Test was not
+touched. Scripts: `models/yoloe/trt/`. Raw outputs and valid dumps: `results/yoloe/trt/`.
+
+| Arm | imgsz | Engine scope | GPU compute median / p99 | model_only (no NMS) | e2e median / p90 | Val mAP PyTorch -> TRT |
+|---|---|---|---|---|---|---|
+| yoloe_full_640 | 640 | NMS-free, TopK-300 in graph | **11.29 / 11.69 ms** | same engine | 17.09 / 18.24 ms | 0.7082 -> 0.7084 (+0.01) |
+| yoloe_full | 1280 | NMS-free, TopK-300 in graph | 39.05 / 39.67 ms | same engine | 51.18 / 53.13 ms | 0.7740 -> 0.7675 (-0.65) |
+| yoloworld_full | 1280 | dense head + EfficientNMS | 50.74 / 51.64 ms | 50.85 ms | 63.11 / 64.34 ms | 0.7624 -> 0.7592 (-0.32) |
+| yoloworld_peft | 1280 | dense head + EfficientNMS | 50.83 / 51.84 ms | 50.97 ms | 63.36 / 65.63 ms | 0.6855 -> 0.6811 (-0.44) |
+
+- **What is in each engine.** Pixels in, boxes out, with box decode in the graph. The five
+  class-prompt text embeddings are baked in as constants, and there is no text encoder.
+  YOLOE-26 is end2end like the published YOLO26m (`nms_graft: false`): the one-to-one head
+  plus an in-graph TopK-300 gives `[1,300,6]`. YOLO-World needs NMS, so an `EfficientNMS_TRT`
+  node is grafted on the way object-detection-eval did it for YOLOX, DAMO and RTMDet:
+  per-class NMS, IoU 0.7, score threshold 0.01, max 300, cxcywh input. Pre-processing
+  (letterbox, /255) is outside the engine.
+- **Comparison with the published table.** The published 640 m-size rows are YOLO26m at
+  5.85 ms and YOLOX-M at 5.68 ms. The resolution-matched YOLOE-26x row runs at 11.3 ms,
+  about 2x slower, because it is an x-size model (55.6M params). At 1280, YOLOE-26x takes
+  39 ms and YOLO-World-v2-x takes 51 ms. On the GPU, EfficientNMS costs nothing measurable.
+- **The yoloe_full ΔmAP of -0.65 pt is not caused by fp16.** An fp32 engine built from the
+  same ONNX scores 0.7677, against 0.7675 for fp16. The gap comes from the deployment
+  pipeline, most likely the static square 1280 letterbox versus the rectangular minimal-pad
+  letterbox that Ultralytics PyTorch predict uses. That is unverified. The 640 arm shows no
+  gap, so no fp32 layer fallback was needed.
+- On every arm, GPU compute with a real test image is 7-8% slower than with random input,
+  including the NMS-free arms. The random-input number is the one comparable to the
+  published table.
+- **Cost.** About $0.40 in total. The Norway T4 ran 1.37 h at $0.276/h. The first box
+  (Czechia) was destroyed after about 6 min because its T4 was faulty. The run also pinned
+  torch 2.5.1, because an unpinned pip resolve had pulled in torch 2.15+cu132. Both boxes
+  were destroyed.

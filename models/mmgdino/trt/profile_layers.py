@@ -47,6 +47,7 @@ def main() -> None:
     a = ap.parse_args()
     eng = trt.Runtime(trt.Logger(trt.Logger.WARNING)).deserialize_cuda_engine(a.engine.read_bytes())
     ctx = eng.create_execution_context()
+    keep = []
     for i in range(eng.num_io_tensors):
         n = eng.get_tensor_name(i)
         dt = {trt.float32: torch.float32, trt.float16: torch.float16, trt.int64: torch.int64,
@@ -54,7 +55,7 @@ def main() -> None:
         t = torch.randn(tuple(eng.get_tensor_shape(n)), device="cuda").to(dt) if dt.is_floating_point else \
             torch.zeros(tuple(eng.get_tensor_shape(n)), dtype=dt, device="cuda")
         ctx.set_tensor_address(n, t.data_ptr())
-        setattr(ctx, f"_buf{i}", t)  # keep alive
+        keep.append(t)
     s = torch.cuda.Stream()
     for _ in range(3):
         ctx.execute_async_v3(s.cuda_stream)

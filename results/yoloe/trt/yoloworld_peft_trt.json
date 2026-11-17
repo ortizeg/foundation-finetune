@@ -1,0 +1,24 @@
+{
+  "onnx": "yoloworld_peft.onnx",
+  "trt_version": "10.3.0",
+  "precision": "fp16",
+  "gpu": "Tesla T4",
+  "input": "images:1x3x1280x1280",
+  "gpu_compute_random_input": {
+    "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent; common/trt_time.time_engine, warmup 200, 1000 iters)",
+    "runs": [
+      {
+        "median_ms": 50.93372917175293,
+        "p99_ms": 51.85606384277344,
+        "iters": 1000
+      },
+      {
+        "median_ms": 50.97211265563965,
+        "p99_ms": 51.902305603027344,
+        "iters": 1000
+      }
+    ],
+    "reported_median_ms": 50.97211265563965,
+    "reported_p99_ms": 51.902305603027344
+  }
+}

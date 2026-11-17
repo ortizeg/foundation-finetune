@@ -49,6 +49,31 @@ def unfuse_mlp() -> None:
     vitdet.addmm_act = lambda activation, linear, x: activation()(linear(x))
 
 
+def explicit_sdpa() -> None:
+    """Replace F.scaled_dot_product_attention with its plain matmul/softmax form.
+
+    The TorchScript exporter decomposes SDPA with sqrt(scale) applied to q and k separately; this
+    writes it as (q @ k^T) * scale (+ mask) -> softmax -> @ v instead, which TensorRT's MHA
+    pattern matching sees in its canonical form.
+    """
+    import math
+
+    import torch.nn.functional as F  # noqa: N812
+
+    def sdpa(q, k, v, attn_mask=None, dropout_p=0.0, is_causal=False, scale=None, enable_gqa=False):
+        assert not is_causal and dropout_p == 0.0
+        s = scale if scale is not None else 1.0 / math.sqrt(q.shape[-1])
+        a = torch.matmul(q, k.transpose(-2, -1)) * s
+        if attn_mask is not None:
+            if attn_mask.dtype == torch.bool:
+                a = a.masked_fill(~attn_mask, float("-inf"))
+            else:
+                a = a + attn_mask
+        return torch.matmul(a.softmax(-1), v)
+
+    F.scaled_dot_product_attention = sdpa
+
+
 def rope_to_real(model: nn.Module) -> int:
     n = 0
     for mod in model.modules():
@@ -146,10 +171,13 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--check-dir", default=None, help="images to compare vs the PyTorch predictor")
     ap.add_argument("--opset", type=int, default=17)
+    ap.add_argument("--explicit-sdpa", action="store_true")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 
     wrapper, model = build(a.ckpt)
+    if a.explicit_sdpa:
+        explicit_sdpa()
     unfuse_mlp()  # reference and export both use the plain fp32 MLP
     imgs = sorted(Path(a.check_dir).glob("*.jpg"))[:3] if a.check_dir else []
     pred = Sam3BoxPredictor(model, CLASSES, dtype=torch.float32)

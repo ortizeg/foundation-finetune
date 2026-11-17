@@ -1,0 +1,20 @@
+{
+  "onnx": "mmgdino.onnx",
+  "trt_version": "10.3.0",
+  "precision": "fp16",
+  "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent)",
+  "gpu": "Tesla T4",
+  "runs": [
+    {
+      "median_ms": 602.8948059082031,
+      "p99_ms": 611.8713989257812,
+      "iters": 1000
+    },
+    {
+      "median_ms": 593.4855041503906,
+      "p99_ms": 602.0057373046875,
+      "iters": 1000
+    }
+  ],
+  "reported_median_ms": 593.4855041503906
+}

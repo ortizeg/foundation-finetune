@@ -26,6 +26,9 @@ def build(upstream: str, cfg_path: str, ckpt: str, device: str):
     from engine.core import YAMLConfig  # noqa: PLC0415
 
     cfg = YAMLConfig(cfg_path)
+    # as train.py -t / export_onnx.py do: weights come from ckpt, never the ImageNet stage-1 download
+    # (which also calls torch.distributed.get_rank() and fails outside a process group)
+    cfg.yaml_cfg["HGNetv2"]["pretrained"] = False
     state = torch.load(ckpt, map_location="cpu")
     state = state["ema"]["module"] if "ema" in state else state["model"]
     missing, unexpected = cfg.model.load_state_dict(state, strict=False)

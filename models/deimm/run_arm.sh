@@ -8,13 +8,14 @@ ARM=${1:?arm}; CFG=${2:?cfg}; SEED=${3:?seed}
 HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT=/workspace/out/$ARM
 C=/workspace/DEIM/configs/deim_dfine/$CFG.yml
-bash "$HERE/setup_box.sh" || { echo "SETUP FAILED $ARM" >> /workspace/finish.log; exit 1; }
+# SKIP_TRAIN=1 redoes only the post-train steps (select/predict/export/push) of a trained arm
+[ "${SKIP_TRAIN:-0}" = 1 ] || bash "$HERE/setup_box.sh" || { echo "SETUP FAILED $ARM" >> /workspace/finish.log; exit 1; }
 ulimit -n 65536
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 cd /workspace/DEIM
 T0=$(date +%s)
-python3 train.py -c "$C" -t /workspace/ckpts/deim_dfine_m_coco.pth --use-amp --seed "$SEED" --output-dir "$OUT" > /workspace/train_$ARM.log 2>&1
-echo "train_seconds $(( $(date +%s) - T0 ))" > /workspace/train_time_$ARM.txt
+[ "${SKIP_TRAIN:-0}" = 1 ] || python3 train.py -c "$C" -t /workspace/ckpts/deim_dfine_m_coco.pth --use-amp --seed "$SEED" --output-dir "$OUT" > /workspace/train_$ARM.log 2>&1
+[ "${SKIP_TRAIN:-0}" = 1 ] || echo "train_seconds $(( $(date +%s) - T0 ))" > /workspace/train_time_$ARM.txt
 STOP=$(python3 -c "
 import sys;sys.path.insert(0,'.')
 from engine.core import YAMLConfig
@@ -33,5 +34,5 @@ cp "$CK" /workspace/hf_$ARM.pth 2>/dev/null; mkdir -p /workspace/hf/$ARM
 python3 tools/deployment/export_onnx_b1.py -c "$C" -r "$CK" --check --simplify && mv "${CK%.pth}.onnx" /workspace/hf/$ARM/deimm_${ARM}_${S}.onnx
 mv /workspace/hf_$ARM.pth /workspace/hf/$ARM/$(basename "$CK")
 cp "$C" "$OUT/log.txt" "$OUT/selection.json" "$HERE/../deimm/UPSTREAM.txt" /workspace/hf/$ARM/
-python3 "$HERE/push_hf.py" /workspace/hf/$ARM ortizeg/ffm-deimm-$ARM
+HF_HUB_DISABLE_PROGRESS_BARS=1 python3 "$HERE/push_hf.py" /workspace/hf/$ARM ortizeg/ffm-deimm-$ARM
 echo "FINISHED $ARM $(date -u)" >> /workspace/finish.log

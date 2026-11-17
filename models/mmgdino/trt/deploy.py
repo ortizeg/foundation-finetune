@@ -48,6 +48,39 @@ def _logit(x: torch.Tensor, eps: float | None = None) -> torch.Tensor:
     return torch.log(x / (1 - x))
 
 
+def msda_gather(self_, value, value_spatial_shapes, value_spatial_shapes_list, level_start_index,  # noqa: ARG001
+                sampling_locations, attention_weights, im2col_step):  # noqa: ARG001
+    """Multi-scale deformable attention, bilinear sampling written as row gathers (index_select on a
+    [B*heads*S, C] value table, 4 corners x levels) instead of GridSample. Same math as
+    grid_sample(mode=bilinear, padding_mode=zeros, align_corners=False); exports as plain ONNX
+    Gather, which TensorRT runs as contiguous 32-channel row copies."""
+    B, S, nH, C = value.shape
+    _, Q, _, _, P, _ = sampling_locations.shape
+    v = value.permute(0, 2, 1, 3).reshape(B * nH * S, C)
+    loc = sampling_locations.permute(0, 2, 1, 3, 4, 5).float()  # B,nH,Q,L,P,2
+    aw = attention_weights.permute(0, 2, 1, 3, 4)  # B,nH,Q,L,P
+    base = (torch.arange(B * nH, device=value.device) * S).view(B, nH, 1, 1)
+    out = None
+    start = 0
+    for lvl, (h, w) in enumerate(value_spatial_shapes_list):
+        h, w = int(h), int(w)
+        x = loc[:, :, :, lvl, :, 0] * w - 0.5  # B,nH,Q,P
+        y = loc[:, :, :, lvl, :, 1] * h - 0.5
+        x0, y0 = torch.floor(x), torch.floor(y)
+        fx, fy = x - x0, y - y0
+        a = aw[:, :, :, lvl, :]
+        for dx, dy, wt in ((0, 0, (1 - fx) * (1 - fy)), (1, 0, fx * (1 - fy)),
+                           (0, 1, (1 - fx) * fy), (1, 1, fx * fy)):
+            xi, yi = x0 + dx, y0 + dy
+            valid = ((xi >= 0) & (xi <= w - 1) & (yi >= 0) & (yi <= h - 1)).to(wt.dtype)
+            idx = (yi.clamp(0, h - 1) * w + xi.clamp(0, w - 1)).long() + start + base
+            g = v.index_select(0, idx.flatten()).view(B, nH, Q, P, C)
+            term = (g * (wt * valid * a).to(g.dtype).unsqueeze(-1)).sum(3)  # B,nH,Q,C
+            out = term if out is None else out + term
+        start += h * w
+    return out.permute(0, 2, 1, 3).reshape(B, Q, nH * C)
+
+
 class _ConstText(nn.Module):
     """Stands in for the frozen BERT: returns the precomputed last_hidden_state."""
 
@@ -62,7 +95,7 @@ class _ConstText(nn.Module):
 class Deploy(nn.Module):
     """pixel_values [1,3,800,1422] (normalised) -> boxes [1,300,4] xyxy in [0,1], scores [1,300], labels [1,300]."""
 
-    def __init__(self, model, tokenizer, topk: int = 300) -> None:
+    def __init__(self, model, tokenizer, topk: int = 300, msda: str = "grid_sample") -> None:
         super().__init__()
         from transformers.models.mm_grounding_dino import modeling_mm_grounding_dino as M
 
@@ -91,6 +124,8 @@ class Deploy(nn.Module):
         _prop = M.MMGroundingDinoModel.generate_encoder_output_proposals
         M.MMGroundingDinoModel.generate_encoder_output_proposals = (
             lambda self_, eo, pm, ss: _prop(self_, eo, pm, _ints(ss)))
+        if msda == "gather":
+            M.MultiScaleDeformableAttention.forward = msda_gather
         self.model = model
         self.register_buffer("ids", ids)
         self.register_buffer("tmask", tmask)

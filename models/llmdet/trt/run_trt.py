@@ -32,6 +32,7 @@ from common import trt_time  # noqa: E402
 from common.latency import time_predictor  # noqa: E402
 from llmdet_common import pil_to_u8, to_pixels  # noqa: E402
 
+trt.init_libnvinfer_plugins(trt.Logger(trt.Logger.WARNING), "")  # MSDA plugin
 SHAPES = {"pixel_values": (1, 3, 750, 1333), "orig_target_sizes": (1, 2)}
 DTYPES = {"orig_target_sizes": "int64"}
 DATA = Path("/workspace/data/merged5")

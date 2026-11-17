@@ -1,0 +1,15 @@
+{
+ "fraction_target": 0.25,
+ "draw_seed": 0,
+ "clips": [
+  "boston-celtics-new-york-knicks-game-1-q1-04_28-04_20",
+  "boston-celtics-new-york-knicks-game-4-q1-00_05-00_01",
+  "boston-celtics-new-york-knicks-game-4-q1-10_10-10_02",
+  "boston-celtics-new-york-knicks-game-4-q2-06_31-06_22",
+  "boston-celtics-new-york-knicks-game-4-q2-07_01-06_53"
+ ],
+ "n_clips": 5,
+ "n_images": 163,
+ "n_annotations": 3412,
+ "image_fraction": 0.35129310344827586
+}

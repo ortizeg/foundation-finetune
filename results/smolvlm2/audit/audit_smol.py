@@ -5,6 +5,7 @@ Deviation from the box runs: peft adapter is applied to a bf16 (not NF4) base, f
 bf16 (not fp32), no CUDA autocast. Both are numerics-only differences.
 
   python audit_smol.py predict <peft|full> <ckpt_dir> <jsonl> <limit> <out.json> [bs]
+  python audit_smol.py ablate  <arm> <ckpt_dir> <train.jsonl> <n> <out.json>
   python audit_smol.py tfloss  <peft|full|zeroshot> <ckpt_dir> <train.jsonl> <valid.jsonl> <n> <out.json>
 """
 
@@ -43,15 +44,16 @@ def load(arm: str, ckpt: str):
 
 
 @torch.no_grad()
-def tfloss(model, proc, recs):
+def tfloss(model, proc, recs, swap=False):
     """Mean NLL over answer tokens, split into digit tokens (coordinates) and the rest."""
     coll = DetCollator(proc)
     tok = proc.tokenizer
     digit = torch.tensor([all(c.isdigit() for c in tok.decode([i]).strip()) and tok.decode([i]).strip() != ""
                           for i in range(len(tok))])
     tot = {"digit": [0.0, 0], "other": [0.0, 0]}
-    for r in recs:
-        b = coll([(Image.open(r["image"]).convert("RGB"), PROMPT, make_target(r))])
+    for j, r in enumerate(recs):
+        img_rec = recs[(j + 1) % len(recs)] if swap else r  # swap: another frame's image, this frame's target
+        b = coll([(Image.open(img_rec["image"]).convert("RGB"), PROMPT, make_target(r))])
         b = {k: v.to("mps") for k, v in b.items()}
         b["pixel_values"] = b["pixel_values"].to(torch.bfloat16)
         logits = model(**{k: v for k, v in b.items() if k != "labels"}).logits.float()
@@ -77,6 +79,11 @@ def main() -> None:
         out.write_text(json.dumps(dump))
         out.with_name(out.stem + "_texts.json").write_text(json.dumps(texts))
         print(f"{arm}: {len(recs)} imgs {sum(map(len, dump.values()))} dets {(time.time() - t) / 60:.1f} min")  # noqa: T201
+    elif mode == "ablate":  # matched vs mismatched image on the same targets
+        recs = load_jsonl(Path(sys.argv[4]))[: int(sys.argv[5])]
+        res = {"matched": tfloss(model, proc, recs), "swapped_image": tfloss(model, proc, recs, swap=True)}
+        Path(sys.argv[6]).write_text(json.dumps(res, indent=1))
+        print(arm, res, f"{(time.time() - t) / 60:.1f} min")  # noqa: T201
     else:
         n = int(sys.argv[6])
         res = {s: tfloss(model, proc, load_jsonl(Path(p))[:n]) for s, p in (("train", sys.argv[4]), ("valid", sys.argv[5]))}

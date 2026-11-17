@@ -1,0 +1,372 @@
+{
+  "gpu": "Tesla T4 (vast.ai instance 61096866, Norway, driver 595.91.07, max SM clock 1590 MHz; shared host, clocks not locked)",
+  "trt_version": "10.3.0 (pip tensorrt-cu12==10.3.0), torch 2.5.1+cu124, ultralytics 8.4.163",
+  "precision": "fp16 (BuilderFlag.FP16, no layer precision overrides)",
+  "protocol": {
+    "gpu_compute": "common/trt_time.build + time_engine (trtexec --fp16 --noDataTransfers equivalent): static 1x3xHxW, device-resident random input, warmup 200, 1000 iters, two same-config runs; median/p99 of run 2 reported. This is the measurement the published detector table uses.",
+    "gpu_compute_real_input": "same loop with one real letterboxed test image resident on the device (supplementary; see notes)",
+    "e2e": "common/latency.time_predictor: 94 test images, batch 1, conf 0.25, warmup 10, 3 passes, two runs; PIL RGB in -> cv2 letterbox (Ultralytics LetterBox auto=False, pad 114) + /255 on CPU -> H2D -> execute_async_v3 -> D2H -> conf filter -> un-letterbox -> merged5 boxes in original pixels",
+    "accuracy": "TRT engine over valid at conf 0.001, standard dump, scored with common/score.sh; test not touched"
+  },
+  "published_reference": {
+    "YOLO26m (to-boxes, NMS-free, 640)": 5.85,
+    "YOLOX-M (to-boxes, EfficientNMS, 640)": 5.68,
+    "source": "object-detection-eval benchmarks/basketball/results/latency/trt_fp16_gpuonly.json + FINAL_COMPARISON_640.md; reproduced within 3% on vast T4 (results/anchor_t4/)"
+  },
+  "arms": {
+    "yoloe_full_640": {
+      "model": "YOLOE-26x full fine-tune",
+      "input": "images:1x3x640x640 float32 (letterboxed RGB /255)",
+      "engine_scope": "to_boxes = model_only: Ultralytics end2end (NMS-free) one-to-one head with in-graph box decode and TopK-300 -> output0 [1,300,6] (x1,y1,x2,y2,score,cls) in input pixels. Same scope as the published YOLO26m (nms_graft false). No NMS anywhere.",
+      "baked_in": "5 class-prompt text embeddings (MobileCLIP2, fused into the class head at fine-tune time) as constants; no text encoder in the graph. Pre-processing outside the engine.",
+      "onnx": {
+        "opset": 17,
+        "n_nodes": 607,
+        "outputs": {
+          "output0": [
+            1,
+            300,
+            6
+          ]
+        },
+        "size_mb": 212.6
+      },
+      "gpu_compute": {
+        "runs": [
+          {
+            "median_ms": 11.300191879272461,
+            "p99_ms": 11.593695640563965
+          },
+          {
+            "median_ms": 11.294479846954346,
+            "p99_ms": 11.692480087280273
+          }
+        ],
+        "median_ms": 11.294479846954346,
+        "p99_ms": 11.692480087280273
+      },
+      "gpu_compute_real_input": {
+        "runs": [
+          {
+            "median_ms": 12.174304008483887,
+            "p99_ms": 12.46771240234375
+          },
+          {
+            "median_ms": 12.177120208740234,
+            "p99_ms": 12.46003246307373
+          }
+        ],
+        "median_ms": 12.177120208740234,
+        "p99_ms": 12.46003246307373
+      },
+      "e2e": {
+        "runs": [
+          {
+            "median_ms": 17.276859492994845,
+            "p90_ms": 19.720258889719844
+          },
+          {
+            "median_ms": 17.09187647793442,
+            "p90_ms": 18.239772995002568
+          }
+        ],
+        "median_ms": 17.09187647793442,
+        "p90_ms": 18.239772995002568,
+        "stable_within_10pct": true,
+        "images": 94,
+        "conf": 0.25
+      },
+      "valid_mAP_50_95": {
+        "pytorch": 0.7082423567771912,
+        "trt_fp16": 0.7083589434623718,
+        "delta_pt": 0.01
+      }
+    },
+    "yoloe_full": {
+      "model": "YOLOE-26x full fine-tune",
+      "input": "images:1x3x1280x1280 float32 (letterboxed RGB /255)",
+      "engine_scope": "to_boxes = model_only: Ultralytics end2end (NMS-free) one-to-one head with in-graph box decode and TopK-300 -> output0 [1,300,6] (x1,y1,x2,y2,score,cls) in input pixels. Same scope as the published YOLO26m (nms_graft false). No NMS anywhere.",
+      "baked_in": "5 class-prompt text embeddings (MobileCLIP2, fused into the class head at fine-tune time) as constants; no text encoder in the graph. Pre-processing outside the engine.",
+      "onnx": {
+        "opset": 17,
+        "n_nodes": 607,
+        "outputs": {
+          "output0": [
+            1,
+            300,
+            6
+          ]
+        },
+        "size_mb": 213.1
+      },
+      "gpu_compute": {
+        "runs": [
+          {
+            "median_ms": 38.789119720458984,
+            "p99_ms": 39.561214447021484
+          },
+          {
+            "median_ms": 39.04545593261719,
+            "p99_ms": 39.66767883300781
+          }
+        ],
+        "median_ms": 39.04545593261719,
+        "p99_ms": 39.66767883300781
+      },
+      "gpu_compute_real_input": {
+        "runs": [
+          {
+            "median_ms": 42.214927673339844,
+            "p99_ms": 43.05107116699219
+          },
+          {
+            "median_ms": 42.203311920166016,
+            "p99_ms": 43.22671890258789
+          }
+        ],
+        "median_ms": 42.203311920166016,
+        "p99_ms": 43.22671890258789
+      },
+      "e2e": {
+        "runs": [
+          {
+            "median_ms": 51.084208535030484,
+            "p90_ms": 52.628538105636835
+          },
+          {
+            "median_ms": 51.17796495324001,
+            "p90_ms": 53.13361308071762
+          }
+        ],
+        "median_ms": 51.17796495324001,
+        "p90_ms": 53.13361308071762,
+        "stable_within_10pct": true,
+        "images": 94,
+        "conf": 0.25
+      },
+      "valid_mAP_50_95": {
+        "pytorch": 0.7739776372909546,
+        "trt_fp16": 0.7675171494483948,
+        "delta_pt": -0.65,
+        "trt_fp32_diagnostic": 0.7676743865013123,
+        "note": "The -0.65 pt gap is NOT fp16: an fp32 TRT engine of the same ONNX scores 0.7677 (fp16 0.7675). It comes from the deployment pipeline, most likely the static square 1280x1280 letterbox vs Ultralytics PyTorch predict's minimal-padding rectangular letterbox (e.g. 1280x736); the 640 arm shows no gap. No layer-precision fallback was needed."
+      }
+    },
+    "yoloworld_full": {
+      "model": "YOLO-World-v2-x full fine-tune",
+      "input": "images:1x3x1280x1280 float32 (letterboxed RGB /255)",
+      "engine_scope": "to_boxes: dense head (box decode in graph, output [1,9,33600] cxcywh + sigmoid class scores) + grafted EfficientNMS_TRT (per-class NMS IoU 0.7 = Ultralytics default, score_threshold 0.01 = published graft convention, max 300, box_coding 1, score_activation 0). model_only: the same graph without the NMS node.",
+      "baked_in": "5 class-prompt CLIP ViT-B/32 text embeddings (txt_feats buffer) as constants; no text encoder in the graph. Pre-processing outside the engine.",
+      "onnx": {
+        "opset": 17,
+        "n_nodes": 426,
+        "outputs": {
+          "num_detections": [
+            1,
+            1
+          ],
+          "detection_boxes": [
+            1,
+            300,
+            4
+          ],
+          "detection_scores": [
+            1,
+            300
+          ],
+          "detection_classes": [
+            1,
+            300
+          ]
+        },
+        "size_mb": 276.5
+      },
+      "nms_graft": {
+        "plugin": "EfficientNMS_TRT v1",
+        "iou": 0.7,
+        "score_threshold": 0.01,
+        "max_output_boxes": 300,
+        "box_coding": 1,
+        "score_activation": 0,
+        "class_agnostic": 0
+      },
+      "gpu_compute": {
+        "runs": [
+          {
+            "median_ms": 50.631601333618164,
+            "p99_ms": 51.57449722290039
+          },
+          {
+            "median_ms": 50.74073600769043,
+            "p99_ms": 51.635040283203125
+          }
+        ],
+        "median_ms": 50.74073600769043,
+        "p99_ms": 51.635040283203125
+      },
+      "gpu_compute_model_only": {
+        "runs": [
+          {
+            "median_ms": 50.5788631439209,
+            "p99_ms": 51.66854476928711
+          },
+          {
+            "median_ms": 50.85051155090332,
+            "p99_ms": 51.81990432739258
+          }
+        ],
+        "median_ms": 50.85051155090332,
+        "p99_ms": 51.81990432739258
+      },
+      "gpu_compute_real_input": {
+        "runs": [
+          {
+            "median_ms": 54.453983306884766,
+            "p99_ms": 55.68819046020508
+          },
+          {
+            "median_ms": 54.47439956665039,
+            "p99_ms": 55.708160400390625
+          }
+        ],
+        "median_ms": 54.47439956665039,
+        "p99_ms": 55.708160400390625
+      },
+      "e2e": {
+        "runs": [
+          {
+            "median_ms": 63.294222578406334,
+            "p90_ms": 64.54931804910302
+          },
+          {
+            "median_ms": 63.11106792418286,
+            "p90_ms": 64.34461800381541
+          }
+        ],
+        "median_ms": 63.11106792418286,
+        "p90_ms": 64.34461800381541,
+        "stable_within_10pct": true,
+        "images": 94,
+        "conf": 0.25
+      },
+      "valid_mAP_50_95": {
+        "pytorch": 0.7624379992485046,
+        "trt_fp16": 0.7592113018035889,
+        "delta_pt": -0.32,
+        "note": "TRT dump uses the EfficientNMS score_threshold 0.01 (PyTorch dump conf 0.001) and a square letterbox; both shave a little off."
+      }
+    },
+    "yoloworld_peft": {
+      "model": "YOLO-World-v2-x head-only fine-tune (peft)",
+      "input": "images:1x3x1280x1280 float32 (letterboxed RGB /255)",
+      "engine_scope": "to_boxes: dense head (box decode in graph, output [1,9,33600] cxcywh + sigmoid class scores) + grafted EfficientNMS_TRT (per-class NMS IoU 0.7 = Ultralytics default, score_threshold 0.01 = published graft convention, max 300, box_coding 1, score_activation 0). model_only: the same graph without the NMS node.",
+      "baked_in": "5 class-prompt CLIP ViT-B/32 text embeddings (txt_feats buffer) as constants; no text encoder in the graph. Pre-processing outside the engine.",
+      "onnx": {
+        "opset": 17,
+        "n_nodes": 426,
+        "outputs": {
+          "num_detections": [
+            1,
+            1
+          ],
+          "detection_boxes": [
+            1,
+            300,
+            4
+          ],
+          "detection_scores": [
+            1,
+            300
+          ],
+          "detection_classes": [
+            1,
+            300
+          ]
+        },
+        "size_mb": 276.5
+      },
+      "nms_graft": {
+        "plugin": "EfficientNMS_TRT v1",
+        "iou": 0.7,
+        "score_threshold": 0.01,
+        "max_output_boxes": 300,
+        "box_coding": 1,
+        "score_activation": 0,
+        "class_agnostic": 0
+      },
+      "gpu_compute": {
+        "runs": [
+          {
+            "median_ms": 50.76243209838867,
+            "p99_ms": 51.642337799072266
+          },
+          {
+            "median_ms": 50.83137512207031,
+            "p99_ms": 51.841182708740234
+          }
+        ],
+        "median_ms": 50.83137512207031,
+        "p99_ms": 51.841182708740234
+      },
+      "gpu_compute_model_only": {
+        "runs": [
+          {
+            "median_ms": 50.93372917175293,
+            "p99_ms": 51.85606384277344
+          },
+          {
+            "median_ms": 50.97211265563965,
+            "p99_ms": 51.902305603027344
+          }
+        ],
+        "median_ms": 50.97211265563965,
+        "p99_ms": 51.902305603027344
+      },
+      "gpu_compute_real_input": {
+        "runs": [
+          {
+            "median_ms": 54.53023910522461,
+            "p99_ms": 55.76908874511719
+          },
+          {
+            "median_ms": 54.52964782714844,
+            "p99_ms": 55.75651168823242
+          }
+        ],
+        "median_ms": 54.52964782714844,
+        "p99_ms": 55.75651168823242
+      },
+      "e2e": {
+        "runs": [
+          {
+            "median_ms": 63.30638099461794,
+            "p90_ms": 65.01257594209164
+          },
+          {
+            "median_ms": 63.35867755115032,
+            "p90_ms": 65.62911404762417
+          }
+        ],
+        "median_ms": 63.35867755115032,
+        "p90_ms": 65.62911404762417,
+        "stable_within_10pct": true,
+        "images": 94,
+        "conf": 0.25
+      },
+      "valid_mAP_50_95": {
+        "pytorch": 0.6854888796806335,
+        "trt_fp16": 0.6810731887817383,
+        "delta_pt": -0.44,
+        "note": "TRT dump uses the EfficientNMS score_threshold 0.01 (PyTorch dump conf 0.001) and a square letterbox; both shave a little off."
+      }
+    }
+  },
+  "notes": [
+    "GPU compute with a real test image is 7-8% slower than with random input on every arm, including the NMS-free YOLOE ones, so it is not NMS candidate count; the random-input number is the one comparable to the published table.",
+    "YOLOE-26 and YOLO-World both run at 1280 in their main arms; only yoloe_full_640 is resolution-matched to the published 640 detectors. These are x-size models (55.6M / 72.9M params) vs the published m-size table.",
+    "EfficientNMS adds ~0 ms on GPU for YOLO-World (to_boxes vs model_only within run-to-run noise).",
+    "Weights are AGPL-3.0 and stay in private HF repos; ONNX/engines were not uploaded anywhere.",
+    "Scripts: models/yoloe/trt/{export.py,trt_eval.py,t4_run.sh}. Raw per-arm outputs and valid dumps: results/yoloe/trt/.",
+    "First box (vast 61095955, Czechia) had a faulty T4 (CUDA 'device busy or unavailable', power ERR!) and an unpinned pip resolve pulled torch 2.15+cu132; destroyed after ~6 min. Cost total ~$0.40 (Norway T4 $0.276/h x 1.37 h + ~$0.02)."
+  ]
+}

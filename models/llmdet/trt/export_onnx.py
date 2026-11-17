@@ -84,6 +84,51 @@ class ToBoxes(nn.Module):
         return ci[None], boxes[None], scores[None]
 
 
+class _MSDAPlugin(torch.autograd.Function):
+    """Exports as TensorRT's built-in MultiscaleDeformableAttnPlugin_TRT (libnvinfer_plugin).
+
+    Inputs: value (B,S,H,D), spatial_shapes (L,2) int32, level_start_index (L,) int32,
+    sampling_locations (B,Q,H,L,P,2), attention_weights (B,Q,H,L,P). Output (B,Q,H,D).
+    In eager/trace mode it runs ``ref`` (HF's grid_sample implementation)."""
+
+    @staticmethod
+    def forward(ctx, value, spatial_shapes, level_start_index, sampling_locations,  # noqa: ANN001, ANN205
+                attention_weights):
+        out = _MSDAPlugin.ref(value, spatial_shapes, level_start_index, sampling_locations,
+                              attention_weights)
+        b, q = sampling_locations.shape[:2]
+        return out.view(b, q, value.shape[2], value.shape[3])
+
+    @staticmethod
+    def symbolic(g, value, spatial_shapes, level_start_index, sampling_locations,  # noqa: ANN001, ANN205
+                 attention_weights):
+        return g.op("trt::MultiscaleDeformableAttnPlugin_TRT", value, spatial_shapes,
+                    level_start_index, sampling_locations, attention_weights)
+
+
+def _use_msda_plugin(mod, ss: list[tuple[int, int]]) -> None:
+    msda = mod.MultiScaleDeformableAttention
+    orig = msda.forward
+    inst = msda()
+
+    def ref(value, spatial_shapes, level_start_index, sampling_locations, attention_weights):
+        return orig(inst, value, spatial_shapes.long(), list(ss), level_start_index.long(),
+                    sampling_locations, attention_weights, 64)
+
+    _MSDAPlugin.ref = staticmethod(ref)
+
+    def fwd(self, value, value_spatial_shapes, value_spatial_shapes_list, level_start_index,
+            sampling_locations, attention_weights, im2col_step):
+        dev = value.device
+        sst = torch.tensor(ss, dtype=torch.int32, device=dev)
+        lsi = torch.cat((sst.new_zeros((1,)), sst.prod(1).cumsum(0)[:-1])).to(torch.int32)
+        out = _MSDAPlugin.apply(value, sst, lsi, sampling_locations, attention_weights)
+        b, q = sampling_locations.shape[:2]
+        return out.reshape(b, q, value.shape[2] * value.shape[3])
+
+    msda.forward = fwd
+
+
 def _make_static(model, wrap, px, sz) -> None:
     """The tracer turns feature-map sizes into Shape->Gather->Range chains (reference
     points, proposal grids, per-level value splits); TRT then treats them as runtime shape
@@ -131,6 +176,7 @@ def _make_static(model, wrap, px, sz) -> None:
         wrap(px, sz)  # eager pass captures the level sizes
     msda.forward = msda_fwd
     gd_msda.forward = gd_fwd
+    _make_static.ss = cap["ss"]
     print("static level sizes:", cap["ss"])
 
 
@@ -142,6 +188,9 @@ def main() -> None:
     ap.add_argument("--opset", type=int, default=17)
     ap.add_argument("--static", action="store_true",
                     help="replace traced feature-map sizes with python-int constants")
+    ap.add_argument("--msda-plugin", action="store_true",
+                    help="(with --static) export deformable attention as TensorRT's "
+                         "MultiscaleDeformableAttnPlugin_TRT instead of GridSample")
     a = ap.parse_args()
     model, processor = load(a.ckpt, device=a.device, use_kernels=False)
     model.eval()
@@ -172,6 +221,11 @@ def main() -> None:
         with torch.no_grad():
             chk = wrap(px, sz)
         print("static patch max |d score|:", float((chk[2] - ref[2]).abs().max()))
+        if a.msda_plugin:
+            _use_msda_plugin(mod, _make_static.ss)
+            with torch.no_grad():
+                chk = wrap(px, sz)
+            print("msda-plugin patch max |d score|:", float((chk[2] - ref[2]).abs().max()))
     a.out.parent.mkdir(parents=True, exist_ok=True)
     torch.save({"px": px.cpu(), "labels": ref[0].cpu(), "boxes": ref[1].cpu(),
                 "scores": ref[2].cpu()}, a.out.with_suffix(".ref.pt"))

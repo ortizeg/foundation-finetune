@@ -42,6 +42,7 @@ def main() -> None:
     ap.add_argument("--ref-valid", type=Path)
     ap.add_argument("--opset", type=int, default=17)
     ap.add_argument("--no-sim", action="store_true")
+    ap.add_argument("--msda", default="grid_sample", choices=["grid_sample", "gather"])
     ap.add_argument("--no-fold", action="store_true", help="disable torch.onnx constant folding")
     ap.add_argument("--export-device", default="cuda", help="device for the trace/export")
     a = ap.parse_args()
@@ -65,7 +66,7 @@ def main() -> None:
         ref = decode(o.logits, o.pred_boxes, cmap, [img.size], 0.0)[0]
 
     # 2) deploy graph in PyTorch
-    net = Deploy(model, tok).eval()
+    net = Deploy(model, tok, msda=a.msda).eval()
     with torch.no_grad():
         xyxy, sc, lb = net(px)
     got = to_dets(xyxy, sc, lb, img.size, 0.0)
