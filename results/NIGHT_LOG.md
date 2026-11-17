@@ -69,3 +69,8 @@
 - owlv2: peft val 0.557 / test 0.541; full val 0.624 / test 0.612. Thread now running extra peft seeds.
 - qwen3vl: full (4B, LLM full FT, vision frozen) val 0.539 / test 0.541 vs LoRA-4B 0.533, LoRA-8B 0.548. T4 latency box setting up. Queue item 2 skipped (no gap).
 - sam3 ep15; mmgdino full(lr5e-5) ep18; smolvlm2 training.
+
+## 2026-11-17 05:12 EST — $30.63 spent (incl. non-project comfy box), burn $4.40/h
+- sam3 training DONE both arms (peft best val 0.667 @7, early-stopped; full best.pt saved) → spawned sam3 finisher.
+- smolvlm2 STOPPED manually at ep8: val mAP 0.0002–0.0012 for 4 passes per arm (format learned, no localisation) → spawned finisher (predict best/, zero-shot, T4, destroy).
+- mmgdino full(lr5e-5) ep23 (seeds 1–2 queued after); owlv2 extra peft seeds; qwen3vl T4 latency installing.
