@@ -19,14 +19,14 @@ Selected on val: **lr2**. Other spend: 1280 memory smoke on an A100 (~$0.45; max
 bs16, so 1280 needs an 80 GB card), a 4090 with dead networking (~$0.14), a failed copy (~$0.04),
 a 4090 with broken CUDA (e1_s2 first try, $0.20).
 
-## Phase 2 boxes (running; each runs `run_arm.sh` -> FINISHED <arm> in /workspace/finish.log)
+## Phase 2 boxes (e1_s1/e1_s2 finished and destroyed; 1280 arms running; each runs `run_arm.sh` -> FINISHED <arm> in /workspace/finish.log)
 
 Box details are in `vast/instances/ffm-deimm-r2-<arm>.env` (INSTANCE_ID, SSH_HOST, SSH_PORT).
 
 | Arm | Config, seed | Instance | GPU, $/h | Logs on box |
 |---|---|---|---|---|
-| e1_s1 | deimm_bball_lr2, 1 | 61108609 | 4090, 0.382 | /workspace/run_e1_s1.log, /workspace/train_e1_s1.log |
-| e1_s2 | deimm_bball_lr2, 2 | 61110754 | 4090, 0.369 | /workspace/run_e1_s2.log, /workspace/train_e1_s2.log |
+| e1_s1 | deimm_bball_lr2, 1 | 61108609 | 4090, 0.382 | DONE: val 0.7065 / test 0.7017, meta written, HF pushed locally (box had no net), DESTROYED |
+| e1_s2 | deimm_bball_lr2, 2 | 61110754 | 4090, 0.369 | DONE: val 0.7047 / test 0.7044, meta written, HF pushed, DESTROYED |
 | 1280_s0 | deimm_bball_1280_lr2, 0 | 61109964 | A100 80GB, 1.009 | /workspace/run_1280_s0.log, /workspace/train_1280_s0.log |
 | 1280_s1 | deimm_bball_1280_lr2, 1 | 61110052 | A100 80GB, 1.09 | /workspace/run_1280_s1.log, /workspace/train_1280_s1.log |
 | 1280_s2 | deimm_bball_1280_lr2, 2 | 61107323 | A100 80GB, 1.09 | /workspace/run_1280_s2.log, /workspace/train_1280_s2.log |
@@ -55,3 +55,5 @@ Per-box costs are in `results/deimm/costs_r2.tsv`. Spend so far is about $3.7: E
 The 1280 epochs run at about 80 s on these A100s, CPU-bound on data loading, so each 1280 run takes about 3 h.
 Projected total is about $14 against the $20 budget. Note: `models/deimm/onnx/*.onnx` (77 MB each) are local copies.
 They are also in the HF repos, so don't commit them.
+
+Note: 1280 boxes may lack outbound net too (e1_s1 did). If `grep ^pushed` is empty, scp /workspace/hf/<arm>/ locally and push with HF_KEY (private, assert).
