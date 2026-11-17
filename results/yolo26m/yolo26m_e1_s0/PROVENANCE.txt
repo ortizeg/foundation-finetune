@@ -1,0 +1,1 @@
+yolo26m_e1_s0 = copy of yolo26m_e1_lr2 sweep run (lr0 x2, seed 0); test predicted once on 2026-11-17 from results/yolo26m/_ckpt/yolo26m_e1_lr2.pt (HF ortizeg/ffm-yolo26m-e1_lr2)

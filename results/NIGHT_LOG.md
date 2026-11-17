@@ -132,3 +132,8 @@
 - 6 r2 boxes FINISHED+idle (llmdet frac50_d0/frac25_d1/frac50_d1; mmgdino frac50_d1/frac25_d1/frac50_d0) → spawned llmdet + mmgdino finishers.
 - Audits: owlv2 REAL, yoloe REAL, florence2 REAL (qwen3vl part still running on shared box); smolvlm2 + paligemma2 running.
 - TRT: owlv2 done; sam3/llmdet/mmgdino/yoloe running. yolo26m/deimm E1 sweeps training; sam3/owlv2/llmdet/mmgdino mid training.
+
+## 2026-11-17 14:20 EST — ~$54 project spend, burn $15/h
+- sam3 mid + mmgdino mid FINISHED → finisher spawned. llmdet r2 complete. yolo26m: lead picked E1 winner lr0x2; seeds/1280/subsets launching. deimm sweep → seeds/1280 launching. paligemma2 user-approved train-fit check + 896 val-only retrain running.
+- Audits: owlv2/yoloe/florence2/smolvlm2 REAL; qwen3vl running; paligemma2 provisional RECIPE (pending train-fit).
+- TRT: owlv2 + yoloe done; sam3/llmdet/mmgdino running.
