@@ -147,3 +147,7 @@ with greedy decoding included in the timed path.
 - Only seed 0. The SmolVLM2 precedent shows large variance between seeds.
 - Possible upgrades: 896 px, tiled inference, or sampling or beam search to get a
   low-confidence tail. Any of these could raise mAP, but none is in the protocol tonight.
+
+## 896 px result (val only)
+
+`peft_896` (google/paligemma2-3b-pt-896, same LoRA+projector recipe, bs 2 x accum 4, 15 epochs, selected epoch 13): **val mAP@50:95 0.4465** (mAP@50 0.800) vs **0.293** for `peft` at 448, +15.4 pt. Resolution was the main limiter, which confirms the RECIPE verdict. Test was not predicted (needs approval). Cost: 3.45 box-h A100, about $3.83. Checkpoint: private `ortizeg/ffm-paligemma2-peft_896`. Files: `results/paligemma2/peft_896/`.

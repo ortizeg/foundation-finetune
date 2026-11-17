@@ -156,3 +156,7 @@ The test numbers stand (no bug, so no re-predict).
 
 About $0.25: the RTX 4090 audit box (61107949, $0.36/h, about 40 min) is destroyed. Earlier: No vast box was rented; the launch was blocked by the permission classifier. The
 train-fit check ran locally on Apple-silicon MPS.
+
+## 896 px result (val only)
+
+`peft_896` (google/paligemma2-3b-pt-896, same LoRA+projector recipe, bs 2 x accum 4, 15 epochs, selected epoch 13): **val mAP@50:95 0.4465** (mAP@50 0.800) vs **0.293** for `peft` at 448, +15.4 pt. Resolution was the main limiter, which confirms the RECIPE verdict. Test was not predicted (needs approval). Cost: 3.45 box-h A100, about $3.83. Checkpoint: private `ortizeg/ffm-paligemma2-peft_896`. Files: `results/paligemma2/peft_896/`.

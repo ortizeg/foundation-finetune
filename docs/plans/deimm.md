@@ -47,7 +47,22 @@ Val selects **lr x2**. The spread across the 4 configs is 1.2 pt on val and 1.7 
 size of seed noise on 94 test images. The longer schedule does not help on val. `e1_lr2` is also
 `e1_s0`.
 
-### E1 seeds and E2 1280: TODO (running; see `results/deimm/HANDOFF_r2.md`)
+### E1 seeds and E2 1280: results
+
+| Arm | imgsz | Seed | Val mAP@50:95 | Test mAP@50:95 | Box $ |
+|---|---|---|---|---|---|
+| e1_lr2 (= e1_s0) | 640 | 0 | 0.7108 | 0.6942 | 0.41 |
+| e1_s1 | 640 | 1 | 0.7065 | 0.7017 | 0.54 |
+| e1_s2 | 640 | 2 | 0.7047 | 0.7044 | 0.40 |
+| **640 mean ± sd** | | | **0.7073 ± 0.0031** | **0.7001 ± 0.0053** | |
+| 1280_s0 | 1280 | 0 | 0.7756 | 0.7887 | 1.84 |
+| 1280_s1 | 1280 | 1 | 0.7750 | 0.7876 | 3.42 |
+| 1280_s2 | 1280 | 2 | 0.7703 | 0.7688 | 3.85 |
+| **1280 mean ± sd** | | | **0.7736 ± 0.0029** | **0.7817 ± 0.0112** | |
+
+Going from 640 to 1280 adds about 8.2 test points (3 seeds each), far more than the seed spread. DEIM-M at 1280
+matches or beats every fine-tuned FM row. The s1/s2 box $ include about 1.3 h each of idle time
+after FINISHED before the finisher arrived. All checkpoints are in private HF repos `ortizeg/ffm-deimm-<arm>`.
 
 - `e1_s1`, `e1_s2`: `deimm_bball_lr2.yml`, seeds 1 and 2, on a 4090.
 - `1280_s{0,1,2}`: `deimm_bball_1280_lr2.yml`. The only changes are resolution ones:
@@ -59,7 +74,7 @@ size of seed noise on 94 test images. The longer schedule does not help on val. 
   earlier vast T4 measured 6.67 ms).
   - 640 (done, `results/deimm/latency_t4/`): the E1 winner (`e1_lr2`) times at **6.78 ms** median
     (p99 6.93). On the same box, the published `deim_m_640.onnx` anchor times at 6.72 ms (p99 6.88).
-    The architecture is the same, so the gap is run-to-run noise. 1280 is still TODO.
+    The architecture is the same, so the gap is run-to-run noise. 1280 (`1280_s0` ONNX, same T4 stack, static 1x3x1280x1280): **18.19 ms** median, about 2.7x the 640 cost (T4 box about $0.10).
 
 ### Cost (so far)
 

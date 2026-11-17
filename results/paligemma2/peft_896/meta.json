@@ -1,0 +1,49 @@
+{
+ "upstream": "huggingface/transformers 4.51.3 PaliGemmaForConditionalGeneration (+ peft 0.15.2, torch 2.5.1+cu124); format per google-research/big_vision",
+ "model_id": "google/paligemma2-3b-pt-896",
+ "image_size": "896x896 (1920x1080 squashed; 4096 image tokens)",
+ "prompt_prefix": "<image>detect player ; ball ; referee ; rim ; number",
+ "target_format": "<locY1><locX1><locY2><locX2> label joined by ' ; ', 1024 bins (floor(c*1024)), decode bin centre; objects sorted by class then (y1,x1)",
+ "confidence": "exp(mean log-prob) of each box's 4 loc tokens + label tokens, greedy decoding (real confidence, not constant)",
+ "decoding": "greedy, max_new_tokens=320, no score threshold (all emitted boxes kept; generative output, ~19 boxes/image)",
+ "gpu": "1x A100 SXM4 80GB (vast.ai, ~$1.11/h)",
+ "batch": "2 x grad-accum 4 (effective 8)",
+ "schedule": "cosine, 5% warmup, grad clip 1.0, gradient checkpointing, eager attention in training",
+ "augmentation": "hflip p=0.5; zoom-in crop 60-100% of frame p=0.5 (boxes kept if >=50% inside)",
+ "max_epochs": 15,
+ "selection": "best val mAP@50:95 (pycocotools monitor, every epoch from 3, patience 4)",
+ "seed": 0,
+ "quantisation_ceiling_valid": {
+  "mAP_50_95": 0.961,
+  "mAP_50": 1.0,
+  "note": "GT -> loc tokens -> parsed -> official scorer"
+ },
+ "hf_repo_private": true,
+ "notes": "896 px recipe check, user-approved VALID ONLY; test not predicted. Compare peft@448 val 0.293.",
+ "arm": "peft_896",
+ "arm_definition": "LoRA r=16 alpha=32 dropout 0.05 on Gemma-2 q,k,v,o (all layers) + multi-modal projector trainable (Q1 recipe: connector unfrozen); SigLIP and rest of Gemma frozen; bf16 base weights",
+ "trainable_params": 9046272,
+ "total_params": 3045712368,
+ "trainable_frac": 0.00297,
+ "lr": 0.0002,
+ "weight_decay": 0.0,
+ "epochs_run": 15,
+ "selected_epoch": 13,
+ "train_hours": 3.167,
+ "cost_usd_train_share": 1.04,
+ "hf_repo": "ortizeg/ffm-paligemma2-peft_896 (LoRA adapter + projector)",
+ "val_metrics": {
+  "mAP_50_95": 0.44648686051368713,
+  "mAP_50": 0.8000686764717102,
+  "mAP_75": 0.4004421830177307,
+  "per_class_ap50": {
+   "player": 0.8960516452789307,
+   "ball": 0.6046528816223145,
+   "referee": 0.8515495657920837,
+   "rim": 0.9584842324256897,
+   "number": 0.689605176448822
+  }
+ },
+ "box_hours": 3.45,
+ "cost_usd": 3.83
+}

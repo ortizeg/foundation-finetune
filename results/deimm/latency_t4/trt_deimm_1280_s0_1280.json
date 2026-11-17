@@ -1,0 +1,20 @@
+{
+  "onnx": "deimm_1280_s0_1280.onnx",
+  "trt_version": "10.3.0",
+  "precision": "fp16",
+  "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent)",
+  "gpu": "Tesla T4",
+  "runs": [
+    {
+      "median_ms": 18.054224014282227,
+      "p99_ms": 18.659103393554688,
+      "iters": 1000
+    },
+    {
+      "median_ms": 18.189919471740723,
+      "p99_ms": 18.739360809326172,
+      "iters": 1000
+    }
+  ],
+  "reported_median_ms": 18.189919471740723
+}
