@@ -74,3 +74,7 @@
 - sam3 training DONE both arms (peft best val 0.667 @7, early-stopped; full best.pt saved) → spawned sam3 finisher.
 - smolvlm2 STOPPED manually at ep8: val mAP 0.0002–0.0012 for 4 passes per arm (format learned, no localisation) → spawned finisher (predict best/, zero-shot, T4, destroy).
 - mmgdino full(lr5e-5) ep23 (seeds 1–2 queued after); owlv2 extra peft seeds; qwen3vl T4 latency installing.
+
+## 2026-11-17 05:35 EST — $32.27 spent (incl. non-project comfy box), burn $3.64/h; no stalls
+- **sam3: peft (4.6% trainable) val 0.668 / test 0.702; full val 0.709 / test 0.737** (zero-shot val 0.479). A100 destroyed; T4 latency running.
+- smolvlm2 finisher running (T4 latency + predictions). qwen3vl T4 still pip-installing (slow CUDA-13 wheel downloads, driver 580 OK). mmgdino full(lr5e-5) ep29; owlv2 peft seeds.

@@ -1,0 +1,3 @@
+repo: https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct
+commit: be92141c8d0ceb98596a923c308ac2bbb4a7c466
+code: transformers==5.2.0 native SmolVLM (AutoModelForImageTextToText), peft==0.18.1, bitsandbytes==0.49.2, accelerate==1.12.0, torch 2.5.1+cu124

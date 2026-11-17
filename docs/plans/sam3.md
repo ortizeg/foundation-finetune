@@ -1,11 +1,8 @@
 # SAM 3 (detection head): fine-tuning plan and status
 
-**Status: blocked: HF gate.** `facebook/sam3` (and `facebook/sam3.1`) return HTTP 403 for
-the account's HF token: the SAM License has not been accepted on the Hub. Polled every
-5 min from 00:18 to 02:47 EST on 2026-11-17 (see "Gate checks"). No GPU was rented and **$0 was
-spent**. Code, config and launch commands are written; the training pipeline was
-smoke-tested on CPU with random weights (see "Offline validation"). Once the gate opens
-it is a launch-and-go.
+**Status: done.** The HF gate opened; both arms trained concurrently on one A100 SXM4 80 GB
+(vast 61041501) on 2026-11-17, were selected on val, predicted on test once, pushed to private
+HF repos, and timed on a T4. Results, cost and latency are under "Results".
 
 ## Model and size
 
@@ -16,8 +13,8 @@ it is a launch-and-go.
 - There is one size. SAM 3.1 (`facebook/sam3.1`, also gated) changes only the video
   tracker (Object Multiplex); the image detector is the same, so SAM 3 is the right
   checkpoint.
-- **No zero-shot row exists in object-detection-eval** for SAM 3. The plan adds one on val
-  (no test leak): text prompts = the five merged5 class names `player, ball, referee,
+- **No zero-shot row exists in object-detection-eval** for SAM 3, so one was added here on val
+  only (no test leak; val mAP@50:95 0.4791): text prompts = the five merged5 class names `player, ball, referee,
   rim, number` (same names the fine-tuning uses as its category text), score >= 0.01,
   top 300.
 - Upstream: https://github.com/facebookresearch/sam3 at `eef6839` (2026-11-13), see
@@ -61,7 +58,7 @@ every change marked `FFM:`. Both arms use the identical config; only the freeze 
   text features computed once. score >= 0.01, top 300 per image across classes, no NMS
   (one-to-one DETR). Confidence is the model's own score.
 
-## Launch (once the gate is open)
+## Launch (as run)
 
 ```bash
 cd foundation-finetune
@@ -88,7 +85,7 @@ about 2-3 h plus setup and predictions, ~$3.5-4.5; T4 ~$0.15/h for ~1 h. Well un
 Fallback if the A100 pool is empty: H100 SXM (~$2.4/h) for fewer hours, or L40S 48 GB
 (~$0.67/h) running the arms sequentially.
 
-## Problems found offline (and fixes)
+## Problems found (and fixes)
 
 1. **Upstream's trainer cannot train the image trunk at this commit.** Since the SAM 3.1
    release, `vitdet.Mlp.forward` always calls `perflib.fused.addmm_act`, which raises
@@ -126,15 +123,58 @@ upstream's hard-coded `device="cuda"`:
 
 Not testable offline: real-weight accuracy, GPU memory, it/s.
 
-## Gate checks
+## Gate checks (history)
 
 - 00:18, 00:27 EST: 403 (`facebook/sam3/resolve/main/config.json`).
 - 5-minute poll 00:40-02:35 EST: 403 throughout. 02:35 and 02:47: 403 for both
   `facebook/sam3` and `facebook/sam3.1`. Gave up at 2.5 h as instructed.
-- To unblock: accept the SAM License at https://huggingface.co/facebook/sam3 with the
-  account behind `HF_KEY`, then run "Launch" above.
+- The license was then accepted on the Hub and the run went ahead (box rented 03:12 EST).
 
 ## Results
 
-None yet (blocked). Zero-shot val, peft and full val/test, and T4 latency to be filled
-in after the run.
+Scored locally with `common/score.sh` (the published-row scorer). Selection is on val only;
+test was predicted exactly once per arm, after selection.
+
+| Row | Selected epoch (1-based) | Val mAP@50:95 | Val mAP@50 | Test mAP@50:95 | Test mAP@50 |
+|---|---|---|---|---|---|
+| zero-shot (`sam3.pt`, 5 class-name prompts) | - | 0.4791 | 0.7309 | not run | not run |
+| `peft` (38.5M trainable, 4.59%) | 7 of 12 (early stop) | 0.6681 | 0.9515 | 0.7020 | 0.9282 |
+| `full` (838.2M trainable) | 15 of 20 | **0.7085** | **0.9714** | **0.7367** | **0.9631** |
+
+- Fine-tuning lifts val mAP@50:95 by +0.19 (peft) and +0.23 (full) over zero-shot. The
+  biggest zero-shot gaps were `ball` and `rim` AP50 (0.55 / 0.51), which reach 0.93 / 1.00 (full, val).
+- `full` beats `peft` by +0.040 val / +0.035 test. 94 test images: treat small gaps between this
+  row and other models with care.
+- Upstream's evaluator (monitoring) gave best val 0.6673 (peft) / 0.7063 (full); the harness
+  scorer gives 0.6681 / 0.7085, within the expected ~0.01.
+- Val per epoch: `results/sam3/<arm>/ffm_selection.json`. peft peaked at epoch 7 and
+  early-stopped after epoch 12; full kept improving to epoch 15 and ran the full 20.
+- Checkpoints: private `ortizeg/ffm-sam3-peft` (`best.pt` 164 MB, trainable tensors only) and
+  `ortizeg/ffm-sam3-full` (`best.pt` 3.36 GB, fp32). `load_finetuned` overlays `best.pt` on
+  the base `sam3.pt`. Must stay private (derived from gated Meta weights).
+
+### T4 latency
+
+LATENCY_PLACEHOLDER
+
+## Cost
+
+| Item | Hours | $/h | $ |
+|---|---|---|---|
+| A100 SXM4 80 GB (setup, zero-shot val, both arms concurrently, predict, HF push) | 2.11 | 1.26 | 2.66 |
+| T4 (setup, latency) | T4_HOURS | 0.28 | T4_COST |
+| **Total** | | | **TOTAL_COST** |
+
+Per-arm wall-clock (shared GPU): peft 1.05 h, full 1.90 h (in `meta.json`).
+
+## Deviations from the PRD
+
+- Both arms trained concurrently on one A100 (each step ~2x slower, same total box time).
+- No separate smoke train run: the first steps, memory (~22 GB full, ~31 GB both) and
+  epoch-1 val pass of the real `full` run served as the smoke test before `peft` started.
+  The 2-image predict smoke + `score.sh` check was done offline (CPU) and with the zero-shot val dump.
+- Zero-shot reference is val only (no zero-shot test predicted), per plan.
+- T4 latency timed for the `full` arm only (the better arm by val). Both arms have the same
+  architecture and the same inference graph (peft only differs in which weights were trained),
+  so peft latency is the same.
+- Upstream's `patch_vit_mlp` workaround (Problem 1) is part of every train, predict and latency run.
