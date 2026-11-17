@@ -92,3 +92,7 @@ Budget: ~$5.2 spent on finished arms + sweep, ~$1.2 dead boots; running boxes ~$
   (env file vast/instances/ffm-yolo26m-r2-1280_s1.env switched to direct IP 211.110.104.37:50114.)
 - Still training (finish.log only "start"): 1280_s2 61106820 (98.142.241.142:21866), e1_s2 61107910 (1.193.138.121:35187),
   e1_s1 61112042 (1.193.138.121:36489), 1280_s0 61115094 (47.224.206.51:33725), frac50_d1 61115808 (1.193.138.121:35923, started 19:30Z).
+- Finisher r2 round 2 (~20:00Z): yolo26m_1280_s2 DONE val 0.7603 / test 0.7722 (best ep266; $0.84, 1.95h x 0.431), box 61106820 DESTROYED.
+  yolo26m_e1_s1 DONE val 0.6989 / test 0.7218 (best ep263; $0.46, 1.18h x 0.390), box 61112042 DESTROYED.
+  Both HF repos pushed from box, verified private. Env files switched to direct IPs.
+- Still running: e1_s2 61107910, 1280_s0 61115094, frac50_d1 61115808.
