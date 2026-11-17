@@ -142,6 +142,10 @@ and test was not re-predicted. The write-up in `docs/plans/florence2.md` is conf
 ("frozen DaViT is the bottleneck, above all for the ball"). The new supporting evidence is that
 the LoRA arms fit training balls (AP50 0.71/0.90) but do not generalise them (0.33/0.35).
 
+## Cost
+The shared L40S box ran 1.28 h at $0.477/h, $0.61 total for both audits. About 0.3 h (≈$0.15)
+of that was florence2.
+
 ## Artifacts
 - `AUDIT.md`, plus PNGs `val_{0,1,2}_{peft,lora_all64,full}.png` and `train_{0,1}_{arm}.png`.
 - `scores.json`: oracle, val, train60, and the alternative-confidence scores.

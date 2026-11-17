@@ -1,0 +1,79 @@
+{
+ "oracle_valid_tokenizer_path": [
+  0.9624,
+  0.998,
+  {
+   "player": 0.99,
+   "ball": 1.0,
+   "referee": 1.0,
+   "rim": 1.0,
+   "number": 1.0
+  }
+ ],
+ "peft/valid": [
+  0.5171,
+  0.8257,
+  {
+   "player": 0.95,
+   "ball": 0.576,
+   "referee": 0.847,
+   "rim": 0.937,
+   "number": 0.819
+  }
+ ],
+ "peft/train60": [
+  0.5892,
+  0.8829,
+  {
+   "player": 0.979,
+   "ball": 0.69,
+   "referee": 0.96,
+   "rim": 0.915,
+   "number": 0.871
+  }
+ ],
+ "peft_4b/valid": [
+  0.5018,
+  0.7937,
+  {
+   "player": 0.948,
+   "ball": 0.572,
+   "referee": 0.765,
+   "rim": 0.857,
+   "number": 0.826
+  }
+ ],
+ "peft_4b/train60": [
+  0.6184,
+  0.8821,
+  {
+   "player": 0.969,
+   "ball": 0.67,
+   "referee": 0.946,
+   "rim": 0.935,
+   "number": 0.891
+  }
+ ],
+ "full/valid": [
+  0.5391,
+  0.8399,
+  {
+   "player": 0.938,
+   "ball": 0.677,
+   "referee": 0.838,
+   "rim": 0.899,
+   "number": 0.847
+  }
+ ],
+ "full/train60": [
+  0.6954,
+  0.9191,
+  {
+   "player": 0.99,
+   "ball": 0.746,
+   "referee": 0.97,
+   "rim": 0.98,
+   "number": 0.909
+  }
+ ]
+}
