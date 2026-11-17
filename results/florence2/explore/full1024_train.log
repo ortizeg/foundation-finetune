@@ -1,0 +1,4 @@
+2026-11-17 07:04:10.015 +00:00 | INFO     | __main__:main:100 - args {'arm': 'full', 'out': PosixPath('/workspace/runs/full1024'), 'epochs': 30, 'batch': 4, 'lr': 1.5e-05, 'vision_lr': 3e-06, 'wd': 0.05, 'warmup': 0.05, 'eval_every': 2, 'patience': 4, 'max_steps': 0, 'eval_limit': 0, 'seed': 0, 'accum': 2, 'size': 1024}
+2026-11-17 07:09:35.790 +00:00 | INFO     | __main__:main:165 - EVAL ep 2 val mAP 0.0087 mAP50 0.0239 boxes/img 37.2 (61s) elapsed 0.09h mem 45.1GiB
+2026-11-17 07:14:38.367 +00:00 | INFO     | __main__:main:165 - EVAL ep 4 val mAP 0.0784 mAP50 0.2094 boxes/img 21.6 (44s) elapsed 0.17h mem 45.1GiB
+2026-11-17 07:19:41.638 +00:00 | INFO     | __main__:main:165 - EVAL ep 6 val mAP 0.1550 mAP50 0.3407 boxes/img 21.0 (46s) elapsed 0.26h mem 45.1GiB

@@ -1,0 +1,129 @@
+{
+  "slug": "florence2",
+  "upstream": {
+    "repo": "https://huggingface.co/microsoft/Florence-2-large",
+    "commit": "21a599d414c4d928c9032694c424fb94458e3594",
+    "code": "model repo's trust_remote_code files at that revision; transformers==4.49.0, peft==0.14.0, torch 2.5.1+cu124"
+  },
+  "model_id": "microsoft/Florence-2-large",
+  "task_prompt": "<OD>",
+  "target_format": "label<loc_x1><loc_y1><loc_x2><loc_y2> per box, 1000-bin floor quantisation (Florence BoxQuantizer), raster order (y1, x1); merged5 class names as labels",
+  "image_size": "768x768 (processor default; 1920x1080 frames resized without aspect preservation)",
+  "augmentation": "horizontal flip p=0.5, brightness/contrast jitter 0.8-1.2",
+  "batch_size": 8,
+  "optimizer": "AdamW, cosine with 5% warmup, grad clip 1.0, bf16 autocast over fp32 weights",
+  "seed": 0,
+  "gpu": "NVIDIA RTX A6000 48GB (vast.ai, $0.422/h)",
+  "selection": "greedy-decoded val mAP@50:95 (pycocotools monitor) every 2 epochs, best kept, early stop after 4 evals without improvement; val-only",
+  "decoding": "greedy (num_beams=1), max_new_tokens=400; beam 3 measured on val and gave identical mAP, so greedy chosen",
+  "confidence": "exp(mean token log-prob) over each box's label tokens + its 4 loc tokens, from a teacher-forced re-scoring forward pass on the generated sequence (real per-box score, not a constant)",
+  "score_threshold": "none (every parsed box kept, max 300/image)",
+  "zero_shot_reference_test_map5095": 0.238,
+  "zero_shot_reference_note": "object-detection-eval zero-shot row: same checkpoint, <CAPTION_TO_PHRASE_GROUNDING>, 2x2 tiles, NMS 0.4, constant confidence",
+  "arm": "full",
+  "arm_definition": "all parameters trainable (vision tower not frozen)",
+  "lr": 1.5e-05,
+  "vision_lr": 3e-06,
+  "weight_decay": 0.05,
+  "max_epochs": 30,
+  "hf_repo": "ortizeg/ffm-florence2-full (private; model.safetensors without the tied lm_head + ff2.json)",
+  "trainable_params": 776465408,
+  "total_params": 776465408,
+  "trainable_fraction": 1.0,
+  "epochs_run": 24,
+  "selected_epoch": 16,
+  "optimizer_steps": 1392,
+  "train_hours": 0.572,
+  "cost_usd": 0.24,
+  "cost_note": "arm training time x dph; the whole A6000 box (setup, smoke tests, both arms, the 1024px exploration, val/test prediction) ran 2.12 h = $0.90",
+  "val_metrics": {
+    "mAP_50_95": 0.6716020107269287,
+    "mAP_50": 0.9168652296066284,
+    "mAP_75": 0.7639416456222534,
+    "per_class_ap50": {
+      "player": 0.957428514957428,
+      "ball": 0.8126814961433411,
+      "referee": 0.9453740119934082,
+      "rim": 0.9288434386253357,
+      "number": 0.9399986863136292
+    }
+  },
+  "val_monitor_history": [
+    {
+      "epoch": 2,
+      "loss": 1.8709523657272602,
+      "map": 0.5740382116207707,
+      "map50": 0.8143929142626736
+    },
+    {
+      "epoch": 4,
+      "loss": 1.5326287253149624,
+      "map": 0.6506838904379159,
+      "map50": 0.8892096062704191
+    },
+    {
+      "epoch": 6,
+      "loss": 1.3596590469623435,
+      "map": 0.6514837808049059,
+      "map50": 0.8847187946863421
+    },
+    {
+      "epoch": 8,
+      "loss": 1.2599257210205341,
+      "map": 0.6520951384048661,
+      "map50": 0.8970451424199861
+    },
+    {
+      "epoch": 10,
+      "loss": 1.1479985261785572,
+      "map": 0.6682527220652383,
+      "map50": 0.9078252182796119
+    },
+    {
+      "epoch": 12,
+      "loss": 1.0587035109256875,
+      "map": 0.669465518595069,
+      "map50": 0.9081528438216406
+    },
+    {
+      "epoch": 14,
+      "loss": 0.992325921510828,
+      "map": 0.6603870486499767,
+      "map50": 0.8992670856879562
+    },
+    {
+      "epoch": 16,
+      "loss": 0.9169886019723169,
+      "map": 0.6713180993043231,
+      "map50": 0.9165335860555907
+    },
+    {
+      "epoch": 18,
+      "loss": 0.8780202557300699,
+      "map": 0.665053869382784,
+      "map50": 0.9032892169613626
+    },
+    {
+      "epoch": 20,
+      "loss": 0.8408861252768286,
+      "map": 0.6682407481096745,
+      "map50": 0.907612228694714
+    },
+    {
+      "epoch": 22,
+      "loss": 0.7985675252717117,
+      "map": 0.6608583654429709,
+      "map50": 0.9001285398245806
+    },
+    {
+      "epoch": 24,
+      "loss": 0.7816166363913437,
+      "map": 0.6601653265086636,
+      "map50": 0.9035892946215378
+    }
+  ],
+  "nonstandard": [
+    "peft total_params includes the 4.7M LoRA params; full total counts the tied lm_head once",
+    "1024px input was explored on val for both arms and abandoned (results/florence2/explore): far behind 768 at equal epochs"
+  ]
+}

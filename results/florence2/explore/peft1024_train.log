@@ -1,0 +1,5 @@
+2026-11-17 06:48:51.627 +00:00 | INFO     | __main__:main:100 - args {'arm': 'peft', 'out': PosixPath('/workspace/runs/peft1024'), 'epochs': 40, 'batch': 8, 'lr': 0.0002, 'vision_lr': 3e-06, 'wd': 0.05, 'warmup': 0.05, 'eval_every': 2, 'patience': 4, 'max_steps': 0, 'eval_limit': 0, 'seed': 0, 'accum': 1, 'size': 1024}
+2026-11-17 06:52:20.615 +00:00 | INFO     | __main__:main:165 - EVAL ep 2 val mAP 0.0003 mAP50 0.0014 boxes/img 25.3 (83s) elapsed 0.06h mem 21.5GiB
+2026-11-17 06:56:19.925 +00:00 | INFO     | __main__:main:165 - EVAL ep 4 val mAP 0.0262 mAP50 0.0857 boxes/img 36.3 (111s) elapsed 0.12h mem 21.5GiB
+2026-11-17 06:59:36.165 +00:00 | INFO     | __main__:main:165 - EVAL ep 6 val mAP 0.0969 mAP50 0.2353 boxes/img 22.7 (67s) elapsed 0.18h mem 21.5GiB
+2026-11-17 07:02:28.656 +00:00 | INFO     | __main__:main:165 - EVAL ep 8 val mAP 0.1601 mAP50 0.3302 boxes/img 21.2 (61s) elapsed 0.22h mem 21.5GiB
