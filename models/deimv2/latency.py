@@ -28,10 +28,19 @@ def main() -> None:
     ap.add_argument("--fp32", action="store_true")
     args = ap.parse_args()
     model, tf = build(args.upstream, args.cfg, args.ckpt, "cuda")
-    predict = make_predict_fn(model, tf, "cuda", half=not args.fp32)
+    # model.half() breaks upstream's DINOv3 RoPE (sin/cos stay fp32 -> SDPA dtype mismatch),
+    # so fp16 here is CUDA autocast over the fp32 module (matmuls/convs/attention in fp16).
+    import torch  # noqa: PLC0415
+    base = make_predict_fn(model, tf, "cuda", half=False)
+    if args.fp32:
+        predict = base
+    else:
+        def predict(im, conf):  # noqa: ANN001, ANN202
+            with torch.autocast("cuda", dtype=torch.float16):
+                return base(im, conf)
     res = time_predictor(predict, Path(args.test_dir), model_name=args.name,
                          dtype="fp32" if args.fp32 else "fp16",
-                         notes="DEIMv2 deploy-mode model + postprocessor, model.half(); "
+                         notes="DEIMv2 deploy-mode model + postprocessor, fp16 via torch.autocast (model.half() breaks DINOv3 RoPE); "
                                "PIL -> Resize 640 -> normalize -> forward -> top-300 -> conf filter")
     Path(args.out).write_text(json.dumps(res, indent=2))
     print(json.dumps({k: res[k] for k in ("reported_median_ms", "stable_within_10pct")}))

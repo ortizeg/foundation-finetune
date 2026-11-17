@@ -48,3 +48,9 @@
 - mmgdino full ep15; owlv2 full ep6 (0.545); qwen3vl eval full; smolvlm2 training; paligemma2-t4 latency still running (82 min, slow generation); florence2-t4 latency running; owlv2-t4 booting.
 - 03:30 florence2 main DONE ($1.04): peft test 0.499, full test 0.655; T4 fp16 PyTorch ~1.3 s/img (generation). 1024 px dropped on val. lora_all64 running on ffm-florence2-mid.
 - 03:40 paligemma2 DONE ($2.75, boxes destroyed): peft test 0.278, full test 0.265 (448px squash limits ball/number); T4 fp16 ~9.9 s/frame.
+
+## 2026-11-17 03:50 EST — $21.57 spent, burn $5.81/h
+- deimv2 (finisher, T4 timing running): test M peft 0.670, M full 0.701, L peft 0.668, L full 0.695 — the frozen-DINOv3 arm loses ~3 pt (M) / ~3 pt (L); all ≈ DEIM-M 0.686.
+- qwen3vl: 8B LoRA val 0.517 / test 0.548; 4B LoRA val 0.504 / test 0.533. Full 4B run in progress (ep1).
+- sam3 TRAINING both arms on A100 (zero-shot val 0.479; ep2 full 0.663 / peft 0.630). HANDOFF written; ETA ~05:45.
+- llmdet peft seed 1 finished on box (thread to collect / run seed 2). mmgdino full ep21; owlv2 full best 0.577 @7 (T4 box idle waiting); florence2-mid ep14; smolvlm2 training.

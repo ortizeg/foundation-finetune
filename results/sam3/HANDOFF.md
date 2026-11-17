@@ -97,7 +97,17 @@ without improvement. Record: `/workspace/runs/<arm>/logs/ffm_selection.json`
 - Zero-shot val (scored with common/score.sh): **mAP@50:95 0.4791, mAP@50 0.7309**,
   `results/sam3/zeroshot/{valid.json,valid_metrics.json}`. 96 images, 300 boxes each.
   No zero-shot test was run (val only, per plan).
-- Val mAP@50:95 per epoch (upstream evaluator, monitoring only): see below.
+- Val mAP@50:95 per epoch (upstream evaluator, monitoring only), at 03:29 EST:
+
+  | Epoch | full | peft |
+  |---|---|---|
+  | 1 | 0.6296 (08:21 UTC) | 0.6221 (08:24 UTC) |
+  | 2 | 0.6628 (08:28 UTC) | 0.6304 (08:29 UTC) |
+
+  Pace when concurrent: full ~7.2 min/epoch, peft ~5 min/epoch. Worst case (no early
+  stop, 20 epochs) peft ends ~10:00 UTC (05:00 EST), full ~10:45 UTC (05:45 EST).
+  A100 total then ~2.9 h incl. setup + ~15 min post-processing = **~$3.9**, plus T4
+  ~$0.2. Inside the $8 thread budget.
 
 ## Notes / deviations to record in the plan doc
 

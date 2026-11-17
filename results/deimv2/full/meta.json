@@ -1,0 +1,62 @@
+{
+  "model": "DEIMv2-M (DINOv3-distilled ViT-Tiny+ backbone)",
+  "arm": "full",
+  "arm_definition": "all parameters trainable",
+  "init_checkpoint": {
+    "hf_repo": "Intellindust/DEIMv2_DINOv3_M_COCO",
+    "revision": "c5db2fc6f4d9e59635cfc2effaf097bc9a293beb"
+  },
+  "upstream": {
+    "repo": "https://github.com/Intellindust-AI-Lab/DEIMv2",
+    "commit": "f005f50ce565e63f6c298feccb51901a98c3d035"
+  },
+  "backbone": "vit_tiny_plus (distilled DINOv3)",
+  "interaction_indexes": [
+    3,
+    7,
+    11
+  ],
+  "config": "models/deimv2/configs/deimv2_m_bball_full.yml",
+  "num_classes": 5,
+  "image_size": 640,
+  "trainable_params": 18240000,
+  "total_params": 18240000,
+  "trainable_fraction": 1.0,
+  "schedule": "bs16, AdamW, warmup 50 iters, 120 epochs, flat-cosine flat to ep 64, aug policy epochs [4,64,108] (mosaic/mixup [4,64], copyblend [4,108]), no-aug from 108, matcher change at 96, EMA, AMP, seed 0; 640x640",
+  "optimizer": "upstream M: AdamW lr 5e-4 (head), backbone group lr 2.5e-5 (full only), wd 1e-4, no wd on norm/bias",
+  "selected_checkpoint": "best_stg1.pth",
+  "selected_epoch": 104,
+  "selection": "max upstream val mAP@50:95 over all 120 epochs (stage 1 = ep<108 -> best_stg1.pth, stage 2 -> best_stg2.pth); val only",
+  "selected_val_map_upstream_eval": 0.6879,
+  "gpu": "RTX 4090 (vast.ai, instance 61025918, both arms concurrent)",
+  "train_wall": "1:09:41",
+  "cost_usd_train_box_share": 0.61,
+  "dph": 0.474,
+  "decode": "upstream deploy postprocessor, top-300 queries, real model scores, no NMS",
+  "hf_repo": "ortizeg/ffm-deimv2-full",
+  "val_metrics": {
+    "mAP_50_95": 0.6883919835090637,
+    "mAP_50": 0.9659261703491211,
+    "mAP_75": 0.767609179019928,
+    "per_class_ap50": {
+      "player": 0.9877029061317444,
+      "ball": 0.8997564315795898,
+      "referee": 0.9970341324806213,
+      "rim": 1.0,
+      "number": 0.9451375603675842
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.7013276815414429,
+    "mAP_50": 0.9608569145202637,
+    "mAP_75": 0.8151928186416626,
+    "per_class_ap50": {
+      "player": 0.9882993102073669,
+      "ball": 0.8892822265625,
+      "referee": 0.9945493936538696,
+      "rim": 1.0,
+      "number": 0.9321536421775818
+    }
+  },
+  "notes": "Test predicted once after selection. Box cost split evenly across the two concurrent arms."
+}
