@@ -27,3 +27,5 @@
 - deimv2-M training (GPU 0% at sample, log advancing); deimv2-L full ep21 val 0.603.
 - anchor-t4 (pip TRT 10.3): YOLOX-M 5.84 ms vs published 5.68 (+2.6%); DEIM-M engine building.
 - sam3 still 403.
+
+- 02:00 anchor-t4 DONE: TRT 10.3 fp16 GPU-compute on vast T4 — YOLOX-M 5.84 ms (pub 5.68, +2.6%), DEIM-M 6.67 ms (pub 6.61, +0.9%); reruns within 0.4%. Box destroyed.
