@@ -1,0 +1,7 @@
+[0;93m2026-11-17 17:11:23.405429279 [W:onnxruntime:, graph.cc:5809 CleanUnusedInitializersAndNodeArgs] Removing initializer '21692'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-11-17 17:11:23.405530729 [W:onnxruntime:, graph.cc:5809 CleanUnusedInitializersAndNodeArgs] Removing initializer '21689'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-11-17 17:11:23.406151265 [W:onnxruntime:, graph.cc:5809 CleanUnusedInitializersAndNodeArgs] Removing initializer '/trunk/Constant_3_output_0'. It is not used by any node and should be removed from the model.[m
+[11/17/2026-17:12:16] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+ORT  top10 [0.9551 0.9496 0.9461 0.9433 0.9394 0.9389 0.936  0.9302 0.9094 0.9045] [0 0 2 0 0 2 0 0 0 2] n>=0.25 24
+/workspace/t4/sam3_fp16.engine top10 [0.0044 0.0042 0.0039 0.0039 0.0035 0.0035 0.0034 0.0034 0.0034 0.0033] [3, 3, 3, 3, 3, 3, 3, 3, 3, 3] n>=0.25 0 nan 0
+DIAGDONE

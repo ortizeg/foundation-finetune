@@ -1,0 +1,17 @@
+[0;93m2026-11-17 17:41:56.696182770 [W:onnxruntime:, graph.cc:5809 CleanUnusedInitializersAndNodeArgs] Removing initializer '21692'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-11-17 17:41:56.696271655 [W:onnxruntime:, graph.cc:5809 CleanUnusedInitializersAndNodeArgs] Removing initializer '21689'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-11-17 17:41:56.696869806 [W:onnxruntime:, graph.cc:5809 CleanUnusedInitializersAndNodeArgs] Removing initializer '/trunk/Constant_3_output_0'. It is not used by any node and should be removed from the model.[m
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:604] Reading dangerously large protocol message.  If the message turns out to be larger than 2147483647 bytes, parsing will be halted for security reasons.  To increase the limit (or to disable these warnings), see CodedInputStream::SetTotalBytesLimit() in google/protobuf/io/coded_stream.h.
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:81] The total number of bytes read was 1900834342
+[11/17/2026-17:46:30] [TRT] [W] UNSUPPORTED_STATE: Skipping tactic 0 due to insufficient memory on requested size of 8785532160 detected for tactic 0x0000000000000000.Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[11/17/2026-17:46:31] [TRT] [E] IBuilder::buildSerializedNetwork: Error Code 10: Internal Error (Could not find any implementation for node {ForeignNode[txt_language_mask.../Gather_11]}.)
+Traceback (most recent call last):
+  File "/workspace/ffm/models/sam3/trt/diag_probe.py", line 43, in <module>
+    eng = trt.Runtime(log).deserialize_cuda_engine(b.build_serialized_network(net, cfg))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: deserialize_cuda_engine(): incompatible function arguments. The following argument types are supported:
+    1. (self: tensorrt_bindings.tensorrt.Runtime, serialized_engine: buffer) -> tensorrt_bindings.tensorrt.ICudaEngine
+    2. (self: tensorrt_bindings.tensorrt.Runtime, stream_reader: tensorrt_bindings.tensorrt.IStreamReader) -> tensorrt_bindings.tensorrt.ICudaEngine
+
+Invoked with: <tensorrt_bindings.tensorrt.Runtime object at 0x7e2b843f23b0>, None
+PROBEDONE

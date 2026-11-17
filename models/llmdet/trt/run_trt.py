@@ -54,7 +54,8 @@ def build(onnx: Path, fp32_layers: list[str]) -> bytes:
             ly = network.get_layer(i)
             if any(s in ly.name.lower() for s in fp32_layers) and ly.type not in (
                     trt.LayerType.CONSTANT, trt.LayerType.SHAPE, trt.LayerType.IDENTITY):
-                ly.precision = trt.float32
+                if ly.type not in (trt.LayerType.PLUGIN_V2, trt.LayerType.PLUGIN_V3):
+                    ly.precision = trt.float32  # plugin has int32 shape inputs: pin output only
                 for j in range(ly.num_outputs):
                     if ly.get_output(j).dtype in (trt.float16, trt.float32):
                         ly.set_output_type(j, trt.float32)

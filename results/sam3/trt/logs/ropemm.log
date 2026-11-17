@@ -1,0 +1,10 @@
+/workspace/sam3/sam3/model/model_misc.py:71: UserWarning: Flash Attention is disabled as it requires a GPU with Ampere (8.0) CUDA capability.
+  OLD_GPU, USE_FLASH_ATTN, MATH_KERNEL_ON = get_sdpa_settings()
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+2026-11-17 18:21:19,329 [ffm] patched vitdet.addmm_act (grad path unfused, fused dtype torch.bfloat16)
+2026-11-17 18:21:33,398 HTTP Request: HEAD https://huggingface.co/facebook/sam3/resolve/main/config.json "HTTP/1.1 200 OK"
+2026-11-17 18:21:33,534 HTTP Request: HEAD https://huggingface.co/facebook/sam3/resolve/main/sam3.pt "HTTP/1.1 302 Found"
+2026-11-17 18:21:43,384 [ffm] loaded 1106 tensors from /workspace/t4/best.pt (0 left at base)
+2026-11-17 18:21:43,732 text consts: language_features(32, 5, 256):torch.float32, language_mask(5, 32):torch.bool, language_embeds(32, 5, 1024):torch.float32
+2026-11-17 18:21:43,741 rope -> real in 32 attention blocks

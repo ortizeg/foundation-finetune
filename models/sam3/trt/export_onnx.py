@@ -101,6 +101,7 @@ def rope_matmul() -> None:
         return (q * c + (q @ r) * s).type_as(xq), (k * c + (k @ r) * s).type_as(xk)
 
     vitdet.apply_rotary_enc_real = apply
+    vitdet._ffm_rope_cache = cache
 
 
 def rope_to_real(model: nn.Module) -> int:
@@ -247,6 +248,8 @@ def main() -> None:
     x = torch.zeros(1, 3, RESOLUTION, RESOLUTION, device=a.device)
     with torch.inference_mode():
         wrapper(x)
+    import sam3.model.vitdet as vitdet
+    getattr(vitdet, "_ffm_rope_cache", {}).clear()  # built under inference_mode: rebuild in the trace
     with torch.no_grad():
         torch.onnx.export(wrapper, (x,), a.out, input_names=["images"],
                           output_names=["scores", "labels", "boxes"], opset_version=a.opset,

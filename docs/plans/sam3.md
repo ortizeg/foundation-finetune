@@ -209,3 +209,41 @@ predicted valid and test once, and pushed to private HF `ortizeg/ffm-sam3-mid`.
 On val, `mid` lands between peft and full. On test it gains only +0.005 over peft and stays
 0.030 below full. These are single seeds on 94 test images, so the ordering is not CI-tested.
 Files: `results/sam3/mid/` (dumps, metrics, `meta.json`, `ffm_selection.json`, `train.log`).
+
+## TensorRT fp16 on T4
+
+**Blocked: no valid TensorRT number.** The engine builds and runs, but its outputs are wrong
+(val mAP@50:95 **0.000** vs PyTorch **0.7085**), so the PyTorch fp16 1137.5 ms above stays the
+SAM 3 T4 number. Details: `results/sam3/latency_trt_t4.json`, logs in `results/sam3/trt/logs/`,
+scripts in `models/sam3/trt/`. One verified T4 (vast 61095990, $0.165/h, 1.95 h, **$0.32**), destroyed.
+
+What was built (`export_onnx.py` -> `fold_if.py` -> `trt_run.py`):
+
+- ONNX opset 17, static `images` [1, 3, 1008, 1008] (pre-resized and normalised outside) ->
+  `scores`/`labels`/`boxes` [300]: ViT-L trunk + neck, geometry encoder (CLS token only), fusion
+  encoder, decoder + presence token, dot-product scoring, box head, sigmoid x presence, cxcywh->xyxy,
+  top-300 over the 5 x 200 (class, query) pairs. The five class-text features from the fine-tuned
+  text encoder are baked in as constants; the text encoder is not in the graph. Score filter and
+  x (W, H, W, H) on the host.
+- Export rewrites, each checked against upstream `forward_grounding` in fp32 (max |d score| 2.6e-5
+  over all 1000 pairs): plain MLP instead of `patch_vit_mlp`'s fused kernel, upstream's real-valued
+  RoPE (ONNX has no complex dtype), geometry encoder reduced to its no-prompt CLS path (drops
+  empty `roi_align` and zero-length concats).
+- TRT 10.3 rejected 22 `If` nodes (`squeeze(dim)` guards, and two in the trunk) and onnxsim crashed on
+  the graph, so `fold_if.py` evaluates each condition once with ONNX Runtime and inlines the branch
+  that is taken. ONNX Runtime on the folded graph reproduces PyTorch (same top-10, same 24 boxes
+  >= 0.25 on the probe image). So the ONNX is correct, and TensorRT is what goes wrong.
+
+Diagnosis: on the probe image TRT fp16 gives a top score of 0.004 vs 0.955, with no NaN. This is not overflow, because
+ViT block 0 output is already off by 42% relative while max |x| is only 18.7. It depends on fusion: marking 11
+tensors inside block 0 (RoPE output, softmax, proj, ...) as extra engine outputs makes block 0
+correct (rel err 7e-3), so a fused TRT/Myelin kernel in the ViT block is wrong. None of these fixed it:
+LayerNorm/Softmax pinned to fp32, TensorRT 10.16.1, or attention exported as explicit
+matmul-softmax-matmul. An fp32 engine would not build ("no implementation for ForeignNode").
+The engine's (invalid) speed was 722 ms GPU compute and 744 ms end to end. That is an
+order-of-magnitude hint only, not a result.
+
+To unblock: name the mis-fused layer with polygraphy (`--trt-outputs mark all` / `debug reduce`)
+and break that fusion, or fix the export segfault of the strided-slice-free RoPE rewrite
+(`--rope-matmul`, written but untested), or try the dynamo exporter, or split the trunk and the head
+into two engines.
