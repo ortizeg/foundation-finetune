@@ -55,3 +55,6 @@
 - sam3 TRAINING both arms on A100 (zero-shot val 0.479; ep2 full 0.663 / peft 0.630). HANDOFF written; ETA ~05:45.
 - llmdet peft seed 1 finished on box (thread to collect / run seed 2). mmgdino full ep21; owlv2 full best 0.577 @7 (T4 box idle waiting); florence2-mid ep14; smolvlm2 training.
 - 04:00 llmdet DONE ($2.9): peft s0 test 0.776, full 0.785, peft s1 0.770; T4 fp16 ~735-744 ms. Spawned peft seed 2.
+
+## 2026-11-17 03:55 EST — $23.52 spent, burn $5.80/h; no stalls
+- owlv2 full ep9 val 0.610 (up from peft 0.554); sam3 ep6; llmdet-s2 ep7; florence2-mid ep31; mmgdino full retry lr5e-5 ep2; qwen3vl full-4B ep3; smolvlm2 training; deimv2 T4 (TRT build) running.
