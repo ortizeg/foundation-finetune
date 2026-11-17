@@ -63,6 +63,38 @@ clip-clustered bootstrap in the report before anyone claims a win. The test spli
 The zero-shot MM-GDINO val row is a reference I added: the same checkpoint before training,
 scored on val only. It is not a published row.
 
+## Seed repeats of `peft` (follow-up queue item 3)
+
+Seeds 1 and 2 reran the seed-0 `peft` command exactly (`train.py --arm peft --epochs 40 --bs 4
+--accum 1`, same recipe, selection rule, transformers 4.57.3, model revision `b32293f5`, scipy
+1.17.1). Only `--seed` changed. Each ran alone on its own RTX A6000 (labels `ffm-mmgdino-s1`,
+`ffm-mmgdino-s2`), because one run takes ~38 GB and two do not fit on 48 GB. Each box ran
+`models/mmgdino/run_seed.sh <seed>`: train, then predict valid and test once from the
+val-selected `best/`, then push to private HF. Both were scored locally with `common/score.sh`.
+
+| Seed | Val mAP@50:95 | Test mAP@50:95 | Test AP50 | Selected / last epoch |
+|---|---|---|---|---|
+| 0 | 0.7132 | 0.7494 | 0.9704 | 26 / 36 (early stop) |
+| 1 | 0.7188 | 0.7610 | 0.9739 | 36 / 40 (no early stop) |
+| 2 | 0.7173 | 0.7465 | 0.9716 | 18 / 28 (early stop) |
+| **mean +- sd** | **0.7164 +- 0.0029** | **0.7523 +- 0.0077** | | |
+
+Seed spread on test is 1.45 pt (0.7465 to 0.7610). That is larger than the val spread, and it
+is about twice the 0.5 pt test gap between `peft` seed 0 and `full`, so that peft-vs-full gap
+is inside seed noise. All three seeds land above YOLO26m's published 0.716 on test. Whether
+that holds up still needs the clip-clustered bootstrap, given 94 images and 3 clips.
+
+Seed 2 had a loss spike in epoch 14 (epoch-mean loss 24.9 against ~6, with no non-finite
+iterations). Val dropped to 0.009 at epoch 14, was back to 0.708 at epoch 16, and peaked at
+0.717 at epoch 18. I left it as is, with no restart and no recipe change, so the row reflects
+the recipe as specified. It is the same kind of instability that full run A showed at lr 1e-4.
+
+Cost: s1 $0.422/h x ~2.03 box-hours = $0.86; s2 $0.517/h x ~1.55 box-hours = $0.80. Total
+**~$1.66** against the $4 budget. Both box-hour figures include a first launch that died in
+under a minute because scipy was missing; it was installed and both runs were relaunched.
+
+HF: `ortizeg/ffm-mmgdino-peft_s1`, `ortizeg/ffm-mmgdino-peft_s2` (private).
+
 ## Cost
 
 | Item | GPU | Hours | $ |
@@ -104,7 +136,7 @@ tokenizer, and `selection.json`.
    why full run A went unstable.
 4. **Latency uses fp16 autocast over fp16 weights.** A pure `.half()` model fails because the
    HF port creates some fp32 tensors internally.
-5. **One seed (0)** per the PRD.
+5. **Seeds:** both arms were run with seed 0 per the PRD. `peft` was later repeated with seeds 1 and 2 (see the seed table).
 
 ## Problems hit and fixes
 
@@ -124,6 +156,6 @@ tokenizer, and `selection.json`.
 
 ## Files
 
-- Code: `models/mmgdino/{mmgd.py,train.py,predict.py,latency.py,push_hf.py,run_all.sh,make_meta.py,UPSTREAM}`
-- Results: `results/mmgdino/{peft,full}/{valid.json,test.json,meta.json,train.log,train_log.jsonl,selection.json,valid_metrics.json,test_metrics.json}`,
+- Code: `models/mmgdino/{mmgd.py,train.py,predict.py,latency.py,push_hf.py,run_all.sh,run_seed.sh,make_meta.py,UPSTREAM}`
+- Results: `results/mmgdino/{peft,full,peft_s1,peft_s2}/{valid.json,test.json,meta.json,train.log,train_log.jsonl,selection.json,valid_metrics.json,test_metrics.json}`,
   `results/mmgdino/latency_t4.json`, `results/mmgdino/zeroshot_valid{,_metrics}.json`
