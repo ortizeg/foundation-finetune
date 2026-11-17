@@ -145,3 +145,4 @@ Still running (watch cron finishes them): yolo26m e1_s1/e1_s2/1280_s0/1280_s2/fr
 User to-dos: approve/decline Qwen3-VL corrected recipe; rotate HF token (printed in a destroyed box's log); unlabelled comfy box 61049246 is not ours.
 Next session: when runs land → extend report (round-2 tables: equal-effort, 640 vs 1280, data scaling, light/mid/full ladder, TRT table, audits, training budget, missing experiments), lead with the resolution-parity finding + 3-clip caveat, `pixi run finetune-report`, then open the PRs (plan above in this log).
 - 16:30 yolo26m 1280_s2 test 0.772 (s1 0.768) — YOLO26m@1280 ≈ YOLOE/World@1280 (0.775/0.776), ~LLMDet (0.777). e1_s1 0.722.
+- 17:00 deimm 1280_s0 test 0.789 (!) — DEIM-M@1280 ≥ every FM. yolo26m e1_s2 0.723, frac50_d1 0.684.

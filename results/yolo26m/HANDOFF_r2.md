@@ -96,3 +96,6 @@ Budget: ~$5.2 spent on finished arms + sweep, ~$1.2 dead boots; running boxes ~$
   yolo26m_e1_s1 DONE val 0.6989 / test 0.7218 (best ep263; $0.46, 1.18h x 0.390), box 61112042 DESTROYED.
   Both HF repos pushed from box, verified private. Env files switched to direct IPs.
 - Still running: e1_s2 61107910, 1280_s0 61115094, frac50_d1 61115808.
+- Finisher r2 round 3 (~20:20Z): yolo26m_e1_s2 DONE val 0.7045 / test 0.7232 (best ep290; $0.82, 2.10h x 0.39), box 61107910 DESTROYED.
+  yolo26m_frac50_d1 DONE val 0.6419 / test 0.6842 (best ep226/326; $0.37, 0.96h x 0.39), box 61115808 DESTROYED. HF repos verified private.
+- Still running: 1280_s0 61115094 (47.224.206.51:33725).

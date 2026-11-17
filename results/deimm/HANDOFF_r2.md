@@ -57,3 +57,8 @@ Projected total is about $14 against the $20 budget. Note: `models/deimm/onnx/*.
 They are also in the HF repos, so don't commit them.
 
 Note: 1280 boxes may lack outbound net too (e1_s1 did). If `grep ^pushed` is empty, scp /workspace/hf/<arm>/ locally and push with HF_KEY (private, assert).
+
+## Finisher r2 (~20:20Z)
+- 1280_s0 DONE: val 0.7756 / test 0.7887 mAP@50:95. Pulled+scored (finish_local.sh), meta written ($1.84, 1.82h x 1.009),
+  HF ortizeg/ffm-deimm-1280_s0 pushed from box, verified private. Box 61109964 DESTROYED. ONNX for T4 1280 timing now local.
+- Still running: 1280_s1 61110052, 1280_s2 61107323 (both 77.244.249.98).
