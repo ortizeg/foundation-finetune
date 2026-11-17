@@ -191,3 +191,18 @@ private HF `ortizeg/ffm-owlv2-mid`). Remaining steps: `results/owlv2/HANDOFF_r2.
   4-image chunks: one 8-image batch OOMs in the eager fp32 softmax. The heads and the loss see the
   whole batch, so this is still batch 8. Eval and predict run in fp32.
 - Results: to be filled, giving the peft / mid / full ladder (test 0.5408 / ? / 0.6121).
+
+## TensorRT fp16 on T4 (`results/owlv2/latency_trt_t4.json`)
+
+TensorRT 10.3.0, fp16, static batch 1, input 1x3x1008x1008. The engine covers the ViT-L/14
+vision tower, the layer norm, the class head scored against the 5 fixed prompt embeddings
+(baked in as constants), the box head, and the box decode, so it outputs boxes and scores.
+Pre-processing stays outside the engine. Scripts are in `models/owlv2/trt/`.
+
+- GPU compute (`common/trt_time.py`): median 423.1 / 425.0 ms (p99 478.3 / 430.2) over two runs; reported **425 ms**.
+- End to end (94 test images, PIL in to boxes out): **506 ms** median (p90 514) with cv2
+  pre-processing (`fast_pre.py`), and 1022 ms with the HF `Owlv2ImageProcessor`. Stage
+  medians: cv2 pre 65 ms, HF pre 468 ms, engine incl. H2D/D2H 415 ms, decode 0.3 ms.
+  For comparison, native PyTorch takes 1826 ms.
+- Val mAP50-95: PyTorch 0.6235, TRT fp16 0.6193 with HF pre-processing (−0.42 pt) and 0.6185
+  with cv2 pre-processing (−0.50 pt). Neither drop exceeds 0.5 pt, so the fp32-norm rerun was not run.

@@ -170,3 +170,26 @@ asserts that each repo is private.
   `test_metrics.json`, `meta.json`, `train.log` (tail), `results.csv`, `args.yaml`,
   `ffm_train_meta.json`. Also `results/yoloe/latency_t4.json` and
   `results/yoloe/sweeps/`.
+
+## Round 2 (E3 data scaling, E4 middle light level)
+
+Requested 2026-11-17 (docs/plans/round2.md). Seed 0, imgsz 640, batch 16, same recipe and pins as
+`yoloe_full_640` (ultralytics 8.4.163, AdamW lr0 2e-4, wd 0.025, linear lrf 0.01, AMP, nbs 64,
+Ultralytics default augmentation). One RTX 4090 vast box per run, all in parallel; the round-1
+workarounds were reused (weights + `mobileclip2_b.ts` scp'd into the job cwd, `clip-anytorch`,
+AMP check patched out, opencv-python-headless). On-box finisher: `models/yoloe/run_r2.sh`; local
+side: `models/yoloe/finish_r2_local.sh`. Box list and log paths: `results/yoloe/HANDOFF_r2.md`.
+
+**E3** (`yoloe_full_640_frac{25,50}_d{0,1}`): train on the clip-grouped subsets from
+`common/make_subsets.py`; val/test are full. Every epoch-denominated setting (epochs 80, patience
+20, close_mosaic 10, warmup 3) is divided by the subset's actual image fraction, so the epoch
+cap's optimizer steps equal the full run's (80 x 29 = 2320 iterations). `train.py --subset`.
+
+**E4** (`yoloe_mid_640`): `YOLOEPETrainer` with `freeze=11`, i.e. the image backbone of
+`yoloe-26.yaml` (layers 0-10: Conv/C3k2 stem through SPPF and C2PSA) frozen; the neck (11-22)
+and the YOLOEDetect head train at the full arm's lr. YOLOE-26 has no separate text encoder in
+the trained graph (the prompt embeddings are fused into the head), so nothing else is frozen.
+Trainable 29,972,790 / 58,820,118 (51.0%). Ultralytics' freeze sets requires_grad only, so BN
+running stats in the frozen backbone still update.
+
+Results table: see below (filled from results/yoloe/<arm>/meta.json).

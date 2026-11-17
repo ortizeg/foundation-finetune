@@ -1,0 +1,76 @@
+{
+  "model": "OWLv2-L/14 fine-tuned (full arm)",
+  "gpu": "Tesla T4",
+  "trt_version": "10.3.0",
+  "precision": "fp16",
+  "input": "pixel_values 1x3x1008x1008 fp32 (static batch 1)",
+  "engine_scope": "ViT-L/14 vision tower + layer_norm + class head against 5 FIXED prompt embeddings (baked as constants) + box head + in-graph box decode -> boxes+scores. Pre-processing (pad/resize/normalise) outside the engine.",
+  "gpu_compute": {
+    "tool": "common/trt_time.py (trtexec --noDataTransfers equivalent)",
+    "runs": [
+      {
+        "median_ms": 423.14772033691406,
+        "p99_ms": 478.26177978515625,
+        "iters": 1000
+      },
+      {
+        "median_ms": 424.9530944824219,
+        "p99_ms": 430.16748046875,
+        "iters": 1000
+      }
+    ],
+    "reported_median_ms": 424.9530944824219
+  },
+  "e2e": {
+    "images": 94,
+    "path": "PIL RGB in -> merged5 boxes out, TRT Python runtime",
+    "cv2pre": {
+      "runs": [
+        {
+          "median_ms": 504.8437220102642,
+          "p90_ms": 513.4447569726035,
+          "mean_ms": 501.103259121474,
+          "n": 282
+        },
+        {
+          "median_ms": 505.5314984929282,
+          "p90_ms": 514.0240670298226,
+          "mean_ms": 505.3470362000934,
+          "n": 282
+        }
+      ],
+      "median_ms": 505.5314984929282,
+      "p90_ms": 514.0240670298226
+    },
+    "hfpre": {
+      "runs": [
+        {
+          "median_ms": 1022.4265115102753,
+          "p90_ms": 1061.8361560045741,
+          "mean_ms": 1027.2139882266765,
+          "n": 282
+        }
+      ],
+      "median_ms": 1022.4265115102753,
+      "p90_ms": 1061.8361560045741
+    },
+    "stage_median_ms": {
+      "pre_cv2": 64.5423915120773,
+      "pre_hf": 468.2812445098534,
+      "engine_incl_h2d_d2h": 415.313811507076,
+      "decode_filter": 0.2754779998213053
+    }
+  },
+  "val_mAP_50_95": {
+    "pytorch": 0.6235,
+    "trt_fp16_hfpre": 0.6193,
+    "trt_fp16_cv2pre": 0.6185,
+    "delta_pt_hfpre": -0.42,
+    "delta_pt_cv2pre": -0.5,
+    "mAP_50": {
+      "trt_fp16_hfpre": 0.9557,
+      "trt_fp16_cv2pre": 0.9582
+    }
+  },
+  "notes": "Drops are within the 0.5 pt threshold, so the --fp32-norm rerun was not run. Dumps in results/owlv2/trt/. Box vast 61096023 destroyed."
+}

@@ -1,0 +1,80 @@
+{
+  "cv2pre": {
+    "model": "OWLv2-L/14 fine-tuned (full), TensorRT fp16",
+    "protocol": {
+      "batch": 1,
+      "conf": 0.25,
+      "warmup_images": 10,
+      "passes": 3,
+      "images": 94,
+      "path": "PIL RGB in -> merged5 boxes out",
+      "runtime": "TensorRT 10.3.0 Python runtime"
+    },
+    "runs": [
+      {
+        "median_ms": 504.8437220102642,
+        "p90_ms": 513.4447569726035,
+        "mean_ms": 501.103259121474,
+        "n": 282
+      },
+      {
+        "median_ms": 505.5314984929282,
+        "p90_ms": 514.0240670298226,
+        "mean_ms": 505.3470362000934,
+        "n": 282
+      }
+    ],
+    "stable_within_10pct": true,
+    "reported_median_ms": 505.5314984929282,
+    "reported_p90_ms": 514.0240670298226,
+    "environment": {
+      "python": "3.11.10",
+      "dtype": "fp16",
+      "torch": "2.5.1+cu124",
+      "cuda": "12.4",
+      "gpu": "Tesla T4",
+      "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+    },
+    "measured_at": "2026-11-17T16:57:19.786443+00:00",
+    "notes": "TensorRT 10.3 fp16 engine; cv2 pre-processing (fast_pre.py)"
+  },
+  "hfpre": {
+    "model": "OWLv2-L/14 fine-tuned (full), TensorRT fp16",
+    "protocol": {
+      "batch": 1,
+      "conf": 0.25,
+      "warmup_images": 10,
+      "passes": 3,
+      "images": 94,
+      "path": "PIL RGB in -> merged5 boxes out",
+      "runtime": "TensorRT 10.3.0 Python runtime"
+    },
+    "runs": [
+      {
+        "median_ms": 1022.4265115102753,
+        "p90_ms": 1061.8361560045741,
+        "mean_ms": 1027.2139882266765,
+        "n": 282
+      }
+    ],
+    "stable_within_10pct": true,
+    "reported_median_ms": 1022.4265115102753,
+    "reported_p90_ms": 1061.8361560045741,
+    "environment": {
+      "python": "3.11.10",
+      "dtype": "fp16",
+      "torch": "2.5.1+cu124",
+      "cuda": "12.4",
+      "gpu": "Tesla T4",
+      "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+    },
+    "measured_at": "2026-11-17T17:02:20.826790+00:00",
+    "notes": "TensorRT 10.3 fp16 engine; HF Owlv2ImageProcessor"
+  },
+  "stage_median_ms": {
+    "pre_cv2": 64.5423915120773,
+    "pre_hf": 468.2812445098534,
+    "engine_incl_h2d_d2h": 415.313811507076,
+    "decode_filter": 0.2754779998213053
+  }
+}
