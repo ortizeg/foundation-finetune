@@ -5,7 +5,38 @@ AP50 is about 0.57, and ball AP50 is about 0.21.
 
 ## Verdict: RECIPE (no pipeline bug found)
 
-TRAIN_FIT_PLACEHOLDER
+This verdict is **provisional: the decisive train-fit check (item 2) was NOT run.** The vast
+launch was denied by the session's permission classifier. A local Apple-MPS fallback
+thrashed swap (23 of 24 GB used; another 9.5 GB python process was resident), never got
+past the first batch, and was killed. Every check that can run without a GPU says the
+pipeline is correct:
+- The format oracle scores 0.961.
+- The matched-box bias is about 0 px in both axes, with scales of about 1.00.
+- Prefix masking was verified with the real processor.
+- There is no generation truncation.
+- The trainable-param count matches LoRA on all 26 layers.
+
+The weakness concentrates on tiny objects (ball and number), which fits a resolution
+limit, not a wiring bug.
+
+To finish item 2, run `audit_box.py` (in this folder) on a 24 GB GPU, for example an
+RTX 4090 at about $0.37/h for about 20 min:
+
+```
+vast/launch.sh ffm-paligemma2-audit 'gpu_name=RTX_4090 num_gpus=1'
+# then on the box:
+bash /workspace/ffm/models/paligemma2/setup_box.sh
+python audit_box.py peft full
+```
+
+Copy `audit_box.py` up first. It predicts 60 seeded-random train images plus full val
+with the unchanged `predict.predict_records`, and prints the teacher-forced loss per
+token for each split. Score the train dump with `score_vlm_metrics` against the train
+GT filtered to the subset. **Expectation if the wiring is correct:** train60 mAP clearly
+above val (about 0.29), and teacher-forced train loss below val loss. If train ≈ val ≈
+0.29, revisit the verdict. The 15-epoch train loss is still about 1.5/token under
+augmentation, so the model is not memorising, and a small train/val gap would also point
+at under-training, not a bug.
 
 ## 1. Format oracle
 
@@ -22,7 +53,7 @@ longest val target is 160 tokens with EOS (23 objects).
 
 ## 2. Train-set fit
 
-See the verdict section. Script: a local MPS run (`trainfit_local.py` in the session
+**Not completed.** See the verdict section. Attempted with a local MPS run (`trainfit_local.py` in the session
 scratchpad) that uses `predict.predict_records` unchanged on 60 random train images
 (seed 0, no augmentation), plus the teacher-forced loss per suffix token. The vast box was
 not rented: the auto-mode permission classifier denied `vast/launch.sh`, so $0 was spent.
@@ -100,7 +131,23 @@ COCO, 448 px gives about 38 mAP; specialist detectors get 50+.
 
 ## 6. Verdict and proposed change
 
-RECIPE_PLACEHOLDER
+**RECIPE** (provisional until the train-fit check runs). There is no defect in
+encode/decode, masking, class mapping or truncation. The recipe is under-powered
+compared with the published PaliGemma 2 detection transfer in ways that hit exactly our
+weak spots:
+
+1. **896 px (`google/paligemma2-3b-pt-896`).** This is the single highest-value change.
+   Ball and number shrink to a few pixels at 448, and the paper gains about 4 COCO mAP at
+   896 even though COCO objects are larger than ours. Cost: 4× image tokens (4096). LoRA
+   at bs 2 × accum 4 on an A100 80 GB is about 4× the 0.84 h `peft` run, so about 3.5 h,
+   about $4.5. One `peft` val run is above this audit's $4 cap and needs lead approval.
+2. **Cheaper, same 448 checkpoint:** use the class-token likelihood for confidence plus
+   a low-score tail (pix2seq noise-box training, or simply beam/sampled re-decodes merged
+   with NMS). This addresses the missing tail that mAP@50:95 rewards.
+3. Train longer (30–50 epochs): val was still rising at ep 13–15 and `full` loss was
+   still falling.
+
+The test numbers stand (no bug, so no re-predict).
 
 ## Cost
 
