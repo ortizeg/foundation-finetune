@@ -45,7 +45,7 @@ L1 + GIoU, decoder auxiliary losses and two-stage encoder losses). The training 
 | Zero-shot LLMDet-large (2x2 tiles, ODE row) | 0.359 | 0.388 | 0.506 | n/a |
 | **peft**, seed 0 | **0.7393** | **0.7756** | 0.9713 | 13 / 18 (patience stop) |
 | **full**, seed 0 | 0.7391 | **0.7851** | 0.9706 | 17 / 20 (epoch cap) |
-| peft, seed 1 | SEED1_VAL | SEED1_TEST | SEED1_TEST50 | SEED1_EP |
+| peft, seed 1 | 0.7306 | 0.7695 | 0.9706 | 18 / 20 (epoch cap) |
 
 Test per-class AP50:
 
@@ -58,7 +58,9 @@ Both arms land well above the fine-tuned top tier (YOLO26m / DEIM-M / YOLOX-M, a
 0.70 test). The two arms are tied on val (0.7393 vs 0.7391), so peft is the val-selected arm. Its
 8x smaller trainable set gets within 0.01 test mAP of full. The usual caveat applies: 94 test
 images from 3 clips, and the gap between arms is well inside the noise. Clip-clustered CIs
-against the detectors still need to be computed in object-detection-eval. The per-epoch val
+against the detectors still need to be computed in object-detection-eval. Seed variance for peft
+is small next to the SmolVLM2 precedent: seed 1 gives 0.7695 test (0.7306 val) against seed 0's
+0.7756, a spread of 0.006. The full arm's 0.785 sits within noise of that. The per-epoch val
 curves are in `results/llmdet/<arm>/meta.json` (`val_history`). Val passes 0.70 by epoch 3 in
 both arms, so most of the gain comes almost immediately.
 
@@ -80,9 +82,9 @@ are about 1.4 GB). See `results/llmdet/latency_t4.json`.
 
 | Item | Box | Hours | $ |
 |---|---|---|---|
-| Training box (setup, smoke tests, aborted first launch, both arms concurrently, seed 1) | A100 80GB PCIe, $0.894/h | A100_HOURS | A100_COST |
+| Training box (setup, smoke tests, aborted first launch, both arms concurrently, seed 1) | A100 80GB PCIe, $0.894/h | about 3.2 (05:21 to 08:32 UTC) | about 2.85 |
 | T4 latency (both arms) | Tesla T4, about $0.10/h | about 0.35 | about 0.04 |
-| **Total** | | | **TOTAL_COST** (cap $12) |
+| **Total** | | | **about $2.9** (cap $12) |
 
 The `train_hours` figure in each meta.json is that run's wall-clock time on the shared GPU. The
 `cost_usd_train_compute` values therefore overlap and should not be summed. Use this table.

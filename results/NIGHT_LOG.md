@@ -54,3 +54,4 @@
 - qwen3vl: 8B LoRA val 0.517 / test 0.548; 4B LoRA val 0.504 / test 0.533. Full 4B run in progress (ep1).
 - sam3 TRAINING both arms on A100 (zero-shot val 0.479; ep2 full 0.663 / peft 0.630). HANDOFF written; ETA ~05:45.
 - llmdet peft seed 1 finished on box (thread to collect / run seed 2). mmgdino full ep21; owlv2 full best 0.577 @7 (T4 box idle waiting); florence2-mid ep14; smolvlm2 training.
+- 04:00 llmdet DONE ($2.9): peft s0 test 0.776, full 0.785, peft s1 0.770; T4 fp16 ~735-744 ms. Spawned peft seed 2.
