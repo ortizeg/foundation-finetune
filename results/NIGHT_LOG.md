@@ -114,3 +114,8 @@
 - 09:15 qwen3vl DONE ($6.50, boxes destroyed): peft-8B test 0.548, full-4B 0.541, peft-4B 0.533; T4 fp16 4B 74.7 s/img (20-image subset; full protocol killed after 2.75 h).
 
 ## 2026-11-17 09:15 EST — ALL RUNS COMPLETE. No ffm-* instances remain.
+
+## 2026-11-17 ~11:45 EST — follow-up round (user-requested)
+- TensorRT fp16 T4 engines launched for sam3 (full), llmdet (peft), mmgdino (peft), owlv2 (full), yoloe (4 arms); brief in scratchpad trt_brief.md. VLMs excluded (need TensorRT-LLM for generation).
+- TRAINING_SUMMARY.json being built (epochs, steps, hours, full_type taxonomy).
+- PR plan: (1) object-detection-eval: push branch `foundation-finetune`, `gh pr create` against main. (2) foundation-finetune: create PRIVATE GitHub repo ortizeg/foundation-finetune; push the first scaffold commit as `main`, push everything else as branch `overnight-study`, open a PR. Never push key files; run a secret scan (grep for "PRIVATE KEY", hf_, api keys) before pushing.
