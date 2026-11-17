@@ -105,3 +105,7 @@
 ## 2026-11-17 07:35 EST — $38.77 spent (incl. non-project comfy box), burn $2.75/h; no stalls
 - mmgdino peft seed 2 DONE: val 0.717 / test 0.747 (seed 0: 0.749). Seed 1 at ep32 (val 0.713).
 - owlv2 full seed ep10; qwen3vl T4 latency 63 min (generation).
+
+## 2026-11-17 07:55 EST — $39.64 spent (incl. non-project comfy box), burn $2.75/h; no stalls
+- mmgdino seed1 ep40; owlv2 full seed best 0.645 @11; qwen3vl T4 latency 86 min (passes=1, 4B fp16 generation slow; on-box waiter).
+- Report committed in object-detection-eval worktree (58ced7b); regenerate with `pixi run finetune-report` once remaining items land.
