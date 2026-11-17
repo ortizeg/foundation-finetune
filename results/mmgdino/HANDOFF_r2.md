@@ -60,3 +60,16 @@ GPU name. Then append the "Round 2" section to docs/plans/mmgdino.md.
 Epoch-2 val mAP (pycocotools monitor): frac25_d0 0.487, frac25_d1 0.478, frac50_d0 0.594,
 frac50_d1 0.590, mid 0.620. mid params: 62,432,867 trainable / 232,976,283 (26.8%); peak
 alloc ~33 GB. Fleet burn ~$3.16/h; expected ~1-1.5 h per run, ~$5 total of the $10 cap.
+
+## Status 2026-11-17 ~17:48 UTC (finisher round 2)
+
+DONE + box DESTROYED (scored, meta.json written with real GPU via extra override; subset.json copied):
+- peft_frac50_d1 (61098218): val 0.683 / test 0.694, best ep 16, 0.48 h, ~$0.61
+- peft_frac25_d1 (61099470): val 0.681 / test 0.699, best ep 38, 0.60 h, ~$0.45
+- peft_frac50_d0 (61099511): val 0.698 / test 0.735, best ep 18, 0.52 h, ~$0.51
+
+STILL RUNNING (not finished at check), use direct IP:
+- peft_frac25_d0 (61097838): ssh -p 41276 root@82.79.85.125; ep 38/70, last val 0.709
+- mid (61098103): ssh -p 41891 root@95.3.33.46; ep 23/40, no FINISHED yet
+Note: the ssh4 proxy ports in the table above are stale; use the direct IP:port.
+Docs/plans Round 2 section still to be written once all five are done.

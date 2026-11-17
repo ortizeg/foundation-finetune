@@ -1,0 +1,316 @@
+{
+  "model": "LLMDet-large (Swin-L), HF transformers port",
+  "model_id": "iSEE-Laboratory/llmdet_large",
+  "upstream": {
+    "repo": "https://github.com/iSEE-Laboratory/LLMDet",
+    "code_path": "transformers==4.57.1 MMGroundingDinoForObjectDetection (no upstream mmdet clone); kernels==0.10.5 kernels-community/deformable-detr@a4431ff2"
+  },
+  "prompt": "player . ball . referee . rim . number .",
+  "arm": "peft",
+  "arm_definition": "Swin-L image backbone (model.backbone) and BERT text encoder (model.text_backbone) frozen and kept in eval mode; trained: input projections/neck, fusion encoder, decoder, query embeddings, text projection, class/box heads (incl. two-stage encoder heads).",
+  "trainable_params": 38959779,
+  "total_params": 343052631,
+  "trainable_fraction": 0.1135679352944534,
+  "image_size": {
+    "train_short_side": "480,512,544,576,608,640,672,704,736,768,800",
+    "test_short_side": "800",
+    "long_cap": "1333"
+  },
+  "augmentation": "horizontal flip p=0.5, multi-scale short side",
+  "optimizer": "AdamW lr 0.0001 (backbone/text x0.1 in full), wd 0.0001, cosine with 200 warmup steps, grad clip 0.1, bf16 autocast",
+  "batch": "2 x accum 2 = 4",
+  "epochs_max": 67,
+  "epochs_run": 39,
+  "early_stop_rule": "lead's rule: stop when val mAP@50:95 has not improved for 5 consecutive epochs, or at the epoch cap (67; cosine schedule spans the cap); patience may not stop before epoch 36 (E3 step floor: 60% of the full seed-0 peft run's 2088 steps)",
+  "steps_per_epoch": 35,
+  "optimizer_steps": 1365,
+  "n_train_images": 141,
+  "subset": "frac25_draw1",
+  "subset_info": {
+    "fraction_target": 0.25,
+    "draw_seed": 1,
+    "clips": [
+      "boston-celtics-new-york-knicks-game-1-q1-03_16-03_11",
+      "boston-celtics-new-york-knicks-game-4-q1-00_57-00_54",
+      "boston-celtics-new-york-knicks-game-4-q2-06_31-06_22",
+      "boston-celtics-orlando-magic-game-4-q1-05_31-05_24",
+      "boston-celtics-orlando-magic-game-4-q1-08_18-08_14"
+    ],
+    "n_clips": 5,
+    "n_images": 141,
+    "n_annotations": 2913,
+    "image_fraction": 0.30387931034482757
+  },
+  "train_image_fraction": 0.30387931034482757,
+  "round": "2",
+  "selected_epoch": 34,
+  "selection": "best val mAP@50:95 (pycocotools monitor, maxDets 300) over epochs",
+  "seed": 0,
+  "gpu": "RTX 5880 Ada 48GB (vast.ai)",
+  "train_hours": 0.582,
+  "cost_usd_train_compute": 0.32,
+  "dph": 0.556,
+  "decode": "closed-set: per-class score = mean sigmoid over the class phrase's tokens; top 300 (query, class) pairs with score >= 0.01; no NMS; real model scores",
+  "val_metrics": {
+    "mAP_50_95": 0.6856902837753296,
+    "mAP_50": 0.9418159127235413,
+    "mAP_75": 0.8208233714103699,
+    "per_class_ap50": {
+      "player": 0.981283962726593,
+      "ball": 0.8206679224967957,
+      "referee": 0.9637234807014465,
+      "rim": 0.9740420579910278,
+      "number": 0.9693620204925537
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.6989670991897583,
+    "mAP_50": 0.9404752850532532,
+    "mAP_75": 0.8161588907241821,
+    "per_class_ap50": {
+      "player": 0.9684701561927795,
+      "ball": 0.8652788400650024,
+      "referee": 0.9518049359321594,
+      "rim": 0.9685857892036438,
+      "number": 0.9482367634773254
+    }
+  },
+  "val_history": [
+    {
+      "epoch": 1,
+      "loss": 8.721244546345302,
+      "val_map": 0.4884792222783459,
+      "val_map50": 0.6656038625871955
+    },
+    {
+      "epoch": 2,
+      "loss": 7.05018504006522,
+      "val_map": 0.5971450682432726,
+      "val_map50": 0.8250882173196132
+    },
+    {
+      "epoch": 3,
+      "loss": 6.19949129649571,
+      "val_map": 0.6310772955468722,
+      "val_map50": 0.8722744017302618
+    },
+    {
+      "epoch": 4,
+      "loss": 5.388025140762329,
+      "val_map": 0.6415212427056529,
+      "val_map50": 0.8945568035407999
+    },
+    {
+      "epoch": 5,
+      "loss": 5.018540334701538,
+      "val_map": 0.6583009250592843,
+      "val_map50": 0.9113138995687324
+    },
+    {
+      "epoch": 6,
+      "loss": 4.741106527192252,
+      "val_map": 0.6644747288996414,
+      "val_map50": 0.9261031885567338
+    },
+    {
+      "epoch": 7,
+      "loss": 4.623709222248622,
+      "val_map": 0.6631618188681749,
+      "val_map50": 0.9257205423635473
+    },
+    {
+      "epoch": 8,
+      "loss": 4.680929732322693,
+      "val_map": 0.6544772793985294,
+      "val_map50": 0.9332539075322763
+    },
+    {
+      "epoch": 9,
+      "loss": 4.821226358413696,
+      "val_map": 0.6508711612643953,
+      "val_map50": 0.9397122655181239
+    },
+    {
+      "epoch": 10,
+      "loss": 5.048706354413714,
+      "val_map": 0.6594990176365992,
+      "val_map50": 0.9326814130447848
+    },
+    {
+      "epoch": 11,
+      "loss": 5.358573627471924,
+      "val_map": 0.6699110706653498,
+      "val_map50": 0.9333073271331188
+    },
+    {
+      "epoch": 12,
+      "loss": 5.447581972394671,
+      "val_map": 0.6511202136924931,
+      "val_map50": 0.9252943684612123
+    },
+    {
+      "epoch": 13,
+      "loss": 5.5953740188053676,
+      "val_map": 0.6659896867172121,
+      "val_map50": 0.9395667926473603
+    },
+    {
+      "epoch": 14,
+      "loss": 5.599524068832397,
+      "val_map": 0.6774561671113214,
+      "val_map50": 0.9356317793401401
+    },
+    {
+      "epoch": 15,
+      "loss": 5.647343969345092,
+      "val_map": 0.6755723076191835,
+      "val_map50": 0.9411123765569526
+    },
+    {
+      "epoch": 16,
+      "loss": 5.5053402696337015,
+      "val_map": 0.6705596487065199,
+      "val_map50": 0.9399422006646951
+    },
+    {
+      "epoch": 17,
+      "loss": 5.393882008961269,
+      "val_map": 0.6753715812621035,
+      "val_map50": 0.9531691650065737
+    },
+    {
+      "epoch": 18,
+      "loss": 5.453088447025844,
+      "val_map": 0.6640623356803788,
+      "val_map50": 0.932634721017423
+    },
+    {
+      "epoch": 19,
+      "loss": 5.393546615328107,
+      "val_map": 0.6639805919525013,
+      "val_map50": 0.9266281265649138
+    },
+    {
+      "epoch": 20,
+      "loss": 5.344021844863891,
+      "val_map": 0.6616737882925428,
+      "val_map50": 0.928519012537131
+    },
+    {
+      "epoch": 21,
+      "loss": 5.374120017460414,
+      "val_map": 0.6626354900746929,
+      "val_map50": 0.9309546645583262
+    },
+    {
+      "epoch": 22,
+      "loss": 5.395346600668771,
+      "val_map": 0.6740460422805761,
+      "val_map50": 0.9393479086584909
+    },
+    {
+      "epoch": 23,
+      "loss": 5.436700548444476,
+      "val_map": 0.6689711257262609,
+      "val_map50": 0.9382375351001382
+    },
+    {
+      "epoch": 24,
+      "loss": 5.529810925892421,
+      "val_map": 0.6758741062911201,
+      "val_map50": 0.9534956985253047
+    },
+    {
+      "epoch": 25,
+      "loss": 5.443462031228202,
+      "val_map": 0.6693267565551854,
+      "val_map50": 0.9484047117588364
+    },
+    {
+      "epoch": 26,
+      "loss": 5.386173616136824,
+      "val_map": 0.660857267635726,
+      "val_map50": 0.9455437846141604
+    },
+    {
+      "epoch": 27,
+      "loss": 5.401893615722656,
+      "val_map": 0.6634815753864852,
+      "val_map50": 0.9412240289862434
+    },
+    {
+      "epoch": 28,
+      "loss": 5.610302441460746,
+      "val_map": 0.6760457168136706,
+      "val_map50": 0.9400949026305013
+    },
+    {
+      "epoch": 29,
+      "loss": 5.567824152537755,
+      "val_map": 0.6642291591124964,
+      "val_map50": 0.9356490010354809
+    },
+    {
+      "epoch": 30,
+      "loss": 5.355428430012294,
+      "val_map": 0.6796667192948573,
+      "val_map50": 0.9417361031937919
+    },
+    {
+      "epoch": 31,
+      "loss": 5.4348264557974675,
+      "val_map": 0.6703513412668853,
+      "val_map50": 0.9400294995880919
+    },
+    {
+      "epoch": 32,
+      "loss": 5.481536946977887,
+      "val_map": 0.6849981087328516,
+      "val_map50": 0.9447060720961343
+    },
+    {
+      "epoch": 33,
+      "loss": 5.462269476481846,
+      "val_map": 0.6801815102278086,
+      "val_map50": 0.9400400566107718
+    },
+    {
+      "epoch": 34,
+      "loss": 5.429065438679286,
+      "val_map": 0.6853389535359365,
+      "val_map50": 0.9414377290729848
+    },
+    {
+      "epoch": 35,
+      "loss": 5.353054482596261,
+      "val_map": 0.6725683876308587,
+      "val_map50": 0.9319912318479796
+    },
+    {
+      "epoch": 36,
+      "loss": 5.498223338808332,
+      "val_map": 0.6727527188657542,
+      "val_map50": 0.9334381536345442
+    },
+    {
+      "epoch": 37,
+      "loss": 5.370224571228027,
+      "val_map": 0.6694083834958074,
+      "val_map50": 0.9370089213533083
+    },
+    {
+      "epoch": 38,
+      "loss": 5.3065217631203785,
+      "val_map": 0.6779935944004288,
+      "val_map50": 0.9447886643736312
+    },
+    {
+      "epoch": 39,
+      "loss": 5.298420313426426,
+      "val_map": 0.6760883706048451,
+      "val_map50": 0.9435467922312678
+    }
+  ],
+  "hf_repo": "ortizeg/ffm-llmdet-peft_frac25_d1",
+  "notes": "Round 2 (E3 data scaling), seed 0, own box 61097985 (destroyed). Test predicted once."
+}
