@@ -155,3 +155,36 @@ numbers, and the report should not compare them as like for like (native PyTorch
   over by hand. The shared `vast/launch.sh` was not modified.
 - **1024 exploration runs:** the first `pkill -f peft1024` killed its own ssh shell (see
   above), but the run did stop.
+
+## Follow-up: `lora_all64` (middle PEFT level, queue item 1)
+
+The question: is `peft`'s gap to `full` caused by LoRA itself, or by attention-only r=16
+having too little capacity? This arm tests that with a higher-capacity LoRA.
+
+- **Arm:** LoRA r=64, alpha=128, dropout 0.05 on **all 192 linear layers** of the language
+  encoder-decoder layers. That is encoder self-attn q/k/v/out_proj and fc1/fc2, plus decoder
+  self-attn and cross-attn q/k/v/out_proj and fc1/fc2. The connector trains as in `peft`.
+  DaViT, embeddings and lm_head are frozen. **Trainable 36.80M / 811.1M (4.54%)**, versus
+  6.92M for `peft`. Code: `train.py --arm lora_all64`, regex `LORA_TARGET_ALL`.
+- **Recipe:** the same as `peft`: 768 px, batch 8, lr 2e-4, wd 0, max 40 epochs, val
+  every 2 epochs, patience 4, seed 0, greedy decoding, token-log-prob confidence. Trained on
+  an RTX A6000 (instance 61041553, `ffm-florence2-mid`).
+- **Selection:** the val monitor plateaued at 0.497-0.505 from epoch 12 on. Its best was the
+  last eval (epoch 40 of 40, 0.5054), so early stopping never triggered.
+
+| Arm | Trainable | Selected epoch | Val mAP@50:95 | Val AP50 | Test mAP@50:95 | Test AP50 | Test AP75 |
+|---|---|---|---|---|---|---|---|
+| `peft` (attn r16) | 6.92M | 26 / 34 | 0.5122 | 0.7489 | 0.4992 | 0.7254 | 0.538 |
+| `lora_all64` | 36.80M | 40 / 40 | 0.5026 | 0.7583 | **0.4918** | 0.7457 | 0.512 |
+| `full` | 776.5M | 16 / 24 | 0.6716 | 0.9169 | 0.6551 | 0.8641 | 0.756 |
+
+Test per-class AP50 for `lora_all64`: player 0.949, ball 0.343, referee 0.851, rim 0.941,
+number 0.644.
+
+- **Finding:** 5x more LoRA capacity, now including the MLPs, does not move mAP@50:95 (test
+  0.492 vs 0.499, within noise). AP50 rises a little (+0.02) and the ball barely improves
+  (0.34 vs 0.29). The ~0.16 gap to `full` is therefore not explained by the capacity of
+  language-side LoRA. It fits the earlier diagnosis: the frozen DaViT is the bottleneck,
+  above all for the ball.
+- **Cost:** the box ran 0.87 h at $0.517/h, **$0.45** in total, of which training was 0.75 h.
+- HF: `ortizeg/ffm-florence2-lora_all64` (private).

@@ -1,0 +1,182 @@
+{
+  "slug": "florence2",
+  "upstream": {
+    "repo": "https://huggingface.co/microsoft/Florence-2-large",
+    "commit": "21a599d414c4d928c9032694c424fb94458e3594",
+    "code": "model repo's trust_remote_code files at that revision; transformers==4.49.0, peft==0.14.0, torch 2.5.1+cu124"
+  },
+  "model_id": "microsoft/Florence-2-large",
+  "task_prompt": "<OD>",
+  "target_format": "label<loc_x1><loc_y1><loc_x2><loc_y2> per box, 1000-bin floor quantisation (Florence BoxQuantizer), raster order (y1, x1); merged5 class names as labels",
+  "image_size": "768x768 (processor default; 1920x1080 frames resized without aspect preservation)",
+  "augmentation": "horizontal flip p=0.5, brightness/contrast jitter 0.8-1.2",
+  "batch_size": 8,
+  "optimizer": "AdamW, cosine with 5% warmup, grad clip 1.0, bf16 autocast over fp32 weights",
+  "seed": 0,
+  "gpu": "NVIDIA RTX A6000 48GB (vast.ai, $0.517/h, instance 61041553, label ffm-florence2-mid)",
+  "selection": "greedy-decoded val mAP@50:95 (pycocotools monitor) every 2 epochs, best kept, early stop after 4 evals without improvement; val-only",
+  "decoding": "greedy (num_beams=1), max_new_tokens=400. Val: beam3 0.5118 vs greedy 0.5118 (pycocotools monitor); greedy kept.",
+  "confidence": "exp(mean token log-prob) over each box's label tokens + its 4 loc tokens, from a teacher-forced re-scoring forward pass on the generated sequence (real per-box score, not a constant)",
+  "score_threshold": "none (every parsed box kept, max 300/image)",
+  "zero_shot_reference_test_map5095": 0.238,
+  "zero_shot_reference_note": "object-detection-eval zero-shot row: same checkpoint, <CAPTION_TO_PHRASE_GROUNDING>, 2x2 tiles, NMS 0.4, constant confidence",
+  "arm": "lora_all64",
+  "arm_definition": "LoRA r=64 alpha=128 dropout=0.05 on ALL 192 linear layers of the language encoder-decoder layers (encoder self-attn q/k/v/out_proj + fc1/fc2; decoder self-attn + cross-attn q/k/v/out_proj + fc1/fc2); vision-to-language connector trainable as in peft; DaViT vision tower, token embeddings and lm_head frozen",
+  "lr": 0.0002,
+  "weight_decay": 0.0,
+  "max_epochs": 40,
+  "hf_repo": "ortizeg/ffm-florence2-lora_all64 (private; adapter + connector.pt + ff2.json)",
+  "trainable_params": 36804608,
+  "total_params": 811068416,
+  "trainable_fraction": 0.04537793270450812,
+  "epochs_run": 40,
+  "selected_epoch": 40,
+  "optimizer_steps": 2320,
+  "train_hours": 0.75,
+  "cost_usd": 0.39,
+  "cost_note": "whole box (setup, smoke, train, val/test predict, HF push) 0.87 h x $0.517 = $0.45",
+  "val_metrics": {
+    "mAP_50_95": 0.5025805234909058,
+    "mAP_50": 0.7583062648773193,
+    "mAP_75": 0.5487233996391296,
+    "per_class_ap50": {
+      "player": 0.9599840641021729,
+      "ball": 0.3675365746021271,
+      "referee": 0.8370265960693359,
+      "rim": 0.8697268962860107,
+      "number": 0.7572571635246277
+    }
+  },
+  "val_monitor_history": [
+    {
+      "epoch": 2,
+      "loss": 2.036375631546152,
+      "map": 0.41481459029582207,
+      "map50": 0.6509386175616361
+    },
+    {
+      "epoch": 4,
+      "loss": 1.779986876865913,
+      "map": 0.45715722626941013,
+      "map50": 0.710400422313567
+    },
+    {
+      "epoch": 6,
+      "loss": 1.6366491646602237,
+      "map": 0.4849997659973501,
+      "map50": 0.7472477891767259
+    },
+    {
+      "epoch": 8,
+      "loss": 1.5379389832759727,
+      "map": 0.4774327269635258,
+      "map50": 0.719315380024483
+    },
+    {
+      "epoch": 10,
+      "loss": 1.4401572202814037,
+      "map": 0.47705274597815234,
+      "map50": 0.7383820816121683
+    },
+    {
+      "epoch": 12,
+      "loss": 1.3382451616484543,
+      "map": 0.4975341340359542,
+      "map50": 0.7465615941955163
+    },
+    {
+      "epoch": 14,
+      "loss": 1.2503960831411953,
+      "map": 0.49327533956796177,
+      "map50": 0.7366271105381897
+    },
+    {
+      "epoch": 16,
+      "loss": 1.1419506268254642,
+      "map": 0.49603338340647507,
+      "map50": 0.7507074797975142
+    },
+    {
+      "epoch": 18,
+      "loss": 1.0621777844840083,
+      "map": 0.5004271458058895,
+      "map50": 0.7462433158543501
+    },
+    {
+      "epoch": 20,
+      "loss": 0.9651351355273148,
+      "map": 0.4898048663918428,
+      "map50": 0.7528518971249414
+    },
+    {
+      "epoch": 22,
+      "loss": 0.8822491991108862,
+      "map": 0.48606785520544593,
+      "map50": 0.7483055086052325
+    },
+    {
+      "epoch": 24,
+      "loss": 0.8109571358253216,
+      "map": 0.5011859785336893,
+      "map50": 0.7509402067310761
+    },
+    {
+      "epoch": 26,
+      "loss": 0.7446827446592266,
+      "map": 0.49948928714983404,
+      "map50": 0.7515039206299997
+    },
+    {
+      "epoch": 28,
+      "loss": 0.679914787925523,
+      "map": 0.4981787172305717,
+      "map50": 0.7564818689880058
+    },
+    {
+      "epoch": 30,
+      "loss": 0.633411495850004,
+      "map": 0.49872359240877806,
+      "map50": 0.759032565261797
+    },
+    {
+      "epoch": 32,
+      "loss": 0.6024226263679308,
+      "map": 0.5041336908352781,
+      "map50": 0.7597833987691669
+    },
+    {
+      "epoch": 34,
+      "loss": 0.5750802996857413,
+      "map": 0.5011467716982908,
+      "map50": 0.7655928902318095
+    },
+    {
+      "epoch": 36,
+      "loss": 0.5604040221921329,
+      "map": 0.5020032186631419,
+      "map50": 0.7617138815788214
+    },
+    {
+      "epoch": 38,
+      "loss": 0.5496886403396212,
+      "map": 0.5035327381258087,
+      "map50": 0.7578475572500519
+    },
+    {
+      "epoch": 40,
+      "loss": 0.5415639569019449,
+      "map": 0.5053563323387645,
+      "map50": 0.7607145754815999
+    }
+  ],
+  "nonstandard": [
+    "peft-arm total_params convention (includes LoRA params)",
+    "best val monitor was the last eval (ep 40 = max epochs); the val curve was flat (0.497-0.505) from ep 12 on",
+    "768px input, same as peft (1024 rejected earlier, see explore/)"
+  ],
+  "t4_latency_median_ms": 1274.6,
+  "total_model_cost_usd": 1.04,
+  "total_model_cost_note": "A6000 2.12 h x $0.422 = $0.90 (both arms + exploration + predicts) + T4 boxes ~$0.14",
+  "queue_item": "follow-up queue item 1 (middle PEFT level)",
+  "lora_target_regex": ".*language_model.*\\.layers\\.\\d+\\.((self_attn|encoder_attn)\\.(q_proj|k_proj|v_proj|out_proj)|fc1|fc2)$"
+}

@@ -58,3 +58,4 @@
 
 ## 2026-11-17 03:55 EST — $23.52 spent, burn $5.80/h; no stalls
 - owlv2 full ep9 val 0.610 (up from peft 0.554); sam3 ep6; llmdet-s2 ep7; florence2-mid ep31; mmgdino full retry lr5e-5 ep2; qwen3vl full-4B ep3; smolvlm2 training; deimv2 T4 (TRT build) running.
+- 04:10 florence2 lora_all64 DONE ($0.45): test 0.492 vs peft 0.499 vs full 0.655 — more LoRA capacity on the language side changes nothing; frozen DaViT is the bottleneck (ball AP50 0.29→0.34 vs 0.65 full).

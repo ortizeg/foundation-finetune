@@ -1,6 +1,6 @@
 # Follow-up queue (launch each when its model's current box is finished; budget ~$8 total)
 
-1. [~] florence2 `lora_all64`: LoRA r=64/alpha=128 on ALL linear layers (attn + MLP) of the language encoder-decoder, DaViT frozen. Same data/schedule/selection as peft. results/florence2/lora_all64/. ~$1.
+1. [x] florence2 `lora_all64`: LoRA r=64/alpha=128 on ALL linear layers (attn + MLP) of the language encoder-decoder, DaViT frozen. Same data/schedule/selection as peft. results/florence2/lora_all64/. ~$1.
 2. [ ] qwen3vl `lora_all64_4b`: same middle level on Qwen3-VL-4B (all linear in the LLM, vision + merger frozen). results/qwen3vl/lora_all64_4b/. ~$2.
 3. [ ] mmgdino peft seeds 1, 2 (identical config, only seed changes). results/mmgdino/peft_seed{1,2}/. ~$2.
 4. [~] llmdet peft seeds 1, 2 (identical config incl. the patience-5/ep-20 rule). results/llmdet/peft_seed{1,2}/. ~$3.

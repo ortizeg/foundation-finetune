@@ -34,3 +34,4 @@ If `results/florence2/lora_all64/test_metrics.json` exists, everything below is 
    = box hours x 0.517, hf_repo).
 8. Append a `lora_all64` section to `docs/plans/florence2.md` (arm row, val/test,
    per-class test AP50, cost) and mark item 1 `[x]` in `results/QUEUE.md`.
+Done: see docs/plans/florence2.md lora_all64 section; all steps complete.
