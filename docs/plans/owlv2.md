@@ -90,10 +90,14 @@ the report's clip-clustered bootstrap is what settles that.
 | peft | 1 | 0.5563 | 0.5395 |
 | peft | 2 | 0.5558 | 0.5414 |
 | full | 0 | 0.6235 | 0.6121 |
-| full | 1 | FULL_SEED1_VAL | FULL_SEED1_TEST |
+| full | 1 | 0.6473 | 0.6381 |
 
-`peft` is very stable across seeds: test spread 0.002. The seed runs are in
-`results/owlv2/seeds/` and were not pushed to HF. Only seed 0 is the arm's row.
+`peft` is very stable across seeds: test spread 0.002. `full` is not: seed 1 beats seed 0
+by 0.026 on test (0.638 against 0.612), with val ranking the same way. That puts `full` at
+0.61 to 0.64, within reach of the lower end of the fine-tuned top tier. The headline row
+stays seed 0, as the protocol says, but the report should quote the seed spread. There was
+no `full` seed 2, for time (about 3.4 h per seed on the A6000). The seed runs are in
+`results/owlv2/seeds/` and were not pushed to HF.
 
 ## Latency (T4, `common/latency.py`, `results/owlv2/latency_t4.json`)
 
@@ -111,11 +115,11 @@ deployment change and was not measured.
 
 | Item | Hours | $/h | $ |
 |---|---|---|---|
-| A6000 box `ffm-owlv2` (cache, peft sweep, full seed 0, peft seeds 1-2, full seed 1) | COST_A6000_H | 0.535 | COST_A6000 |
+| A6000 box `ffm-owlv2` (cache, peft sweep, full seed 0, peft seeds 1-2, full seed 1) | 7.74 | 0.578 (0.535 GPU + storage) | 4.47 |
 | T4 #1 (California, DNS broken for huggingface.co, destroyed unused) | ~0.15 | 0.127 | 0.02 |
 | T4 #2 (Czechia, GPU "busy or unavailable", destroyed unused) | ~0.15 | 0.149 | 0.02 |
 | T4 #3 (latency run) | ~1.0 | 0.127 | 0.13 |
-| **Total** | | | **COST_TOTAL** |
+| **Total** | | | **about 4.64** (budget 12) |
 
 Seed-0 attribution (in `meta.json`): `peft` about $0.32 (token cache plus the sweep runs
 that did not overlap `full`), `full` about $1.87 (3.4 h, partly sharing the GPU with peft
