@@ -84,3 +84,4 @@
 - **mmgdino main DONE: peft val 0.713 / test 0.749; full val 0.713 / test 0.744** (zero-shot val 0.396). T4 latency running. Spawned peft seeds 1–2 (queue item 3 [~]).
 - smolvlm2: peft test 0.0003, full test 0.0002, zero-shot val 0.000 (format without localisation). T4 latency running.
 - qwen3vl T4 box gone; latency file not yet in results (thread still alive). owlv2 peft seeds running (~0.556).
+- 06:05 mmgdino main DONE ($2.31; own boxes destroyed): Swin-B, peft 16% trainable test 0.749, full test 0.744 (full = lr1e-4 run ep14 ckpt, run diverged after ep16 and was stopped before test; lr5e-5 rerun peaked lower on val). T4 fp16 466 ms. Seed boxes ffm-mmgdino-s1/s2 belong to the seeds run (queue item 3).

@@ -59,5 +59,7 @@
   "confidence": "real model score (see decode)",
   "selection_note": "Two full runs, chosen on val. Run A (this checkpoint): lr 1e-4, backbone/text lr 1e-5, best val epoch 14; train loss diverged after epoch ~16 and val dropped to 0.63 at epoch 20; early-stopped at epoch 24. Run B: lr 5e-5 (backbone/text 5e-6), 30 epochs, stable, best val 0.7111 at epoch 30 (pycocotools monitor). A beat B on val 0.7123 vs 0.7111 (noise-level), so A was selected and is the only full checkpoint predicted on test. Run B logs: results/mmgdino/full/alt_run_lr5e-5/.",
   "train_hours_note": "train_hours is run A only; run B took another 1.87 h. cost_usd covers both runs plus a share of setup/smoke time.",
-  "total_gpu_hours_both_runs": 3.39
+  "total_gpu_hours_both_runs": 3.39,
+  "latency_t4_median_ms": 466.2,
+  "latency_note": "timed on the peft checkpoint; same architecture/input size for both arms"
 }

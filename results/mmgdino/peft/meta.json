@@ -57,5 +57,7 @@
   },
   "decode": "class score = mean sigmoid over the phrase's tokens (mmdet convention); top-300 over 900 queries x 5 classes; threshold 0.01; no NMS; no tiling",
   "confidence": "real model score (see decode)",
-  "selection_note": "best val at epoch 26 of 36 run (early stop, patience 5 evals)"
+  "selection_note": "best val at epoch 26 of 36 run (early stop, patience 5 evals)",
+  "latency_t4_median_ms": 466.2,
+  "latency_note": "timed on the peft checkpoint; same architecture/input size for both arms"
 }

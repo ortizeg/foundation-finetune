@@ -1,0 +1,31 @@
+{
+ "arm": "peft",
+ "trainable_params": 4994823,
+ "total_params": 437610760,
+ "best_epoch": 52,
+ "best_val_map_monitor": 0.5565374982646945,
+ "nms_iou": null,
+ "epochs": 60,
+ "bs": 8,
+ "lr_head": 0.001,
+ "lr_backbone": null,
+ "wd_head": 0.0001,
+ "wd_backbone": null,
+ "prompts": [
+  "basketball player",
+  "basketball",
+  "referee",
+  "basketball hoop",
+  "jersey number"
+ ],
+ "base_model": "google/owlv2-large-patch14-ensemble",
+ "steps": 3480,
+ "train_minutes": 28.2780145684878,
+ "seed": 1,
+ "loss": {
+  "cls_focal": 2.0,
+  "l1": 5.0,
+  "giou": 2.0,
+  "objectness_focal": 1.0
+ }
+}
