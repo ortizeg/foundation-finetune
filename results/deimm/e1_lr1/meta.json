@@ -1,0 +1,57 @@
+{
+  "model": "DEIM (D-FINE) M, HGNetv2-B2",
+  "arm": "e1_lr1",
+  "experiment": "E1 equal-effort",
+  "config": "models/deimm/configs/deimm_bball_lr1.yml",
+  "recipe": "published DEIM-M recipe: AdamW lr 4e-4, backbone 4e-5, wd 1e-4; 120 ep, warmup 50 it, flat to 64, last 16 at min lr; mosaic/mixup [4,49], aug+multiscale stop 90",
+  "seed": 0,
+  "image_size": 640,
+  "train_subset": "full merged5 train (464 images, fraction 1.0)",
+  "num_classes": 5,
+  "taxonomy_note": "published DEIM-M trained on the raw 10-class export; this run trains on merged5 (ids 0..4). The object-detection-eval taxonomy ablation (YOLOX-M, YOLO26m, 3 seeds) found 10c vs merged5 training within seed noise.",
+  "init_checkpoint": "DEIM-D-FINE-M COCO (gdrive 18Lj2a6UN6k_n_UzqnJyiaiLGpDzQQit8, sha256 2b6cd058...19bc)",
+  "upstream": {
+    "repo": "https://github.com/ShihuaHuang95/DEIM",
+    "commit": "09d35d53d39ee3145a1e61e3a989b28b9468d1dd"
+  },
+  "trainable_params": 19474487,
+  "total_params": 19474487,
+  "epochs_run": 120,
+  "optimizer_steps": 3480,
+  "selected_epoch": 88,
+  "selected_checkpoint": "best_stg1.pth",
+  "selection": "max upstream val mAP@50:95 over all epochs (best_stg1 < stop_epoch <= best_stg2); val only",
+  "selected_val_map_upstream_eval": 0.7063790427999962,
+  "decode": "upstream deploy postprocessor, top-300 queries, conf >= 0.01, no NMS",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "train_seconds": 2950,
+  "box_hours": 0.929,
+  "dph": 0.4077,
+  "cost_usd": 0.38,
+  "hf_repo": "ortizeg/ffm-deimm-e1_lr1",
+  "val_metrics": {
+    "mAP_50_95": 0.7069172263145447,
+    "mAP_50": 0.9660400152206421,
+    "mAP_75": 0.8203240036964417,
+    "per_class_ap50": {
+      "player": 0.9822478890419006,
+      "ball": 0.9055444598197937,
+      "referee": 0.992973268032074,
+      "rim": 1.0,
+      "number": 0.9494345188140869
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.693220317363739,
+    "mAP_50": 0.9492053985595703,
+    "mAP_75": 0.7951398491859436,
+    "per_class_ap50": {
+      "player": 0.98903489112854,
+      "ball": 0.8299819231033325,
+      "referee": 0.9935937523841858,
+      "rim": 1.0,
+      "number": 0.9334163069725037
+    }
+  },
+  "notes": "E1 sweep config, seed 0. Test predicted once after training; config selection used val only (sweep val: lr05 0.6987, lr1 0.7069, lr2 0.7108, long 0.7039 -> lr2). lr1 = the published recipe on merged5 (default-recipe reference; published 10-class model scores val 0.6946 / test 0.6863 on merged5). Box cost excludes a first lr1 box with dead networking (61098303, ~$0.14, destroyed before training)."
+}

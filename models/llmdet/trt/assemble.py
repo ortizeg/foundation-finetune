@@ -25,14 +25,15 @@ def main() -> None:
     variants = {}
     for tag in a.tags.split(","):
         gpu = json.loads((a.indir / f"{tag}_gpu.json").read_text())
-        e2e = json.loads((a.indir / f"{tag}_e2e.json").read_text())
+        ep = a.indir / f"{tag}_e2e.json"
+        e2e = json.loads(ep.read_text()) if ep.exists() else None
         val = json.loads((a.indir / f"{tag}_valid_metrics.json").read_text())
         v = val.get("mAP_50_95", val.get("map"))
         variants[tag] = {
             "fp32_layers": gpu.get("fp32_layers", []),
             "gpu_compute": {"runs": gpu["runs"], "reported_median_ms": gpu["runs"][-1]["median_ms"],
                             "reported_p99_ms": gpu["runs"][-1]["p99_ms"]},
-            "e2e": {"protocol": e2e["protocol"],
+            "e2e": None if e2e is None else {"protocol": e2e["protocol"],
                     "runs": e2e["runs"], "stable_within_10pct": e2e["stable_within_10pct"],
                     "reported_median_ms": e2e["reported_median_ms"],
                     "reported_p90_ms": e2e["reported_p90_ms"], "environment": e2e["environment"],
@@ -40,7 +41,7 @@ def main() -> None:
             "val_map_50_95_trt": v,
             "val_metrics_trt": val,
             "delta_map_pt_vs_pytorch": round((v - pt_val) * 100, 2),
-            "trt_version": gpu["trt_version"], "gpu": gpu["gpu"],
+            "trt_version": gpu["trt_version"], "gpu": gpu["gpu"], "onnx": gpu["onnx"],
         }
     rep = variants[a.reported]
     out = {

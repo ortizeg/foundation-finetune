@@ -1,0 +1,57 @@
+{
+  "model": "DEIM (D-FINE) M, HGNetv2-B2",
+  "arm": "e1_s0",
+  "experiment": "E1 equal-effort",
+  "config": "models/deimm/configs/deimm_bball_lr2.yml",
+  "recipe": "published recipe with lr x2: lr 8e-4, backbone 8e-5",
+  "seed": 0,
+  "image_size": 640,
+  "train_subset": "full merged5 train (464 images, fraction 1.0)",
+  "num_classes": 5,
+  "taxonomy_note": "published DEIM-M trained on the raw 10-class export; this run trains on merged5 (ids 0..4). The object-detection-eval taxonomy ablation (YOLOX-M, YOLO26m, 3 seeds) found 10c vs merged5 training within seed noise.",
+  "init_checkpoint": "DEIM-D-FINE-M COCO (gdrive 18Lj2a6UN6k_n_UzqnJyiaiLGpDzQQit8, sha256 2b6cd058...19bc)",
+  "upstream": {
+    "repo": "https://github.com/ShihuaHuang95/DEIM",
+    "commit": "09d35d53d39ee3145a1e61e3a989b28b9468d1dd"
+  },
+  "trainable_params": 19474487,
+  "total_params": 19474487,
+  "epochs_run": 120,
+  "optimizer_steps": 3480,
+  "selected_epoch": 85,
+  "selected_checkpoint": "best_stg1.pth",
+  "selection": "max upstream val mAP@50:95 over all epochs (best_stg1 < stop_epoch <= best_stg2); val only",
+  "selected_val_map_upstream_eval": 0.7107487990249933,
+  "decode": "upstream deploy postprocessor, top-300 queries, conf >= 0.01, no NMS",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "train_seconds": 2947,
+  "box_hours": 1.002,
+  "dph": 0.4077,
+  "cost_usd": 0.0,
+  "hf_repo": "ortizeg/ffm-deimm-e1_lr2",
+  "val_metrics": {
+    "mAP_50_95": 0.7107514142990112,
+    "mAP_50": 0.972163736820221,
+    "mAP_75": 0.8165359497070312,
+    "per_class_ap50": {
+      "player": 0.9834977984428406,
+      "ball": 0.9149637222290039,
+      "referee": 0.9988994002342224,
+      "rim": 1.0,
+      "number": 0.9634577631950378
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.6942276954650879,
+    "mAP_50": 0.947131335735321,
+    "mAP_75": 0.7968332171440125,
+    "per_class_ap50": {
+      "player": 0.9834238886833191,
+      "ball": 0.8420446515083313,
+      "referee": 0.9928688406944275,
+      "rim": 1.0,
+      "number": 0.917319118976593
+    }
+  },
+  "notes": "Same run as e1_lr2 (the val-selected E1 config at seed 0); HF repo ortizeg/ffm-deimm-e1_lr2. Cost counted once, under e1_lr2."
+}

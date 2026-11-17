@@ -38,7 +38,7 @@ DTYPES = {"orig_target_sizes": "int64"}
 DATA = Path("/workspace/data/merged5")
 
 
-def build(onnx: Path, fp32_layers: list[str]) -> bytes:
+def build(onnx: Path, fp32_layers: list[str], fp16: bool = True) -> bytes:
     logger = trt.Logger(trt.Logger.WARNING)
     builder = trt.Builder(logger)
     network = builder.create_network(0)
@@ -46,14 +46,17 @@ def build(onnx: Path, fp32_layers: list[str]) -> bytes:
     if not parser.parse_from_file(str(onnx)):
         raise RuntimeError("; ".join(str(parser.get_error(i)) for i in range(parser.num_errors)))
     config = builder.create_builder_config()
-    config.set_flag(trt.BuilderFlag.FP16)
+    if fp16:
+        config.set_flag(trt.BuilderFlag.FP16)
     if fp32_layers:
         config.set_flag(trt.BuilderFlag.OBEY_PRECISION_CONSTRAINTS)
         n = 0
         for i in range(network.num_layers):
             ly = network.get_layer(i)
             if any(s in ly.name.lower() for s in fp32_layers) and ly.type not in (
-                    trt.LayerType.CONSTANT, trt.LayerType.SHAPE, trt.LayerType.IDENTITY):
+                    trt.LayerType.CONSTANT, trt.LayerType.SHAPE, trt.LayerType.IDENTITY) and all(
+                    ly.get_output(j).dtype in (trt.float16, trt.float32)
+                    for j in range(ly.num_outputs)):
                 if ly.type not in (trt.LayerType.PLUGIN_V2, trt.LayerType.PLUGIN_V3):
                     ly.precision = trt.float32  # plugin has int32 shape inputs: pin output only
                 for j in range(ly.num_outputs):
@@ -112,6 +115,7 @@ def main() -> None:
     ap.add_argument("--outdir", type=Path, required=True)
     ap.add_argument("--fp32-layers", default="")
     ap.add_argument("--steps", default="build,time,valid,e2e")
+    ap.add_argument("--fp32", action="store_true", help="no FP16 flag (diagnostic)")
     ap.add_argument("--warmup", type=int, default=200)
     ap.add_argument("--iters", type=int, default=1000)
     a = ap.parse_args()
@@ -122,7 +126,7 @@ def main() -> None:
         import time
 
         t0 = time.time()
-        eng_path.write_bytes(build(a.onnx, fp32))
+        eng_path.write_bytes(build(a.onnx, fp32, not a.fp32))
         print(f"built {eng_path} in {time.time() - t0:.0f}s")
     engine = trt.Runtime(trt.Logger(trt.Logger.WARNING)).deserialize_cuda_engine(
         eng_path.read_bytes())

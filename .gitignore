@@ -10,3 +10,6 @@ id_ed25519*
 *.pem
 *.key
 .hf_token
+models/*/onnx/
+*.onnx
+*.engine
