@@ -1,0 +1,174 @@
+{
+  "model": "MM-Grounding-DINO Swin-B (peft, seed 0), ortizeg/ffm-mmgdino-peft",
+  "gpu": "Tesla T4 (vast.ai instance 61095749, verified, $0.149/h)",
+  "trt_version": "10.3.0",
+  "precision": "fp16 (BuilderFlag.FP16, no layer precision constraints)",
+  "input": "pixel_values float32 1x3x800x1422 (1920x1080 at shortest side 800), static batch 1",
+  "engine_scope": "Swin-B backbone -> input projections -> 6-layer feature enhancer (deformable self-attn via pure-PyTorch grid_sample path -> ONNX GridSample, text self-attn, bi-directional image-text fusion) -> two-stage query selection (top-900) -> 6-layer decoder -> contrastive class head + box head -> decode (mean sigmoid over each phrase's tokens, top-300 over 900x5, cxcywh->xyxy normalised, clamp). Outputs boxes[1,300,4] (0..1), scores[1,300], labels[1,300].",
+  "baked_in": [
+    "BERT-base last_hidden_state for the fixed prompt (BERT is NOT in the engine)",
+    "text_projection(BERT features) (constant-folded)",
+    "phrase token self-attention mask + position ids",
+    "phrase->token map for the class-score decode",
+    "pixel_mask = all ones (no padding)"
+  ],
+  "text_prompt": "basketball player. basketball. referee. basketball hoop. jersey number.",
+  "outside_engine": [
+    "PIL resize (bilinear) + /255 + ImageNet normalise on CPU, H2D copy",
+    "x(W,H) box scaling + conf threshold on GPU, D2H"
+  ],
+  "gpu_compute": {
+    "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent)",
+    "tool": "common/trt_time.py (warmup 200, 1000 iters, 2 runs)",
+    "runs": [
+      {
+        "median_ms": 602.8948059082031,
+        "p99_ms": 611.8713989257812,
+        "iters": 1000
+      },
+      {
+        "median_ms": 593.4855041503906,
+        "p99_ms": 602.0057373046875,
+        "iters": 1000
+      }
+    ],
+    "reported_median_ms": 593.4855041503906,
+    "reported_p99_ms": 602.0057373046875
+  },
+  "e2e": {
+    "protocol": {
+      "batch": 1,
+      "conf": 0.25,
+      "warmup_images": 10,
+      "passes": 3,
+      "images": 94,
+      "path": "PIL RGB in -> merged5 boxes out",
+      "runtime": "TensorRT 10.3.0"
+    },
+    "runs": [
+      {
+        "median_ms": 648.1175441294909,
+        "p90_ms": 652.5001917034388,
+        "mean_ms": 648.6761136218271,
+        "n": 282
+      },
+      {
+        "median_ms": 648.439500015229,
+        "p90_ms": 654.349067248404,
+        "mean_ms": 649.2776848897602,
+        "n": 282
+      }
+    ],
+    "reported_median_ms": 648.439500015229,
+    "reported_p90_ms": 654.349067248404,
+    "stable_within_10pct": true,
+    "environment": {
+      "python": "3.11.10",
+      "dtype": "fp16",
+      "torch": "2.5.1+cu124",
+      "cuda": "12.4",
+      "gpu": "Tesla T4",
+      "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+    }
+  },
+  "pytorch_fp16_e2e_median_ms": 466.2,
+  "val_mAP_50_95": {
+    "pytorch_meta_json": 0.7131965756416321,
+    "pytorch_fp32_engine_input": 0.7103098630905151,
+    "trt_fp16": 0.6999236345291138,
+    "delta_trt_vs_meta_pt": -0.01327294111251831,
+    "delta_trt_vs_pt_same_input": -0.010386228561401367
+  },
+  "val_mAP_50": {
+    "pytorch_meta_json": 0.9665200710296631,
+    "pytorch_fp32_engine_input": 0.9677550196647644,
+    "trt_fp16": 0.9687951803207397
+  },
+  "variants": {
+    "fp16_gridsample (reported)": {
+      "val_mAP_50_95": 0.6999236345291138,
+      "gpu_compute_median_ms": 593.4855041503906,
+      "e2e_median_ms": 648.439500015229,
+      "profiled_layer_sum_ms": 601.1041998377358
+    },
+    "fp16 + fp32 LayerNorm/Softmax/Reduce (234 layers pinned)": {
+      "val_mAP_50_95": 0.6991667747497559,
+      "e2e_median_ms": 667.1398393809795,
+      "e2e_p90_ms": 669.1339919343591,
+      "profiled_layer_sum_ms": 618.9878430579677,
+      "note": "no accuracy gain: the fp16 loss is not in norm/softmax/reduce"
+    },
+    "fp32 engine (no FP16 flag)": {
+      "val_mAP_50_95": 0.7103832364082336,
+      "profiled_layer_sum_ms": 1271.6502242282068,
+      "note": "matches PyTorch fp32 at the same input (0.7103): export + TRT are exact; the -1.0 pt is fp16 numerics"
+    },
+    "fp16, gather-based deformable attention (rejected)": {
+      "val_mAP_50_95": 0.370467871427536,
+      "e2e_median_ms": 705.881142988801,
+      "note": "deploy.msda_gather: slower than GridSample and broken in fp16 (flat row index y*w+x computed in float, >2048 not exact in fp16). Not pursued."
+    }
+  },
+  "profile_fp16": {
+    "note": "TensorRT IProfiler layer sums (10 iters; profiler adds overhead). Myelin lowers ONNX GridSample to element gathers: 6 encoder deformable-attn blocks at ~54 ms each + ~10 ms each for their sampling-location prep + 23 ms, i.e. ~410 of ~600 ms. Swin-B backbone ~34 ms, rest of encoder ~53 ms, decoder ~5 ms.",
+    "top_layers_ms": [
+      [
+        "__myl_DivMulResTraResResTraResTraCasSubMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasEtc_myl22_385",
+        55.317650604248044
+      ],
+      [
+        "__myl_DivMulResTraResResTraResTraCasSubMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasEtc_myl22_502",
+        54.46818199157715
+      ],
+      [
+        "__myl_DivMulResTraResResTraResTraCasSubMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasEtc_myl22_580",
+        54.447075271606444
+      ],
+      [
+        "__myl_DivMulResTraResResTraResTraCasSubMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasEtc_myl22_463",
+        54.387123107910156
+      ],
+      [
+        "__myl_DivMulResTraResResTraResTraCasSubMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasEtc_myl22_424",
+        54.354338836669925
+      ],
+      [
+        "__myl_DivMulResTraResResTraResTraCasSubMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasEtc_myl22_541",
+        54.022338485717775
+      ],
+      [
+        "__myl_SliResSliResSliResSliResSliResSliResSliResSliResSliResSliResMulMulMulMulMulMulDivMulResMulEtc_myl22_384",
+        23.41611843109131
+      ],
+      [
+        "__myl_ResMulAddResMulAddSliResTraResCasRevAddMulAddMulFloCasSubAddLteLteAndCasSliSliMinAddLteLteEtc_myl22_579",
+        10.712111949920654
+      ],
+      [
+        "__myl_ResMulAddResMulAddSliResTraResCasRevAddMulAddMulFloCasSubAddLteLteAndCasSliSliMinAddLteLteEtc_myl22_501",
+        10.077711868286134
+      ],
+      [
+        "__myl_ResMulAddResMulAddSliResTraResCasRevAddMulAddMulFloCasSubAddLteLteAndCasSliSliMinAddLteLteEtc_myl22_462",
+        9.79213752746582
+      ],
+      [
+        "__myl_ResMulAddResMulAddSliResTraResCasRevAddMulAddMulFloCasSubAddLteLteAndCasSliSliMinAddLteLteEtc_myl22_540",
+        9.78782091140747
+      ],
+      [
+        "__myl_ResMulAddResMulAddSliResTraResCasRevAddMulAddMulFloCasSubAddLteLteAndCasSliSliMinAddLteLteEtc_myl22_423",
+        9.511235332489013
+      ]
+    ]
+  },
+  "notes": [
+    "TRT fp16 GPU compute (594 ms) is SLOWER than the native PyTorch fp16 e2e path (466 ms, results/mmgdino/latency_t4.json): TensorRT 10.3 has no fast multi-scale deformable attention, and its GridSample lowering dominates. A real speedup needs a deformable-attention plugin (MMDeploy TRTMultiScaleDeformableAttnPlugin or the TRT-LLM/NVIDIA DINO plugin) built against TRT 10.3, which was not attempted.",
+    "fp16 costs about 1.0 pt val mAP@50:95 (0.7103 -> 0.6999) at the same input; pinning LayerNorm/Softmax/Reduce to fp32 does not recover it (0.6992). The fp32 engine is exact (0.7104). Remaining suspects: fp16 sampling coordinates in GridSample (x up to 178 px, 0.125 px fp16 step) and the fusion-attention logits (clamped to +-50000 for fp16 in the model).",
+    "meta.json val (0.7132) was bf16, batch 4, padded to 1440x800 with a pixel mask; the engine input is the unpadded 1422x800 image with an all-ones mask (as in latency.py). PyTorch fp32 at that exact input scores 0.7103, so 0.29 pt of the gap to meta.json is input/precision protocol, not TensorRT.",
+    "Export patches (deploy.py): BERT replaced by its precomputed output; spatial-shape iteration given python ints (torch 2.5 ONNX Slice shape inference segfaulted on 0-d tensor bounds); torch.special.logit rewritten; exported on CPU (GPU export hit a cuda/cpu device mix in constant folding). Raw (un-simplified) ONNX, 539 MB, opset 17; onnxsim was not used.",
+    "Engine build 887 s (fp16) on the T4. Test split untouched (e2e timing only reads the 94 test images; no predictions scored)."
+  ],
+  "cost_usd": 0.4,
+  "measured_at": "2026-11-17"
+}

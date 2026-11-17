@@ -1,0 +1,7 @@
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:604] Reading dangerously large protocol message.  If the message turns out to be larger than 2147483647 bytes, parsing will be halted for security reasons.  To increase the limit (or to disable these warnings), see CodedInputStream::SetTotalBytesLimit() in google/protobuf/io/coded_stream.h.
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:81] The total number of bytes read was 538504903
+[11/17/2026-18:35:26] [TRT] [W] ModelImporter.cpp:797: Make sure output labels has Int64 binding.
+layers=65325 forced_fp32=234
+built in 609s
+wrote /workspace/trt/trt_mixed_valid.json: 28800 boxes
+{"reported_median_ms": 667.1398393809795, "reported_p90_ms": 669.1339919343591, "stable_within_10pct": true}

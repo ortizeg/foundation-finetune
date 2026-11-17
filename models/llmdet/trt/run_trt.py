@@ -54,7 +54,8 @@ def build(onnx: Path, fp32_layers: list[str], fp16: bool = True) -> bytes:
         for i in range(network.num_layers):
             ly = network.get_layer(i)
             if any(s in ly.name.lower() for s in fp32_layers) and ly.type not in (
-                    trt.LayerType.CONSTANT, trt.LayerType.SHAPE, trt.LayerType.IDENTITY) and all(
+                    trt.LayerType.CONSTANT, trt.LayerType.SHAPE, trt.LayerType.IDENTITY,
+                    trt.LayerType.SLICE) and all(
                     ly.get_output(j).dtype in (trt.float16, trt.float32)
                     for j in range(ly.num_outputs)):
                 if ly.type not in (trt.LayerType.PLUGIN_V2, trt.LayerType.PLUGIN_V3):

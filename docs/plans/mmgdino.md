@@ -202,3 +202,51 @@ stage 4 helps.
 
 Files: `results/mmgdino/{peft_frac25_d0,peft_frac25_d1,peft_frac50_d0,peft_frac50_d1,mid}/`.
 
+
+## TensorRT fp16 on T4
+
+Checkpoint `ortizeg/ffm-mmgdino-peft` (seed 0). TensorRT 10.3.0 (pip `tensorrt-cu12`) on a vast.ai
+Tesla T4. Scripts are in `models/mmgdino/trt/`. Results are in `results/mmgdino/latency_trt_t4.json`
+and `results/mmgdino/trt/`.
+
+**Headline: TensorRT makes this model slower, not faster.** fp16 GPU compute is a **593 ms** median
+(p99 602; run 1 was 603 / 612). The end-to-end median is **648 ms** (p90 654). The native PyTorch fp16
+end-to-end path takes 466 ms. Val mAP@50:95 also drops about 1 pt in fp16.
+
+| Engine | val mAP@50:95 | GPU compute median (ms) | e2e median (ms) |
+| --- | --- | --- | --- |
+| PyTorch fp32, same 1422x800 unpadded input | 0.7103 | - | - |
+| TRT fp32 (no FP16 flag) | 0.7104 | ~1270 (profiled layer sum) | - |
+| **TRT fp16 (reported)** | **0.6999** | **593.5** (p99 602.0) | **648.4** (p90 654.3) |
+| TRT fp16 + LayerNorm/Softmax/Reduce pinned to fp32 (234 layers) | 0.6992 | ~619 (profiled layer sum) | 667.1 |
+| meta.json PyTorch (bf16, padded to 1440, batch 4) | 0.7132 | - | 466 (fp16, PyTorch) |
+
+- **What the engine contains:** static 1x3x800x1422 normalised pixels go in. Inside are the Swin-B
+  backbone, the input projections, the 6-layer feature enhancer (deformable self-attention through the
+  HF port's pure-PyTorch `grid_sample` path, exported as ONNX GridSample; text self-attention; and
+  image-text fusion), two-stage query selection, the 6-layer decoder, the contrastive class head and
+  box head, and the decode. The decode takes the mean sigmoid over each phrase's tokens, then the
+  top-300 over 900x5, then cxcywh to xyxy in [0,1]. Out come boxes, scores and labels.
+- **Baked in as constants:** the BERT-base output for the fixed prompt (BERT itself is not in the
+  engine), `text_projection` of it, the phrase attention mask and position ids, the
+  phrase-to-token map, and an all-ones pixel mask.
+- **Outside the engine:** the PIL resize and normalise steps, and the x(W,H) scaling and conf filter.
+- **Accuracy:** the fp32 engine matches PyTorch fp32 at the same input (0.7104 vs 0.7103), so the
+  export is exact. fp16 costs 1.04 pt (1.33 pt against meta.json's 0.7132, of which 0.29 pt comes
+  from the input/precision protocol rather than from TensorRT). Pinning norm, softmax and reduce
+  layers to fp32 does not recover it. The likely causes are the fp16 GridSample sampling coordinates
+  and the fusion-attention logits. Neither was isolated.
+- **Why it is slow:** per-layer profiling shows that TensorRT's Myelin lowers GridSample into element
+  gathers. The 6 encoder deformable-attention blocks take about 54 ms each, plus about 10 ms each for
+  setup, which is about 410 of the 600 ms total. Swin-B takes about 34 ms and the decoder about 5 ms.
+  A rewrite as row gathers (`deploy.msda_gather`) was slower (706 ms e2e) and broke in fp16 (val
+  0.37: the flat index is computed in float), so I dropped it. A real speedup needs a fused
+  multi-scale deformable-attention TRT plugin (MMDeploy's, built against TRT 10.3), which I did not
+  attempt.
+- **Export problems fixed:** (1) torch 2.5's ONNX exporter segfaulted in Slice shape inference
+  because two HF helpers iterate the `spatial_shapes` tensor. Passing them python ints fixed it.
+  (2) GPU export hit a cuda/cpu device mix in constant folding, so I exported on CPU.
+  (3) `torch.special.logit` was rewritten. (4) onnxsim was not used because `ml_dtypes` was missing;
+  I used the raw 539 MB ONNX. The engine build took 887 s.
+- **Cost:** about $0.40 (T4 at $0.149/h for about 2.6 h). The box was destroyed. Test predictions
+  were not scored; the e2e timing reads only the test images.
