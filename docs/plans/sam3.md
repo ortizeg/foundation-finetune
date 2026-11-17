@@ -155,15 +155,21 @@ test was predicted exactly once per arm, after selection.
 
 ### T4 latency
 
-LATENCY_PLACEHOLDER
+`results/sam3/latency_t4.json` (`common/latency.py` protocol: batch 1, 10 warm-up images,
+3 passes over the 94 test images, PIL RGB in -> merged5 boxes out). Tesla T4, native PyTorch
+2.7.1, fp32 weights under **fp16 autocast** (the T4 has no bf16; `patch_vit_mlp` uses fp16 for
+the fused ViT MLP kernel), 1008x1008, five prompts batched on one image encoding, text features
+cached. **Median 1137.5 ms, p90 1141.8 ms** per image (`full` arm; peft has the identical
+graph). ~1.7 GB of fp16 weights fits the 16 GB T4: no quantization. SAM 3 is roughly a
+1 frame/s model on a T4: the 446M-param ViT at 1008 px dominates.
 
 ## Cost
 
 | Item | Hours | $/h | $ |
 |---|---|---|---|
 | A100 SXM4 80 GB (setup, zero-shot val, both arms concurrently, predict, HF push) | 2.11 | 1.26 | 2.66 |
-| T4 (setup, latency) | T4_HOURS | 0.28 | T4_COST |
-| **Total** | | | **TOTAL_COST** |
+| T4 (setup, latency) | 0.31 | 0.28 | 0.09 |
+| **Total** | | | **2.75** |
 
 Per-arm wall-clock (shared GPU): peft 1.05 h, full 1.90 h (in `meta.json`).
 

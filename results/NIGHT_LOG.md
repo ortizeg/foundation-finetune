@@ -78,3 +78,4 @@
 ## 2026-11-17 05:35 EST — $32.27 spent (incl. non-project comfy box), burn $3.64/h; no stalls
 - **sam3: peft (4.6% trainable) val 0.668 / test 0.702; full val 0.709 / test 0.737** (zero-shot val 0.479). A100 destroyed; T4 latency running.
 - smolvlm2 finisher running (T4 latency + predictions). qwen3vl T4 still pip-installing (slow CUDA-13 wheel downloads, driver 580 OK). mmgdino full(lr5e-5) ep29; owlv2 peft seeds.
+- 05:45 sam3 DONE ($2.75, boxes destroyed): T4 fp16 full @1008px 1137 ms median.
