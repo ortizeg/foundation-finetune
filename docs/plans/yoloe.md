@@ -1,0 +1,172 @@
+# yoloe: fine-tuning YOLOE-26x and YOLO-World-v2-x on merged5
+
+Status: done (2026-11-17). Seed 0 only. All numbers below come from `common/score.sh`
+(object-detection-eval's `score_finetune_dump.py`). Test was predicted once per arm,
+after val selection.
+
+## Models and sizes
+
+The zero-shot rows in object-detection-eval (`benchmarks/basketball/conf/vlm_zeroshot.yaml`)
+set the choices, so the report can go from zero-shot to fine-tuned for the same model:
+
+- **YOLOE-26x** (`yoloe-26x-seg.pt`), imgsz 1280. Class prompts are the zero-shot row's:
+  `basketball player in a team uniform`, `orange basketball`, `referee in a striped shirt`,
+  `basketball hoop and backboard`, `number`.
+- **YOLO-World-v2-x** (`yolov8x-worldv2.pt`), imgsz 1280. Prompts: `person`, `basketball`,
+  `referee`, `basketball hoop`, `jersey number on a uniform`.
+
+The prompts become the class names in a copy of `merged5/yolo/data.yaml` (class index i is
+merged5 id i), so they set the initial text embeddings.
+
+Training is detection-only. YOLOE is built from `yoloe-26x.yaml` and loaded with the
+`-seg` weights (1206/1206 tensors transferred; the mask branch is dropped). Masks are
+never scored, and merged5 has no polygons.
+
+At the lead's request, YOLOE also ran at **imgsz 640** (`yoloe_full_640`, `yoloe_peft_640`).
+The published fine-tuned detectors all ran at 640, so the 1280 arms mix the effect of
+fine-tuning with the effect of resolution.
+
+Runtime: `ultralytics==8.4.163`, the same version that produced the zero-shot rows.
+
+## Arms
+
+| Arm | Trainer | Trainable / total params | What trains |
+|---|---|---|---|
+| yoloe_peft | `YOLOEPETrainer` + docs freeze list | 11,550 / 58.8M (0.02%) | Official linear probe. The text embeddings are fused into the classifier, and only the last 1x1 conv of each class branch trains: `cv3.{0,1,2}.2`, plus `one2one_cv3.{0,1,2}.2` for YOLOE-26's end2end branch (the docs list predates it). Box regression stays frozen. |
+| yoloe_full | `YOLOEPETrainer`, nothing frozen | 58.8M / 58.8M | Everything (docs fine-tune recipe). |
+| yoloworld_peft | `WorldTrainer`, `freeze=0..21` | 9.21M / 72.9M (12.6%) | Backbone and neck frozen. The CLIP text encoder is always frozen upstream. The whole WorldDetect head trains (box, class-embed and contrastive branches). There is no official YOLO-World linear probe, so this is the brief's closest equivalent. |
+| yoloworld_full | `WorldTrainer` | 72.9M / 72.9M (DFL fixed) | Everything except the text encoder. |
+| yoloe_peft_640 / yoloe_full_640 | as above | as above | Same recipe at imgsz 640, batch 16. |
+
+The two "peft" arms are not comparable in size. YOLOE's official probe trains 0.02% of
+the parameters and cannot move a box. The YOLO-World head arm trains 12.6% and moves
+boxes freely. That difference explains most of the gap between the two peft results.
+
+## Recipe
+
+AdamW, wd 0.025, momentum 0.9, warmup_bias_lr 0, linear LR decay (lrf 0.01), 3 warmup
+epochs, close_mosaic 10, AMP, cache=ram, Ultralytics default augmentation, seed 0.
+nbs=64, so gradients accumulate to a nominal batch of 64 whatever the per-step batch.
+
+- full: lr0 2e-4, 80 epochs max, patience 20. Both 1280 full runs early-stopped (epochs
+  48 and 47) before the close_mosaic phase. The 640 run went the full 80 epochs.
+- peft: 40 epochs, patience 15. lr0 was chosen on val. The docs default 1e-3 was tried
+  against one higher value, and the higher value won every time:
+
+| peft run | lr0 1e-3 val | sweep lr val | chosen |
+|---|---|---|---|
+| yoloe_peft (1280) | 0.3809 | 0.4000 (1e-2) | 1e-2 |
+| yoloworld_peft (1280) | 0.6721 | 0.6855 (3e-3) | 3e-3 |
+| yoloe_peft_640 | 0.2902 | 0.3104 (1e-2) | 1e-2 |
+
+Checkpoint selection: Ultralytics `best.pt`, which maximises val fitness
+(0.9·mAP50-95 + 0.1·mAP50 from its own validator on `valid`).
+
+Predict: conf 0.001, max_det 300, imgsz at the training size, per-class NMS IoU 0.7.
+YOLOE-26 is end2end, so NMS is a no-op for it. Boxes only. The confidence is the
+detector's class score.
+
+## Results (merged5, mAP@50:95)
+
+| Arm | imgsz | Val | Test | Test AP50 | Test per-class AP50 (player / ball / referee / rim / number) | Selected epoch |
+|---|---|---|---|---|---|---|
+| YOLOE-26x zero-shot (reference) | 1280 | 0.261 | 0.278 | 0.385 | 0.94 / 0.29 / 0.52 / 0.00 / 0.18 | – |
+| **yoloe_peft** | 1280 | 0.400 | 0.414 | 0.639 | 0.97 / 0.67 / 0.84 / 0.31 / 0.40 | 39 |
+| **yoloe_full** | 1280 | 0.774 | **0.775** | 0.964 | 0.99 / 0.88 / 0.98 / 1.00 / 0.97 | 28 |
+| yoloe_peft_640 | 640 | 0.310 | 0.315 | 0.446 | 0.96 / 0.39 / 0.85 / 0.02 / 0.01 | 36 |
+| yoloe_full_640 | 640 | 0.708 | 0.737 | 0.955 | 0.99 / 0.86 / 0.98 / 1.00 / 0.95 | 70 |
+| YOLO-World-v2-x zero-shot (reference) | 1280 | 0.177 | 0.189 | 0.241 | 0.84 / 0.31 / 0.00 / 0.01 / 0.05 | – |
+| **yoloworld_peft** | 1280 | 0.686 | 0.711 | 0.923 | 0.99 / 0.73 / 0.96 / 1.00 / 0.94 | 39 |
+| **yoloworld_full** | 1280 | 0.762 | **0.776** | 0.966 | 0.99 / 0.89 / 0.97 / 1.00 / 0.98 | 27 |
+
+Caveats:
+- The zero-shot reference rows use object-detection-eval's VLM post-processing
+  (area-outlier filter, top-3 singleton filter). The fine-tuned rows go through the
+  plain fine-tune scorer.
+- The test set is 94 images from 3 clips, so differences of about 1 pt are inside the
+  noise. yoloe_full and yoloworld_full are tied.
+- At 640, which matches the published detectors' resolution, yoloe_full scores 0.737 on
+  test. That is still above the 0.67–0.70 fine-tuned top tier, but the lead needs a
+  clip-clustered CI before claiming it. Going from 640 to 1280 adds about 4 pt on test
+  and 6.6 pt on val, mostly on `ball` and `number`.
+- The YOLOE linear probe barely helps at 640 (0.315). With the boxes frozen, the small
+  classes (rim, number) stay where zero-shot left them.
+
+## T4 latency (`results/yoloe/latency_t4.json`)
+
+Native PyTorch fp16 (Ultralytics `half=True`, which maps to `quantize=16`). Batch 1,
+conf 0.25, PIL in to merged5 boxes out, `common/latency.py`. Weights were pulled from
+the private HF repos. Both runs agreed within 10%.
+
+| Model | imgsz | run 1 median | run 2 median (reported) |
+|---|---|---|---|
+| YOLOE-26x full FT | 1280 | 56.2 ms | **57.3 ms** |
+| YOLOE-26x full FT | 640 | 28.6 ms | **28.9 ms** |
+| YOLO-World-v2-x full FT | 1280 | 78.1 ms | **80.6 ms** |
+
+The peft arms have the same architecture and the same latency, so they were not timed
+separately. These are native PyTorch numbers, not the ONNX/TensorRT numbers in the
+detector table.
+
+## Cost
+
+| Item | Hours | $/h | $ |
+|---|---|---|---|
+| First 4090 box (Vietnam, SSH never came up, destroyed) | ~0.4 | 0.408 | ~0.16 |
+| Train box, RTX 4090 (all 9 runs, predictions, HF push) | 2.17 | 0.422 | 0.92 |
+| T4 latency box | 0.13 | 0.223 | 0.03 |
+| **Total** | | | **~$1.11** (budget $12) |
+
+Per-arm train-only cost is in each `meta.json`.
+
+## Checkpoints (private HF, AGPL)
+
+`ortizeg/ffm-yoloe-{yoloe-peft, yoloe-full, yoloworld-peft, yoloworld-full, yoloe-peft-640, yoloe-full-640}`,
+each with `best.pt`, `args.yaml`, `results.csv` and `ffm_train_meta.json`. `push_hf.py`
+asserts that each repo is private.
+
+## Deviations from the PRD
+
+- **imgsz 1280** for the main arms, to match the zero-shot rows, rather than the
+  published detectors' 640. The 640 YOLOE arms were added so the comparison can be
+  made at matched resolution. YOLO-World was not re-run at 640.
+- **Class names** are the zero-shot prompts, not the bare merged5 names. The ids are
+  unchanged.
+- **Extra arms**: the 640 YOLOE arms and the YOLO-World pair. There are six scored
+  arms, not two.
+- **The peft lr was chosen on val** from {1e-3 (docs), one higher value}. The PRD
+  allows any val-based choice. The sweep runs are kept in `results/yoloe/sweeps/`.
+- **The YOLO-World peft arm** is head-only training rather than an official linear
+  probe, because YOLO-World has none.
+- **yoloe_full ran at a per-step batch of 4.** Batch 8 at 1280 hit OOM in epoch 1, and
+  Ultralytics retried automatically at batch 4. The nominal batch is unchanged (nbs 64).
+- **Selection** uses Ultralytics' val fitness (0.9·mAP50-95 + 0.1·mAP50 from its own
+  validator) rather than our scorer's val mAP. The two track each other closely
+  (yoloe_full: 0.771 from Ultralytics vs 0.774 from our scorer).
+
+## Problems hit
+
+1. The first 4090 (Vietnam) reported `running`, but SSH was refused for 15 min. It was
+   destroyed and relaunched with `geolocation=US`. Separately, `vast/launch.sh … | tail`
+   hides the script's non-zero exit, so a failed launch looks like it succeeded.
+2. The PyTorch image's `opencv-python` failed with a missing `libxcb.so.1`. Fixed by
+   swapping to `opencv-python-headless`.
+3. The box could not reach github.com release assets or openaipublic.azureedge.net. The
+   weights, `mobileclip2_b.ts` and CLIP `ViT-B-32.pt` (sha256 prefix `40d36571` checked)
+   were scp'd from the Mac into the job cwd (`/workspace/w`, where Ultralytics looks
+   first). `clip-anytorch` from PyPI stands in for the git-installed CLIP.
+4. The Ultralytics AMP self-check downloads `yolo26n.pt` from GitHub and hung.
+   `train.py` monkeypatches `check_amp` to return True; AMP is known-good on a 4090.
+5. Running two jobs at once OOM'd (1280 full uses 18–22 GB), so the runs were queued
+   back to back.
+6. `pkill -f train.py` over SSH killed the SSH shell itself, because its command line
+   contained the pattern. Use `pkill -f '^python /workspace'`.
+
+## Files
+
+- `models/yoloe/`: `common_cfg.py` (checkpoints, prompts, data.yaml writer), `train.py`,
+  `predict.py`, `latency.py`, `push_hf.py`, `make_meta.py`, `UPSTREAM`.
+- `results/yoloe/<arm>/`: `valid.json`, `test.json`, `valid_metrics.json`,
+  `test_metrics.json`, `meta.json`, `train.log` (tail), `results.csv`, `args.yaml`,
+  `ffm_train_meta.json`. Also `results/yoloe/latency_t4.json` and
+  `results/yoloe/sweeps/`.

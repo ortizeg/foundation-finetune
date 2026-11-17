@@ -15,7 +15,7 @@
   "seed": 0,
   "gpu": "NVIDIA RTX A6000 48GB (vast.ai, $0.422/h)",
   "selection": "greedy-decoded val mAP@50:95 (pycocotools monitor) every 2 epochs, best kept, early stop after 4 evals without improvement; val-only",
-  "decoding": "greedy (num_beams=1), max_new_tokens=400; beam 3 measured on val and gave identical mAP, so greedy chosen",
+  "decoding": "greedy (num_beams=1), max_new_tokens=400. Val: beam3 0.6756 vs greedy 0.6713 (pycocotools monitor); greedy kept (3x faster, +0.004 within noise). The beam-3 full number was read after test was predicted; test not re-predicted.",
   "confidence": "exp(mean token log-prob) over each box's label tokens + its 4 loc tokens, from a teacher-forced re-scoring forward pass on the generated sequence (real per-box score, not a constant)",
   "score_threshold": "none (every parsed box kept, max 300/image)",
   "zero_shot_reference_test_map5095": 0.238,

@@ -38,3 +38,4 @@
 - paligemma2: peft test 0.278; full finished ep15; T4 latency (peft) running 42 min (slow generation, process alive).
 - llmdet full ep17; deimv2-L peft 0.668 @86; deimv2-M training; owlv2 sweep3; qwen3vl eval 8B; yoloe 640 control (yoloe_full_640 ep40/80); smolvlm2 restarted run training.
 - sam3 still 403.
+- 03:00 yoloe DONE (all 6 arms, boxes destroyed, $1.11): test yoloe_full@1280 0.775, yoloe_full@640 0.737, yoloworld_full@1280 0.776, yoloworld_peft@1280 0.711, yoloe_peft(linear probe)@1280 0.414, @640 0.315. T4 fp16 PyTorch: YOLOE full 28.9 ms@640 / 57.3 ms@1280; YOLO-World full 80.6 ms@1280.

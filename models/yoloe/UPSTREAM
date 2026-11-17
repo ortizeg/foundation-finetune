@@ -1,0 +1,4 @@
+repo: https://github.com/ultralytics/ultralytics
+version: 8.4.163 (PyPI wheel `ultralytics==8.4.163`; same version as object-detection-eval's vlm env, which produced the zero-shot rows)
+weights: yoloe-26x-seg.pt, yolov8x-worldv2.pt (Ultralytics release assets), mobileclip2_b.ts, CLIP ViT-B/32 (openaipublic)
+license: AGPL-3.0 (runtime and weights); fine-tuned checkpoints are in private HF repos only

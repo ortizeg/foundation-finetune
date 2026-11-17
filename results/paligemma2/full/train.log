@@ -1,0 +1,34 @@
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+ep 14 step 760/870 loss 1.4161 lr 4.30e-07 2969s
+ep 14 step 770/870 loss 1.4050 lr 3.56e-07 2992s
+ep 14 step 780/870 loss 1.4257 lr 2.89e-07 3016s
+ep 14 step 790/870 loss 1.4366 lr 2.29e-07 3040s
+ep 14 step 800/870 loss 1.4509 lr 1.76e-07 3063s
+ep 14 step 810/870 loss 1.4487 lr 1.29e-07 3087s
+EVAL ep 14: {"map": 0.26546583113548905, "map50": 0.5676499528202686, "n_boxes": 1843, "ap50_per_class": [0.8793683608531815, 0.19242773823661857, 0.7364358415174386, 0.7145463011956251, 0.31547152229847963]}
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+ep 15 step 820/870 loss 1.4172 lr 8.99e-08 3201s
+ep 15 step 830/870 loss 1.4419 lr 5.76e-08 3225s
+ep 15 step 840/870 loss 1.4193 lr 3.24e-08 3249s
+ep 15 step 850/870 loss 1.4320 lr 1.44e-08 3272s
+ep 15 step 860/870 loss 1.4390 lr 3.61e-09 3296s
+ep 15 step 870/870 loss 1.4294 lr 0.00e+00 3320s
+EVAL ep 15: {"map": 0.26345334847310636, "map50": 0.5605572217462405, "n_boxes": 1837, "ap50_per_class": [0.8781635439593476, 0.18876278568578952, 0.732462821821616, 0.7064468989341696, 0.29695005833028]}
+DONE best val map 0.2655

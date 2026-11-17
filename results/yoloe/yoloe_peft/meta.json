@@ -1,0 +1,61 @@
+{
+  "slug": "yoloe",
+  "arm": "yoloe_peft",
+  "upstream": {
+    "repo": "https://github.com/ultralytics/ultralytics",
+    "version": "8.4.163 (PyPI wheel, same version as object-detection-eval's vlm env)"
+  },
+  "model_id": "yoloe-26x-seg.pt -> yoloe-26x.yaml (detection head)",
+  "arm_definition": "Official Ultralytics YOLOE linear probe (YOLOEPETrainer + docs freeze list): text embeddings of the 5 class prompts fused into the classifier; only the last 1x1 conv of each class branch trains (cv3.{0,1,2}.2 and one2one_cv3.{0,1,2}.2).",
+  "class_prompts": [
+    "basketball player in a team uniform",
+    "orange basketball",
+    "referee in a striped shirt",
+    "basketball hoop and backboard",
+    "number"
+  ],
+  "trainable_params": 11550,
+  "total_params": 58820118,
+  "trainable_fraction": 0.00019636138778232306,
+  "image_size": 1280,
+  "epochs_max": 40,
+  "epochs_run": 40,
+  "selected_epoch": 39,
+  "selection": "Ultralytics best.pt = max val fitness (0.9*mAP50-95 + 0.1*mAP50, Ultralytics validator on valid)",
+  "lr0": 0.01,
+  "optimizer": "AdamW, wd 0.025, momentum 0.9, cosine off (linear lrf=0.01), warmup 3 ep, close_mosaic 10, AMP",
+  "batch": 8,
+  "batch_note": "nbs=64: gradients accumulate to a nominal batch of 64 whatever the per-step batch",
+  "augmentation": "Ultralytics defaults (mosaic, hsv, fliplr 0.5, scale 0.5, translate 0.1)",
+  "seed": 0,
+  "gpu": "RTX 4090 (vast.ai)",
+  "train_hours": 0.118,
+  "cost_usd": 0.05,
+  "cost_note": "train wall-clock x box $/h; setup/predict overhead is in the plan doc total",
+  "predict": "conf 0.001, max_det 300, imgsz 1280, per-class NMS IoU 0.7 (YOLOE-26 is end2end, NMS-free); boxes only",
+  "confidence": "native detector class score",
+  "hf_repo_private": "ortizeg/ffm-yoloe-yoloe-peft",
+  "valid_metrics": {
+    "mAP_50_95": 0.3999568819999695,
+    "mAP_50": 0.6770949959754944,
+    "per_class_ap50": {
+      "player": 0.9698473215103149,
+      "ball": 0.6933745741844177,
+      "referee": 0.8856633305549622,
+      "rim": 0.30515581369400024,
+      "number": 0.5314340591430664
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.4140729308128357,
+    "mAP_50": 0.6385495066642761,
+    "per_class_ap50": {
+      "player": 0.9711754322052002,
+      "ball": 0.6678400635719299,
+      "referee": 0.843123197555542,
+      "rim": 0.3131590187549591,
+      "number": 0.397449791431427
+    }
+  },
+  "notes": "lr0 1e-2 selected on val over the docs default 1e-3 (val 0.4000 vs 0.3809)."
+}

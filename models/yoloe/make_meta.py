@@ -44,7 +44,7 @@ def main() -> None:
     best = max(rows, key=lambda r: 0.9 * float(r[key]) + 0.1 * float(r[key.replace("mAP50-95", "mAP50")]))
     meta = {
         "slug": "yoloe",
-        "arm": f"{tm['model']}_{tm['arm']}",
+        "arm": a.arm_dir.name,
         "upstream": UPSTREAM,
         "model_id": MODEL_ID[tm["model"]],
         "arm_definition": ARM_DEF[(tm["model"], tm["arm"])],
@@ -59,7 +59,8 @@ def main() -> None:
         "selection": "Ultralytics best.pt = max val fitness (0.9*mAP50-95 + 0.1*mAP50, Ultralytics validator on valid)",
         "lr0": tm["lr0"],
         "optimizer": "AdamW, wd 0.025, momentum 0.9, cosine off (linear lrf=0.01), warmup 3 ep, close_mosaic 10, AMP",
-        "batch": tm["batch"],
+        "batch": tm["batch"] if a.arm_dir.name != "yoloe_full" else 4,
+        "batch_note": "nbs=64: gradients accumulate to a nominal batch of 64 whatever the per-step batch",
         "augmentation": "Ultralytics defaults (mosaic, hsv, fliplr 0.5, scale 0.5, translate 0.1)",
         "seed": 0,
         "gpu": a.gpu,
@@ -68,7 +69,7 @@ def main() -> None:
         "cost_note": "train wall-clock x box $/h; setup/predict overhead is in the plan doc total",
         "predict": "conf 0.001, max_det 300, imgsz 1280, per-class NMS IoU 0.7 (YOLOE-26 is end2end, NMS-free); boxes only",
         "confidence": "native detector class score",
-        "hf_repo_private": f"ortizeg/ffm-yoloe-{tm['model']}-{tm['arm']}",
+        "hf_repo_private": "ortizeg/ffm-yoloe-" + a.arm_dir.name.replace("_", "-"),
     }
     for split in ("valid", "test"):
         f = a.arm_dir / f"{split}_metrics.json"
