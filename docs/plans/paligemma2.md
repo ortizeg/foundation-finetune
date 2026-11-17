@@ -2,7 +2,8 @@
 
 **Status: done (seed 0).** The HF gate opened at about 00:32 EST on 2026-11-17. Both arms are
 trained and selected on val. Test was predicted once per arm, and both arms are pushed to
-private HF repos. The A100 box is destroyed. T4 latency: see the Latency section.
+private HF repos. T4 latency is measured. Both boxes are destroyed (confirmed with
+`vastai show instances`).
 
 ## Results (merged5, scored locally with `common/score.sh`, the published scorer)
 
@@ -84,12 +85,21 @@ Artifacts:
 | Box | Time | $/h | $ |
 |---|---|---|---|
 | A100 SXM4 80GB `ffm-paligemma2` (61024066) | 00:33–02:34, 2.0 h | 1.233 | ~2.49 |
-| T4 `ffm-paligemma2-t4` (61031257) | see Latency | 0.152 | ~0.3 |
-| **Total** | | | **~$2.8** (cap $12) |
+| T4 `ffm-paligemma2-t4` (61031257) | 01:46–03:28, 1.7 h | 0.152 | ~0.26 |
+| **Total** | | | **~$2.75** (cap $12) |
 
 ## Latency
 
-LATENCY_PLACEHOLDER
+`results/paligemma2/latency_t4.json` contains the `peft` arm only, with the LoRA merged.
+It ran on a Tesla T4 in fp16, native PyTorch, batch 1, conf 0.25, from PIL in to boxes out,
+with greedy decoding included in the timed path.
+- **Median 9,925 ms per frame, p90 11,432 ms** (run 2).
+- Run 1 had a median of 10,401 ms. The two runs agree within 10%.
+- Almost all of the time is autoregressive decoding: about 19 boxes x about 8 tokens, so
+  about 160 tokens per frame at about 60 ms per token on a T4.
+- This is about 3 orders of magnitude slower than the detectors.
+- `full` was not timed. It has the same architecture and token count, so it should have
+  the same latency.
 
 ## Deviations from the PRD / brief
 

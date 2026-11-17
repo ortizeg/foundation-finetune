@@ -47,3 +47,4 @@
 - florence2 main done → spawned lora_all64 middle-level run (queue item 1 [~]).
 - mmgdino full ep15; owlv2 full ep6 (0.545); qwen3vl eval full; smolvlm2 training; paligemma2-t4 latency still running (82 min, slow generation); florence2-t4 latency running; owlv2-t4 booting.
 - 03:30 florence2 main DONE ($1.04): peft test 0.499, full test 0.655; T4 fp16 PyTorch ~1.3 s/img (generation). 1024 px dropped on val. lora_all64 running on ffm-florence2-mid.
+- 03:40 paligemma2 DONE ($2.75, boxes destroyed): peft test 0.278, full test 0.265 (448px squash limits ball/number); T4 fp16 ~9.9 s/frame.
