@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 arm, hours, cost = sys.argv[1], float(sys.argv[2]), float(sys.argv[3])
+base = arm.split("_")[0]  # seed repeats: peft_s1 -> peft
 extra = json.loads(sys.argv[4]) if len(sys.argv) > 4 else {}
 R = Path(__file__).resolve().parents[2] / "results" / "mmgdino" / arm
 sel = json.loads((R / "selection.json").read_text())
@@ -18,10 +19,11 @@ arm_def = {
             "feature enhancer (deformable self-attn + text self-attn + bi-directional image-text fusion), "
             "text projection, query-selection head, 6-layer decoder, contrastive class heads and box heads.",
     "full": "All parameters trained (Swin-B and BERT at lr x 0.1 of the head lr, AdamW, grad clip 0.1).",
-}[arm]
+}[base]
 meta = {
     "slug": "mmgdino",
-    "arm": arm,
+    "arm": base,
+    "run": arm,
     "model_id": "openmmlab-community/mm_grounding_dino_base_all",
     "model": "MM-Grounding-DINO Swin-B (all-data pretraining), HF transformers port",
     "upstream": up.strip().splitlines(),
@@ -36,7 +38,7 @@ meta = {
     "epochs_max": int(a["epochs"]),
     "selected_epoch": sel["epoch"],
     "lr": float(a["lr"]),
-    "backbone_text_lr_mult": float(a["lr_mult"]) if arm == "full" else None,
+    "backbone_text_lr_mult": float(a["lr_mult"]) if base == "full" else None,
     "batch_size": int(a["bs"]) * int(a["accum"]),
     "optimizer": f"AdamW wd {a['wd']}, warmup {a['warmup_iters']} iters, cosine, clip {a['clip']}, bf16 autocast, "
                  "aux decoder losses on, two-stage encoder loss on",

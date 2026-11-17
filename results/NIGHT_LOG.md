@@ -85,3 +85,9 @@
 - smolvlm2: peft test 0.0003, full test 0.0002, zero-shot val 0.000 (format without localisation). T4 latency running.
 - qwen3vl T4 box gone; latency file not yet in results (thread still alive). owlv2 peft seeds running (~0.556).
 - 06:05 mmgdino main DONE ($2.31; own boxes destroyed): Swin-B, peft 16% trainable test 0.749, full test 0.744 (full = lr1e-4 run ep14 ckpt, run diverged after ep16 and was stopped before test; lr5e-5 rerun peaked lower on val). T4 fp16 466 ms. Seed boxes ffm-mmgdino-s1/s2 belong to the seeds run (queue item 3).
+
+## 2026-11-17 06:15 EST — $34.38 spent (incl. non-project comfy box), burn $3.33/h; no stalls
+- owlv2 peft seeds: s0 0.541, s1 0.539, s2 0.541 test (val 0.557/0.556/0.556) — very stable. Now running full-arm seeds.
+- mmgdino peft seeds 1–2 training (ep3 / ep1).
+- smolvlm2 T4 latency still running (slow 1-pass generation). qwen3vl latency missing → asked thread.
+- Report build running in object-detection-eval worktree.

@@ -65,4 +65,107 @@ with weights cls 2, L1 5, GIoU 2, obj 1. The heads run in fp32.
   per (token, class) >= 0.01, top 300 per image -> boxes x max(W, H), clipped. Test was
   predicted once per arm, after selection.
 
-RESULTS_PLACEHOLDER
+## Results (merged5, `common/score.sh`, seed 0)
+
+| Row | val mAP@50:95 | test mAP@50:95 | test AP50 | test AP50 player / ball / referee / rim / number |
+|---|---|---|---|---|
+| Zero-shot (published row: 2x2 tiles + full frame, NMS 0.5) | 0.2875 | 0.3148 | 0.476 | 0.901 / 0.583 / 0.388 / 0.002 / 0.505 |
+| Zero-shot, this pipeline (full frame, no tiling; monitor) | 0.2477 | n/a | n/a | n/a |
+| **`peft`** (heads only, 1.1% of params) | 0.5573 | **0.5408** | 0.884 | 0.971 / 0.799 / 0.953 / 0.823 / 0.874 |
+| **`full`** (vision tower + heads, 71.6%) | 0.6235 | **0.6121** | 0.930 | 0.976 / 0.886 / 0.984 / 0.883 / 0.919 |
+
+Fine-tuning roughly doubles the zero-shot number. `peft` moves the rim from 0.002 to 0.82
+AP50 and the referee from 0.39 to 0.95. The rim and the referee are the classes whose
+prompt meaning differs most from this dataset's labelling. `full` adds about 0.07 on top,
+mostly through box tightness (test mAP75 0.606 to 0.696) and the ball. On 94 test images
+from 3 clips, `full` at 0.612 sits below the fine-tuned top tier (about 0.67 to 0.70) and
+just above the weakest fine-tuned medium detector (0.581). Neither gap was CI-tested here;
+the report's clip-clustered bootstrap is what settles that.
+
+### Extra seeds (PRD step 4)
+
+| Arm | seed | val | test |
+|---|---|---|---|
+| peft | 0 | 0.5573 | 0.5408 |
+| peft | 1 | 0.5563 | 0.5395 |
+| peft | 2 | 0.5558 | 0.5414 |
+| full | 0 | 0.6235 | 0.6121 |
+| full | 1 | FULL_SEED1_VAL | FULL_SEED1_TEST |
+
+`peft` is very stable across seeds: test spread 0.002. The seed runs are in
+`results/owlv2/seeds/` and were not pushed to HF. Only seed 0 is the arm's row.
+
+## Latency (T4, `common/latency.py`, `results/owlv2/latency_t4.json`)
+
+Median **1826 ms** (run 1 1695 ms, run 2 1826 ms; within 10%, so run 2 is reported). That
+is batch 1, conf 0.25, PIL in to boxes out, fp16 vision tower with fp32 heads, native
+PyTorch. It was timed with the `peft` checkpoint. `full` has the identical graph and
+parameter count, so the number applies to both arms. Breakdown
+(`latency_breakdown_t4.json`, same T4): the HF `Owlv2ImageProcessor` takes a median 600 ms
+(numpy/scipy pad + anti-aliased resize, single CPU process), and the ViT-L/14 forward at
+1008 (5184 tokens, eager attention in transformers 4.51.3) plus decode takes 1225 ms. A
+GPU preprocessing path and SDPA/flash attention would cut both a lot, but that is a
+deployment change and was not measured.
+
+## Cost
+
+| Item | Hours | $/h | $ |
+|---|---|---|---|
+| A6000 box `ffm-owlv2` (cache, peft sweep, full seed 0, peft seeds 1-2, full seed 1) | COST_A6000_H | 0.535 | COST_A6000 |
+| T4 #1 (California, DNS broken for huggingface.co, destroyed unused) | ~0.15 | 0.127 | 0.02 |
+| T4 #2 (Czechia, GPU "busy or unavailable", destroyed unused) | ~0.15 | 0.149 | 0.02 |
+| T4 #3 (latency run) | ~1.0 | 0.127 | 0.13 |
+| **Total** | | | **COST_TOTAL** |
+
+Seed-0 attribution (in `meta.json`): `peft` about $0.32 (token cache plus the sweep runs
+that did not overlap `full`), `full` about $1.87 (3.4 h, partly sharing the GPU with peft
+sweeps).
+
+## Deviations from the PRD / brief
+
+1. **Input 1008, not 960.** 1008 is OWLv2-L/14's native size. 960 is base/16.
+2. **No tiling.** The zero-shot row runs 2x2 tiles plus the full frame. The fine-tuned
+   rows train and predict on the full frame only, which is the model's native single
+   pass. Untiled zero-shot in this exact pipeline is val 0.2477, against 0.2875 tiled.
+3. **Decoder.** Every (token, class) pair is a candidate (sigmoid >= 0.01, top 300),
+   rather than HF's argmax-class-per-token post-process, and there is no NMS (class-wise
+   NMS 0.5 was evaluated on val at every checkpoint and never won). Boxes are mapped to
+   pixels exactly as the zero-shot adapter does (`x max(W, H)`).
+4. **Own loss implementation.** transformers has no OWLv2 loss, so `owl.py` implements
+   the scenic-style set loss. The objectness head is trained but not used for scoring,
+   matching HF's post-process.
+5. **`full` was a single configuration.** Head lr 1e-4 and tower lr 5e-6 were chosen
+   before the peft sweep showed that heads like 1e-3. Its best epoch was the last one, so
+   a longer or higher-head-lr `full` run might score higher. Test had already been
+   predicted, so no further `full` configuration was tried (protocol).
+6. **`peft` also trains the detector's final `layer_norm`** (2k params), as the brief
+   allowed.
+7. **Text tower frozen in `full`** (the brief's definition). The prompt embeddings are fixed.
+8. **The latency checkpoint was copied box-to-box, not pulled from HF.** The first T4's
+   DNS resolved huggingface.co to a wrong IP, so the `peft` HF dir was streamed from the
+   A6000 box. It is the same files that were pushed to `ortizeg/ffm-owlv2-peft`.
+
+## Problems hit and fixes
+
+- The cache assumed 960x960 and crashed on the 1008 tensors. Fixed by sizing the memmap
+  from the first processor output.
+- pycocotools 2.0.11 `summarize()` hard-codes maxDets=100 and returned -1 with maxDets
+  [1,10,300]. The monitor now reads `eval['precision']` directly. It matches
+  `common/score.sh` within 0.0004.
+- `pkill -f <pattern>` over ssh matched the ssh command's own bash and killed the
+  session. Work now goes through small scripts on the box (`/workspace/bg.sh`,
+  `switch.sh`).
+- Two bad T4 hosts (DNS hijack of huggingface.co, unusable GPU). Destroyed each within
+  minutes; the third worked.
+- The peft train tokens (9.9 GB fp16) moved to pinned CPU RAM (`--tokens-on-cpu`) so peft
+  sweeps could share the GPU with the `full` run (35 GB peak at batch 4).
+
+## Artifacts
+
+- Code: `models/owlv2/` (`owl.py` loss/decode, `cache.py`, `train.py`, `predict.py`,
+  `push_hf.py`, `latency.py`, `latency_breakdown.py`, `make_meta.py`, `UPSTREAM`).
+- `results/owlv2/{peft,full}/{valid.json,test.json,meta.json,train.log,valid_metrics.json,test_metrics.json,summary.json,history.json}`,
+  `results/owlv2/peft/sweep/`, `results/owlv2/seeds/`, `results/owlv2/latency_t4.json`,
+  `results/owlv2/latency_breakdown_t4.json`.
+- HF (private): `ortizeg/ffm-owlv2-peft`, `ortizeg/ffm-owlv2-full`. Each holds a full
+  `Owlv2ForObjectDetection` dir plus `ffm_owlv2.json` (recipe and NMS choice).
