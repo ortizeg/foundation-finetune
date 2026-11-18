@@ -143,3 +143,33 @@ GPU-hours inside the A100 time:
 - HF (private): `ortizeg/ffm-qwen3vl-peft` (8B LoRA adapter, epoch 5),
   `ortizeg/ffm-qwen3vl-peft-4b` (4B LoRA adapter, epoch 5), `ortizeg/ffm-qwen3vl-full`
   (4B full weights, bf16, epoch 4).
+
+## Corrected recipe (merger unfrozen)
+
+The audit (`results/qwen3vl/audit/AUDIT.md`) found that every arm above froze the vision→LLM
+merger and the deepstack mergers. Upstream Qwen-VL (`tune_mm_mlp=True`) and the PRD's Q1 recipe
+("connector unfrozen") both train them. Both LoRA arms were re-run with the merger unfrozen and
+nothing else changed: LoRA r16/α32 on q,k,v,o, lr 2e-4, 5 epochs, accum 8, seed 0, same prompt,
+resolution and decoding. The epoch was selected on val, and test was predicted once per arm.
+
+| Arm | Model | Trainable | Sel. ep | Val mAP@50:95 (old → new) | Test mAP@50:95 (old → new) | Test mAP@50 (new) |
+|---|---|---|---|---|---|---|
+| peft_merger | 8B | 175.8M (15.3M LoRA + 160.5M merger) | 4 | 0.5170 → **0.5544** | 0.5478 → **0.5699** | 0.8620 |
+| peft_4b_merger | 4B | 120.9M (11.8M LoRA + 109.1M merger) | 5 | 0.5037 → **0.5526** | 0.5333 → **0.5881** | 0.8650 |
+
+- Val sweep, ep1–5. 8B: 0.471 / 0.524 / 0.546 / 0.554 / 0.553. 4B: 0.467 / 0.512 / 0.541 /
+  0.499 / 0.553. The 4B's ep4 dip was not in the audit's val-only run of the same recipe
+  (ep4 0.541). That points to run-to-run nondeterminism of several points on val.
+- Test per-class AP50 (player / ball / referee / rim / number). 8B: 0.946 / 0.651 / 0.956 /
+  0.980 / 0.777. 4B: 0.967 / 0.640 / 0.950 / 0.950 / 0.818.
+- Unfreezing the merger lifts both LoRA arms by about 2–5 pt on test. The 4B (0.588) now sits at
+  the weakest fine-tuned medium detector (0.581). The 4B vs 8B gap (+1.8 pt) is noise on 94
+  test images with one seed. Do not read a size ordering into it.
+- The `full` 4B arm was not re-run with the merger unfrozen.
+- Cost: 4B on an L40S, 1.71 h × $0.796 = $1.36. That includes about 40 min of HF push over the
+  box's roughly 100 KB/s egress. 8B on an A100-SXM4-80GB, 1.22 h × $1.117 = $1.36. **Total
+  $2.72.**
+- Artifacts: `results/qwen3vl/{peft_merger,peft_4b_merger}/` and HF (private)
+  `ortizeg/ffm-qwen3vl-peft-merger` (8B, ep4) and `ortizeg/ffm-qwen3vl-peft-4b-merger` (4B,
+  ep5). Each holds the LoRA adapter plus `merger.pt` (merger + deepstack merger state dict).
+  Code: `results/qwen3vl/audit/recipe_merger_4b/{mk_merger.py,merge_pred.py}`.

@@ -160,3 +160,5 @@ train-fit check ran locally on Apple-silicon MPS.
 ## 896 px result (val only)
 
 `peft_896` (google/paligemma2-3b-pt-896, same LoRA+projector recipe, bs 2 x accum 4, 15 epochs, selected epoch 13): **val mAP@50:95 0.4465** (mAP@50 0.800) vs **0.293** for `peft` at 448, +15.4 pt. Resolution was the main limiter, which confirms the RECIPE verdict. Test was not predicted (needs approval). Cost: 3.45 box-h A100, about $3.83. Checkpoint: private `ortizeg/ffm-paligemma2-peft_896`. Files: `results/paligemma2/peft_896/`.
+
+**Test (user-approved, predicted once):** valid re-predict reproduced 0.4465 exactly; **test mAP@50:95 0.4321** (mAP@50 0.773) vs **0.278** for `peft` at 448 (+15.4 pt, same gap as on val). Test predicted after a user-approved RECIPE change found in this audit; selection on val only. Files: `results/paligemma2/peft_896/test{,_metrics}.json`, `valid_repro{,_metrics}.json`. T4 latency at 896 not measured (follow-up).

@@ -247,3 +247,36 @@ To unblock: name the mis-fused layer with polygraphy (`--trt-outputs mark all` /
 and break that fusion, or fix the export segfault of the strided-slice-free RoPE rewrite
 (`--rope-matmul`, written but untested), or try the dynamo exporter, or split the trunk and the head
 into two engines.
+
+### Round 2 (2026-11-18): fixed
+
+**TensorRT 10.3 fp16, T4: 432.1 ms GPU compute (p99 436.6), 440.8 ms end to end (p90 443.3).**
+Runs: 423.5 / 432.1 ms GPU compute, 439.5 / 440.8 ms e2e. That is 2.6x faster than PyTorch fp16
+(1137.5 ms). Val mAP@50:95 is **0.7002** vs PyTorch **0.7085** (**-0.84 pt**). One verified T4 (vast 61153702,
+$0.284/h, 1.42 h, **$0.40**), destroyed.
+
+Root cause: TensorRT fp16 on sm75 computes the ViT attention output projection wrongly when
+upstream's 5-D shuffle `x.view(B, nH, H, W, d).permute(0, 2, 3, 1, 4).reshape(B, H, W, C)`
+feeds the `proj` GEMM. To find it, `cut_compare.py` builds the sub-graph `images -> T` alone for
+each cut tensor T, so that fusion is not perturbed, and compares it with ORT fp32. The first
+diverging tensor is `/trunk/blocks.0/attn/proj/MatMul_output_0` (rel err 0.86, spread over every
+window, position and channel). Its input `attn/Reshape_10` is correct, and so are q, k, QK^T,
+softmax and attn@V, so the fused MHA is not the culprit. The same sub-graph is exact as an fp32
+engine (1.5e-6). In fp16 it stays wrong at builder optimisation levels 0-3, with every
+`blocks.0/attn` layer pinned to fp32, and with the proj MatMul itself pinned to fp32.
+
+Fix: `export_onnx.py --attn-out-3d` writes the attention output as
+`o.transpose(1, 2).reshape(B, L, C)` -> proj -> `view(B, H, W, C)`. This is the same function with a
+4-D transpose. There are no extra engine outputs, and no layers are pinned. An alternative also
+works: keep the old ONNX and mark the 35 `attn/Reshape_10` tensors as extra fp16 outputs
+(`trt_run.py --mark`). That gives 437.5 ms and val 0.7006.
+
+Accuracy: AP50 is unchanged (0.9712 vs 0.9714, per class equal to 3 decimals). The 0.84 pt is
+lost at high IoU (mAP75 0.797 vs 0.813), so it is box precision. Pinning the 199 LayerNorm/Softmax
+layers to fp32 does not recover it (0.7010, 424.4 ms). That is above the brief's 0.5 pt line, and
+its source is not separated yet, for two reasons. First, the PyTorch reference dump is bf16. Second,
+the fp32 export rewrites already move boxes by up to 1.2 px at 1008 (round-1 check). The fp32
+ORT-CUDA check does not fit in the T4's 15 GB (it OOMs on a 4.3 GB encoder self-attention softmax).
+The fp32 ORT-CPU valid dump (`ort_dump.py`) was killed unfinished at the time box. Running that
+dump would show whether the 0.84 pt is fp16 or export.
+Files: `results/sam3/latency_trt_t4.json` (`round2`), `results/sam3/trt/r2/`, `results/sam3/trt/logs/r2_*.log`.

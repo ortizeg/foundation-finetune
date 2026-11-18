@@ -151,3 +151,14 @@ with greedy decoding included in the timed path.
 ## 896 px result (val only)
 
 `peft_896` (google/paligemma2-3b-pt-896, same LoRA+projector recipe, bs 2 x accum 4, 15 epochs, selected epoch 13): **val mAP@50:95 0.4465** (mAP@50 0.800) vs **0.293** for `peft` at 448, +15.4 pt. Resolution was the main limiter, which confirms the RECIPE verdict. Test was not predicted (needs approval). Cost: 3.45 box-h A100, about $3.83. Checkpoint: private `ortizeg/ffm-paligemma2-peft_896`. Files: `results/paligemma2/peft_896/`.
+
+## 896 px test result (user-approved)
+
+Test predicted once from the selected `peft_896` checkpoint (epoch 13, private
+`ortizeg/ffm-paligemma2-peft_896`) with the unchanged `predict.py` settings. Valid was
+re-predicted first and reproduced **0.4465** exactly. **Test mAP@50:95 0.4321**
+(mAP@50 0.773, mAP@75 0.390; AP50 player 0.918, ball 0.489, referee 0.866, rim 0.979,
+number 0.616) vs **0.278** for `peft` at 448, +15.4 pt. Test was predicted after a
+user-approved RECIPE change found in the audit; selection on val only. Cost about $0.6
+(A100 40GB, ~1.1 box-h, mostly a slow HF download). T4 latency at 896 is not measured
+(follow-up; 4x the image tokens of 448, whose T4 median is 9.9 s/image).

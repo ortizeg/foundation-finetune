@@ -1,0 +1,18 @@
+fp16 opt=None pin=None nodes=288 /trunk/blocks.0/attn/Reshape_9_output_0: ref max|x| 8.36 trt max|x| 8.36 rel err 6.297e-03 (20s)
+[11/18/2026-00:53:57] [TRT] [E] Error Code: 9: Skipping tactic 0xa8006b0ab67273f3 due to exception Cask convolution execution
+[11/18/2026-00:53:57] [TRT] [E] Error Code: 9: Skipping tactic 0xa8006b0ab67273f3 due to exception Cask convolution execution
+[11/18/2026-00:53:58] [TRT] [E] Error Code: 9: Skipping tactic 0xa8006b0ab67273f3 due to exception Cask convolution execution
+fp16 opt=None pin=None nodes=289 /trunk/blocks.0/attn/Transpose_2_output_0: ref max|x| 8.36 trt max|x| 8.36 rel err 6.297e-03 (20s)
+fp16 opt=None pin=None nodes=298 /trunk/blocks.0/attn/Reshape_10_output_0: ref max|x| 8.36 trt max|x| 8.36 rel err 6.297e-03 (17s)
+fp16 opt=0 pin=None nodes=300 /trunk/blocks.0/attn/proj/Add_output_0: ref max|x| 6.70 trt max|x| 6.70 rel err 6.617e-01 (9s)
+fp16 opt=1 pin=None nodes=300 /trunk/blocks.0/attn/proj/Add_output_0: ref max|x| 6.70 trt max|x| 6.70 rel err 6.622e-01 (23s)
+fp16 opt=2 pin=None nodes=300 /trunk/blocks.0/attn/proj/Add_output_0: ref max|x| 6.70 trt max|x| 6.70 rel err 6.622e-01 (23s)
+fp16 opt=3 pin=None nodes=300 /trunk/blocks.0/attn/proj/Add_output_0: ref max|x| 6.70 trt max|x| 6.70 rel err 6.622e-01 (25s)
+fp16 opt=5 pin=None nodes=300 /trunk/blocks.0/attn/proj/Add_output_0: ref max|x| 6.70 trt max|x| 6.70 rel err 6.622e-01 (228s)
+pinned 5 layers to fp32
+fp16 opt=None pin=attn/(MatMul|Softmax|MatMul_1|Mul_9|Mul_10)$ nodes=300 /trunk/blocks.0/attn/proj/Add_output_0: ref max|x| 6.70 trt max|x| 6.70 rel err 6.619e-01 (14s)
+pinned 1 layers to fp32
+fp16 opt=None pin=attn/(Softmax)$ nodes=300 /trunk/blocks.0/attn/proj/Add_output_0: ref max|x| 6.70 trt max|x| 6.70 rel err 6.619e-01 (13s)
+pinned 3 layers to fp32
+fp16 opt=None pin=attn/(Reshape_9|Transpose_2|Reshape_10)$ nodes=300 /trunk/blocks.0/attn/proj/Add_output_0: ref max|x| 6.70 trt max|x| 6.70 rel err 6.622e-01 (13s)
+CUT2DONE

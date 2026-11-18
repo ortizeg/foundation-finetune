@@ -37,12 +37,20 @@ RES = 1008
 LOGGER = trt.Logger(trt.Logger.WARNING)
 
 
-def build(onnx: Path, fp32_norm: bool) -> bytes:
+def build(onnx: Path, fp32_norm: bool, mark: str | None = None) -> bytes:
     builder = trt.Builder(LOGGER)
     net = builder.create_network(0)
     parser = trt.OnnxParser(net, LOGGER)
     if not parser.parse_from_file(str(onnx)):  # external-data aware
         raise RuntimeError("; ".join(str(parser.get_error(i)) for i in range(parser.num_errors)))
+    if mark:  # materialise these tensors as extra (fp16) engine outputs to break a bad fusion
+        import re
+        names = [net.get_layer(i).get_output(0) for i in range(net.num_layers)
+                 if re.search(mark, net.get_layer(i).get_output(0).name)]
+        for t in names:
+            net.mark_output(t)
+            t.dtype = trt.float16
+        logging.info(f"marked {len(names)} tensors as outputs ({mark})")
     cfg = builder.create_builder_config()
     cfg.set_flag(trt.BuilderFlag.FP16)
     cfg.set_memory_pool_limit(trt.MemoryPoolType.WORKSPACE, 8 << 30)
@@ -109,6 +117,8 @@ def main() -> None:
     ap.add_argument("--fp32-norm", action="store_true")
     ap.add_argument("--data-root", type=Path, default=Path("/workspace/data/merged5"))
     ap.add_argument("--skip-e2e", action="store_true")
+    ap.add_argument("--mark", default=None, help="regex: mark matching tensors as extra outputs")
+    ap.add_argument("--probe-only", action="store_true", help="build + top-10 on one valid image")
     ap.add_argument("--build-only", action="store_true")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
@@ -119,12 +129,21 @@ def main() -> None:
     else:
         import time
         t0 = time.time()
-        blob = build(a.onnx, a.fp32_norm)
+        blob = build(a.onnx, a.fp32_norm, a.mark)
         eng_path.write_bytes(blob)
         logging.info(f"built {eng_path} in {time.time() - t0:.0f}s ({len(blob) / 2**20:.0f} MiB)")
     if a.build_only:
         return
     engine = trt.Runtime(LOGGER).deserialize_cuda_engine(blob)
+    if a.probe_only:
+        split = a.data_root / "valid"
+        name = sorted(json.loads((split / "_annotations.coco.json").read_text())["images"],
+                      key=lambda d: d["file_name"])[0]["file_name"]
+        dets = TrtSam3(engine)(Image.open(split / name).convert("RGB"), conf=0.0)
+        top = sorted(dets, key=lambda d: -d["confidence"])[:10]
+        logging.info(f"probe {name[:30]} top10 {[d['confidence'] for d in top]} "
+                     f"labels {[d['class_id'] for d in top]} n>=0.25 {sum(d['confidence'] >= 0.25 for d in dets)}")
+        return
 
     shapes = {"images": (1, 3, RES, RES)}
     gpu = [time_engine(engine, shapes, {}, warmup=50, iters=300) for _ in range(2)]

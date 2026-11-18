@@ -250,3 +250,37 @@ end-to-end path takes 466 ms. Val mAP@50:95 also drops about 1 pt in fp16.
   I used the raw 539 MB ONNX. The engine build took 887 s.
 - **Cost:** about $0.40 (T4 at $0.149/h for about 2.6 h). The box was destroyed. Test predictions
   were not scored; the e2e timing reads only the test images.
+
+### Follow-up: fused deformable-attention plugin (TensorRT `MultiscaleDeformableAttnPlugin_TRT`)
+
+The pip `tensorrt-cu12==10.3.0` wheel ships `MultiscaleDeformableAttnPlugin_TRT` (v1) in
+libnvinfer_plugin. `deploy.py --msda plugin` routes every `MultiScaleDeformableAttention` call through
+a `torch.library` op (`ffm_trt::msda`, eager = the grid_sample reference) whose ONNX symbolic emits
+one `trt::MultiscaleDeformableAttnPlugin_TRT` node. Its inputs are value [1,S,8,32],
+spatial_shapes [4,2] int32, level_start_index [4] int32, sampling_locations [1,Q,8,4,4,2] and
+attention_weights [1,Q,8,4,4]. That is the HF module's own layout, so no transposes are needed. There
+are 12 nodes: 6 encoder and 6 decoder. The engine loads the plugin with `trt.init_libnvinfer_plugins`.
+The eager graph matches stock HF exactly. Two export dead ends: an `autograd.Function` symbolic hit
+`_Map_base::at` in torch 2.5's tracer, and `setType(...with_sizes)` failed because traced values have
+no static sizes here. Results are in `latency_trt_t4.json` → `msda_plugin` and in `results/mmgdino/trt/msda/`.
+
+| Engine (T4, TRT 10.3) | val mAP@50:95 | Δ vs PyTorch fp32 same input | GPU compute median (ms) | e2e median (ms) |
+| --- | --- | --- | --- | --- |
+| GridSample fp16 (above) | 0.6999 | -1.0 | 593.5 | 648.4 |
+| **MSDA plugin fp16** | **0.6903** | **-2.0** | **142.8** (p99 149.0); run 1: 161.2 (p99 173.7) | **197.4** (p90 204.9) |
+| MSDA plugin fp16 + fp32 LayerNorm/Softmax | 0.6846 | -2.6 | - | 190.2 |
+| MSDA plugin fp16, plugin pinned fp32 | build failed (no supported formats) | - | - | - |
+
+- **Speed:** the plugin is about 4x faster than GridSample. Each encoder deformable-attention block
+  drops from about 64 ms to about 3 ms. The engine now also beats PyTorch fp16 e2e (466 ms). The two
+  GPU-compute runs are **12% apart** (161 vs 143 ms), so they are not stable within 10%, and no third
+  run was taken. Quote 143-161 ms. The profiler layer sum is 168 ms: about 70 ms for the rest of the
+  encoder, 59 ms unattributed, and 33 ms for Swin-B.
+- **Accuracy:** fp16 now costs **2.0 pt** (1.0 pt more than the GridSample engine). Pinning
+  LayerNorm/Softmax to fp32 makes it worse (-2.6), so the loss is not in norm or softmax. The likely
+  cause is the plugin running in half precision (fp16 sampling locations and accumulation). Pinning
+  the plugin layer to fp32 does not build, because TRT finds no format combination once the int32
+  inputs are involved. The next thing to try is explicit fp32 Casts on the plugin's float inputs and
+  outputs. Not tried (time box).
+- **Cost:** about $0.65 (T4 at $0.258/h, about 2.5 h including two failed exports). The box was
+  destroyed. Test predictions were not scored.

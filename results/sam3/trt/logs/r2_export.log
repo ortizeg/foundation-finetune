@@ -1,0 +1,68 @@
+/workspace/sam3/sam3/model/model_misc.py:71: UserWarning: Flash Attention is disabled as it requires a GPU with Ampere (8.0) CUDA capability.
+  OLD_GPU, USE_FLASH_ATTN, MATH_KERNEL_ON = get_sdpa_settings()
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+2026-11-18 00:44:01,798 [ffm] patched vitdet.addmm_act (grad path unfused, fused dtype torch.bfloat16)
+2026-11-18 00:44:12,152 HTTP Request: HEAD https://huggingface.co/facebook/sam3/resolve/main/config.json "HTTP/1.1 200 OK"
+2026-11-18 00:44:12,324 HTTP Request: GET https://huggingface.co/facebook/sam3/resolve/main/config.json "HTTP/1.1 200 OK"
+2026-11-18 00:44:12,503 HTTP Request: HEAD https://huggingface.co/facebook/sam3/resolve/main/sam3.pt "HTTP/1.1 302 Found"
+2026-11-18 00:44:20,590 [ffm] loaded 1106 tensors from /workspace/t4/best.pt (0 left at base)
+2026-11-18 00:44:20,987 text consts: language_features(32, 5, 256):torch.float32, language_mask(5, 32):torch.bool, language_embeds(32, 5, 1024):torch.float32
+2026-11-18 00:44:28,329 rope -> real in 32 attention blocks
+2026-11-18 00:44:30,513 check (rewritten vs upstream, fp32): max|dscore| 1.90e-05 max|dbox| (x1008 px) 1.2078
+2026-11-18 00:44:32,622 check (rewritten vs upstream, fp32): max|dscore| 1.34e-05 max|dbox| (x1008 px) 1.1750
+2026-11-18 00:44:34,734 check (rewritten vs upstream, fp32): max|dscore| 2.62e-05 max|dbox| (x1008 px) 0.2953
+/workspace/sam3/sam3/model/vitdet.py:251: TracerWarning: Converting a tensor to a Python float might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  size = int(math.sqrt(xy_num))
+/workspace/sam3/sam3/model/vitdet.py:252: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  assert size * size == xy_num
+/workspace/sam3/sam3/model/vitdet.py:254: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if size != h or size != w:
+/workspace/sam3/sam3/model/vitdet.py:154: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if pad_h > 0 or pad_w > 0:
+/workspace/sam3/sam3/sam/rope.py:100: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  assert xk.shape[-2] != 0
+/workspace/sam3/sam3/sam/rope.py:53: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  assert freqs_cis.shape == (x.shape[-2], x.shape[-1])
+/workspace/sam3/sam3/model/vitdet.py:184: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if Hp > H or Wp > W:
+/workspace/sam3/sam3/model/model_misc.py:187: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  assert embed_dim == embed_dim_to_check, (
+/workspace/sam3/sam3/model/model_misc.py:194: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  assert head_dim * num_heads == embed_dim, (
+/workspace/sam3/sam3/model/model_misc.py:202: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  assert key.shape == value.shape, (
+/workspace/sam3/sam3/model/model_misc.py:338: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  assert key_padding_mask.shape == (
+/workspace/sam3/sam3/model/model_misc.py:371: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if attn_mask.size(0) == 1:
+/workspace/sam3/sam3/model/encoder.py:359: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  spatial_shapes = torch.tensor(
+/workspace/sam3/sam3/model/model_misc.py:951: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if pos_tensor.size(-1) == 2:
+/workspace/sam3/sam3/model/model_misc.py:953: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  elif pos_tensor.size(-1) == 4:
+/workspace/sam3/sam3/model/decoder.py:552: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  assert spatial_shapes.shape[0] == 1, (
+/workspace/sam3/sam3/model/decoder.py:361: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if torch.compiler.is_dynamo_compiling() or self.compilable_stored_size == (
+/workspace/sam3/sam3/model/decoder.py:417: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  assert deltas_x.shape[:3] == (bs, num_queries, W)
+/workspace/sam3/sam3/model/decoder.py:418: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  assert deltas_y.shape[:3] == (bs, num_queries, H)
+/workspace/sam3/sam3/model/decoder.py:424: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  assert B.shape[:4] == (bs, num_queries, H, W)
+/workspace/sam3/sam3/model/decoder.py:429: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  assert B.shape[2:] == (num_queries, H * W)
+/workspace/sam3/sam3/model/model_misc.py:265: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if attn_mask.shape != correct_3d_size:
+/workspace/sam3/sam3/model/sam3_image.py:314: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  assert num_o2m == (num_o2o if apply_dac else 0)
+/workspace/sam3/sam3/model/sam3_image.py:367: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if num_o2m > 0 and self.training:
+/workspace/ffm/models/sam3/trt/export_onnx.py:203: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if raw:  # check path: every (class, query) pair, before top-k
+2026-11-18 00:45:06,802 wrote /workspace/t4/sam3_raw.onnx
+inlined 22 If nodes
+total 22; nodes 18249
+EXPORTDONE

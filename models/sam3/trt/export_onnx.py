@@ -104,6 +104,52 @@ def rope_matmul() -> None:
     vitdet._ffm_rope_cache = cache
 
 
+def rope_gather() -> None:
+    """RoPE without strided slices or a matmul: x * cos + x[..., swap] * sin_signed.
+
+    ``swap`` exchanges each interleaved (re, im) pair (a constant-index Gather on the last
+    axis) and ``sin_signed`` carries the sign: out[2i] = a*c - b*s, out[2i+1] = b*c + a*s.
+    """
+    import sam3.model.vitdet as vitdet
+
+    def apply(xq, xk, freqs_cis_real, freqs_cis_imag, repeat_freqs_k=False):
+        assert not repeat_freqs_k
+        d = xq.shape[-1]
+        c = freqs_cis_real.repeat_interleave(2, -1)[None, None]
+        sign = torch.tensor([-1.0, 1.0], device=xq.device).repeat(d // 2)
+        s = (freqs_cis_imag.repeat_interleave(2, -1) * sign)[None, None]
+        idx = torch.arange(d, device=xq.device).view(-1, 2).flip(-1).reshape(-1)
+        q, k = xq.float(), xk.float()
+        return (q * c + q.index_select(-1, idx) * s).type_as(xq), \
+            (k * c + k.index_select(-1, idx) * s).type_as(xk)
+
+    vitdet.apply_rotary_enc_real = apply
+
+
+def attn_out_3d() -> None:
+    """ViT attention output as [B, L, C] (4-D transpose) before proj, instead of upstream's
+    5-D view(B, nH, H, W, d).permute(0, 2, 3, 1, 4): TensorRT 10.3 fp16 on sm75 mis-computes
+    that 5-D shuffle when it is fused into the proj GEMM. Same function."""
+    import sam3.model.vitdet as vitdet
+
+    def forward(self, x):
+        assert not self.cls_token and not self.use_rel_pos and not self.use_fa3
+        four = x.ndim == 4
+        if four:
+            B, H, W, _ = x.shape
+            L = H * W
+        else:
+            B, L, _ = x.shape
+        qkv = self.qkv(x).reshape(B, L, 3, self.num_heads, -1)
+        q, k, v = qkv.permute(2, 0, 3, 1, 4).unbind(0)
+        q, k = self._apply_rope(q, k)
+        o = torch.nn.functional.scaled_dot_product_attention(q, k, v)  # [B, nH, L, d]
+        o = self.proj(o.transpose(1, 2).reshape(B, L, -1))
+        return o.view(B, H, W, -1) if four else o
+
+    vitdet.Attention.forward = forward
+
+
 def rope_to_real(model: nn.Module) -> int:
     n = 0
     for mod in model.modules():
@@ -208,6 +254,8 @@ def main() -> None:
     ap.add_argument("--opset", type=int, default=17)
     ap.add_argument("--explicit-sdpa", action="store_true")
     ap.add_argument("--rope-matmul", action="store_true")
+    ap.add_argument("--rope-gather", action="store_true")
+    ap.add_argument("--attn-out-3d", action="store_true")
     ap.add_argument("--device", default="cuda", help="cpu: trace on CPU (explicit SDPA OOMs a T4)")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
@@ -233,6 +281,10 @@ def main() -> None:
         refs.append((x, sc, out["pred_boxes"].reshape(-1, 4)))
     if a.rope_matmul:
         rope_matmul()
+    if a.rope_gather:
+        rope_gather()
+    if a.attn_out_3d:
+        attn_out_3d()
     logging.info(f"rope -> real in {rope_to_real(model)} attention blocks")
     if hasattr(model.backbone, "language_backbone"):
         model.backbone.language_backbone = None  # not in the graph

@@ -19,7 +19,9 @@ normalise (pre), and x(W,H) scaling + conf threshold (post), like the published 
 
 Export-only patches (inference semantics unchanged):
   * MultiScaleDeformableAttention uses the HF port's pure-PyTorch grid_sample path (the
-    default when the `kernels` hub package is absent), which exports as ONNX GridSample.
+    default when the `kernels` hub package is absent), which exports as ONNX GridSample;
+    with msda="plugin" it exports instead as one custom node per call,
+    trt::MultiscaleDeformableAttnPlugin_TRT (TensorRT's fused kernel, libnvinfer_plugin).
   * get_reference_points / generate_encoder_output_proposals get python-int spatial shapes
     (static input; avoids a torch 2.5 ONNX Slice shape-inference segfault).
   * torch.special.logit(x, eps) -> log(x/(1-x)) on clamp(x, eps, 1-eps) (same math; avoids
@@ -81,6 +83,64 @@ def msda_gather(self_, value, value_spatial_shapes, value_spatial_shapes_list, l
     return out.permute(0, 2, 1, 3).reshape(B, Q, nH * C)
 
 
+def _msda_eager(value, spatial_shapes, level_start_index, sampling_locations, attention_weights):  # noqa: ARG001
+    """Reference multi-scale deformable attention (grid_sample, the HF/Deformable-DETR pure-PyTorch
+    path). Returns [B, Q, nH, C], the plugin's output layout."""
+    import torch.nn.functional as F  # noqa: N812
+
+    shapes = [(int(h), int(w)) for h, w in spatial_shapes.tolist()]
+    B, _, nH, C = value.shape
+    _, Q, _, L, P, _ = sampling_locations.shape
+    vals = value.split([h * w for h, w in shapes], dim=1)
+    grids = 2 * sampling_locations - 1
+    outs = []
+    for lvl, (h, w) in enumerate(shapes):
+        v = vals[lvl].flatten(2).transpose(1, 2).reshape(B * nH, C, h, w)
+        g = grids[:, :, :, lvl].transpose(1, 2).flatten(0, 1)  # B*nH, Q, P, 2
+        outs.append(F.grid_sample(v, g, mode="bilinear", padding_mode="zeros", align_corners=False))
+    aw = attention_weights.transpose(1, 2).reshape(B * nH, 1, Q, L * P)
+    o = (torch.stack(outs, dim=-2).flatten(-2) * aw).sum(-1).view(B, nH * C, Q).transpose(1, 2)
+    return o.reshape(B, Q, nH, C).contiguous()
+
+
+# Opaque torch op so the TorchScript ONNX exporter emits ONE node per call (an autograd.Function
+# with a symbolic hit "RuntimeError: _Map_base::at" in torch 2.5's tracer).
+_LIB = torch.library.Library("ffm_trt", "DEF")
+_LIB.define("msda(Tensor value, Tensor spatial_shapes, Tensor level_start_index, "
+            "Tensor sampling_locations, Tensor attention_weights) -> Tensor")
+_LIB.impl("msda", _msda_eager, "CompositeExplicitAutograd")
+
+
+def _msda_symbolic(g, value, spatial_shapes, level_start_index, sampling_locations, attention_weights):
+    """ffm_trt::msda -> trt::MultiscaleDeformableAttnPlugin_TRT. TensorRT's ONNX parser maps the
+    unknown op onto the libnvinfer_plugin creator of that name (fallback plugin importer, version
+    "1"). Plugin input layout (TRT OSS plugin/multiscaleDeformableAttnPlugin): value [B,S,nH,C]
+    float/half, spatial_shapes [L,2] int32, level_start_index [L] int32, sampling_locations
+    [B,Q,nH,L,P,2], attention_weights [B,Q,nH,L,P]; output [B,Q,nH,C]. This is the HF module's own
+    argument layout, so no transposes are needed."""
+    out = g.op("trt::MultiscaleDeformableAttnPlugin_TRT", value, spatial_shapes, level_start_index,
+               sampling_locations, attention_weights)
+    # The traced values carry no static sizes here; keep only the dtype. TensorRT takes the output
+    # dims from the plugin (getOutputDimensions), and the Reshape after it uses constant ints.
+    out.setType(value.type())
+    return out
+
+
+torch.onnx.register_custom_op_symbolic("ffm_trt::msda", _msda_symbolic, 17)
+
+
+def msda_plugin(self_, value, value_spatial_shapes, value_spatial_shapes_list, level_start_index,  # noqa: ARG001
+                sampling_locations, attention_weights, im2col_step):  # noqa: ARG001
+    shapes = [(int(h), int(w)) for h, w in value_spatial_shapes_list]
+    ss = torch.tensor(shapes, dtype=torch.int32, device=value.device)
+    starts = [0]
+    for h, w in shapes[:-1]:
+        starts.append(starts[-1] + h * w)
+    lsi = torch.tensor(starts, dtype=torch.int32, device=value.device)
+    out = torch.ops.ffm_trt.msda(value, ss, lsi, sampling_locations, attention_weights)
+    B, _, nH, C = value.shape
+    return out.reshape(B, sampling_locations.shape[1], nH * C)
+
 class _ConstText(nn.Module):
     """Stands in for the frozen BERT: returns the precomputed last_hidden_state."""
 
@@ -126,6 +186,8 @@ class Deploy(nn.Module):
             lambda self_, eo, pm, ss: _prop(self_, eo, pm, _ints(ss)))
         if msda == "gather":
             M.MultiScaleDeformableAttention.forward = msda_gather
+        elif msda == "plugin":
+            M.MultiScaleDeformableAttention.forward = msda_plugin
         self.model = model
         self.register_buffer("ids", ids)
         self.register_buffer("tmask", tmask)

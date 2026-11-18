@@ -19,7 +19,7 @@
   "note": "GT -> loc tokens -> parsed -> official scorer"
  },
  "hf_repo_private": true,
- "notes": "896 px recipe check, user-approved VALID ONLY; test not predicted. Compare peft@448 val 0.293.",
+ "notes": "896 px recipe check. test predicted after a user-approved RECIPE change found in audit; selection on val only. Test predicted once from the selected epoch-13 checkpoint (private HF ortizeg/ffm-paligemma2-peft_896) with the same predict.py settings; valid re-predicted first on an A100 SXM4 40GB and reproduced 0.4465 exactly (valid_repro_metrics.json). Compare peft@448 val 0.293 / test 0.278.",
  "arm": "peft_896",
  "arm_definition": "LoRA r=16 alpha=32 dropout 0.05 on Gemma-2 q,k,v,o (all layers) + multi-modal projector trainable (Q1 recipe: connector unfrozen); SigLIP and rest of Gemma frozen; bf16 base weights",
  "trainable_params": 9046272,
@@ -45,5 +45,20 @@
   }
  },
  "box_hours": 3.45,
- "cost_usd": 3.83
+ "cost_usd": 3.83,
+ "test_metrics": {
+  "mAP_50_95": 0.43206968903541565,
+  "mAP_50": 0.7734115719795227,
+  "mAP_75": 0.3895430564880371,
+  "per_class_ap50": {
+   "player": 0.9179521203041077,
+   "ball": 0.48881927132606506,
+   "referee": 0.8657898306846619,
+   "rim": 0.9786010980606079,
+   "number": 0.6158953905105591
+  }
+ },
+ "test_predict_box": "1x A100 SXM4 40GB (vast.ai, ~$0.54/h), ~1.1 box-h incl. slow HF download, about $0.6",
+ "t4_latency_median_ms": null,
+ "t4_latency_note": "not measured at 896 (4096 image tokens); needs a separate T4 run (follow-up). 448 peft T4 median 9924.7 ms."
 }

@@ -1,6 +1,5 @@
 {
   "model": "SAM 3 (full), ortizeg/ffm-sam3-full best.pt (epoch 15); peft shares the graph",
-  "status": "BLOCKED: engine builds and runs, but its outputs are wrong (val mAP 0.000), so no TensorRT latency is reportable",
   "gpu": "Tesla T4 (vast.ai instance 61095990, verified, driver 580.178.04), destroyed",
   "trt_version": "10.3.0 (pip tensorrt-cu12); also tried 10.16.1.11",
   "precision": "fp16 (BuilderFlag.FP16); also fp16 with LayerNorm/Softmax pinned to fp32",
@@ -82,5 +81,109 @@
   "cost_usd": 0.32,
   "box_hours": 1.95,
   "artifacts": "results/sam3/trt/ (engine-run JSON, invalid valid dumps + metrics, logs/); scripts models/sam3/trt/",
-  "measured_at": "2026-11-17"
+  "measured_at": "2026-11-17",
+  "status_r1": "BLOCKED: engine builds and runs, but its outputs are wrong (val mAP 0.000), so no TensorRT latency is reportable",
+  "round2": {
+    "status": "FIXED (round 2, 2026-11-18): engine outputs correct; reportable TensorRT fp16 T4 number",
+    "gpu": "Tesla T4 16 GB (vast.ai instance 61153702, verified, driver 595.91.07), destroyed",
+    "trt_version": "10.3.0",
+    "precision": "fp16 (BuilderFlag.FP16), no layers pinned (headline engine)",
+    "input": "images [1,3,1008,1008] float32, already resized + normalised (mean/std 0.5)",
+    "engine_scope": "unchanged from round 1 (ViT-L trunk + neck, CLS-only geometry encoder, fusion encoder, decoder + presence, scoring, box head, cxcywh->xyxy, top-300); text features baked in; resize/normalise, conf filter and x(W,H,W,H) on the host",
+    "onnx": "models/sam3/trt/export_onnx.py --attn-out-3d (opset 17, TorchScript exporter) -> fold_if.py; 18153 nodes after folding",
+    "root_cause": "TensorRT 10.3 fp16 on the T4 (sm75) mis-computes the ViT attention output projection when upstream's 5-D shuffle x.view(B,nH,H,W,d).permute(0,2,3,1,4).reshape(B,H,W,C) feeds the proj GEMM. First diverging tensor: /trunk/blocks.0/attn/proj/MatMul_output_0 (rel err 0.86, 4.5% of elements wrong, spread over every window/position/channel), while its input /trunk/blocks.0/attn/Reshape_10_output_0 is correct (6.3e-3). Precision-independent of the layers themselves: the same sub-graph is exact in an fp32 engine (1.5e-6), and stays wrong in fp16 with every blocks.0/attn layer pinned to fp32, the proj MatMul pinned to fp32, or builder optimisation level 0-3. Not the fused MHA: q, k, QK^T, softmax and attn@V are all correct.",
+    "bisection": "models/sam3/trt/cut_compare.py: per cut tensor, extract the sub-graph images -> T (only T as output, so fusion is not perturbed), build it alone, compare with ONNX Runtime CPU fp32 on one valid image. Logs: results/sam3/trt/logs/r2_cut{1,2,3,4}.log",
+    "fix": "Export rewrite (--attn-out-3d): attention output as o.transpose(1,2).reshape(B,L,C) -> proj -> view(B,H,W,C), i.e. a 4-D transpose instead of the 5-D permute. Same function; no extra engine outputs. Alternative fix also verified: keep the original ONNX and mark each attn/Reshape_10 output (35 tensors) as an extra fp16 engine output (trt_run.py --mark).",
+    "probe_image_check": "first valid image: fixed engine top-10 0.955/0.949/0.946/... labels [0,0,2,0,0,2,0,0,0,2], 24 boxes >= 0.25, same as ONNX Runtime fp32 (round 1 broken engine: top 0.004)",
+    "gpu_compute_runs": [
+      {
+        "median_ms": 423.4961700439453,
+        "p99_ms": 428.7959899902344,
+        "iters": 300
+      },
+      {
+        "median_ms": 432.0531921386719,
+        "p99_ms": 436.56207275390625,
+        "iters": 300
+      }
+    ],
+    "e2e_runs": [
+      {
+        "median_ms": 439.48871456086636,
+        "p90_ms": 442.4325469881296,
+        "mean_ms": 439.4415863711182,
+        "n": 282
+      },
+      {
+        "median_ms": 440.7759510213509,
+        "p90_ms": 443.3447129558772,
+        "mean_ms": 440.8177855583106,
+        "n": 282
+      }
+    ],
+    "reported": {
+      "gpu_compute_median_ms": 432.0531921386719,
+      "gpu_compute_p99_ms": 436.56207275390625,
+      "e2e_median_ms": 440.7759510213509,
+      "e2e_p90_ms": 443.3447129558772
+    },
+    "timing": "GPU compute: common/trt_time.py time_engine (device-resident IO, CUDA events), 50 warm-up + 300 iters x 2 runs; e2e: common/latency.py protocol (94 test images timed only, 10 warm-up, 3 passes, 2 runs, conf 0.25)",
+    "val_mAP_50_95": {
+      "pytorch_bf16": 0.7085256576538086,
+      "trt_fp16": 0.7001528739929199,
+      "trt_fp16_fp32norm": 0.7009512186050415,
+      "trt_fp16_markattn": 0.700564444065094,
+      "delta_trt_fp16_vs_pytorch_pt": -0.84
+    },
+    "val_mAP_50": {
+      "pytorch_bf16": 0.9713529348373413,
+      "trt_fp16": 0.9711953997612
+    },
+    "val_mAP_75": {
+      "pytorch_bf16": 0.8125669956207275,
+      "trt_fp16": 0.796901285648346
+    },
+    "variants": {
+      "fp16_fp32norm": {
+        "note": "199 LayerNorm/Softmax layers pinned to fp32 (OBEY_PRECISION_CONSTRAINTS)",
+        "gpu_compute_runs": [
+          {
+            "median_ms": 416.59552001953125,
+            "p99_ms": 423.05767822265625,
+            "iters": 300
+          },
+          {
+            "median_ms": 424.4181365966797,
+            "p99_ms": 426.98870849609375,
+            "iters": 300
+          }
+        ],
+        "val_mAP_50_95": 0.7009512186050415
+      },
+      "fp16_markattn": {
+        "note": "original ONNX, 35 attn/Reshape_10 tensors marked as extra fp16 outputs",
+        "gpu_compute_runs": [
+          {
+            "median_ms": 436.1961669921875,
+            "p99_ms": 442.5664367675781,
+            "iters": 300
+          },
+          {
+            "median_ms": 437.48085021972656,
+            "p99_ms": 443.1922912597656,
+            "iters": 300
+          }
+        ],
+        "val_mAP_50_95": 0.700564444065094
+      }
+    },
+    "accuracy_notes": "fp16 is 0.84 pt below the PyTorch number (0.7002 vs 0.7085), above the brief's 0.5 pt line. AP50 is unchanged (0.9712 vs 0.9714) and per-class AP50 matches to 3 decimals; the loss is at high IoU (mAP75 0.797 vs 0.813), i.e. box precision. Pinning LayerNorm/Softmax to fp32 does not recover it (0.7010). Caveats: the PyTorch reference dump is bf16, not fp32, and the fp32 export rewrites already move boxes by up to 1.2 px at 1008 vs upstream (round-1 check). An ONNX Runtime fp32 valid dump (to split export vs fp16 error) was started on CPU but killed unfinished at the time box; ONNX Runtime CUDA EP fp32 does not fit in the T4's 15 GB (BFC arena OOM allocating 4.3 GB at /encoder/layers.0/self_attn/Softmax).",
+    "export_check": "ONNX Runtime CUDA EP fp32: OOM on the T4 (see accuracy_notes). Export correctness rests on round 1 (PyTorch fp32 vs rewritten graph max|dscore| 2.6e-5; ORT CPU reproduces the PyTorch probe) plus cut_compare: TRT fp32 matches ORT CPU fp32 to <=3e-6 through ViT block 0.",
+    "cost_usd": 0.4,
+    "box_hours": 1.42,
+    "dph": 0.284,
+    "artifacts": "results/sam3/trt/r2/ (engine JSON, valid dumps + metrics), results/sam3/trt/logs/r2_*.log; scripts models/sam3/trt/ (export_onnx.py --attn-out-3d, cut_compare.py, trt_run.py --mark/--probe-only, ort_check.py, ort_dump.py, box_setup.sh)",
+    "measured_at": "2026-11-18"
+  },
+  "status": "FIXED (round 2, 2026-11-18): engine outputs correct; reportable TensorRT fp16 T4 number; see round2. Round-1 fields below are kept as recorded."
 }

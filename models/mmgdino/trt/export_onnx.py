@@ -42,7 +42,7 @@ def main() -> None:
     ap.add_argument("--ref-valid", type=Path)
     ap.add_argument("--opset", type=int, default=17)
     ap.add_argument("--no-sim", action="store_true")
-    ap.add_argument("--msda", default="grid_sample", choices=["grid_sample", "gather"])
+    ap.add_argument("--msda", default="grid_sample", choices=["grid_sample", "gather", "plugin"])
     ap.add_argument("--no-fold", action="store_true", help="disable torch.onnx constant folding")
     ap.add_argument("--export-device", default="cuda", help="device for the trace/export")
     a = ap.parse_args()
@@ -83,7 +83,8 @@ def main() -> None:
     xnet, xpx = (net, px) if a.export_device == "cuda" else (net.to(a.export_device), px.to(a.export_device))
     with torch.no_grad():
         torch.onnx.export(xnet, (xpx,), str(raw), opset_version=a.opset, input_names=["pixel_values"],
-                          output_names=["boxes", "scores", "labels"], do_constant_folding=not a.no_fold)
+                          output_names=["boxes", "scores", "labels"], do_constant_folding=not a.no_fold,
+                          custom_opsets={"trt": 1} if a.msda == "plugin" else None)
     net = xnet.to(dev)
     print(f"exported {raw} in {time.time() - t0:.0f}s, {raw.stat().st_size / 1e6:.0f} MB")  # noqa: T201
     if a.no_sim:

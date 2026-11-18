@@ -149,3 +149,11 @@ Next session: when runs land → extend report (round-2 tables: equal-effort, 64
 - 17:45 owlv2 mid test 0.509 (< peft 0.541; no gain). HF TOKEN ROTATED by user: old token (on running boxes) returns 401 → remaining box HF pushes will fail; finishers must push from the Mac using the fresh token: `zsh -ic 'printf %s "$HF_KEY"'` (session env is stale).
 - 18:20 deimm 1280 3 seeds test 0.782 ± 0.011 (vs 0.700 @640); TRT T4 1280 18.2 ms. paligemma2 peft_896 VAL 0.447 (vs 0.293 @448; test not predicted — needs user OK). Remaining: yolo26m 1280_s0 only.
 - 18:45 ALL ROUND-2 RUNS DONE. yolo26m 1280 3 seeds test 0.771 ± 0.002 (T4 TRT 20.2 ms). Watch cron stopped. Pending user: paligemma2 896 test predict (~$1), qwen3vl merger-unfrozen rerun (~$2.75). Then: report rewrite + PRs in a fresh session.
+
+## 2026-11-17 ~19:00 EST — follow-ups (user-approved)
+- Non-project ComfyUI box 61049246 destroyed at user request.
+- Launched: paligemma2 peft_896 test predict; qwen3vl merger-unfrozen reruns (8B + 4B, test once); mmgdino TRT with MSDA plugin; sam3 TRT debug (time-boxed). Budget ~$12.
+- 20:55 paligemma2 peft_896 TEST (once, user-approved): 0.4321 mAP@50:95 / 0.773 mAP@50 (448 peft test 0.278); valid re-predict reproduced 0.4465. Box 61153253 (A100 40GB) destroyed, ~$0.6. T4 latency at 896 is a follow-up.
+- 21:01 sam3 TRT fixed: TRT 10.3 fp16 mis-computes ViT attn 5-D permute->proj GEMM on T4; export rewrite (--attn-out-3d). T4 fp16 432.1 ms GPU / 440.8 ms e2e (PyTorch 1137.5); val 0.7002 vs 0.7085 (-0.84 pt, high-IoU only). Box 61153702 destroyed, $0.40.
+- 21:17 qwen3vl merger-unfrozen reruns DONE (test once each). peft_merger 8B ep4: val 0.554 / test 0.570 (old 0.548); peft_4b_merger 4B ep5: val 0.553 / test 0.588 (old 0.533). $2.72. HF private ffm-qwen3vl-{peft,peft-4b}-merger. Both boxes destroyed.
+- ~03:00 mmgdino TRT MSDA plugin (MultiscaleDeformableAttnPlugin_TRT, TRT 10.3): fp16 GPU compute 143-161 ms (2 runs 12% apart) vs 594 GridSample, e2e 197 ms; val 0.6903 (-2.0 pt vs PT fp32 0.7103; fp32 norm/softmax 0.6846, plugin-fp32 build fails). Box 61153443 destroyed, ~$0.65. latency_trt_t4.json -> msda_plugin.

@@ -1,0 +1,6 @@
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:604] Reading dangerously large protocol message.  If the message turns out to be larger than 2147483647 bytes, parsing will be halted for security reasons.  To increase the limit (or to disable these warnings), see CodedInputStream::SetTotalBytesLimit() in google/protobuf/io/coded_stream.h.
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:81] The total number of bytes read was 1900833845
+2026-11-18 01:08:43,890 marked 35 tensors as outputs (attn/Reshape_10_output_0$)
+[11/18/2026-01:10:22] [TRT] [W] UNSUPPORTED_STATE: Skipping tactic 0 due to insufficient memory on requested size of 8785532160 detected for tactic 0x0000000000000000.Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+2026-11-18 01:12:00,324 built /workspace/t4/sam3_fp16_markattn.engine in 204s (911 MiB)
+2026-11-18 01:12:01,592 probe boston-celtics-new-york-knicks top10 [0.95508, 0.94971, 0.94629, 0.94287, 0.93945, 0.93848, 0.93604, 0.93115, 0.90918, 0.90479] labels [0, 0, 2, 0, 0, 2, 0, 0, 0, 2] n>=0.25 24

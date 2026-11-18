@@ -170,5 +170,94 @@
     "Engine build 887 s (fp16) on the T4. Test split untouched (e2e timing only reads the 94 test images; no predictions scored)."
   ],
   "cost_usd": 0.4,
-  "measured_at": "2026-11-17"
+  "measured_at": "2026-11-17",
+  "msda_plugin": {
+    "summary": "Deformable attention as TensorRT's fused MultiscaleDeformableAttnPlugin_TRT instead of ONNX GridSample: about 4x faster (GPU compute 143-161 ms vs 593 ms; e2e 197 ms vs 648 ms, and faster than PyTorch fp16 e2e 466 ms), but fp16 val mAP@50:95 drops 2.0 pt vs PyTorch fp32 at the same input (0.6903 vs 0.7103), 1.0 pt more than the GridSample fp16 engine.",
+    "plugin": "MultiscaleDeformableAttnPlugin_TRT v1 from libnvinfer_plugin in the pip tensorrt-cu12==10.3.0 wheel, registered with trt.init_libnvinfer_plugins(logger, ''); ONNX parser maps the custom node via its fallback plugin importer",
+    "export": "deploy.py msda='plugin': MultiScaleDeformableAttention.forward -> torch.ops.ffm_trt.msda (torch.library op, eager = grid_sample reference) with an ONNX symbolic emitting trt::MultiscaleDeformableAttnPlugin_TRT(value [1,S,8,32], spatial_shapes [4,2] int32 const, level_start_index [4] int32 const, sampling_locations [1,Q,8,4,4,2], attention_weights [1,Q,8,4,4]) -> [1,Q,8,32], then Reshape to [1,Q,256]. 12 nodes: 6 encoder self-attn + 6 decoder cross-attn. Eager check vs stock HF: max score diff 0.0, 300/300 classes. Raw ONNX, opset 17, exported on CPU, no onnxsim.",
+    "engine_scope": "same as the GridSample engine (backbone .. decode, top-300), only the MSDA op differs",
+    "precision": "fp16 (BuilderFlag.FP16), plugin free to pick fp16 or fp32 I/O",
+    "build_s": {
+      "fp16": 435,
+      "fp16_fp32_norm_softmax": 345
+    },
+    "gpu_compute": {
+      "tool": "models/mmgdino/trt/trt_time_plugin.py (common/trt_time.py + plugin registration; warmup 200, 1000 iters, 2 runs)",
+      "runs": [
+        {
+          "median_ms": 161.19395446777344,
+          "p99_ms": 173.72105407714844,
+          "iters": 1000
+        },
+        {
+          "median_ms": 142.78480529785156,
+          "p99_ms": 148.9799346923828,
+          "iters": 1000
+        }
+      ],
+      "reported_median_ms": 142.78480529785156,
+      "reported_p99_ms": 148.9799346923828,
+      "stable_within_10pct": false,
+      "note": "the two same-config runs differ by 12% (161.2 vs 142.8 ms median); a third run was not taken (box destroyed). Treat GPU compute as 143-161 ms. The IProfiler layer sum is 168 ms."
+    },
+    "e2e": {
+      "runs": [
+        {
+          "median_ms": 202.18297198880464,
+          "p90_ms": 210.4175150161609,
+          "mean_ms": 203.1811274342893,
+          "n": 282
+        },
+        {
+          "median_ms": 197.40985799580812,
+          "p90_ms": 204.9164780182764,
+          "mean_ms": 197.9957532301935,
+          "n": 282
+        }
+      ],
+      "reported_median_ms": 197.40985799580812,
+      "reported_p90_ms": 204.9164780182764,
+      "stable_within_10pct": true
+    },
+    "val_mAP_50_95": {
+      "pytorch_fp32_engine_input": 0.7103098630905151,
+      "pytorch_meta_json": 0.7131965756416321,
+      "trt_fp16_plugin": 0.6903313994407654,
+      "delta_vs_pt_same_input": -0.019978463649749756,
+      "trt_fp16_gridsample_previous": 0.6999236345291138
+    },
+    "val_mAP_50": {
+      "trt_fp16_plugin": 0.9562662243843079
+    },
+    "variants": {
+      "fp16 + fp32 LayerNorm/Softmax (192 layers pinned)": {
+        "val_mAP_50_95": 0.684583842754364,
+        "delta_vs_pt_same_input": -0.025726020336151123,
+        "e2e_median_ms": 190.18522099941038,
+        "e2e_p90_ms": 196.37949799653143,
+        "note": "does not recover accuracy (0.6846, worse than plain fp16); the loss is not in norm/softmax"
+      },
+      "fp16 + plugin pinned to fp32": {
+        "status": "build failed",
+        "error": "TRT optimizer: 'No supported formats for .../MultiscaleDeformableAttnPlugin_TRT' (forcing layer precision fp32 on a plugin with int32 inputs leaves no valid format combination). Would need fp32 casts on the plugin's float inputs instead of a layer precision constraint; not tried (time box)."
+      }
+    },
+    "profile_fp16": {
+      "total_ms_profiled": 168.12692479568074,
+      "groups_ms": {
+        "encoder_other": 70.33806394692513,
+        "other": 58.709542462625535,
+        "swin_backbone": 33.066108785383406,
+        "decoder_other": 5.118320003896953,
+        "input_proj": 0.89488959684968
+      },
+      "note": "each encoder MSDA plugin call is ~3 ms (vs ~54 ms + ~10 ms setup for GridSample). The remaining time is the rest of the encoder (fusion/text attention, FFN; ~70 ms), unattributed 'other' (~59 ms) and Swin-B (~33 ms)."
+    },
+    "accuracy_notes": "Not isolated. Likely cause: the plugin runs in fp16 (half value + half sampling locations, fp16 accumulation in the kernel), adding sampling-coordinate error on top of the ~1 pt fp16 loss already seen with GridSample. Next step to try: keep sampling_locations/attention_weights fp32 by inserting Casts into the plugin inputs, or an fp32 build of just the encoder.",
+    "artifacts": "results/mmgdino/trt/msda/ (timing, e2e, valid dumps + metrics, profile, run3.log); scripts models/mmgdino/trt/{deploy.py,export_onnx.py,trt_eval.py,trt_time_plugin.py,t4_run3.sh}",
+    "gpu": "Tesla T4, vast.ai instance 61153443 (verified, $0.258/h), destroyed",
+    "cost_usd": 0.65,
+    "measured_at": "2026-11-18",
+    "test_split": "untouched (e2e timing reads the 94 test images; no test predictions scored)"
+  }
 }

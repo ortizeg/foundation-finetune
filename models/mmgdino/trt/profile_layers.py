@@ -14,6 +14,8 @@ from pathlib import Path
 import tensorrt as trt
 import torch
 
+trt.init_libnvinfer_plugins(trt.Logger(trt.Logger.WARNING), "")  # MSDA plugin engines
+
 
 class Prof(trt.IProfiler):
     def __init__(self) -> None:

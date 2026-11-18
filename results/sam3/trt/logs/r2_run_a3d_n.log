@@ -1,0 +1,7 @@
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:604] Reading dangerously large protocol message.  If the message turns out to be larger than 2147483647 bytes, parsing will be halted for security reasons.  To increase the limit (or to disable these warnings), see CodedInputStream::SetTotalBytesLimit() in google/protobuf/io/coded_stream.h.
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:81] The total number of bytes read was 1900819508
+2026-11-18 01:34:09,487 pinned 199 norm/softmax layers to fp32
+2026-11-18 01:36:12,755 built /workspace/t4/sam3_fp16_a3d_fp32norm.engine in 131s (911 MiB)
+2026-11-18 01:41:07,820 gpu compute: [{'median_ms': 416.59552001953125, 'p99_ms': 423.05767822265625, 'iters': 300}, {'median_ms': 424.4181365966797, 'p99_ms': 426.98870849609375, 'iters': 300}]
+2026-11-18 01:41:50,681 valid dump: 96 images, 26428 boxes
+{"tag": "fp16_a3d_fp32norm", "trt_version": "10.3.0", "fp32_norm": true, "gpu": "Tesla T4", "gpu_compute_runs": [{"median_ms": 416.59552001953125, "p99_ms": 423.05767822265625, "iters": 300}, {"median_ms": 424.4181365966797, "p99_ms": 426.98870849609375, "iters": 300}]}

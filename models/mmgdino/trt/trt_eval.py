@@ -30,7 +30,10 @@ _FP32_KINDS = {
     "norm": {trt.LayerType.NORMALIZATION},
     "softmax": {trt.LayerType.SOFTMAX},
     "reduce": {trt.LayerType.REDUCE},
+    "plugin": {trt.LayerType.PLUGIN_V2, *([trt.LayerType.PLUGIN_V3] if hasattr(trt.LayerType, "PLUGIN_V3") else [])},
 }
+# Register libnvinfer_plugin creators (MultiscaleDeformableAttnPlugin_TRT for --msda plugin exports).
+trt.init_libnvinfer_plugins(trt.Logger(trt.Logger.WARNING), "")
 
 
 def build(onnx_path: Path, fp16: bool, fp32_kinds: set) -> bytes:
@@ -106,7 +109,7 @@ def main() -> None:
     ap.add_argument("onnx", type=Path)
     ap.add_argument("--engine", type=Path, required=True)
     ap.add_argument("--fp32", action="store_true", help="no FP16 flag (fp32/tf32 engine)")
-    ap.add_argument("--fp32-layers", default="", help="comma list of: norm,softmax,reduce")
+    ap.add_argument("--fp32-layers", default="", help="comma list of: norm,softmax,reduce,plugin")
     ap.add_argument("--valid-out", type=Path, required=True)
     ap.add_argument("--e2e-out", type=Path)
     ap.add_argument("--name", default="MM-Grounding-DINO Swin-B (peft), TensorRT fp16")
