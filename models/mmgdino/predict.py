@@ -32,6 +32,10 @@ def main() -> None:
     dev = torch.device("cuda")
     tok = AutoTokenizer.from_pretrained(args.ckpt)
     model = MMGroundingDinoForObjectDetection.from_pretrained(args.ckpt).to(dev).eval()
+    from mmgd import CocoDet, collate
+
+    px, mask = collate([CocoDet(args.data / args.split, train=False, scales=[args.short], max_size=args.max_size)[0]])[:2]
+    print(json.dumps({"input_shape": list(px.shape), "image_hw": [int(mask[0].sum(0).max()), int(mask[0].sum(1).max())]}))  # noqa: T201
     dump = predict_split(model, tok, args.data / args.split, args.short, args.max_size, args.thr, dev)
     args.out.write_text(json.dumps(dump))
     n = sum(len(v) for v in dump.values())

@@ -33,7 +33,12 @@ from common.latency import time_predictor  # noqa: E402
 from llmdet_common import pil_to_u8, to_pixels  # noqa: E402
 
 trt.init_libnvinfer_plugins(trt.Logger(trt.Logger.WARNING), "")  # MSDA plugin
-SHAPES = {"pixel_values": (1, 3, 750, 1333), "orig_target_sizes": (1, 2)}
+import os  # noqa: E402
+
+# Input size: round 1 = 750x1333 (short 800 / cap 1333). E5 sets LLMDET_HW=360,640 (long side 640).
+_H, _W = (int(v) for v in os.environ.get("LLMDET_HW", "750,1333").split(","))
+LONG_CAP = max(_H, _W)
+SHAPES = {"pixel_values": (1, 3, _H, _W), "orig_target_sizes": (1, 2)}
 DTYPES = {"orig_target_sizes": "int64"}
 DATA = Path("/workspace/data/merged5")
 
@@ -93,7 +98,7 @@ class Runner:
     @torch.no_grad()
     def __call__(self, im, conf: float) -> list[dict]:
         w, h = im.size
-        px = to_pixels(pil_to_u8(im).to("cuda", non_blocking=True), 800, 1333)
+        px = to_pixels(pil_to_u8(im).to("cuda", non_blocking=True), 800, LONG_CAP)
         assert tuple(px.shape) == SHAPES["pixel_values"][1:], px.shape
         self.bufs["pixel_values"].copy_(px[None])
         self.bufs["orig_target_sizes"].copy_(torch.tensor([[w, h]], device="cuda"))

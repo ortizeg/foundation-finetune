@@ -21,7 +21,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
-from deploy import H, W, Deploy  # noqa: E402
+from deploy import MAX_SIZE, SHORT, H, W, Deploy  # noqa: E402
 from mmgd import class_token_map, decode, text_inputs, to_tensor  # noqa: E402
 
 DATA = Path("/workspace/data/merged5")
@@ -55,7 +55,7 @@ def main() -> None:
 
     img_path = sorted((DATA / "valid").glob("*.jpg"))[0]
     img = Image.open(img_path).convert("RGB")
-    px = to_tensor(img, 800, 1600).unsqueeze(0).to(dev)
+    px = to_tensor(img, SHORT, MAX_SIZE).unsqueeze(0).to(dev)
     assert px.shape[-2:] == (H, W), px.shape
 
     # 1) stock HF forward + mmgd.decode (fp32, same unpadded input)
@@ -106,7 +106,7 @@ def main() -> None:
         with torch.no_grad():
             for im in coco["images"]:
                 img = Image.open(DATA / "valid" / im["file_name"]).convert("RGB")
-                x = to_tensor(img, 800, 1600).unsqueeze(0).to(dev)
+                x = to_tensor(img, SHORT, MAX_SIZE).unsqueeze(0).to(dev)
                 dump[im["file_name"]] = to_dets(*net(x), img.size, 0.01)
         a.ref_valid.write_text(json.dumps(dump))
         print(f"wrote {a.ref_valid}")  # noqa: T201

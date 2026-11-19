@@ -112,6 +112,8 @@ def predict_split(model, processor, split: str, short: int, long_cap: int, devic
         with torch.autocast("cuda", dtype=torch.bfloat16):
             out = model(pixel_values=px, pixel_mask=torch.ones_like(px[:, 0], dtype=torch.long),
                         **tok)
+        if i == 0:
+            print(f"SHAPE predict {split} pixel_values={tuple(px.shape)} orig={w}x{h}", flush=True)
         dump[fname] = decode(out.logits[0], out.pred_boxes[0], lmap, w, h, thr, topk)
     return dump
 
@@ -220,6 +222,9 @@ def main() -> None:
             short = random.choice(scales)
             px = torch.stack([to_pixels(im.to(device, non_blocking=True), short, args.long_cap)
                               for im in imgs])
+            if it == 0:
+                print(f"SHAPE train batch pixel_values={tuple(px.shape)} short={short} "
+                      f"long_cap={args.long_cap}", flush=True)
             tg = [{k: v.to(device) for k, v in t.items()} for t in targets]
             with torch.autocast("cuda", dtype=torch.bfloat16):
                 out = model(pixel_values=px,

@@ -303,5 +303,126 @@
     "Static batch 1 and a fixed 750x1333 input: every basketball frame is 1920x1080, so short 800 / cap 1333 always gives 750x1333."
   ],
   "cost_usd": 0.49,
-  "box": "vast.ai Tesla T4 instance 61095709 (offer 13080911, $0.170/h, ~2.9 h), destroyed 2026-11-17 ~19:13 UTC"
+  "box": "vast.ai Tesla T4 instance 61095709 (offer 13080911, $0.170/h, ~2.9 h), destroyed 2026-11-17 ~19:13 UTC",
+  "e5_640": {
+    "model": "LLMDet-large fine-tuned at long side 640 (peft, seed 0; ortizeg/ffm-llmdet-peft_640_s0)",
+    "experiment": "Round 2 E5 (reverse resolution parity)",
+    "runtime": "TensorRT 10.3.0 (pip tensorrt-cu12), fp16, MSDA plugin (same path as round-1 plugin_fp16)",
+    "gpu": "Tesla T4",
+    "input": "pixel_values 1x3x360x640 float32 (1920x1080 frames, long side 640, aspect kept; ImageNet-normalised outside the engine) + orig_target_sizes 1x2 int64 [w,h]",
+    "static_level_sizes": [
+      [
+        90,
+        160
+      ],
+      [
+        45,
+        80
+      ],
+      [
+        23,
+        40
+      ],
+      [
+        12,
+        20
+      ],
+      [
+        6,
+        10
+      ]
+    ],
+    "export": "export_onnx.py --static --msda-plugin --device cpu (LLMDET_HW=360,640) -> polygraphy surgeon sanitize --fold-constants --num-passes 4; engine build 456 s",
+    "warmup": 200,
+    "iters": 1000,
+    "gpu_compute": {
+      "runs": [
+        {
+          "median_ms": 104.85236740112305,
+          "p99_ms": 429.8285217285156,
+          "iters": 1000
+        },
+        {
+          "median_ms": 106.56840133666992,
+          "p99_ms": 429.6786804199219,
+          "iters": 1000
+        }
+      ],
+      "reported_median_ms": 106.56840133666992,
+      "reported_p99_ms": 429.6786804199219,
+      "first_timing_pair": [
+        {
+          "median_ms": 90.61318588256836,
+          "p99_ms": 97.60979461669922,
+          "iters": 1000
+        },
+        {
+          "median_ms": 101.76927947998047,
+          "p99_ms": 118.56419372558594,
+          "iters": 1000
+        }
+      ],
+      "timing_note": "First pair (right after the build) was 90.6 / 101.8 ms, 12% apart, so the engine was re-timed with a second pair: 104.9 / 106.6 ms (within 2%), reported. The p99 of the second pair (~430 ms) reflects occasional stalls with the T4 at 83 C; medians are stable."
+    },
+    "gpu_compute_median_ms": 106.56840133666992,
+    "e2e": {
+      "protocol": {
+        "batch": 1,
+        "conf": 0.25,
+        "warmup_images": 10,
+        "passes": 3,
+        "images": 94,
+        "path": "PIL RGB in -> merged5 boxes out",
+        "runtime": "TensorRT 10.3.0 Python runtime"
+      },
+      "runs": [
+        {
+          "median_ms": 106.98863491415977,
+          "p90_ms": 110.83079129457474,
+          "mean_ms": 107.09918372280208,
+          "n": 282
+        },
+        {
+          "median_ms": 112.83553764224052,
+          "p90_ms": 150.18673986196518,
+          "mean_ms": 139.34979443801632,
+          "n": 282
+        }
+      ],
+      "stable_within_10pct": true,
+      "reported_median_ms": 112.83553764224052,
+      "reported_p90_ms": 150.18673986196518,
+      "environment": {
+        "python": "3.11.10",
+        "dtype": "trt-e5_640_fp16",
+        "torch": "2.5.1+cu124",
+        "cuda": "12.4",
+        "gpu": "Tesla T4",
+        "nvidia_smi": "Tesla T4, 560.35.03, 15360 MiB, 1590 MHz"
+      },
+      "measured_at": "2026-11-19T03:59:59.985624+00:00"
+    },
+    "e2e_median_ms": 112.83553764224052,
+    "val_map_50_95_pytorch": 0.682144045829773,
+    "val_map_50_95_trt": 0.6746860146522522,
+    "val_metrics_trt": {
+      "mAP_50_95": 0.6746860146522522,
+      "mAP_50": 0.9593441486358643,
+      "mAP_75": 0.7799662947654724,
+      "per_class_ap50": {
+        "player": 0.9834964871406555,
+        "ball": 0.8826205730438232,
+        "referee": 0.9745878577232361,
+        "rim": 0.9870147705078125,
+        "number": 0.9690011739730835
+      }
+    },
+    "delta_map_pt": -0.75,
+    "native_comparison": {
+      "gpu_compute_median_ms": 334.7501678466797,
+      "e2e_median_ms": 344.3625885993242,
+      "input": "1x3x750x1333"
+    },
+    "notes": "Val only (test not touched by TRT). Box ffm-llmdet-e5-trt (vast T4, $0.167/h, 0.86 h, ~$0.14), destroyed."
+  }
 }

@@ -259,5 +259,88 @@
     "cost_usd": 0.65,
     "measured_at": "2026-11-18",
     "test_split": "untouched (e2e timing reads the 94 test images; no test predictions scored)"
+  },
+  "e5_640": {
+    "summary": "E5 (round2.md): peft_640_s0 at long side 640, TensorRT fp16 + MSDA plugin on T4. GPU compute 50.9 ms median (3 runs 50.6-50.9), e2e 82.0 ms, vs 143-161 ms GPU / 197 ms e2e for the native-resolution (1422x800) msda_plugin engine. Val mAP@50:95 0.5648 TRT fp16 vs 0.5681 PyTorch fp32 at the same input (-0.3 pt).",
+    "model": "MM-Grounding-DINO Swin-B (peft_640_s0), ortizeg/ffm-mmgdino-peft_640_s0 (private)",
+    "gpu": "Tesla T4 (vast.ai instance 61371397, label ffm-mmgdino-e5-trt, verified, $0.170/h)",
+    "image": "pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime",
+    "trt_version": "10.3.0",
+    "precision": "fp16 (BuilderFlag.FP16, no layer precision constraints; forced_fp32=0)",
+    "msda": "MultiscaleDeformableAttnPlugin_TRT (same path as msda_plugin)",
+    "input": "pixel_values float32 1x3x360x640 static (MMGD_MAX_SIZE=640: 1920x1080 -> 640x360), pixel_mask all ones, NOT the padded 384x640 batch tensor train.py/predict.py use (those pad 360->384 with a pixel mask). The engine runs the unpadded 360x640 input.",
+    "build_s": 503,
+    "gpu_compute": {
+      "tool": "models/mmgdino/trt/trt_time_plugin.py (warmup 200, 1000 iters, 3 runs)",
+      "runs": [
+        {
+          "median_ms": 50.641136169433594,
+          "p99_ms": 51.2295036315918,
+          "iters": 1000
+        },
+        {
+          "median_ms": 50.85515213012695,
+          "p99_ms": 51.457374572753906,
+          "iters": 1000
+        },
+        {
+          "median_ms": 50.9040641784668,
+          "p99_ms": 51.41299057006836,
+          "iters": 1000
+        }
+      ],
+      "reported_median_ms": 50.9040641784668,
+      "stable_within_10pct": true
+    },
+    "e2e": {
+      "protocol": {
+        "batch": 1,
+        "conf": 0.25,
+        "warmup_images": 10,
+        "passes": 3,
+        "images": 94,
+        "path": "PIL RGB in -> merged5 boxes out",
+        "runtime": "TensorRT 10.3.0"
+      },
+      "runs": [
+        {
+          "median_ms": 80.41502442210913,
+          "p90_ms": 98.64474087953568,
+          "mean_ms": 84.12089754318725,
+          "n": 282
+        },
+        {
+          "median_ms": 81.99320640414953,
+          "p90_ms": 98.82195573300123,
+          "mean_ms": 84.41583792091156,
+          "n": 282
+        }
+      ],
+      "reported_median_ms": 81.99320640414953,
+      "reported_p90_ms": 98.82195573300123,
+      "stable_within_10pct": true,
+      "environment": {
+        "python": "3.11.10",
+        "dtype": "fp16",
+        "torch": "2.5.1+cu124",
+        "cuda": "12.4",
+        "gpu": "Tesla T4",
+        "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+      }
+    },
+    "val_mAP_50_95": {
+      "pytorch_meta_json_384x640_padded": 0.5669870376586914,
+      "pytorch_fp32_engine_input_360x640": 0.5680603981018066,
+      "trt_fp16_plugin": 0.5648324489593506,
+      "delta_vs_pt_same_input": -0.0032279491424560547
+    },
+    "val_mAP_50": {
+      "pytorch_fp32_engine_input_360x640": 0.9204505681991577,
+      "trt_fp16_plugin": 0.9217034578323364
+    },
+    "test": "not predicted (val-only TRT check, per protocol)",
+    "files": "results/mmgdino/trt/e5_640/",
+    "cost_usd": 0.08,
+    "measured_at": "2026-11-19T04:08:23.976166+00:00"
   }
 }

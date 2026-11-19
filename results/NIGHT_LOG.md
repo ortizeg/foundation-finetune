@@ -157,3 +157,10 @@ Next session: when runs land → extend report (round-2 tables: equal-effort, 64
 - 21:01 sam3 TRT fixed: TRT 10.3 fp16 mis-computes ViT attn 5-D permute->proj GEMM on T4; export rewrite (--attn-out-3d). T4 fp16 432.1 ms GPU / 440.8 ms e2e (PyTorch 1137.5); val 0.7002 vs 0.7085 (-0.84 pt, high-IoU only). Box 61153702 destroyed, $0.40.
 - 21:17 qwen3vl merger-unfrozen reruns DONE (test once each). peft_merger 8B ep4: val 0.554 / test 0.570 (old 0.548); peft_4b_merger 4B ep5: val 0.553 / test 0.588 (old 0.533). $2.72. HF private ffm-qwen3vl-{peft,peft-4b}-merger. Both boxes destroyed.
 - ~03:00 mmgdino TRT MSDA plugin (MultiscaleDeformableAttnPlugin_TRT, TRT 10.3): fp16 GPU compute 143-161 ms (2 runs 12% apart) vs 594 GridSample, e2e 197 ms; val 0.6903 (-2.0 pt vs PT fp32 0.7103; fp32 norm/softmax 0.6846, plugin-fp32 build fails). Box 61153443 destroyed, ~$0.65. latency_trt_t4.json -> msda_plugin.
+
+## 2026-11-18 ~23:00 EST — E5 LLMDet at 640 (long side 640 → 640x360, verified on box)
+- peft_640 s0/s1/s2 test 0.696/0.697/0.693 = **0.695 ± 0.002** (val 0.681 ± 0.002) vs native 0.777 ± 0.008 (−8.2 pt). full_640 s0 test 0.696 (val 0.684) vs native 0.785. HF private ffm-llmdet-{peft_640_s0,s1,s2,full_640_s0}.
+- T4 TRT fp16 @640 (peft_640_s0): 106.6 ms GPU / 112.8 ms e2e (native 334.8 / 344.4); TRT val 0.6747 (−0.75 pt vs PT). latency_trt_t4.json → e5_640.
+- 5 boxes (4x A100 80GB + T4) destroyed, ~$3.2.
+- 2026-11-19 ~04:25 UTC mmgdino E5 (640, long side 640 -> 640x360, padded 384x640; round-1 jitter collapses to fixed 640x360) DONE. peft_640 s0/s1/s2 val 0.567/0.578/0.584, test 0.569/0.568/0.586 -> test 0.574 ± 0.010 vs native 0.752 ± 0.008 (-17.8 pt; ball/number AP50 hit hardest). Test predicted once on box. HF private ffm-mmgdino-peft_640_s{0,1,2}.
+- mmgdino E5 T4 TRT fp16 MSDA plugin, 1x3x360x640 unpadded: GPU 50.9 ms (3 runs 50.6-50.9) vs native 143-161; e2e 82.0 ms; val 0.5648 vs PT fp32 0.5681 (-0.3 pt). latency_trt_t4.json -> e5_640. Boxes 61365920/61365983/61366024/61371397 destroyed; E5 cost ~$1.24.

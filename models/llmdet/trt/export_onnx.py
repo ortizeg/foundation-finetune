@@ -32,7 +32,10 @@ from torch import nn
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from llmdet_common import CLASSES, label_map, load, tokenize  # noqa: E402
 
-H, W = 750, 1333
+import os  # noqa: E402
+
+# Input size: round 1 = 750x1333 (short 800 / cap 1333). E5 sets LLMDET_HW=360,640 (long side 640).
+H, W = (int(v) for v in os.environ.get("LLMDET_HW", "750,1333").split(","))
 
 
 class _ConstText(nn.Module):

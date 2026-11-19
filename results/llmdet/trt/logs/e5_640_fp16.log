@@ -1,0 +1,8 @@
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:604] Reading dangerously large protocol message.  If the message turns out to be larger than 2147483647 bytes, parsing will be halted for security reasons.  To increase the limit (or to disable these warnings), see CodedInputStream::SetTotalBytesLimit() in google/protobuf/io/coded_stream.h.
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:81] The total number of bytes read was 1023707523
+[11/19/2026-03:47:03] [TRT] [W] ModelImporter.cpp:420: Make sure input orig_target_sizes has Int64 binding.
+[11/19/2026-03:47:04] [TRT] [W] ModelImporter.cpp:797: Make sure output labels has Int64 binding.
+built /workspace/t4/e5_640_fp16.engine in 456s
+{"onnx": "llmdet_folded.onnx", "trt_version": "10.3.0", "precision": "e5_640_fp16", "fp32_layers": [], "warmup": 200, "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent)", "gpu": "Tesla T4", "runs": [{"median_ms": 90.61318588256836, "p99_ms": 97.60979461669922, "iters": 1000}, {"median_ms": 101.76927947998047, "p99_ms": 118.56419372558594, "iters": 1000}], "reported_median_ms": 101.76927947998047}
+valid: 96 images, 28800 boxes
+{"runs": [{"median_ms": 106.98863491415977, "p90_ms": 110.83079129457474, "mean_ms": 107.09918372280208, "n": 282}, {"median_ms": 112.83553764224052, "p90_ms": 150.18673986196518, "mean_ms": 139.34979443801632, "n": 282}], "reported_median_ms": 112.83553764224052, "reported_p90_ms": 150.18673986196518}

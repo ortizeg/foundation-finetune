@@ -284,3 +284,52 @@ no static sizes here. Results are in `latency_trt_t4.json` → `msda_plugin` and
   outputs. Not tried (time box).
 - **Cost:** about $0.65 (T4 at $0.258/h, about 2.5 h including two failed exports). The box was
   destroyed. Test predictions were not scored.
+
+## E5 (640): reverse resolution parity (docs/plans/round2.md, E5)
+
+**What changed.** Only the resize: `--max-size 640` for train, in-loop val and predict
+(`models/mmgdino/run_e5.sh`, otherwise the round-1 `peft` command: lr 1e-4, 40 epochs, bs 4,
+patience 5 evals, threshold 0.01, top-300). A 1920x1080 frame becomes **640x360** and the batch
+tensor is padded to **384x640** (`input_shape` [4,3,384,640] in train_log; predict [1,3,384,640]).
+**Note: the round-1 multi-scale jitter collapses under the cap.** Every round-1 train scale (short side
+672..896) needs a long side above 640, so with the cap every training image is resized to the same
+fixed 640x360 (+ hflip). Eval short side 800 is capped to 640x360 in the same way. So E5 also removes
+scale augmentation. It is the 640 input as the plan specifies, not a 640-centred jitter.
+
+Each seed ran on its own RTX A6000 (labels `ffm-mmgdino-e5-peft_640_s{0,1,2}`). Each box selected
+the epoch on val, predicted test once, and pushed to private HF. The dumps were scored locally with
+`common/score.sh`.
+
+| Seed | Val mAP@50:95 | Test mAP@50:95 | Test AP50 | Selected / last epoch |
+|---|---|---|---|---|
+| 0 | 0.5670 | 0.5690 | 0.9121 | 26 / 36 (early stop) |
+| 1 | 0.5780 | 0.5677 | 0.9121 | 30 / 40 |
+| 2 | 0.5844 | 0.5863 | 0.9176 | 38 / 40 |
+| **640 mean +- sd** | **0.5764 +- 0.0088** | **0.5743 +- 0.0104** | | |
+| native (1422x800) mean +- sd | 0.7164 +- 0.0029 | 0.7523 +- 0.0077 | | |
+
+- **At 640 the model loses about 18 pt on test** (0.574 vs 0.752) and 14 pt on val. That is far
+  outside the seed spread of either setting. AP50 drops only about 6 pt (0.91 vs 0.97), so most of
+  the loss is localisation at high IoU. The small classes take the hit: test AP50 for ball is
+  0.79-0.80 (native 0.93) and for jersey number 0.84-0.86 (native 0.97). Player, referee and rim
+  stay at 0.96-1.00.
+- At the same 640 input, MM-GDINO peft is **below** the 640 px baselines (YOLO26m 0.716 published,
+  DEIM-M 0.700 at 640). Its round-1 lead over them therefore depends on its higher input resolution.
+  Clustered CIs for the E2 "both directions" table have not been computed yet.
+
+**T4 TensorRT (peft_640_s0, MSDA plugin, fp16).** `models/mmgdino/trt/t4_run_e5.sh` on a verified
+T4 (instance 61371397, $0.170/h, image `pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime`). The engine
+input is **1x3x360x640 unpadded** (pixel_mask all ones), not the padded 384x640 tensor PyTorch
+used. Block `e5_640` in `results/mmgdino/latency_trt_t4.json`; files in `results/mmgdino/trt/e5_640/`.
+
+| Engine (T4, TRT 10.3, fp16, MSDA plugin) | GPU compute median (ms) | e2e median (ms) | val mAP@50:95 |
+|---|---|---|---|
+| native 1422x800 (`msda_plugin`) | 143-161 (2 runs, 12% apart) | 197.4 | 0.6903 (PT fp32 0.7103) |
+| **640x360 (`e5_640`)** | **50.9** (3 runs: 50.6 / 50.9 / 50.9, p99 51.4) | **82.0** (p90 98.8) | **0.5648** (PT fp32 same input 0.5681, -0.3 pt) |
+
+- At 640 the engine is about 3x faster in GPU compute (51 vs 143-161 ms) and 2.4x faster e2e. The
+  runs are stable. At this input fp16 costs only 0.3 pt, against 2.0 pt at native. Val was checked
+  only; test was not run through TRT.
+- Cost of E5 overall: training $0.35 + $0.41 + $0.40 (about 0.78 box-hours each at
+  $0.444/$0.524/$0.517/h) plus T4 $0.08, for a total of **about $1.24**. All four E5 boxes were destroyed.
+- HF: `ortizeg/ffm-mmgdino-peft_640_s{0,1,2}` (private).

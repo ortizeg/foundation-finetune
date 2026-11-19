@@ -142,6 +142,9 @@ def main() -> None:
             swin.hidden_states_norms["stage4"].train()
         run = []
         for px, mask, tgts, _, _ in dl:
+            if it == 0:  # actual network input (E5 resize check): padded batch + real image extent
+                log(logf, event="input_shape", batch=list(px.shape),
+                    image_hw=[int(mask[0].sum(0).max()), int(mask[0].sum(1).max())])
             txt = text_inputs(tok, px.shape[0], dev)
             tgts = [{k: v.to(dev) for k, v in t.items()} for t in tgts]
             with torch.autocast("cuda", dtype=torch.bfloat16):

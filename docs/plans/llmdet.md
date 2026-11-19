@@ -270,3 +270,54 @@ software power cap (SM clock about 1.3 GHz). Cost: one T4 (`ffm-llmdet-trt`, $0.
 starts, likely the fusion encoder's 47k-token attention or the two-stage top-900 proposal
 selection, where small score changes switch which queries get picked. Another option is a
 strongly-typed network with selected fp32 islands. Both need several 5-15 minute rebuilds.
+
+## E5 (640): grounding model at the baselines' input size — 2026-11-18
+
+**Change.** Round 2 E5 (`docs/plans/round2.md`): the round-1 recipe (same lr, cosine, 20-epoch cap,
+patience 5, batch 2 x accum 2, peft/full arm definitions, decode thresholds) with ONLY the train
+and eval resize changed to **long side 640, aspect kept** (`--long-cap 640`). All frames are
+1920x1080, so every image becomes **640x360**. Logged on the boxes: `SHAPE train batch
+pixel_values=(2, 3, 360, 640)` and `SHAPE predict {valid,test} pixel_values=(1, 3, 360, 640)`
+(recorded in each `meta.json` under `input_shape`). Resize semantics: our `to_pixels` scales by
+`min(short/min(h,w), long_cap/max(h,w))`, the same rule as mmcv's `rescale_size` with
+`keep_ratio=True` (long edge <= max(scale), short edge <= min(scale)). Upstream's test
+`scale=(1333, 800)` is (long cap, short); the 640 equivalent is `scale=(640, 640)`, not `(800, 640)`
+(that would give 800x450). Every round-1 train short side (480..800) and the test short side (800)
+exceed 360, so the long cap always binds and the multi-scale train jitter collapses to one scale.
+Launcher: `models/llmdet/run_e5.sh <run> <arm> <seed>` (train + `auto_finish.sh` with
+`PREDICT_ARGS="--long-cap 640"`). Each run on its own A100 80GB; test predicted once per run.
+
+| Run | Val mAP@50:95 | Test mAP@50:95 | Test mAP@50 | Best / epochs run | Native (round 1) val / test |
+|---|---|---|---|---|---|
+| peft_640, seed 0 | 0.6821 | 0.6962 | 0.9547 | 17 / 20 (cap) | 0.7393 / 0.7756 |
+| peft_640, seed 1 | 0.6810 | 0.6967 | 0.9602 | 12 / 17 | 0.7306 / 0.7695 |
+| peft_640, seed 2 | 0.6793 | 0.6932 | 0.9572 | 17 / 20 (cap) | 0.7345 / 0.7856 |
+| **peft_640, mean ± sd** | **0.6808 ± 0.0015** | **0.6954 ± 0.0019** | 0.9574 | | 0.7348 ± 0.0044 / **0.7769 ± 0.0081** |
+| full_640, seed 0 | 0.6841 | 0.6963 | 0.9491 | 17 / 20 (cap) | 0.7391 / 0.7851 |
+
+**Result.** At the baselines' 640 input LLMDet-large loses about **8 pt of test mAP@50:95**:
+peft 0.695 ± 0.002 vs 0.777 ± 0.008 native (−8.2 pt), full 0.696 vs 0.785 (−8.9 pt). Full
+fine-tuning no longer helps at 640 (0.6963 vs peft 0.6954). mAP@50 falls far less (0.957 vs
+0.971), so the loss is mostly localisation at high IoU, plus the small classes: test AP50 for ball
+0.894 vs 0.927 and number 0.933 vs 0.968 (peft seed 0, 640 vs native). The seed spread at 640 is
+small (sd 0.002), so the gap is far outside seed noise. This supports the resolution explanation
+for the grounding model's round-1 lead over the 640 px detectors.
+
+**T4 TensorRT fp16 at 640** (peft_640 seed 0, `models/llmdet/trt/t4_e5.sh`: same export path as
+the round-1 reported engine — `--static --msda-plugin`, polygraphy constant folding, TRT 10.3 fp16;
+input size via `LLMDET_HW=360,640`, static level sizes 90x160 … 6x10). GPU compute **106.6 ms**
+median (two runs 104.9 / 106.6; a first pair right after the build was 90.6 / 101.8, 12% apart,
+so it was re-timed and the stable pair is reported), end to end 112.8 ms median (runs 107.0 /
+112.8, within 10%). Native 750x1333: 334.8 / 344.4 ms, so 640 is about 3.1x faster, still about
+15x the 640 detectors' ~7 ms. TRT val 0.6747 vs PyTorch 0.6821 (−0.75 pt; native was −1.22).
+Block `e5_640` in `results/llmdet/latency_trt_t4.json`; dumps/logs `results/llmdet/trt/e5_640_*`.
+Test was not touched by TRT.
+
+**Cost.** Four A100 80GB boxes (`ffm-llmdet-e5-<run>`): peft_640_s0 PCIe $0.889/h x 0.70 h,
+full_640_s0 SXM4 $1.159/h x 0.66 h, peft_640_s1 SXM4 $1.009/h x 0.81 h, peft_640_s2 SXM4
+$1.036/h x 0.86 h; T4 `ffm-llmdet-e5-trt` $0.167/h x 0.86 h. Total about **$3.2**; all destroyed.
+Training took 0.38–0.57 h per run (about 1 min/epoch at 640x360 vs about 2.4 min native).
+HF (private): `ortizeg/ffm-llmdet-{peft_640_s0,peft_640_s1,peft_640_s2,full_640_s0}`.
+Code changes: `train.py` logs one `SHAPE` line per train run and per predicted split;
+`auto_finish.sh` passes `$PREDICT_ARGS` to `predict.py`; new `run_e5.sh`, `trt/t4_e5.sh`;
+`trt/export_onnx.py` and `trt/run_trt.py` read the input size from `LLMDET_HW` (default 750,1333).

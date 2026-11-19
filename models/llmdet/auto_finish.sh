@@ -22,7 +22,7 @@ while true; do
   sleep 20
 done
 for S in valid test; do
-  python predict.py --ckpt /workspace/runs/$RUN/best --split $S --out /workspace/runs/$RUN/$S.json 2>&1 | grep -v -i warn | tail -2
+  python predict.py --ckpt /workspace/runs/$RUN/best --split $S --out /workspace/runs/$RUN/$S.json ${PREDICT_ARGS:-} 2>&1 | grep -v -i warn | grep -E 'SHAPE|wrote|Error|error' | tail -3
 done
 python - <<EOF
 from huggingface_hub import HfApi

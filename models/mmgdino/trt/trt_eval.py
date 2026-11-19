@@ -25,6 +25,9 @@ sys.path.insert(0, str(HERE.parent.parent.parent))
 from common.latency import time_predictor  # noqa: E402
 from mmgd import to_tensor  # noqa: E402
 
+sys.path.insert(0, str(HERE))
+from deploy import MAX_SIZE, SHORT, H, W  # noqa: E402
+
 DATA = Path("/workspace/data/merged5")
 _FP32_KINDS = {
     "norm": {trt.LayerType.NORMALIZATION},
@@ -93,7 +96,7 @@ class Engine:
 
 
 def run(eng: Engine, img: Image.Image, thr: float) -> list[dict]:
-    px = to_tensor(img, 800, 1600).unsqueeze(0).to("cuda", non_blocking=False)
+    px = to_tensor(img, SHORT, MAX_SIZE).unsqueeze(0).to("cuda", non_blocking=False)
     boxes, scores, labels = eng(px)
     w, h = img.size
     keep = scores[0] >= thr
@@ -133,7 +136,7 @@ def main() -> None:
     if a.e2e_out:
         res = time_predictor(lambda img, conf: run(eng, img, conf), DATA / "test", model_name=a.name,
                              dtype="fp16" if not a.fp32 else "fp32",
-                             notes="TensorRT 10.3 engine (pip tensorrt-cu12), static 1x3x800x1422; "
+                             notes=f"TensorRT 10.3 engine (pip tensorrt-cu12), static 1x3x{H}x{W}; "
                                    "PIL resize + normalise on CPU, H2D copy, engine (backbone..decode, "
                                    "top-300), x(W,H) + conf filter on GPU, D2H.")
         res["protocol"]["runtime"] = f"TensorRT {trt.__version__}"

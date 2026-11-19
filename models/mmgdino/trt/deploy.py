@@ -31,6 +31,7 @@ The grounding-loss patch in mmgd.py is training-only and is not used here.
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -39,9 +40,13 @@ import torch
 from torch import nn
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from mmgd import PHRASES, TEXT, class_token_map  # noqa: E402
+from mmgd import PHRASES, TEXT, class_token_map, resize_hw  # noqa: E402
 
-H, W = 800, 1422  # 1920x1080 at shortest side 800 (max 1600): mmgd.resize_hw
+# Engine input resize (mmgd.resize_hw). Round 1: short 800, max 1600 -> 1920x1080 at 1422x800.
+# E5 (round2.md): MMGD_MAX_SIZE=640 -> long side 640 -> 640x360.
+SHORT = int(os.environ.get("MMGD_SHORT", "800"))
+MAX_SIZE = int(os.environ.get("MMGD_MAX_SIZE", "1600"))
+W, H = resize_hw(1920, 1080, SHORT, MAX_SIZE)
 
 
 def _logit(x: torch.Tensor, eps: float | None = None) -> torch.Tensor:
