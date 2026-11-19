@@ -1,0 +1,39 @@
+{
+  "model": "PaliGemma 2 3B-896 (peft)",
+  "protocol": {
+    "batch": 1,
+    "conf": 0.25,
+    "warmup_images": 10,
+    "passes": 3,
+    "images": 94,
+    "path": "PIL RGB in -> merged5 boxes out",
+    "runtime": "native PyTorch"
+  },
+  "runs": [
+    {
+      "median_ms": 10531.65825799806,
+      "p90_ms": 11402.64574100729,
+      "mean_ms": 10539.681643427593,
+      "n": 282
+    },
+    {
+      "median_ms": 10539.35286856722,
+      "p90_ms": 11469.076378969476,
+      "mean_ms": 10563.27609258542,
+      "n": 282
+    }
+  ],
+  "stable_within_10pct": true,
+  "reported_median_ms": 10539.35286856722,
+  "reported_p90_ms": 11469.076378969476,
+  "environment": {
+    "python": "3.11.10",
+    "dtype": "fp16",
+    "torch": "2.5.1+cu124",
+    "cuda": "12.4",
+    "gpu": "Tesla T4",
+    "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+  },
+  "measured_at": "2026-11-19T07:44:47.272711+00:00",
+  "notes": "native PyTorch fp16, greedy generate (max_new_tokens=320), transformers 4.51.3 PaliGemmaForConditionalGeneration, LoRA merged (peft 0.15.2), sdpa. Checkpoint: private ortizeg/ffm-paligemma2-peft_896 (epoch 13) on google/paligemma2-3b-pt-896, 896x896 input, 4096 image tokens. Same protocol, script (models/paligemma2/latency.py) and package pins as latency_t4.json (448); only checkpoint and resolution change. Full 94 images x 3 passes x 2 runs, warmup 10 (no subset needed). Box: vast 61387276 Tesla T4."
+}

@@ -321,3 +321,57 @@ HF (private): `ortizeg/ffm-llmdet-{peft_640_s0,peft_640_s1,peft_640_s2,full_640_
 Code changes: `train.py` logs one `SHAPE` line per train run and per predicted split;
 `auto_finish.sh` passes `$PREDICT_ARGS` to `predict.py`; new `run_e5.sh`, `trt/t4_e5.sh`;
 `trt/export_onnx.py` and `trt/run_trt.py` read the input size from `LLMDET_HW` (default 750,1333).
+
+## E6 (640, matched augmentation) — 2026-11-19
+
+**Change.** Round 2 E6 (`docs/plans/round2.md`): E5 (peft, long cap 640 for train and eval, eval
+640x360) with round 1's multi-scale jitter restored at the 640 scale. Only `--scales` changes.
+
+**Train scales (the rule's arithmetic).** Our resize is `s = min(short/min(h,w), long_cap/max(h,w))`,
+rounded per side. Round-1 eval for a 1920x1080 frame (short 800, long cap 1333):
+s = min(800/1080, 1333/1920) = min(0.7407, 0.6943) = 0.6943, so 1333x750 (long side **1333**).
+E5/E6 eval: long side **640** (640x360). So **r = 640/1333 = 0.48012**.
+Round-1 train short sides 480..800 (step 32) with long cap 1333 gave realized sizes (h x w)
+480x853, 512x910, 544x967, 576x1024, 608x1081, 640x1138, 672x1195, 704x1252, 736x1308, and
+750x1333 for both 768 and 800 (long cap binds). Rescaled short sides, round(s x r):
+
+| round-1 short | 480 | 512 | 544 | 576 | 608 | 640 | 672 | 704 | 736 | 768 | 800 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| E6 short (x0.48012) | 230 | 246 | 261 | 277 | 292 | 307 | 323 | 338 | 353 | 369 | 384 |
+| E6 realized (long cap 640) | 230x409 | 246x437 | 261x464 | 277x492 | 292x519 | 307x546 | 323x574 | 338x601 | 353x628 | 360x640 | 360x640 |
+
+The long cap scales too: 1333 x r = 640, the same cap as E5, so `--long-cap 640` serves both train
+and eval. Each realized size is round-1's x r to within 0.5 px (e.g. 853 x r = 409.5 -> 409;
+750 x r = 360.1 -> 360). No train scale exceeds 640, because round 1's never exceeded its eval
+1333. Expected: **10 distinct train shapes**, from 230x409 to 360x640 (the largest at 2/11 of
+batches). hflip p=0.5 as before; no crop in round 1 or E5. Launcher `models/llmdet/run_e6.sh
+<run> <seed>` (`--scales 230,246,261,277,292,307,323,338,353,369,384 --long-cap 640`).
+`train.py` now logs `SHAPESTATS` (distinct train tensor shapes over the first 200 batches) and
+stores it in `history.json` as `train_shape_stats`.
+
+**Observed train shapes** (`SHAPESTATS`, first 200 batches, in each `meta.json` as
+`train_shape_stats`): all three seeds show **10 distinct shapes, min 230x409, max 360x640**, exactly
+the expected set (360x640 at 40/33/34 of 200 batches, about 2/11; each other size 11–28). Eval and
+test predict logged `(1, 3, 360, 640)`, identical to E5.
+
+| Run | Val mAP@50:95 | Test mAP@50:95 | Test mAP@50 | Best / epochs run | E5 (no jitter) val / test |
+|---|---|---|---|---|---|
+| peft_640aug, seed 0 | 0.6737 | 0.7009 | 0.9633 | 12 / 17 | 0.6821 / 0.6962 |
+| peft_640aug, seed 1 | 0.6731 | 0.7069 | 0.9636 | 19 / 20 (cap) | 0.6810 / 0.6967 |
+| peft_640aug, seed 2 | 0.6753 | 0.6985 | 0.9669 | 19 / 20 (cap) | 0.6793 / 0.6932 |
+| **peft_640aug, mean ± sd** | **0.6740 ± 0.0011** | **0.7021 ± 0.0043** | 0.9646 | | 0.6808 ± 0.0015 / **0.6954 ± 0.0019** |
+
+**Result.** Restoring the jitter at 640 moves test mAP@50:95 only **+0.7 pt** (0.702 ± 0.004 vs
+E5 0.695 ± 0.002). It stays **−7.5 pt** below native (0.777 ± 0.008), so lost augmentation explains
+under a tenth of the E5 drop (0.7 of 8.2 pt). Resolution explains the rest. The sign is not
+consistent: val *fell* 0.7 pt (0.674 vs 0.681) while test rose, so with 3 seeds and 94 test images
+the augmentation effect is near zero, possibly slightly positive. Test AP50 per class, mean of 3
+seeds (E5 -> E6): ball 0.905 -> 0.919, number 0.929 -> 0.937, referee 0.976 -> 0.985, player
+0.978 -> 0.981, rim 1.0 -> 1.0. The clustered CI for E6 vs E5 is left to the §6 report. No new TRT
+timing: the engine input is unchanged (reuse E5's 106.6 ms).
+
+**Cost.** Three A100 80GB boxes (`ffm-llmdet-e6-<run>`): 61387357 (PCIe $0.889/h x 0.54 h),
+61387418 (PCIe $0.889/h x 0.54 h), 61387495 (SXM4 $1.08/h x 0.53 h). Total about **$1.53**. All
+destroyed and confirmed with `vastai show instances`. Training took 0.39–0.46 h per run.
+HF (private, asserted): `ortizeg/ffm-llmdet-peft_640aug_s{0,1,2}`. Test predicted once per run,
+on the box, after selection on val.

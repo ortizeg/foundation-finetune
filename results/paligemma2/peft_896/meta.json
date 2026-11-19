@@ -59,6 +59,7 @@
   }
  },
  "test_predict_box": "1x A100 SXM4 40GB (vast.ai, ~$0.54/h), ~1.1 box-h incl. slow HF download, about $0.6",
- "t4_latency_median_ms": null,
- "t4_latency_note": "not measured at 896 (4096 image tokens); needs a separate T4 run (follow-up). 448 peft T4 median 9924.7 ms."
+ "t4_latency_median_ms": 10539.35286856722,
+ "t4_latency_note": "T4 latency at 896: median 10,539 ms/image, p90 11,469 ms (run 2; run 1 median 10,532 ms, within 0.1%). Same protocol as the 448 run (fp16, LoRA merged, greedy max_new_tokens 320, batch 1, conf 0.25, 94 test images x 3 passes x 2 runs, warmup 10). vs 448 peft median 9,925 / p90 11,432 ms: +6% median. Decode dominates; 4x the image tokens only adds prefill. results/paligemma2/latency_t4_896.json",
+ "t4_latency_p90_ms": 11469.076378969476
 }

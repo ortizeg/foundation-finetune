@@ -333,3 +333,69 @@ used. Block `e5_640` in `results/mmgdino/latency_trt_t4.json`; files in `results
 - Cost of E5 overall: training $0.35 + $0.41 + $0.40 (about 0.78 box-hours each at
   $0.444/$0.524/$0.517/h) plus T4 $0.08, for a total of **about $1.24**. All four E5 boxes were destroyed.
 - HF: `ortizeg/ffm-mmgdino-peft_640_s{0,1,2}` (private).
+
+## E6 (640, matched augmentation) (docs/plans/round2.md, E6)
+
+**What changed vs E5.** Only the train scales. E5's 640 cap collapsed round 1's jitter to a fixed
+640x360. E6 restores it at the 640 scale, following the round2.md rule.
+
+**Arithmetic.** Round-1 eval for a 1920x1080 frame: short side 800, giving long side 1920 x 800/1080 =
+1422.2, so 1422x800. E5/E6 eval long side = 640. So **r = 640 / 1422.2 = 640 x 1080 / (1920 x 800) =
+0.45 exactly.** Every round-1 train short side (none was capped by round 1's long-side cap of 1600, since
+896 → 1593) is multiplied by r and rounded:
+
+| Round-1 short (long) | x 0.45 | E6 short | E6 image (WxH) | padded to /32 |
+|---|---|---|---|---|
+| 672 (1195) | 302.4 | 302 | 537x302 | 544x320 |
+| 704 (1252) | 316.8 | 317 | 564x317 | 576x320 |
+| 736 (1308) | 331.2 | 331 | 588x331 | 608x352 |
+| 768 (1365) | 345.6 | 346 | 615x346 | 640x352 |
+| 800 (1422) | 360.0 | 360 | 640x360 | 640x384 |
+| 832 (1479) | 374.4 | 374 | 665x374 | 672x384 |
+| 864 (1536) | 388.8 | 389 | 692x389 | 704x416 |
+| 896 (1593) | 403.2 | 403 | 716x403 | 736x416 |
+
+The train long-side cap is rescaled the same way: 1600 x 0.45 = 720. It does not bind, since the largest
+long side is 716. Train long sides go above 640 only for the three scales whose round-1 counterparts
+(832/864/896) were above round 1's eval scale of 800, which the rule allows. Eval, in-loop val and predict
+are identical to E5: short 800, capped at long side 640, giving 640x360 (padded 640x384). Everything else
+(lr 1e-4, 40 epochs, bs 4, patience 5 evals, hflip, no crop, threshold 0.01, top-300) is unchanged.
+
+**Code.** `models/mmgdino/run_e6.sh`: `train.py --scales 302,317,331,346,360,374,389,403 --max-size 720
+--eval-short 800 --eval-max-size 640`, with `predict.py --max-size 640` as in E5. Two flags were added to
+`train.py` (the defaults keep the old behaviour): `--eval-max-size`, so in-loop val keeps E5's 640 cap
+while train uses 720, and `--shape-log-batches` (default 200), which writes a `train_shapes` event.
+
+**Observed train shapes (event `train_shapes`, first 200 batches, bs 4, recorded in meta.json).** All 8 image
+sizes appear on every seed, from 537x302 to 716x403, at roughly 75-120 images each. Padded batch tensors
+(HxW) cover 6-7 distinct shapes per seed: s0 has 7 (320x576 to 416x736), s1 and s2 have 6 (352x608 to
+416x736). The largest, 416x736, accounts for 75-92 of the 200 batches, because each batch pads to its
+largest image. E5 had exactly one shape (384x640). Every predict ran at [1,3,384,640] (image 640x360).
+
+Each seed ran on its own RTX A6000 (labels `ffm-mmgdino-e6-peft_640aug_s{0,1,2}`, instances
+61387339/61387395/61387459). Each box selected the epoch on val, predicted test once and pushed to private HF.
+The dumps were scored locally with `common/score.sh`.
+
+| Seed | Val mAP@50:95 | Test mAP@50:95 | Test AP50 | Selected / last epoch | Test vs E5 same seed |
+|---|---|---|---|---|---|
+| 0 | 0.5724 | 0.5696 | 0.9265 | 40 / 40 | +0.06 pt |
+| 1 | 0.5875 | 0.5940 | 0.9338 | 32 / 40 | +2.63 pt |
+| 2 | 0.5789 | 0.5854 | 0.9246 | 40 / 40 | -0.09 pt |
+| **E6 640aug mean +- sd** | **0.5796 +- 0.0076** | **0.5830 +- 0.0124** | | | |
+| E5 640 (fixed 640x360) mean +- sd | 0.5764 +- 0.0088 | 0.5743 +- 0.0104 | | | |
+| native (1422x800) mean +- sd | 0.7164 +- 0.0029 | 0.7523 +- 0.0077 | | | |
+
+- **Restoring the jitter is worth about +0.9 pt on test (0.583 vs 0.574) and +0.3 pt on val.** That is
+  within one seed sd: two of the three seeds are unchanged and the gain comes from s1. Test AP50 rises
+  slightly (0.925-0.934 vs 0.912-0.918), mainly for ball (0.82-0.85 vs 0.79-0.80) and referee.
+- **The 640 drop is therefore almost all resolution, not lost augmentation.** E6 is still about 17 pt
+  below native on test (0.583 vs 0.752). Matched augmentation recovers about 0.9 of E5's 17.8 pt gap.
+  The clustered CI for E6 vs E5 and vs YOLO26m/DEIM-M at 640 (round2.md §6 report step) has not been
+  computed yet.
+- Caveat: two of the three seeds selected their final epoch (40), with val still creeping up (s0 0.568 →
+  0.572 over epochs 34-40), so the jittered runs may be slightly under-converged at the round-1 budget of
+  40 epochs. The recipe was kept identical by design.
+- Training took 0.66/0.65/0.71 h per seed (E5: about 0.54 h). Cost: about 0.88 box-hours each at
+  $0.444/$0.444/$0.517/h, so **about $1.23** in total. All three boxes were destroyed. No new TRT timing was
+  run, since the engine input is unchanged from E5 (reuse the `e5_640` latency).
+- HF: `ortizeg/ffm-mmgdino-peft_640aug_s{0,1,2}` (private, verified).

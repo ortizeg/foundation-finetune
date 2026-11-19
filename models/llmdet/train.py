@@ -213,6 +213,8 @@ def main() -> None:
     tok = tokenize(processor, args.batch, device)
 
     history, best, best_ep, step, it = [], -1.0, -1, 0, 0
+    shapes: dict[str, int] = {}  # E6: distinct train tensor shapes over the first 200 batches
+    shape_stats = None
     t_start = time.time()
     for ep in range(1, args.epochs + 1):
         model.train()
@@ -225,6 +227,16 @@ def main() -> None:
             if it == 0:
                 print(f"SHAPE train batch pixel_values={tuple(px.shape)} short={short} "
                       f"long_cap={args.long_cap}", flush=True)
+            if it < 200:
+                k = "x".join(str(v) for v in px.shape[2:])
+                shapes[k] = shapes.get(k, 0) + 1
+                if it == min(199, len(dl) * args.epochs - 1):
+                    hw = sorted((tuple(int(v) for v in k.split("x")) for k in shapes),
+                                key=lambda t: t[0] * t[1])
+                    shape_stats = {"n_batches": it + 1, "n_distinct": len(shapes),
+                                   "min_hw": list(hw[0]), "max_hw": list(hw[-1]),
+                                   "counts": dict(sorted(shapes.items()))}
+                    print("SHAPESTATS", json.dumps(shape_stats), flush=True)
             tg = [{k: v.to(device) for k, v in t.items()} for t in targets]
             with torch.autocast("cuda", dtype=torch.bfloat16):
                 out = model(pixel_values=px,
@@ -268,7 +280,8 @@ def main() -> None:
             {"args": {k: str(v) for k, v in vars(args).items()}, "trainable": trainable,
              "total": total, "steps_per_epoch": steps_per_epoch, "opt_steps": step,
              "n_train_images": len(ds), "best_epoch": best_ep, "best_val_map": best,
-             "train_hours": (time.time() - t_start) / 3600, "history": history}, indent=2))
+             "train_hours": (time.time() - t_start) / 3600, "train_shape_stats": shape_stats,
+             "history": history}, indent=2))
         if args.max_iters or (ep - best_ep >= args.patience and ep >= args.min_epochs):
             break
     print(f"DONE best_epoch={best_ep} best_val_map={best:.4f}", flush=True)

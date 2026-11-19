@@ -56,6 +56,10 @@ def main() -> None:
     ap.add_argument("--scales", default="672,704,736,768,800,832,864,896")
     ap.add_argument("--max-size", type=int, default=1600)
     ap.add_argument("--eval-short", type=int, default=800)
+    ap.add_argument("--eval-max-size", type=int, default=0,
+                    help="long-side cap for in-loop val (default 0 = same as --max-size; E6 sets it apart)")
+    ap.add_argument("--shape-log-batches", type=int, default=200,
+                    help="log the distinct train tensor shapes over the first N batches (E6 jitter check)")
     ap.add_argument("--eval-every", type=int, default=2)
     ap.add_argument("--patience", type=int, default=5, help="evals without improvement before stopping")
     ap.add_argument("--max-iters", type=int, default=0, help="smoke test: stop after N iters")
@@ -130,6 +134,8 @@ def main() -> None:
         for g in opt.param_groups:
             g["lr"] = g["base_lr"] * f
 
+    eval_max = args.eval_max_size or args.max_size
+    shapes, img_hws = {}, {}
     best, best_ep, bad, step, it = -1.0, -1, 0, 0, 0
     t0 = time.time()
     for ep in range(1, args.epochs + 1):
@@ -145,6 +151,20 @@ def main() -> None:
             if it == 0:  # actual network input (E5 resize check): padded batch + real image extent
                 log(logf, event="input_shape", batch=list(px.shape),
                     image_hw=[int(mask[0].sum(0).max()), int(mask[0].sum(1).max())])
+            if it < args.shape_log_batches:  # E6: real variation of the train input (padded batch + per-image)
+                k = (int(px.shape[2]), int(px.shape[3]))
+                shapes[k] = shapes.get(k, 0) + 1
+                for m in mask:
+                    hw = (int(m.sum(0).max()), int(m.sum(1).max()))
+                    img_hws[hw] = img_hws.get(hw, 0) + 1
+                if it == args.shape_log_batches - 1:
+                    def summ(d):
+                        ks = sorted(d)
+                        return {"n_distinct": len(ks), "min_hw": list(min(ks, key=lambda x: x[0] * x[1])),
+                                "max_hw": list(max(ks, key=lambda x: x[0] * x[1])),
+                                "counts": {f"{h}x{w}": c for (h, w), c in sorted(d.items())}}
+                    log(logf, event="train_shapes", n_batches=args.shape_log_batches,
+                        batch_tensor_hw=summ(shapes), image_hw=summ(img_hws))
             txt = text_inputs(tok, px.shape[0], dev)
             tgts = [{k: v.to(dev) for k, v in t.items()} for t in tgts]
             with torch.autocast("cuda", dtype=torch.bfloat16):
@@ -171,12 +191,12 @@ def main() -> None:
                 break
         log(logf, event="epoch", ep=ep, loss=float(np.mean(run)) if run else None, hours=(time.time() - t0) / 3600)
         if args.max_iters and it >= args.max_iters:
-            dump = predict_split(model, tok, args.data / "valid", args.eval_short, args.max_size, 0.01, dev)
+            dump = predict_split(model, tok, args.data / "valid", args.eval_short, eval_max, 0.01, dev)
             log(logf, event="smoke_val", **coco_map(dump, args.data / "valid"))
             (args.out / "smoke_valid.json").write_text(json.dumps(dump))
             break
         if ep % args.eval_every == 0 or ep == args.epochs:
-            dump = predict_split(model, tok, args.data / "valid", args.eval_short, args.max_size, 0.01, dev)
+            dump = predict_split(model, tok, args.data / "valid", args.eval_short, eval_max, 0.01, dev)
             m = coco_map(dump, args.data / "valid")
             log(logf, event="val", ep=ep, **m, hours=(time.time() - t0) / 3600)
             if m["map"] > best:

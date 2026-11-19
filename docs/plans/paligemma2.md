@@ -160,5 +160,24 @@ re-predicted first and reproduced **0.4465** exactly. **Test mAP@50:95 0.4321**
 (mAP@50 0.773, mAP@75 0.390; AP50 player 0.918, ball 0.489, referee 0.866, rim 0.979,
 number 0.616) vs **0.278** for `peft` at 448, +15.4 pt. Test was predicted after a
 user-approved RECIPE change found in the audit; selection on val only. Cost about $0.6
-(A100 40GB, ~1.1 box-h, mostly a slow HF download). T4 latency at 896 is not measured
-(follow-up; 4x the image tokens of 448, whose T4 median is 9.9 s/image).
+(A100 40GB, ~1.1 box-h, mostly a slow HF download). T4 latency at 896 was measured later: median 10.5 s/image
+(see "T4 latency at 896" below).
+
+## T4 latency at 896
+
+`results/paligemma2/latency_t4_896.json`, `peft_896` (epoch 13, private
+`ortizeg/ffm-paligemma2-peft_896`). Same protocol as the 448 measurement, with the same
+script (`models/paligemma2/latency.py`) and the same pins (torch 2.5.1+cu124,
+transformers 4.51.3, peft 0.15.2). That means Tesla T4, fp16, LoRA merged, sdpa, batch 1,
+conf 0.25, greedy decoding with max_new_tokens 320, PIL in to boxes out, and the full 94
+test images x 3 passes x 2 runs after a warmup of 10. Only the checkpoint and resolution
+change (896x896, 4096 image tokens).
+- **Median 10,539 ms per frame, p90 11,469 ms** (run 2). Run 1 had a median of 10,532 ms,
+  so the two runs agree within 0.1%.
+- Compared with `peft` at 448 (median 9,925 ms, p90 11,432 ms), the median is only **+6%**.
+  Autoregressive decoding (~160 tokens) dominates, so 4x the image tokens adds only
+  prefill time. The +15.4 pt test mAP at 896 costs almost no extra latency.
+- No reduced subset was needed (unlike Qwen3-VL). The box was vast 61387276 (T4,
+  $0.21/h), 2.3 box-h, about $0.48, and it is destroyed.
+- `latency.py` gained `--limit/--warmup/--passes/--runs` flags, and the model name now
+  comes from `--model-id`. Defaults are unchanged; this run used the defaults.
