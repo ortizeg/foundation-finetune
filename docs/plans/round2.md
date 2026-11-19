@@ -53,3 +53,15 @@ ladder per detector.
 **Protocol.** Unchanged. Select the epoch on val only, predict test once, use a private HF repo, and write meta.json with the input size recorded. Also time the T4 TensorRT fp16 engine at the 640 input for one peft seed per model, reusing models/<slug>/trt (the MM-GDINO MSDA plugin path). That gives a latency for the same row.
 
 **Report.** Add a "both directions" table to E2: per model, 640 vs native, test mean ± sd, clustered CI vs YOLO26m/DEIM-M at 640 and at 1280, and T4 ms.
+
+## E6: E5 with matched augmentation (grounding models at 640, multi-scale jitter restored) — added 2026-11-19
+
+**Why.** In E5 the 640 long-side cap sat below every round-1 train scale, so the multi-scale jitter collapsed to one fixed 640x360 and the 640 drop mixed resolution with lost augmentation. E6 restores the jitter at the 640 scale and isolates resolution.
+
+**Rule.** Keep round 1's *relative* jitter. Rescale every round-1 train scale by r = (E5 eval long side) / (round-1 eval long side for a 1920x1080 frame) and use the result as the train scales. Eval stays a fixed long side of 640 (640x360), exactly as in E5. Train scales may exceed 640 only where round 1's exceeded its own eval scale. Keep everything else, including hflip and any crop, identical to E5/round 1. Log the actual set of train tensor shapes (min, max and count of distinct shapes over the first 200 batches) and record it in meta.json.
+
+**Runs** (each on its own box, in parallel): LLMDet-large `peft_640aug` × seeds 0, 1, 2; MM-Grounding-DINO-B `peft_640aug` × seeds 0, 1, 2.
+
+**Protocol.** Unchanged: select on val only, predict test once, push to a private HF repo, write meta.json. The engine input is unchanged from E5, so there is no new TRT timing; reuse the E5 640 latency.
+
+**Report.** In §6, add E6 rows to the both-directions table, a clustered CI for E6 vs E5 (the augmentation effect), and E6 vs YOLO26m and DEIM-M at 640.
