@@ -39,3 +39,17 @@ The report gets: an equal-effort table (baseline default vs E1 vs best foundatio
 seed spreads and clustered CIs), a 640-vs-1280 table, a data-scaling plot/table (actual image
 fraction on x, test mAP mean over draws on y, with both draws shown), and a light / mid / full
 ladder per detector.
+
+## E5: reverse resolution parity (grounding models at the baselines' 640) — added 2026-11-18
+
+**Why.** E2 matched resolution in one direction only: the 640 px baselines were retrained at 1280. To support the claim that the grounding models' lead over the 640 px detectors came from resolution, those models also have to be run at the baselines' input size.
+
+**Matched input.** The baselines letterbox to 640×640, so their long side is 640 and a 1920×1080 frame becomes about 640×360. The grounding models therefore train AND evaluate with **long side 640** (keep the aspect ratio, no upscaling of the short side; for 16:9 frames that is 640×360). Short side 640 would be about 1138×640, which is 3.2× the pixels and so not a match. Everything else is the round-1 recipe: same lr, epochs, LoRA/frozen config, early-stopping patience and prediction thresholds. Only the train and eval resize changes.
+
+**Runs** (each on its own box, in parallel):
+- LLMDet-large `peft_640` × seeds 0, 1, 2; LLMDet-large `full_640` × seed 0.
+- MM-Grounding-DINO-B `peft_640` × seeds 0, 1, 2.
+
+**Protocol.** Unchanged. Select the epoch on val only, predict test once, use a private HF repo, and write meta.json with the input size recorded. Also time the T4 TensorRT fp16 engine at the 640 input for one peft seed per model, reusing models/<slug>/trt (the MM-GDINO MSDA plugin path). That gives a latency for the same row.
+
+**Report.** Add a "both directions" table to E2: per model, 640 vs native, test mean ± sd, clustered CI vs YOLO26m/DEIM-M at 640 and at 1280, and T4 ms.
