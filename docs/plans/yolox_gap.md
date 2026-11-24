@@ -56,6 +56,38 @@ dump exactly (0.6851). Disclosure: that same smoke test also scored two variants
 Variants: NMS IoU 0.45–0.8 at conf 0.001 with max-det 300 (YOLO26m's protocol), player-only NMS IoU, Gaussian
 Soft-NMS, flip TTA (NMS or WBF), and 3-seed WBF. The best zero-cost variant on val is reported on test for both sizes.
 
+### P1 results
+
+Val sweep: `results/yolox/_gap/p1_valid_{640,1280}.{log,json}`. Mean of 3 seeds, own AP; the soft-NMS test dumps were
+re-scored by the harness and match to 4 decimals. Val mAP rises monotonically with NMS IoU up to 0.8, the grid edge.
+Gaussian Soft-NMS (σ 0.3, per class, floor 0.001, max-det 300) beats every hard-NMS IoU at both sizes, so it is
+the selected zero-cost variant.
+
+| post-processing | val 640 | test 640 | val 1280 | test 1280 |
+|---|---:|---:|---:|---:|
+| published (NMS 0.45, conf > 0.01) | 0.6663 | 0.6920 | 0.7400 | 0.7459 |
+| NMS 0.45, conf 0.001, max-det 300 (YOLO26m's floor) | 0.6685 | 0.6935 | 0.7412 | 0.7478 |
+| NMS 0.8, conf 0.001 | 0.6755 | 0.7005 | 0.7482 | 0.7554 |
+| **Soft-NMS σ 0.3 (selected)** | **0.6795** | **0.7059** | **0.7519** | **0.7588** |
+| flip TTA + WBF 0.7 (2× forward) | 0.6909 | 0.7118 | 0.7563 | 0.7650 |
+| 3-seed WBF 0.6 (3× forward) | 0.6839 | 0.7104 | 0.7618 | 0.7702 |
+| *tuned YOLO26m (reference)* | | *0.7290* | | *0.7839* |
+
+Test, YOLO26m minus YOLOX-M, published vs Soft-NMS post-processing:
+
+| | 640 published → soft | 1280 published → soft |
+|---|---:|---:|
+| mAP@50:95 | +3.7 → **+2.3** | +3.8 → **+2.5** |
+| mAP@50 | +1.4 → +0.5 | +1.6 → +0.7 |
+| mAP@75 | +5.0 → +3.3 | +4.3 → +2.7 |
+| player AP50 | +3.7 → +0.2 | +4.2 → +0.5 |
+
+Reading: post-processing (greedy NMS at 0.45) accounts for about 1.4 of the 3.7 points (≈ 37%) and almost all of
+the player AP50 gap. The crowded-player deficit was NMS, not the network. What's left (about 2.3–2.5 pt) is
+mostly box tightness (mAP@75), plus the 0.3–0.4 pt from YOLO26m's conf floor, which Soft-NMS's 0.001 floor
+now matches. Even 2× flip TTA or a 3-seed ensemble leaves YOLOX-M 1.4–1.9 pt behind a single YOLO26m. Soft-NMS
+costs no extra forward pass, but its CPU time grows with the candidate count, so its latency has not been measured.
+
 ## P2: training knobs (vast, one box per arm, 3 seeds each, in parallel)
 
 All on the 640 E1 recipe (`sw_s800_lr4_mx50`), through `models/yolox/yolox_m_basketball_merged5_gap.py`. With
@@ -80,7 +112,7 @@ Every box is harvested and destroyed as soon as it finishes (the last YOLOX run 
 ## Status
 
 - [x] P0 diagnosis
-- [ ] P1 post-processing sweep, val → test
+- [x] P1 post-processing sweep, val → test (Soft-NMS 0.3: gap 3.7 → 2.3 at 640, 3.8 → 2.5 at 1280)
 - [ ] P2 stage 1 (needs a vast 2FA session)
 - [ ] P2 stage 2
 - [ ] Write-up: where and why YOLOX-M lags, and what closes it

@@ -15,3 +15,4 @@ models/*/onnx/
 *.engine
 results/*/_ckpt/
 results/yolox/_gap/dl/
+results/yolox/_gap/*.tgz
