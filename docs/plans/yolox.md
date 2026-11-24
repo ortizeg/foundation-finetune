@@ -95,9 +95,10 @@ Reading:
 - Old-stack caveat: published @640 is the imported old-stack run, while every other YOLOX arm ran on the new stack. The same
   torch version (2.5.1+cu124) was used, but GPU, driver and image differ.
 
-**Comparison asymmetry (disclose).** YOLOX-M got a 12-config stage-A grid, of which 9 configs ran, selected on val only. YOLO26m's E1 was a
-4-config sweep (lr ×0.5/×1/×2 plus a 450-ep schedule). DEIM-M's E1 was also 4 configs. YOLOX therefore had more
-tuning effort, and its E1 640 number is, if anything, favoured relative to the other baselines.
+**Comparison asymmetry (disclose).** YOLOX-M got a 12-config stage-A grid, of which 9 configs ran, selected on val only. YOLO26m's original E1 was a
+4-config sweep (lr ×0.5/×1/×2 plus a 450-ep schedule), but YOLO26m then got the same 12-config grid (9 cells: 7 new
+runs plus 2 reused E1 arms; see docs/plans/yolo26m.md, "Matched recipe search"), so the YOLOX-M vs YOLO26m tuned
+comparison is equal-effort. DEIM-M's E1 was 4 configs only, so DEIM-M vs tuned YOLOX-M still favours YOLOX on effort.
 
 ## Latency (T4, TensorRT 10.3 fp16, batch 1, GPU compute; `common/trt_time.py`)
 
