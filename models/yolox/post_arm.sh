@@ -5,7 +5,7 @@
 set -x
 ARM=${1:?arm}; SIZE=${2:?size}; NAME=${3:-$1}
 HERE="$(cd "$(dirname "$0")" && pwd)"
-EXP=exps/default/yolox_m_basketball_merged5_adamw.py
+EXP=${EXP:-exps/default/yolox_m_basketball_merged5_adamw.py}
 cd /workspace/YOLOX; export PYTHONPATH=/workspace/YOLOX
 O=/workspace/out/$ARM
 [ -s $O/test.json ] && { echo "TEST ALREADY PREDICTED $ARM" >> /workspace/finish.log; exit 1; }

@@ -14,3 +14,4 @@ models/*/onnx/
 *.onnx
 *.engine
 results/*/_ckpt/
+results/yolox/_gap/dl/

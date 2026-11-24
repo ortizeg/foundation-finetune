@@ -10,4 +10,4 @@ env -u HF_KEY "$HERE/vast/launch.sh" "$L" "$Q" pytorch/pytorch:2.5.1-cuda12.4-cu
 source "$HERE/vast/instances/$L.env"
 SSH=(ssh -i "$SSH_KEY" -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -p "$SSH_PORT" "root@$SSH_HOST")
 "${SSH[@]}" "cat > /workspace/yolox_src.tgz" < "${YOLOX_SRC:?path to git archive of YOLOX 8d71c7f}"
-"${SSH[@]}" "cd /workspace && B=${B:-16} PREDICT_TEST=${PREDICT_TEST:-1} EXPORT=${EXPORT:-1} PUSH=${PUSH:-1} setsid nohup bash /workspace/ffm/models/yolox/run_arm.sh $ARM $SEED $SIZE $* > /workspace/run.log 2>&1 < /dev/null & sleep 2; echo STARTED $ARM"
+"${SSH[@]}" "cd /workspace && EXP=${EXP:-exps/default/yolox_m_basketball_merged5_adamw.py} B=${B:-16} PREDICT_TEST=${PREDICT_TEST:-1} EXPORT=${EXPORT:-1} PUSH=${PUSH:-1} setsid nohup bash /workspace/ffm/models/yolox/run_arm.sh $ARM $SEED $SIZE $* > /workspace/run.log 2>&1 < /dev/null & sleep 2; echo STARTED $ARM"
