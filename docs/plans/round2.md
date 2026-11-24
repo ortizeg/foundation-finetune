@@ -65,3 +65,34 @@ ladder per detector.
 **Protocol.** Unchanged: select on val only, predict test once, push to a private HF repo, write meta.json. The engine input is unchanged from E5, so there is no new TRT timing; reuse the E5 640 latency.
 
 **Report.** In §6, add E6 rows to the both-directions table, a clustered CI for E6 vs E5 (the augmentation effect), and E6 vs YOLO26m and DEIM-M at 640.
+
+## Matched recipe search (vs YOLOX-M), YOLO26m — added 2026-11-24
+
+YOLO26m got the YOLOX-M grid: train scale {640, 800→640} × lr {×1, ×2, ×4} × mixup {0, 0.5}. It ran seed 0, val
+only; 7 arms were new, 2 were reused E1 arms, and 3 were skipped because the account ran out of credit. Winner:
+800-train, lr ×1, mixup 0.5 (val 0.7126 vs E1 recipe 0.6941). Mixup drives the gain. The 450-ep variant was
+skipped for time. Final 3 seeds, test predicted once each: `yolo26m_e1b_s*` (800→640) test **0.7290 ± 0.0015** vs E1
+0.7188 ± 0.0065, and `yolo26m_e1b_1280_s*` (1600→1280) test **0.7839 ± 0.0068** vs E2 0.7708 ± 0.0024. The report's
+equal-effort and 640-vs-1280 tables should use the e1b arms as the YOLO26m tuned baseline. Details, the full table and
+costs are in docs/plans/yolo26m.md.
+
+## YOLOX-M baseline (added 2026-11-23/24)
+
+**Why.** YOLOX-M is the third conventional baseline of the published comparison (with YOLO26m and DEIM-M). It
+gets the same E1/E2 treatment so every baseline has a 640 and a 1280 row. Details, sweep table and caveats are in
+`docs/plans/yolox.md`.
+
+**Arms** (merged5, val-only selection, test predicted once, private HF `ortizeg/ffm-yolox-<arm>`):
+- `yolox_640_s{0,1,2}`: published recipe (fork `ortizeg/YOLOX` `feat/taxonomy-ablation`, train 800 ±5×32,
+  select at 800, predict 640), **imported** from the taxonomy-ablation 5c seeds (old stack, not retrained).
+- `yolox_1280_s{0,1,2}`: published recipe ×2 (train 1600 ±10×32 = 1280–1920, select at 1600, predict 1280).
+- Stage-A sweep `sw_<cfg>` (seed 0, val only): train scale {800 ±5, 640 ±4} × lr {×1, ×2, ×4} × mixup {0.5, 0},
+  selection at 640. 9 of 12 ran; the 3 skipped are all train-640 configs, the weaker half. Winner `s800_lr4_mx50`
+  (lr ×4), val 0.670 vs 0.655 for the published recipe under the same 640 selection. The 300-ep check was skipped for time.
+- `yolox_e1_s{0,1,2}` (winner @640) and `yolox_e1_1280_s{0,1,2}` (winner ×2 @1280).
+
+**Result (test mAP@50:95, mean ± sd over 3 seeds).** Published @640 0.6725 ± 0.0090; E1 @640 0.6920 ± 0.0075;
+published ×2 @1280 0.7499 ± 0.0050; E1 ×2 @1280 0.7458 ± 0.0067. YOLO26m E1 for reference: 0.7188 @640,
+0.7708 @1280. The sweep gains +2.0 pt at 640 and nothing at 1280. YOLOX-M stays about 2–3 pt under YOLO26m at both sizes.
+
+**Asymmetry to disclose.** YOLOX had a 12-config grid (9 run), versus a 4-config E1 sweep for YOLO26m and DEIM-M. All were selected on val only.

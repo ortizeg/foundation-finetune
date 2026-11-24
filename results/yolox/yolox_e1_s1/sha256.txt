@@ -1,0 +1,2 @@
+d3273c351c4701d98953be9f7dfb647917038cc9395a09838ad1af31443bb00d  /workspace/out/yolox_e1_s1/best_ckpt.pth
+5955ddaf1edd188ba9186030d7888b8f7a33251787be8947c359ada5a1f202b1  /workspace/out/yolox_e1_s1/yolox_m_yolox_e1_s1_640.onnx

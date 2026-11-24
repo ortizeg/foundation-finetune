@@ -1,0 +1,7 @@
+start 2026-11-23T17:43:56Z sw_s800_lr2_mx0 --seed 0 --lr-mult 2 --mixup 0.0 --cache disk
+Creating new Ultralytics Settings v0.0.6 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
+names {0: 'player', 1: 'ball', 2: 'referee', 3: 'rim', 4: 'number'}
+wrote /workspace/runs/sw_s800_lr2_mx0/valid.json 96 images 2950 boxes
+FINISHED sw_s800_lr2_mx0 2026-11-23T18:27:40Z

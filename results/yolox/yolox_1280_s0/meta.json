@@ -1,0 +1,75 @@
+{
+  "slug": "yolox",
+  "arm": "yolox_1280_s0",
+  "upstream": {
+    "repo": "https://github.com/ortizeg/YOLOX (fork of Megvii-BaseDetection/YOLOX)",
+    "version": "branch feat/taxonomy-ablation @ 8d71c7f (training code 64c55e2)"
+  },
+  "model_id": "yolox_m.pth (official COCO, release 0.1.1rc0, sha256 60076992...)",
+  "arm_definition": "Full fine-tune, published YOLOX-M basketball recipe (exps/default/yolox_m_basketball_merged5_adamw.py) on merged5; no lr sweep.",
+  "recipe": {
+    "exp": "exps/default/yolox_m_basketball_merged5_adamw.py",
+    "train_input_size": 1600,
+    "multiscale_range": 10,
+    "train_sizes_px": [
+      1280,
+      1920
+    ],
+    "test_size_for_selection": 1600,
+    "predict_size": 1280,
+    "epochs": 200,
+    "warmup_epochs": 10,
+    "no_aug_epochs": 30,
+    "eval_interval": 5,
+    "batch": 16,
+    "lr": 0.0001,
+    "lr_rule": "basic_lr_per_img 6.25e-6 x batch (YOLOX linear scaling)",
+    "optimizer": "AdamW wd 0.05 (BN/bias no wd), yoloxwarmcos min_lr_ratio 0.05, EMA",
+    "aug": "mosaic 1.0 scale 0.5-1.5, mixup 0.5 scale 0.5-1.5, hsv 1.0, flip 0.5, degrees 10, translate 0.2, shear 2",
+    "fp16": true,
+    "cache": "ram"
+  },
+  "seed": 0,
+  "seed_note": "YOLOX 'seed N' opt seeds init/sampler/multiscale; dataloader workers reseed from uuid4, so augmentation is not reproducible",
+  "data": "merged5 (YOLOX scripts/build_basketball_datasets.py from the Roboflow export)",
+  "train_images": 464,
+  "trainable_params": 25282000,
+  "total_params": 25282000,
+  "params_note": "YOLOX model summary: Params 25.28M (5-class head)",
+  "epochs_run": 200,
+  "selected_epoch": 135,
+  "selection": "YOLOX best_ckpt.pth = max val COCO AP@50:95 (EMA weights, YOLOX COCOEvaluator at test_size 1600, conf 0.01, nms 0.65, every 5 epochs + last 30)",
+  "native_val_AP50_95_at_selected": 0.7585711947952348,
+  "optimizer_steps_per_epoch": 29,
+  "optimizer_steps": 5800,
+  "gpu": "A100 SXM4 80GB",
+  "train_hours": 1.288,
+  "box_hours": 1.814,
+  "cost_usd": 2.12,
+  "dph": 1.1684444444444446,
+  "predict": "object-detection-eval YOLOXDetector equivalent (models/yolox/predict.py): top-left letterbox 1280, pad 114, BGR 0-255; obj*cls > 0.01; per-class greedy NMS IoU 0.45; no max-det",
+  "hf_repo_private": "ortizeg/ffm-yolox-yolox_1280_s0",
+  "provenance": "Published YOLOX-M recipe x2 (input 1600, multiscale_range 10 = 1280..1920, test_size 1600 for selection), predicted at 1280; batch 16 fit (no lr change). Stack: vast image pytorch 2.5.1-cuda12.4 (torch 2.5.1+cu124, same as the taxonomy-ablation runs).",
+  "valid_metrics": {
+    "mAP_50_95": 0.7484695315361023,
+    "mAP_50": 0.9640970826148987,
+    "per_class_ap50": {
+      "player": 0.9404171705245972,
+      "ball": 0.926157534122467,
+      "referee": 0.9898286461830139,
+      "rim": 1.0,
+      "number": 0.9640819430351257
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.7478898763656616,
+    "mAP_50": 0.9512274861335754,
+    "per_class_ap50": {
+      "player": 0.940462052822113,
+      "ball": 0.8773396015167236,
+      "referee": 0.9795535206794739,
+      "rim": 1.0,
+      "number": 0.9587822556495667
+    }
+  }
+}

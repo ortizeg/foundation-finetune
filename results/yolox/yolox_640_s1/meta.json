@@ -1,0 +1,76 @@
+{
+  "slug": "yolox",
+  "arm": "yolox_640_s1",
+  "upstream": {
+    "repo": "https://github.com/ortizeg/YOLOX (fork of Megvii-BaseDetection/YOLOX)",
+    "version": "branch feat/taxonomy-ablation @ 8d71c7f (training code 64c55e2)"
+  },
+  "model_id": "yolox_m.pth (official COCO, release 0.1.1rc0, sha256 60076992...)",
+  "arm_definition": "Full fine-tune, published YOLOX-M basketball recipe (exps/default/yolox_m_basketball_merged5_adamw.py) on merged5; no lr sweep.",
+  "recipe": {
+    "exp": "exps/default/yolox_m_basketball_merged5_adamw.py",
+    "train_input_size": 800,
+    "multiscale_range": 5,
+    "train_sizes_px": [
+      640,
+      960
+    ],
+    "test_size_for_selection": 800,
+    "predict_size": 640,
+    "epochs": 200,
+    "warmup_epochs": 10,
+    "no_aug_epochs": 30,
+    "eval_interval": 5,
+    "batch": 16,
+    "lr": 0.0001,
+    "lr_rule": "basic_lr_per_img 6.25e-6 x batch (YOLOX linear scaling)",
+    "optimizer": "AdamW wd 0.05 (BN/bias no wd), yoloxwarmcos min_lr_ratio 0.05, EMA",
+    "aug": "mosaic 1.0 scale 0.5-1.5, mixup 0.5 scale 0.5-1.5, hsv 1.0, flip 0.5, degrees 10, translate 0.2, shear 2",
+    "fp16": true,
+    "cache": "ram"
+  },
+  "seed": 1,
+  "seed_note": "YOLOX 'seed N' opt seeds init/sampler/multiscale; dataloader workers reseed from uuid4, so augmentation is not reproducible",
+  "data": "merged5 (YOLOX scripts/build_basketball_datasets.py from the Roboflow export)",
+  "train_images": 464,
+  "trainable_params": 25282000,
+  "total_params": 25282000,
+  "params_note": "YOLOX model summary: Params 25.28M (5-class head)",
+  "epochs_run": 200,
+  "selected_epoch": 187,
+  "selection": "YOLOX best_ckpt.pth = max val COCO AP@50:95 (EMA weights, YOLOX COCOEvaluator at test_size 800, conf 0.01, nms 0.65, every 5 epochs + last 30)",
+  "native_val_AP50_95_at_selected": 0.6987,
+  "optimizer_steps_per_epoch": 29,
+  "optimizer_steps": 5800,
+  "gpu": "RTX 4090 (48 GB variant), vast 58021864",
+  "train_hours": 0.524,
+  "box_hours": null,
+  "cost_usd": 0.245,
+  "dph": 0.468,
+  "predict": "object-detection-eval YOLOXDetector equivalent (models/yolox/predict.py): top-left letterbox 640, pad 114, BGR 0-255; obj*cls > 0.01; per-class greedy NMS IoU 0.45; no max-det",
+  "hf_repo_private": "ortizeg/ffm-yolox-yolox_640_s1",
+  "provenance": "Imported, not retrained: YOLOX taxonomy-ablation run 5c_seed1 (YOLOX fork branch feat/taxonomy-ablation, training_results/taxonomy_ablation/RESULTS.md; cmd in 5c_seed1.cmd). Old stack: pixi torch 2.5.1+cu124, cuDNN 9.1, driver 570.153.02, 2026-10-27/28. Test was predicted once there (harness ONNX path, 0.6744/0.6627/0.6804); dumps here are re-predicted from the same best_ckpt.pth with models/yolox/predict.py and reproduce those test numbers exactly. Cost = train wall-clock x $0.468/h; the whole 12-run box cost $4.71 incl. setup and discarded runs. Local ckpt: YOLOX/training_results/taxonomy_ablation/5c_seed1/best_ckpt.pth.",
+  "valid_metrics": {
+    "mAP_50_95": 0.6485891342163086,
+    "mAP_50": 0.948237419128418,
+    "per_class_ap50": {
+      "player": 0.9400662183761597,
+      "ball": 0.8832474946975708,
+      "referee": 0.979854166507721,
+      "rim": 1.0,
+      "number": 0.9380193948745728
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.6626676321029663,
+    "mAP_50": 0.9266866445541382,
+    "per_class_ap50": {
+      "player": 0.9402723908424377,
+      "ball": 0.8121690154075623,
+      "referee": 0.9897068738937378,
+      "rim": 1.0,
+      "number": 0.8912849426269531
+    }
+  },
+  "notes": "selected_epoch = ckpt start_epoch (YOLOX's 1-based count of completed epochs)"
+}

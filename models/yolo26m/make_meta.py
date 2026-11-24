@@ -26,6 +26,8 @@ def main() -> None:
     p.add_argument("--box-hours", type=float, default=None)
     p.add_argument("--subset", default=None)
     p.add_argument("--note", default="")
+    p.add_argument("--predict-imgsz", type=int, default=None, help="default: train imgsz")
+    p.add_argument("--no-hf", action="store_true", help="sweep arm: weights not pushed")
     a = p.parse_args()
     tm = json.loads((a.arm_dir / "ffm_train_meta.json").read_text())
     rows = list(csv.DictReader((a.arm_dir / "results.csv").open()))
@@ -41,7 +43,8 @@ def main() -> None:
         "arm_definition": "Full fine-tune, published YOLO26m recipe (AdamW, batch 8, nbs 64, linear lrf 0.01, "
                           "warmup 3 ep, Ultralytics default aug) with this arm's overrides.",
         "recipe": {"lr0": tm["lr0"], "lr_mult_vs_published": tm["lr_mult"], "epochs": tm["epochs"],
-                   "close_mosaic": tm["close_mosaic"], "imgsz": tm["imgsz"], "batch": tm["batch"],
+                   "close_mosaic": tm["close_mosaic"], "imgsz": tm["imgsz"],
+                   "mixup": tm.get("mixup", 0.0), "cache": tm.get("cache", "false"), "batch": tm["batch"],
                    "optimizer": "AdamW momentum 0.9 wd 0.0005", "patience": 100, "deterministic": True},
         "seed": tm["seed"],
         "data": tm["data"],
@@ -63,8 +66,9 @@ def main() -> None:
         "box_hours": a.box_hours,
         "cost_usd": round((a.box_hours or tm["train_hours"]) * a.dph, 3),
         "dph": a.dph,
-        "predict": f"conf 0.001, max_det 300, imgsz {tm['imgsz']}, end2end (NMS-free) head; boxes only",
-        "hf_repo_private": "ortizeg/ffm-yolo26m-" + a.arm_dir.name,
+        "predict": f"conf 0.001, max_det 300, imgsz {a.predict_imgsz or tm['imgsz']}, end2end (NMS-free) head; boxes only",
+        "predict_imgsz": a.predict_imgsz or tm["imgsz"],
+        "hf_repo_private": None if a.no_hf else "ortizeg/ffm-yolo26m-" + a.arm_dir.name,
     }
     for split in ("valid", "test"):
         f = a.arm_dir / f"{split}_metrics.json"

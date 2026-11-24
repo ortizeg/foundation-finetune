@@ -1,0 +1,13 @@
+start 2026-11-24T05:16:28Z yolo26m_e1b_s0 --seed 0 --lr-mult 1 --mixup 0.5 --cache disk
+Creating new Ultralytics Settings v0.0.6 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
+names {0: 'player', 1: 'ball', 2: 'referee', 3: 'rim', 4: 'number'}
+wrote /workspace/runs/yolo26m_e1b_s0/valid.json 96 images 4261 boxes
+names {0: 'player', 1: 'ball', 2: 'referee', 3: 'rim', 4: 'number'}
+wrote /workspace/runs/yolo26m_e1b_s0/test.json 94 images 3511 boxes
+/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py:11711: UserWarning: Warnings while validating metadata in README.md:
+- empty or missing yaml metadata in repo card
+  warnings.warn(f"Warnings while validating metadata in README.md:\n{message}")
+pushed ortizeg/ffm-yolo26m-yolo26m_e1b_s0
+FINISHED yolo26m_e1b_s0 2026-11-24T06:11:12Z

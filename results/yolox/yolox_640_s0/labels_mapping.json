@@ -1,0 +1,31 @@
+{
+  "num_classes": 5,
+  "class_names": [
+    "player",
+    "ball",
+    "referee",
+    "rim",
+    "number"
+  ],
+  "id_to_name": {
+    "0": "player",
+    "1": "ball",
+    "2": "referee",
+    "3": "rim",
+    "4": "number"
+  },
+  "name_to_original_id": {
+    "player": 0,
+    "ball": 1,
+    "referee": 2,
+    "rim": 3,
+    "number": 4
+  },
+  "original_id_to_contiguous_id": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4
+  }
+}

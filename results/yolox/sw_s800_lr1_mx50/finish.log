@@ -1,0 +1,4 @@
+start 2026-11-23T17:53:22Z sw_s800_lr1_mx50 seed 0 batch 16 opts input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 6.25e-06 mixup_prob 0.5
+ckpt start_epoch 174 best_ap 0.658810510494857
+wrote /workspace/out/sw_s800_lr1_mx50/valid.json 96 images 2296 boxes
+FINISHED sw_s800_lr1_mx50 2026-11-23T18:28:14Z

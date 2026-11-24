@@ -1,0 +1,1 @@
+c7b55cc3e8d54b7ed2c6f375e92d28fe90564eda9a58ef68fad616f3966440ad  /workspace/out/sw_s800_lr4_mx0/best_ckpt.pth

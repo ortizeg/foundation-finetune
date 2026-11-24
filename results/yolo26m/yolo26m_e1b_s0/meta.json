@@ -1,0 +1,69 @@
+{
+  "slug": "yolo26m",
+  "arm": "yolo26m_e1b_s0",
+  "upstream": {
+    "repo": "https://github.com/ultralytics/ultralytics",
+    "version": "8.4.21 (PyPI)"
+  },
+  "model_id": "yolo26m.pt (COCO-pretrained, Ultralytics release v8.4.0)",
+  "arm_definition": "Full fine-tune, published YOLO26m recipe (AdamW, batch 8, nbs 64, linear lrf 0.01, warmup 3 ep, Ultralytics default aug) with this arm's overrides.",
+  "recipe": {
+    "lr0": 0.000714,
+    "lr_mult_vs_published": 1.0,
+    "epochs": 300,
+    "close_mosaic": 10,
+    "imgsz": 800,
+    "mixup": 0.5,
+    "cache": "disk",
+    "batch": 8,
+    "optimizer": "AdamW momentum 0.9 wd 0.0005",
+    "patience": 100,
+    "deterministic": true
+  },
+  "seed": 0,
+  "data": "/workspace/data/merged5/yolo/data.yaml",
+  "subset_id": null,
+  "train_images": 464,
+  "image_fraction": 1.0,
+  "trainable_params": 21780598,
+  "total_params": 21780598,
+  "epochs_run": 300,
+  "selected_epoch": 241,
+  "selection": "Ultralytics best.pt = max val fitness (0.9*mAP50-95 + 0.1*mAP50, Ultralytics validator on valid)",
+  "native_val_mAP50_95_at_selected": 0.76682,
+  "optimizer_steps_per_epoch": 58,
+  "batches_run": 17400,
+  "optimizer_steps_note": "nbs 64 / batch 8 = 8-batch gradient accumulation; optimizer steps = batches_run/8",
+  "optimizer_steps": 2175,
+  "gpu": "A100 PCIE",
+  "train_hours": 0.902,
+  "box_hours": 1.111,
+  "cost_usd": 0.658,
+  "dph": 0.592,
+  "predict": "conf 0.001, max_det 300, imgsz 640, end2end (NMS-free) head; boxes only",
+  "predict_imgsz": 640,
+  "hf_repo_private": "ortizeg/ffm-yolo26m-yolo26m_e1b_s0",
+  "valid_metrics": {
+    "mAP_50_95": 0.7178992033004761,
+    "mAP_50": 0.9640287756919861,
+    "per_class_ap50": {
+      "player": 0.9862096309661865,
+      "ball": 0.8662346005439758,
+      "referee": 1.0,
+      "rim": 1.0,
+      "number": 0.9676997661590576
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.7277094125747681,
+    "mAP_50": 0.9533488750457764,
+    "per_class_ap50": {
+      "player": 0.9862347841262817,
+      "ball": 0.8319696187973022,
+      "referee": 0.9957163333892822,
+      "rim": 1.0,
+      "number": 0.9528235197067261
+    }
+  },
+  "notes": "Matched recipe search (vs YOLOX-M) winner sw_s800_lr1_mx50: lr x1, mixup 0.5, train imgsz 800, predict 640."
+}
