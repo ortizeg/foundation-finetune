@@ -1,0 +1,2 @@
+{"start_epoch": 180, "best_ap": 0.7535063876337037}
+NVIDIA A100-SXM4-80GB

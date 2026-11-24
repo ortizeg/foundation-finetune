@@ -1,0 +1,55 @@
+{
+  "slug": "yolo26m",
+  "arm": "yolo26m_e1_ep450",
+  "upstream": {
+    "repo": "https://github.com/ultralytics/ultralytics",
+    "version": "8.4.21 (PyPI)"
+  },
+  "model_id": "yolo26m.pt (COCO-pretrained, Ultralytics release v8.4.0)",
+  "arm_definition": "Full fine-tune, published YOLO26m recipe (AdamW, batch 8, nbs 64, linear lrf 0.01, warmup 3 ep, Ultralytics default aug) with this arm's overrides.",
+  "recipe": {
+    "lr0": 0.000714,
+    "lr_mult_vs_published": 1.0,
+    "epochs": 450,
+    "close_mosaic": 10,
+    "imgsz": 640,
+    "batch": 8,
+    "optimizer": "AdamW momentum 0.9 wd 0.0005",
+    "patience": 100,
+    "deterministic": true
+  },
+  "seed": 0,
+  "data": "/workspace/data/merged5/yolo/data.yaml",
+  "subset_id": null,
+  "train_images": 464,
+  "image_fraction": 1.0,
+  "trainable_params": 21780598,
+  "total_params": 21780598,
+  "epochs_run": 374,
+  "selected_epoch": 229,
+  "selection": "Ultralytics best.pt = max val fitness (0.9*mAP50-95 + 0.1*mAP50, Ultralytics validator on valid)",
+  "native_val_mAP50_95_at_selected": 0.72751,
+  "optimizer_steps_per_epoch": 58,
+  "batches_run": 21692,
+  "optimizer_steps_note": "nbs 64 / batch 8 = 8-batch gradient accumulation; optimizer steps = batches_run/8",
+  "optimizer_steps": 2711,
+  "gpu": "RTX 4090",
+  "train_hours": 0.853,
+  "box_hours": 1.38,
+  "cost_usd": 0.527,
+  "dph": 0.382,
+  "predict": "conf 0.001, max_det 300, imgsz 640, end2end (NMS-free) head; boxes only",
+  "hf_repo_private": "ortizeg/ffm-yolo26m-yolo26m_e1_ep450",
+  "valid_metrics": {
+    "mAP_50_95": 0.6906078457832336,
+    "mAP_50": 0.9451277852058411,
+    "per_class_ap50": {
+      "player": 0.9683154821395874,
+      "ball": 0.8392586708068848,
+      "referee": 0.961576521396637,
+      "rim": 1.0,
+      "number": 0.9564881920814514
+    }
+  },
+  "notes": "E1 sweep arm (lr0 x1, 450 ep); finished after lr2 was chosen; val 0.6906 < lr2 0.6941, decision holds"
+}

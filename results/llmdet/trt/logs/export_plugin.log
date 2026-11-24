@@ -1,0 +1,47 @@
+/opt/conda/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:2008: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if text_self_attention_masks.shape[1] > max_text_len:
+/opt/conda/lib/python3.11/site-packages/transformers/models/swin/modeling_swin.py:289: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if width % self.patch_size[1] != 0:
+/opt/conda/lib/python3.11/site-packages/transformers/models/swin/modeling_swin.py:292: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if height % self.patch_size[0] != 0:
+/opt/conda/lib/python3.11/site-packages/transformers/models/swin/modeling_swin.py:681: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  was_padded = pad_values[3] > 0 or pad_values[5] > 0
+/opt/conda/lib/python3.11/site-packages/transformers/models/swin/modeling_swin.py:682: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if was_padded:
+/opt/conda/lib/python3.11/site-packages/transformers/models/swin/modeling_swin.py:330: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  should_pad = (height % 2 == 1) or (width % 2 == 1)
+/opt/conda/lib/python3.11/site-packages/transformers/models/swin/modeling_swin.py:331: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if should_pad:
+/opt/conda/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:2078: TracerWarning: torch.as_tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  spatial_shapes = torch.as_tensor(spatial_shapes_list, dtype=torch.long, device=source_flatten.device)
+/opt/conda/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:350: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if attn_weights.size() != (batch_size * self.num_heads, tgt_len, src_len):
+/opt/conda/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:386: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if vision_attn_output.size() != (batch_size * self.num_heads, tgt_len, self.head_dim):
+/opt/conda/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:391: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if text_attn_output.size() != (batch_size * self.num_heads, src_len, self.head_dim):
+/opt/conda/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:885: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if attention_masks.dim() == 3 and attention_masks.shape[0] == hidden_states.shape[0]:
+/workspace/ffm/models/llmdet/trt/export_onnx.py:153: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  return torch.tensor(cap["ss"], dtype=torch.long, device=device)
+/opt/conda/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:209: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if (spatial_shapes[:, 0] * spatial_shapes[:, 1]).sum() != sequence_length:
+/opt/conda/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:230: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if num_coordinates == 2:
+/workspace/ffm/models/llmdet/trt/export_onnx.py:123: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  sst = torch.tensor(ss, dtype=torch.int32, device=dev)
+/opt/conda/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:58: TracerWarning: Converting a tensor to a Python float might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  res = res / math.sqrt(vision_hidden_state.shape[-1])
+/opt/conda/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:1552: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if num_coordinates == 4:
+/opt/conda/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:236: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  elif num_coordinates == 4:
+/opt/conda/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:1613: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if num_coordinates == 4:
+/opt/conda/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:2538: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if reference_coordinates == 4:
+static level sizes: [(188, 334), (94, 167), (47, 84), (24, 42), (12, 21)]
+static patch max |d score|: 0.0
+msda-plugin patch max |d score|: 0.0
+exported /workspace/t4/plugin/llmdet.onnx (994 MB); ref top scores [0.07495059818029404, 0.06748034805059433, 0.06723800301551819, 0.04774198308587074, 0.04712952300906181]
+EXPORTDONE

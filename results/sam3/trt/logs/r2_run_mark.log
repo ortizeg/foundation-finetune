@@ -1,0 +1,3 @@
+2026-11-18 01:32:41,885 gpu compute: [{'median_ms': 436.1961669921875, 'p99_ms': 442.5664367675781, 'iters': 300}, {'median_ms': 437.48085021972656, 'p99_ms': 443.1922912597656, 'iters': 300}]
+2026-11-18 01:33:26,042 valid dump: 96 images, 26442 boxes
+{"tag": "fp16_markattn", "trt_version": "10.3.0", "fp32_norm": false, "gpu": "Tesla T4", "gpu_compute_runs": [{"median_ms": 436.1961669921875, "p99_ms": 442.5664367675781, "iters": 300}, {"median_ms": 437.48085021972656, "p99_ms": 443.1922912597656, "iters": 300}]}

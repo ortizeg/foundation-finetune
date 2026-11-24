@@ -1,0 +1,1 @@
+/Users/ortizeg/1Projects/⛹️‍♂️ Next Play/code/YOLOX/.venv/bin/python scripts/export_onnx_legacy.py -f exps/default/yolox_m_basketball_merged5_adamw.py -c training_results/taxonomy_ablation/5c_seed1/best_ckpt.pth --output-name training_results/taxonomy_ablation/5c_seed1/yolox_m_basketball_5c_seed1_640.onnx --decode_in_inference --no-onnxsim test_size (640,640)

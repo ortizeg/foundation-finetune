@@ -1,0 +1,82 @@
+{
+  "model": "Florence-2-large full fine-tune",
+  "protocol": {
+    "batch": 1,
+    "conf": 0.25,
+    "warmup_images": 10,
+    "passes": 3,
+    "images": 94,
+    "path": "PIL RGB in -> merged5 boxes out",
+    "runtime": "native PyTorch"
+  },
+  "runs": [
+    {
+      "median_ms": 1283.7483417242765,
+      "p90_ms": 1435.1564729586244,
+      "mean_ms": 1299.5793693401713,
+      "n": 282
+    },
+    {
+      "median_ms": 1298.0734105221927,
+      "p90_ms": 1452.6528092101216,
+      "mean_ms": 1315.8391201009988,
+      "n": 282
+    }
+  ],
+  "stable_within_10pct": true,
+  "reported_median_ms": 1298.0734105221927,
+  "reported_p90_ms": 1452.6528092101216,
+  "environment": {
+    "python": "3.11.10",
+    "dtype": "fp16",
+    "torch": "2.5.1+cu124",
+    "cuda": "12.4",
+    "gpu": "Tesla T4",
+    "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+  },
+  "measured_at": "2026-11-17T08:10:09.934181+00:00",
+  "notes": "selected (better) arm: full fine-tune. num_beams=1, max_new_tokens=400; includes generation AND the teacher-forced re-scoring forward pass that produces per-box confidences, token parsing and the conf>=0.25 filter; transformers 4.49.0 remote-code Florence-2, eager attention, fp16 weights; 768x768 input",
+  "arm": "full",
+  "other_arms": {
+    "peft": {
+      "model": "Florence-2-large LoRA (merged)",
+      "protocol": {
+        "batch": 1,
+        "conf": 0.25,
+        "warmup_images": 10,
+        "passes": 3,
+        "images": 94,
+        "path": "PIL RGB in -> merged5 boxes out",
+        "runtime": "native PyTorch"
+      },
+      "runs": [
+        {
+          "median_ms": 1270.3075697645545,
+          "p90_ms": 1378.3193146809936,
+          "mean_ms": 1276.9421573946292,
+          "n": 282
+        },
+        {
+          "median_ms": 1274.61843425408,
+          "p90_ms": 1369.5375360548496,
+          "mean_ms": 1272.2628355746203,
+          "n": 282
+        }
+      ],
+      "stable_within_10pct": true,
+      "reported_median_ms": 1274.61843425408,
+      "reported_p90_ms": 1369.5375360548496,
+      "environment": {
+        "python": "3.11.10",
+        "dtype": "fp16",
+        "torch": "2.5.1+cu124",
+        "cuda": "12.4",
+        "gpu": "Tesla T4",
+        "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+      },
+      "measured_at": "2026-11-17T08:22:45.200785+00:00",
+      "notes": "LoRA adapter merged into base weights (same architecture/FLOPs as full). num_beams=1, max_new_tokens=400; includes generation AND the teacher-forced re-scoring forward pass that produces per-box confidences, token parsing and the conf>=0.25 filter; transformers 4.49.0 remote-code Florence-2, eager attention, fp16 weights; 768x768 input"
+    }
+  },
+  "cost_note": "T4 rented on vast.ai, $0.159/h, ~0.5 h for both arms (two earlier T4 rentals failed: one host could not reach huggingface.co, one GPU was broken; ~$0.06 combined)"
+}

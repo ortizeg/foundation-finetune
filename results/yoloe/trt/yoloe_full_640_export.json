@@ -1,0 +1,60 @@
+{
+  "arm": "yoloe_full_640",
+  "imgsz": 640,
+  "names": {
+    "0": "basketball player in a team uniform",
+    "1": "orange basketball",
+    "2": "referee in a striped shirt",
+    "3": "basketball hoop and backboard",
+    "4": "number"
+  },
+  "model_class": "YOLOEModel",
+  "head_class": "YOLOEDetect",
+  "end2end": false,
+  "onnx": {
+    "file": "yoloe_full_640.onnx",
+    "opset": 17,
+    "inputs": {
+      "images": [
+        1,
+        3,
+        640,
+        640
+      ]
+    },
+    "outputs": {
+      "output0": [
+        1,
+        300,
+        6
+      ]
+    },
+    "n_nodes": 607,
+    "op_counts": {
+      "Conv": 166,
+      "Mul": 151,
+      "Sigmoid": 148,
+      "Add": 40,
+      "Concat": 33,
+      "Reshape": 15,
+      "Split": 12,
+      "Transpose": 7,
+      "MatMul": 6,
+      "Slice": 4,
+      "Unsqueeze": 4,
+      "MaxPool": 3,
+      "Softmax": 3,
+      "GatherElements": 3,
+      "Resize": 2,
+      "TopK": 2,
+      "Expand": 2,
+      "Sub": 1,
+      "ReduceMax": 1,
+      "Flatten": 1,
+      "Mod": 1,
+      "Div": 1,
+      "Cast": 1
+    },
+    "size_mb": 212.6
+  }
+}

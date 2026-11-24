@@ -1,0 +1,239 @@
+{
+  "total_ms": 1401.5508727308834,
+  "buckets": {
+    "__myl_DivMulResTraResResTraResTraCasSubM": 662.8971527099609,
+    "__myl_ResMulAddResMulAddSliResTraResCasR": 270.84382858276365,
+    "__myl_DivMulResTraResResTraResCasSubMaxM": 134.47915954589843,
+    "deformable": 59.620582365989684,
+    "fusion": 58.25607699528337,
+    "__myl_ResResMulAddMulAddSliResTraResCasR": 55.02941970825195,
+    "backbone": 37.902867209911335,
+    "__myl_Fc_myl2": 15.927923142910002,
+    "_gemm_mha_v2_myl2": 11.212140843272211,
+    "__myl_ResTraResResResResDivMulResTraResT": 11.085254406929016,
+    "__myl_MovCon_myl11": 10.271379148215054,
+    "__myl_ResTra_myl11": 6.792979184910654,
+    "encoder": 5.2630656298249985,
+    "__myl_MulAddAdd_myl11": 5.233119974844158,
+    "__myl_ResResMulMulMulAddMulAddSliResTraR": 4.397318434715271,
+    "__myl_MulAddRes_myl11": 4.2237696424126625,
+    "__myl_ResMaxSubExpSum_myl11": 4.138803187571467,
+    "__myl_SelResSliSliSliSliSli_myl11": 4.119391995668411,
+    "__myl_FcDivCasErfCasAddMulMul_myl2": 4.0030272006988525,
+    "__myl_AddCasMeaSubMulMea_myl2": 3.7218816012144083,
+    "__myl_AddCasMeaSubMulMeaAddSqrDivMulCasM": 3.6003327831625938,
+    "__myl_SliAddCasMeaSubMulMeaAddSqrDivMulC": 3.1060927867889405,
+    "__myl_Res_myl2": 2.243046426773071,
+    "model": 1.963622412271798,
+    "decoder": 1.8057215958833692,
+    "__myl_ResTraResTraResSliSliConSliSliConS": 1.670758394151926,
+    "__myl_SubMinMaxSelMaxSubExpSumDivMul_myl": 1.5921215951442718,
+    "__myl_Tra_myl11": 1.2735615991055964,
+    "__myl_ResTraResTraResSliResAddCasMeaSubM": 1.0254079967737197,
+    "__myl_CasMeaSubMulMeaAddSqrDivMulCasMulA": 0.8520895957946777,
+    "__myl_SubMinMaxSelSubExpMaxSumMax_myl11": 0.8517888009548187,
+    "__myl_Gno_myl11": 0.8144767932593822,
+    "__myl_AddSqrDivCasMulAddResMovMulAddResT": 0.7628736019134521,
+    "__myl_AddSqrDivMulCasMulAddResConSliSliC": 0.7403455883264541,
+    "__myl_AddResSliSliSliSliSliSliCasMeaSubM": 0.6876031994819641,
+    "__myl_ResTraResTraResSliSliResAddCasMeaS": 0.6653440058231354,
+    "__myl_AddSqrDivMulCasMulAddResConResTraR": 0.6409343957901001,
+    "_gemm_mha_v2_myl11": 0.6283839991316199,
+    "__myl_AddSqrDivMulCasMulAddResRepRepConR": 0.5964224070310592,
+    "__myl_MovMax_myl11": 0.573401603102684,
+    "__myl_Top_myl11": 0.5547264099121094,
+    "__myl_AddSqrDivMulCasMulAddResTra_myl2": 0.5533952131867409,
+    "__myl_Mov_myl11": 0.5305792045779526,
+    "__myl_AddSqrDivMulCasMulAddResConConSliS": 0.4644095987081528,
+    "__myl_DivMulCon_myl11": 0.46152320355176923,
+    "__myl_SubMinMaxSelSubExpSumMaxMax_myl11": 0.4456575959920883,
+    "text_enhancer": 0.40547840315848593,
+    "__myl_Tra_myl2": 0.37698560357093813,
+    "__myl_ConResCasMeaSubMulMeaAddSqrDivMulC": 0.3667007975280285,
+    "__myl_CasMeaSubMulMea_myl2": 0.3386304020881653,
+    "__myl_AddResRepRepConSliSliSliSliSliSliC": 0.31766400337219236,
+    "__myl_Sca_myl11": 0.17829760015010834,
+    "__myl_Res_myl11": 0.17617919994518158,
+    "__myl_Max_myl11": 0.16618240177631377,
+    "__myl_AddResConSliSliSliSliSliSliCasMeaS": 0.16181119978427888,
+    "__myl_SinRes_myl11": 0.15793280098587276,
+    "__myl_LogAddNegExpAddDivResMulResSliSliS": 0.06380800046026706,
+    "__myl_Add_myl11": 0.052851200103759766,
+    "__myl_MovResCasMeaSubMulMea_myl11": 0.05166079998016357,
+    "__myl_MovResTop_myl11": 0.039519999921321866,
+    "__myl_AddSqrDivMulCasMulAddResAddSqrDivM": 0.03664000034332275,
+    "__myl_MulAddSel_myl11": 0.03270400008186698,
+    "__myl_FcMulAdd_myl11": 0.023052800074219705,
+    "__myl_SliMulAddSel_myl11": 0.018143999576568603,
+    "__myl_CasResCasRepSliAddGatNegExpAddDivR": 0.01311360001564026,
+    "__myl_AddSqrDivCasMulAddResMovMulAddRes_": 0.012294400110840797,
+    "__myl_CasSliSliResResResResResLogAddNegE": 0.011155199818313121,
+    "MatMul_myl11": 0.009273599833250046,
+    "__myl_ResResResResResResConGatResSliNegE": 0.005760000180453062,
+    "__myl_Cas_myl11": 0.005164800118654967,
+    "dummy_shape_call__mye516550_myl2": 0.0032192000187933447,
+    "dummy_shape_call__mye822712_myl11": 0.0028864000458270313
+  },
+  "top_layers": [
+    [
+      "__myl_DivMulResTraResResTraResCasSubMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelEtc_myl11_51",
+      134.47915954589843
+    ],
+    [
+      "__myl_DivMulResTraResResTraResTraCasSubMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasEtc_myl11_96",
+      133.95032958984376
+    ],
+    [
+      "__myl_DivMulResTraResResTraResTraCasSubMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasEtc_myl11_142",
+      133.05289306640626
+    ],
+    [
+      "__myl_DivMulResTraResResTraResTraCasSubMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasEtc_myl11_234",
+      132.08812866210937
+    ],
+    [
+      "__myl_DivMulResTraResResTraResTraCasSubMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasEtc_myl11_280",
+      132.0067565917969
+    ],
+    [
+      "__myl_DivMulResTraResResTraResTraCasSubMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasEtc_myl11_188",
+      131.79904479980468
+    ],
+    [
+      "__myl_ResResMulAddMulAddSliResTraResCasRevAddMulAddMulFloCasSubAddLteLteAndCasSliSliMinAddLteLteEtc_myl11_50",
+      55.02941970825195
+    ],
+    [
+      "__myl_ResMulAddResMulAddSliResTraResCasRevAddMulAddMulFloCasSubAddLteLteAndCasSliSliMinAddLteLteEtc_myl11_279",
+      54.53258285522461
+    ],
+    [
+      "__myl_ResMulAddResMulAddSliResTraResCasRevAddMulAddMulFloCasSubAddLteLteAndCasSliSliMinAddLteLteEtc_myl11_233",
+      54.51132736206055
+    ],
+    [
+      "__myl_ResMulAddResMulAddSliResTraResCasRevAddMulAddMulFloCasSubAddLteLteAndCasSliSliMinAddLteLteEtc_myl11_141",
+      54.40705337524414
+    ],
+    [
+      "__myl_ResMulAddResMulAddSliResTraResCasRevAddMulAddMulFloCasSubAddLteLteAndCasSliSliMinAddLteLteEtc_myl11_95",
+      53.89052200317383
+    ],
+    [
+      "__myl_ResMulAddResMulAddSliResTraResCasRevAddMulAddMulFloCasSubAddLteLteAndCasSliSliMinAddLteLteEtc_myl11_187",
+      53.502342987060544
+    ],
+    [
+      "/model/model/encoder/layers_0/deformable_layer/fc1/MatMul_myl11_61",
+      4.695040035247803
+    ],
+    [
+      "/model/model/encoder/layers_5/deformable_layer/fc1/MatMul_myl11_290",
+      4.668185710906982
+    ],
+    [
+      "/model/model/encoder/layers_2/deformable_layer/fc1/MatMul_myl11_153",
+      4.60515193939209
+    ],
+    [
+      "/model/model/encoder/layers_3/deformable_layer/fc1/MatMul_myl11_199",
+      4.5921343803405765
+    ],
+    [
+      "/model/model/encoder/layers_1/deformable_layer/fc1/MatMul_myl11_107",
+      4.528864002227783
+    ],
+    [
+      "/model/model/encoder/layers_0/fusion_layer/attn/values_vision_proj/MatMul+/model/model/encoder/layers_0/fusion_layer/attn/vision_proj/MatMul_myl11_18",
+      4.489228916168213
+    ],
+    [
+      "/model/model/encoder/layers_4/deformable_layer/fc1/MatMul_myl11_245",
+      4.440492820739746
+    ],
+    [
+      "/model/model/encoder/layers_1/fusion_layer/attn/values_vision_proj/MatMul+/model/model/encoder/layers_1/fusion_layer/attn/vision_proj/MatMul_myl11_64",
+      4.092332744598389
+    ],
+    [
+      "/model/model/encoder/layers_5/fusion_layer/attn/values_vision_proj/MatMul+/model/model/encoder/layers_5/fusion_layer/attn/vision_proj/MatMul_myl11_248",
+      4.0786113262176515
+    ],
+    [
+      "/model/model/encoder/layers_3/fusion_layer/attn/values_vision_proj/MatMul+/model/model/encoder/layers_3/fusion_layer/attn/vision_proj/MatMul_myl11_156",
+      4.070515155792236
+    ],
+    [
+      "/model/model/encoder/layers_2/fusion_layer/attn/values_vision_proj/MatMul+/model/model/encoder/layers_2/fusion_layer/attn/vision_proj/MatMul_myl11_110",
+      4.064089584350586
+    ],
+    [
+      "/model/model/encoder/layers_4/fusion_layer/attn/values_vision_proj/MatMul+/model/model/encoder/layers_4/fusion_layer/attn/vision_proj/MatMul_myl11_202",
+      4.060806465148926
+    ],
+    [
+      "__myl_MulAddRes_myl11_15",
+      3.791980838775635
+    ],
+    [
+      "/model/model/encoder/layers_1/deformable_layer/fc2/MatMul_myl11_108",
+      3.171577548980713
+    ],
+    [
+      "/model/model/encoder/layers_3/deformable_layer/fc2/MatMul_myl11_200",
+      3.16180477142334
+    ],
+    [
+      "/model/model/encoder/layers_0/deformable_layer/fc2/MatMul_myl11_62",
+      3.1529216289520265
+    ],
+    [
+      "/model/model/decoder/layers_5/encoder_attn/value_proj/MatMul+/model/model/decoder/layers_4/encoder_attn/value_proj/MatMul+/model/model/decoder/layers_3/encoder_attn/value_proj/MatMul+/model/model/decoder/layers_2/encoder_attn/value_proj/MatMul+/model/model/decoder/layers_1/encoder_attn/value_proj/MatMul+/model/model/decoder/layers_0/encoder_attn/value_proj/MatMul_myl11_293",
+      3.1468928337097166
+    ],
+    [
+      "/model/model/encoder/layers_5/deformable_layer/fc2/MatMul_myl11_291",
+      3.1465728282928467
+    ],
+    [
+      "/model/model/encoder/layers_4/deformable_layer/fc2/MatMul_myl11_246",
+      3.1399359703063965
+    ],
+    [
+      "/model/model/encoder/layers_2/deformable_layer/fc2/MatMul_myl11_154",
+      3.131187152862549
+    ],
+    [
+      "__myl_Res_myl2_1",
+      2.243046426773071
+    ],
+    [
+      "__myl_ResTraResResResResDivMulResTraResTraCasSubMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelMaxEtc_myl11_335",
+      1.9143872261047363
+    ],
+    [
+      "__myl_ResTraResResResResDivMulResTraResTraCasSubMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelMaxEtc_myl11_373",
+      1.908511996269226
+    ],
+    [
+      "__myl_ResTraResResResResDivMulResTraResTraCasSubMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelMaxEtc_myl11_449",
+      1.8385471820831298
+    ],
+    [
+      "__myl_ResTraResResResResDivMulResTraResTraCasSubMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelMaxEtc_myl11_411",
+      1.8180864095687865
+    ],
+    [
+      "__myl_ResTraResResResResDivMulResTraResTraCasSubMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelMaxEtc_myl11_487",
+      1.8094527959823608
+    ],
+    [
+      "__myl_ResTraResResResResDivMulResTraResTraCasSubMaxMinGatCasSelMaxMinGatCasSelMaxMinGatCasSelMaxEtc_myl11_525",
+      1.7962687969207765
+    ],
+    [
+      "/model/model/encoder/layers_0/fusion_layer/attn/out_vision_proj/MatMul_myl11_34",
+      1.7539072275161742
+    ]
+  ]
+}

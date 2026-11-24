@@ -1,0 +1,17 @@
+# E1 schedule variant: the published recipe (deimm_bball_lr1.yml, lr x1) with the schedule
+# 4/3 longer and every milestone scaled with it: 160 epochs, flat lr to 85, last 21 at min lr,
+# mosaic/mixup close at 65 (was 49), aug + multiscale close at 120 (was 90).
+__include__: ['./deimm_bball_lr1.yml']
+
+epoches: 160
+flat_epoch: 85
+no_aug_epoch: 21
+
+train_dataloader:
+  dataset:
+    transforms:
+      policy:
+        epoch: [4, 65, 120]
+  collate_fn:
+    mixup_epochs: [4, 65]
+    stop_epoch: 120

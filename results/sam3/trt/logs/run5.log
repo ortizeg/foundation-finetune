@@ -1,0 +1,24 @@
+== B: explicit SDPA export, TRT 10.3
+Traceback (most recent call last):
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.01 GiB. GPU 0 has a total capacity of 14.56 GiB of which 3.93 GiB is free. Including non-PyTorch memory, this process has 8.37 GiB memory in use. Of the allocated memory 6.52 GiB is allocated by PyTorch, and 1.72 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Traceback (most recent call last):
+  File "/workspace/ffm/models/sam3/trt/fold_if.py", line 99, in <module>
+    main()
+  File "/workspace/ffm/models/sam3/trt/fold_if.py", line 89, in main
+    model = onnx.load(src)
+            ^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/onnx/__init__.py", line 212, in load_model
+    model = _get_serializer(format, f).deserialize_proto(_load_bytes(f), ModelProto())
+                                                         ^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/onnx/__init__.py", line 149, in _load_bytes
+    with open(f, "rb") as readable:
+         ^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/t4/sam3_full_esdpa.onnx'
+    raise RuntimeError("; ".join(str(parser.get_error(i)) for i in range(parser.num_errors)))
+RuntimeError
+== A: newer TRT on the SDPA export
+[notice] To update, run: python -m pip install --upgrade pip
+10.16.1.11
+2026-11-17 17:57:35,661 built /workspace/t4/sam3_fp16_trtnew.engine in 444s (915 MiB)
+/workspace/t4/sam3_fp16_trtnew.engine top10 [0.0016 0.0016 0.0014 0.0013 0.0013 0.0012 0.0011 0.001  0.001  0.001 ] [4, 4, 4, 4, 4, 4, 4, 4, 4, 2] n>=0.25 0 nan 0
+RUN5DONE

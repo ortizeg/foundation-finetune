@@ -1,0 +1,39 @@
+{
+  "model": "PaliGemma 2 3B-448 (peft)",
+  "protocol": {
+    "batch": 1,
+    "conf": 0.25,
+    "warmup_images": 10,
+    "passes": 3,
+    "images": 94,
+    "path": "PIL RGB in -> merged5 boxes out",
+    "runtime": "native PyTorch"
+  },
+  "runs": [
+    {
+      "median_ms": 10400.721137528308,
+      "p90_ms": 11496.711757965386,
+      "mean_ms": 10319.662380369928,
+      "n": 282
+    },
+    {
+      "median_ms": 9924.690296524204,
+      "p90_ms": 11431.983386864886,
+      "mean_ms": 9913.088346511153,
+      "n": 282
+    }
+  ],
+  "stable_within_10pct": true,
+  "reported_median_ms": 9924.690296524204,
+  "reported_p90_ms": 11431.983386864886,
+  "environment": {
+    "python": "3.11.10",
+    "dtype": "fp16",
+    "torch": "2.5.1+cu124",
+    "cuda": "12.4",
+    "gpu": "Tesla T4",
+    "nvidia_smi": "Tesla T4, 595.71.05, 15360 MiB, 1590 MHz"
+  },
+  "measured_at": "2026-11-17T08:27:17.395036+00:00",
+  "notes": "native PyTorch fp16, greedy generate (max_new_tokens=320), transformers PaliGemmaForConditionalGeneration, LoRA merged"
+}

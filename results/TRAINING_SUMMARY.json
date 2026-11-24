@@ -1,0 +1,2855 @@
+{
+ "description": "One row per scored arm. Every field is {value, source, note?}; source in meta/log/plan/derived; null value = not recoverable.",
+ "full_type_legend": {
+  "a": "all weights, uniform recipe",
+  "b": "all weights, pretrained parts at reduced lr (discriminative / layer-wise decay)",
+  "c": "partial: part of the foundation still frozen",
+  "peft": "peft"
+ },
+ "rows": [
+  {
+   "slug": "deimv2",
+   "arm": "full",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "RTX 4090 (vast.ai, instance 61025918, both arms concurrent)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": 640,
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 120,
+    "source": "meta",
+    "note": "schedule string"
+   },
+   "epochs_run": {
+    "value": 120,
+    "source": "log",
+    "note": "epoch_log.jsonl lines (epochs 0-119)"
+   },
+   "selected_epoch": {
+    "value": 104,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 29,
+    "source": "log",
+    "note": "train.log 'Epoch: [N] [k/29]'"
+   },
+   "optimizer_steps": {
+    "value": 3480,
+    "source": "derived"
+   },
+   "effective_batch": {
+    "value": 16,
+    "source": "meta"
+   },
+   "train_hours": {
+    "value": 1.161,
+    "source": "derived",
+    "note": "train_wall 1:09:41 (= train.log 'Training time')"
+   },
+   "box_shared": {
+    "value": true,
+    "source": "meta",
+    "note": "both arms of this size concurrent on one GPU"
+   },
+   "early_stop_rule": {
+    "value": "none: fixed 120 epochs, best val mAP@50:95 checkpoint kept",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "all parameters trainable",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 18240000,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 18240000,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "head": 0.0005,
+     "backbone": 2.5e-05
+    },
+    "source": "meta",
+    "note": "optimizer: upstream M: AdamW lr 5e-4 (head), backbone group lr 2.5e-5 (full only), wd 1e-4, no wd on norm/bias"
+   },
+   "full_type": {
+    "value": "b",
+    "source": "derived",
+    "note": "backbone group at 1/20 (M) or 1/40 (L) of head lr",
+    "label": "all weights, pretrained parts at reduced lr (discriminative / layer-wise decay)"
+   }
+  },
+  {
+   "slug": "deimv2",
+   "arm": "peft",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "RTX 4090 (vast.ai, instance 61025918, both arms concurrent)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": 640,
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 120,
+    "source": "meta",
+    "note": "schedule string"
+   },
+   "epochs_run": {
+    "value": 120,
+    "source": "log",
+    "note": "epoch_log.jsonl lines (epochs 0-119)"
+   },
+   "selected_epoch": {
+    "value": 103,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 29,
+    "source": "log",
+    "note": "train.log 'Epoch: [N] [k/29]'"
+   },
+   "optimizer_steps": {
+    "value": 3480,
+    "source": "derived"
+   },
+   "effective_batch": {
+    "value": 16,
+    "source": "meta"
+   },
+   "train_hours": {
+    "value": 1.152,
+    "source": "derived",
+    "note": "train_wall 1:09:07 (= train.log 'Training time')"
+   },
+   "box_shared": {
+    "value": true,
+    "source": "meta",
+    "note": "both arms of this size concurrent on one GPU"
+   },
+   "early_stop_rule": {
+    "value": "none: fixed 120 epochs, best val mAP@50:95 checkpoint kept",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "DINOv3 ViT-Tiny+ frozen (upstream finetune: False); STA adapter, hybrid encoder, decoder/heads trained",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 8570000,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 18240000,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "head": 0.0005,
+     "backbone": null
+    },
+    "source": "meta",
+    "note": "optimizer: upstream M: AdamW lr 5e-4 (head), backbone group lr 2.5e-5 (full only), wd 1e-4, no wd on norm/bias (backbone frozen in peft)"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "deimv2",
+   "arm": "l_full",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "RTX A6000 48GB (vast.ai, instance 61030160, both arms concurrent)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": 640,
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 120,
+    "source": "meta",
+    "note": "schedule string"
+   },
+   "epochs_run": {
+    "value": 120,
+    "source": "log",
+    "note": "epoch_log.jsonl lines (epochs 0-119)"
+   },
+   "selected_epoch": {
+    "value": 116,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 29,
+    "source": "log",
+    "note": "train.log 'Epoch: [N] [k/29]'"
+   },
+   "optimizer_steps": {
+    "value": 3480,
+    "source": "derived"
+   },
+   "effective_batch": {
+    "value": 16,
+    "source": "meta"
+   },
+   "train_hours": {
+    "value": 1.272,
+    "source": "derived",
+    "note": "train_wall 1:16:19 (= train.log 'Training time')"
+   },
+   "box_shared": {
+    "value": true,
+    "source": "meta",
+    "note": "both arms of this size concurrent on one GPU"
+   },
+   "early_stop_rule": {
+    "value": "none: fixed 120 epochs, best val mAP@50:95 checkpoint kept",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "all parameters trainable",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 32130000,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 32130000,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "head": 0.0005,
+     "backbone": 1.25e-05
+    },
+    "source": "meta",
+    "note": "optimizer: upstream L: AdamW lr 5e-4 (head), backbone group lr 1.25e-5 (full only), wd 1.25e-4, no wd on norm/bias"
+   },
+   "full_type": {
+    "value": "b",
+    "source": "derived",
+    "note": "backbone group at 1/20 (M) or 1/40 (L) of head lr",
+    "label": "all weights, pretrained parts at reduced lr (discriminative / layer-wise decay)"
+   }
+  },
+  {
+   "slug": "deimv2",
+   "arm": "l_peft",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "RTX A6000 48GB (vast.ai, instance 61030160, both arms concurrent)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": 640,
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 120,
+    "source": "meta",
+    "note": "schedule string"
+   },
+   "epochs_run": {
+    "value": 120,
+    "source": "log",
+    "note": "epoch_log.jsonl lines (epochs 0-119)"
+   },
+   "selected_epoch": {
+    "value": 113,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 29,
+    "source": "log",
+    "note": "train.log 'Epoch: [N] [k/29]'"
+   },
+   "optimizer_steps": {
+    "value": 3480,
+    "source": "derived"
+   },
+   "effective_batch": {
+    "value": 16,
+    "source": "meta"
+   },
+   "train_hours": {
+    "value": 1.201,
+    "source": "derived",
+    "note": "train_wall 1:12:02 (= train.log 'Training time')"
+   },
+   "box_shared": {
+    "value": true,
+    "source": "meta",
+    "note": "both arms of this size concurrent on one GPU"
+   },
+   "early_stop_rule": {
+    "value": "none: fixed 120 epochs, best val mAP@50:95 checkpoint kept",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "DINOv3 ViT-S/16 frozen (~21.3M); STA adapter, hybrid encoder, decoder/heads trained",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 10850000,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 32130000,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "head": 0.0005,
+     "backbone": null
+    },
+    "source": "meta",
+    "note": "optimizer: upstream L: AdamW lr 5e-4 (head), backbone group lr 1.25e-5 (full only), wd 1.25e-4, no wd on norm/bias (backbone frozen in peft)"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "florence2",
+   "arm": "full",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "NVIDIA RTX A6000 48GB (vast.ai, $0.422/h)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "768x768 (processor default; 1920x1080 frames resized without aspect preservation)",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 30,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 24,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 16,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 58,
+    "source": "derived"
+   },
+   "optimizer_steps": {
+    "value": 1392,
+    "source": "meta"
+   },
+   "effective_batch": {
+    "value": 8,
+    "source": "meta"
+   },
+   "train_hours": {
+    "value": 0.572,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": false,
+    "source": "log",
+    "note": "peft 05:39-06:14 then full 06:14-06:48 UTC, sequential"
+   },
+   "early_stop_rule": {
+    "value": "val every 2 epochs, stop after 4 evals without improvement",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "all parameters trainable (vision tower not frozen)",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 776465408,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 776465408,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "lm_connector": 1.5e-05,
+     "vision": 3e-06
+    },
+    "source": "meta"
+   },
+   "full_type": {
+    "value": "b",
+    "source": "derived",
+    "note": "DaViT at 3e-6 vs 1.5e-5 for the rest",
+    "label": "all weights, pretrained parts at reduced lr (discriminative / layer-wise decay)"
+   }
+  },
+  {
+   "slug": "florence2",
+   "arm": "peft",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "NVIDIA RTX A6000 48GB (vast.ai, $0.422/h)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "768x768 (processor default; 1920x1080 frames resized without aspect preservation)",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 40,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 34,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 26,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 58,
+    "source": "derived"
+   },
+   "optimizer_steps": {
+    "value": 1972,
+    "source": "meta"
+   },
+   "effective_batch": {
+    "value": 8,
+    "source": "meta"
+   },
+   "train_hours": {
+    "value": 0.57,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": false,
+    "source": "log",
+    "note": "peft 05:39-06:14 then full 06:14-06:48 UTC, sequential"
+   },
+   "early_stop_rule": {
+    "value": "val every 2 epochs, stop after 4 evals without improvement",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "LoRA r=16 alpha=32 dropout=0.05 on q_proj/k_proj/v_proj/out_proj of every attention block of the BART-style language encoder-decoder (encoder self-attn, decoder self-attn, decoder cross-attn); vision-to-language connector (image_projection, image_proj_norm, image_pos_embed) trainable (the Q1 recipe's unfrozen connector); DaViT vision tower, token embeddings and lm_head frozen",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 6920192,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 781184000,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "lora_connector": 0.0002,
+     "vision": null
+    },
+    "source": "meta"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "florence2",
+   "arm": "lora_all64",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "NVIDIA RTX A6000 48GB (vast.ai, $0.517/h, instance 61041553, label ffm-florence2-mid)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "768x768 (processor default; 1920x1080 frames resized without aspect preservation)",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 40,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 40,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 40,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 58,
+    "source": "derived"
+   },
+   "optimizer_steps": {
+    "value": 2320,
+    "source": "meta"
+   },
+   "effective_batch": {
+    "value": 8,
+    "source": "meta"
+   },
+   "train_hours": {
+    "value": 0.75,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": false,
+    "source": "plan",
+    "note": "own A6000 instance 61041553"
+   },
+   "early_stop_rule": {
+    "value": "val every 2 epochs, stop after 4 evals without improvement",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "LoRA r=64 alpha=128 dropout=0.05 on ALL 192 linear layers of the language encoder-decoder layers (encoder self-attn q/k/v/out_proj + fc1/fc2; decoder self-attn + cross-attn q/k/v/out_proj + fc1/fc2); vision-to-language connector trainable as in peft; DaViT vision tower, token embeddings and lm_head frozen",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 36804608,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 811068416,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "lora_connector": 0.0002,
+     "vision": null
+    },
+    "source": "meta"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "llmdet",
+   "arm": "full",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "NVIDIA A100 80GB PCIe (vast.ai)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "train short side 480-800 multi-scale, test short side 800, long cap 1333",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 20,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 20,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 17,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 116,
+    "source": "log",
+    "note": "'step x/2320' over 20 epochs"
+   },
+   "optimizer_steps": {
+    "value": 2320,
+    "source": "log",
+    "note": "'ep 20 step 2320/2320'"
+   },
+   "effective_batch": {
+    "value": 4,
+    "source": "meta",
+    "note": "2 x accum 2"
+   },
+   "train_hours": {
+    "value": 1.854,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": true,
+    "source": "meta",
+    "note": "concurrent with peft seed 0"
+   },
+   "early_stop_rule": {
+    "value": "lead's rule: stop when val mAP@50:95 has not improved for 5 consecutive epochs, or at epoch 20 (--epochs 20 --patience 5; cosine schedule spans 20 epochs)",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "All parameters trainable; backbone + text encoder at 0.1x lr; AdamW wd 0.05; Swin drop-path linearly 0 -> 0.2.",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 343052631,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 343052631,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "head": 0.0001,
+     "backbone_text": 1e-05
+    },
+    "source": "meta",
+    "note": "AdamW lr 0.0001 (backbone/text x0.1 in full), wd 0.05, cosine with 200 warmup steps, grad clip 0.1, bf16 autocast"
+   },
+   "full_type": {
+    "value": "b",
+    "source": "derived",
+    "note": "Swin-L + BERT at 0.1x",
+    "label": "all weights, pretrained parts at reduced lr (discriminative / layer-wise decay)"
+   }
+  },
+  {
+   "slug": "llmdet",
+   "arm": "peft",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "NVIDIA A100 80GB PCIe (vast.ai)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "train short side 480-800 multi-scale, test short side 800, long cap 1333",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 20,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 18,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 13,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 116,
+    "source": "log",
+    "note": "'step x/2320' over 20 epochs"
+   },
+   "optimizer_steps": {
+    "value": 2088,
+    "source": "derived",
+    "note": "18 epochs x 116; last logged step 2080 at ep 18 (logged every 20)"
+   },
+   "effective_batch": {
+    "value": 4,
+    "source": "meta",
+    "note": "2 x accum 2"
+   },
+   "train_hours": {
+    "value": 1.513,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": true,
+    "source": "meta",
+    "note": "concurrent with full"
+   },
+   "early_stop_rule": {
+    "value": "lead's rule: stop when val mAP@50:95 has not improved for 5 consecutive epochs, or at epoch 20 (--epochs 20 --patience 5; cosine schedule spans 20 epochs)",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "Swin-L image backbone (model.backbone) and BERT text encoder (model.text_backbone) frozen and kept in eval mode; trained: input projections/neck, fusion encoder, decoder, query embeddings, text projection, class/box heads (incl. two-stage encoder heads).",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 38959779,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 343052631,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "head": 0.0001,
+     "backbone_text": null
+    },
+    "source": "meta",
+    "note": "AdamW lr 0.0001 (backbone/text x0.1 in full), wd 0.0001, cosine with 200 warmup steps, grad clip 0.1, bf16 autocast"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "llmdet",
+   "arm": "peft_s1",
+   "seed": {
+    "value": 1,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "NVIDIA A100 80GB PCIe (vast.ai)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "train short side 480-800 multi-scale, test short side 800, long cap 1333",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 20,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 20,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 18,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 116,
+    "source": "log",
+    "note": "'step x/2320' over 20 epochs"
+   },
+   "optimizer_steps": {
+    "value": 2320,
+    "source": "log"
+   },
+   "effective_batch": {
+    "value": 4,
+    "source": "meta",
+    "note": "2 x accum 2"
+   },
+   "train_hours": {
+    "value": 0.951,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": true,
+    "source": "meta",
+    "note": "partly concurrent with full seed 0"
+   },
+   "early_stop_rule": {
+    "value": "lead's rule: stop when val mAP@50:95 has not improved for 5 consecutive epochs, or at epoch 20 (--epochs 20 --patience 5; cosine schedule spans 20 epochs)",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "Swin-L image backbone (model.backbone) and BERT text encoder (model.text_backbone) frozen and kept in eval mode; trained: input projections/neck, fusion encoder, decoder, query embeddings, text projection, class/box heads (incl. two-stage encoder heads).",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 38959779,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 343052631,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "head": 0.0001,
+     "backbone_text": null
+    },
+    "source": "meta",
+    "note": "AdamW lr 0.0001 (backbone/text x0.1 in full), wd 0.0001, cosine with 200 warmup steps, grad clip 0.1, bf16 autocast"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "llmdet",
+   "arm": "peft_s2",
+   "seed": {
+    "value": 2,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "NVIDIA A100 80GB PCIe (vast.ai)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "train short side 480-800 multi-scale, test short side 800, long cap 1333",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 20,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 20,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 20,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 116,
+    "source": "log",
+    "note": "'step x/2320' over 20 epochs"
+   },
+   "optimizer_steps": {
+    "value": 2320,
+    "source": "log"
+   },
+   "effective_batch": {
+    "value": 4,
+    "source": "meta",
+    "note": "2 x accum 2"
+   },
+   "train_hours": {
+    "value": 0.787,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": false,
+    "source": "meta",
+    "note": "alone on its own A100"
+   },
+   "early_stop_rule": {
+    "value": "lead's rule: stop when val mAP@50:95 has not improved for 5 consecutive epochs, or at epoch 20 (--epochs 20 --patience 5; cosine schedule spans 20 epochs)",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "Swin-L image backbone (model.backbone) and BERT text encoder (model.text_backbone) frozen and kept in eval mode; trained: input projections/neck, fusion encoder, decoder, query embeddings, text projection, class/box heads (incl. two-stage encoder heads).",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 38959779,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 343052631,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "head": 0.0001,
+     "backbone_text": null
+    },
+    "source": "meta",
+    "note": "AdamW lr 0.0001 (backbone/text x0.1 in full), wd 0.0001, cosine with 200 warmup steps, grad clip 0.1, bf16 autocast"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "mmgdino",
+   "arm": "full",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "1x RTX A6000 48GB (vast.ai)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "train short side 672-896 multi-scale (long cap 1600); eval short side 800",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 40,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 24,
+    "source": "log",
+    "note": "last 'epoch' event in train_log.jsonl"
+   },
+   "selected_epoch": {
+    "value": 14,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 116,
+    "source": "derived",
+    "note": "train.py: len(dl, bs=2, drop_last) // accum 2 (args from train_log.jsonl)"
+   },
+   "optimizer_steps": {
+    "value": 2784,
+    "source": "derived",
+    "note": "no nonfinite-skip events in log"
+   },
+   "effective_batch": {
+    "value": 4,
+    "source": "meta",
+    "note": "bs 2 x accum 2"
+   },
+   "train_hours": {
+    "value": 1.52,
+    "source": "meta",
+    "note": "train_hours is run A only; run B took another 1.87 h. cost_usd covers both runs plus a share of setup/smoke time."
+   },
+   "box_shared": {
+    "value": false,
+    "source": "log",
+    "note": "peft run ended (t=1794899586) before full started (t=1794899672)"
+   },
+   "early_stop_rule": {
+    "value": "val mAP every 2 epochs, patience 5 evals",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "All parameters trained (Swin-B and BERT at lr x 0.1 of the head lr, AdamW, grad clip 0.1).",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 232976283,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 232976283,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "head": 0.0001,
+     "backbone_text": 1e-05
+    },
+    "source": "meta"
+   },
+   "full_type": {
+    "value": "b",
+    "source": "derived",
+    "note": "Swin-B + BERT at 0.1x (run A, selected)",
+    "label": "all weights, pretrained parts at reduced lr (discriminative / layer-wise decay)"
+   }
+  },
+  {
+   "slug": "mmgdino",
+   "arm": "peft",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "1x RTX A6000 48GB (vast.ai)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "train short side 672-896 multi-scale (long cap 1600); eval short side 800",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 40,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 36,
+    "source": "log",
+    "note": "last 'epoch' event in train_log.jsonl"
+   },
+   "selected_epoch": {
+    "value": 26,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 116,
+    "source": "derived",
+    "note": "train.py: len(dl, bs=4, drop_last) // accum 1 (args from train_log.jsonl)"
+   },
+   "optimizer_steps": {
+    "value": 4176,
+    "source": "derived",
+    "note": "no nonfinite-skip events in log"
+   },
+   "effective_batch": {
+    "value": 4,
+    "source": "meta",
+    "note": "bs 4 x accum 1"
+   },
+   "train_hours": {
+    "value": 1.61,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": false,
+    "source": "log",
+    "note": "finished before full run A started"
+   },
+   "early_stop_rule": {
+    "value": "val mAP every 2 epochs, patience 5 evals",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "Swin-B image backbone and BERT-base text encoder frozen; trained: input projections, feature enhancer (deformable self-attn + text self-attn + bi-directional image-text fusion), text projection, query-selection head, 6-layer decoder, contrastive class heads and box heads.",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 37204515,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 232976283,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "head": 0.0001,
+     "backbone_text": null
+    },
+    "source": "meta"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "mmgdino",
+   "arm": "peft_s1",
+   "seed": {
+    "value": 1,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "1x RTX A6000 48GB (vast.ai)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "train short side 672-896 multi-scale (long cap 1600); eval short side 800",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 40,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 40,
+    "source": "log",
+    "note": "last 'epoch' event in train_log.jsonl"
+   },
+   "selected_epoch": {
+    "value": 36,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 116,
+    "source": "derived",
+    "note": "train.py: len(dl, bs=4, drop_last) // accum 1 (args from train_log.jsonl)"
+   },
+   "optimizer_steps": {
+    "value": 4640,
+    "source": "derived",
+    "note": "no nonfinite-skip events in log"
+   },
+   "effective_batch": {
+    "value": 4,
+    "source": "meta",
+    "note": "bs 4 x accum 1"
+   },
+   "train_hours": {
+    "value": 1.784,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": false,
+    "source": "plan",
+    "note": "alone on its own A6000"
+   },
+   "early_stop_rule": {
+    "value": "val mAP every 2 epochs, patience 5 evals",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "Swin-B image backbone and BERT-base text encoder frozen; trained: input projections, feature enhancer (deformable self-attn + text self-attn + bi-directional image-text fusion), text projection, query-selection head, 6-layer decoder, contrastive class heads and box heads.",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 37204515,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 232976283,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "head": 0.0001,
+     "backbone_text": null
+    },
+    "source": "meta"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "mmgdino",
+   "arm": "peft_s2",
+   "seed": {
+    "value": 2,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "1x RTX A6000 48GB (vast.ai)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "train short side 672-896 multi-scale (long cap 1600); eval short side 800",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 40,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 28,
+    "source": "log",
+    "note": "last 'epoch' event in train_log.jsonl"
+   },
+   "selected_epoch": {
+    "value": 18,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 116,
+    "source": "derived",
+    "note": "train.py: len(dl, bs=4, drop_last) // accum 1 (args from train_log.jsonl)"
+   },
+   "optimizer_steps": {
+    "value": 3248,
+    "source": "derived",
+    "note": "no nonfinite-skip events in log"
+   },
+   "effective_batch": {
+    "value": 4,
+    "source": "meta",
+    "note": "bs 4 x accum 1"
+   },
+   "train_hours": {
+    "value": 1.257,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": false,
+    "source": "plan",
+    "note": "alone on its own A6000"
+   },
+   "early_stop_rule": {
+    "value": "val mAP every 2 epochs, patience 5 evals",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "Swin-B image backbone and BERT-base text encoder frozen; trained: input projections, feature enhancer (deformable self-attn + text self-attn + bi-directional image-text fusion), text projection, query-selection head, 6-layer decoder, contrastive class heads and box heads.",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 37204515,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 232976283,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "head": 0.0001,
+     "backbone_text": null
+    },
+    "source": "meta"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "owlv2",
+   "arm": "full",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "RTX A6000 48GB (vast.ai, $0.535/h)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "1008x1008",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 12,
+    "source": "meta",
+    "note": "fixed schedule"
+   },
+   "epochs_run": {
+    "value": 12,
+    "source": "log"
+   },
+   "selected_epoch": {
+    "value": 12,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 116,
+    "source": "log",
+    "note": "train.log 'epoch 12 step 1392'"
+   },
+   "optimizer_steps": {
+    "value": 1392,
+    "source": "log",
+    "note": "train.log"
+   },
+   "effective_batch": {
+    "value": 4,
+    "source": "meta"
+   },
+   "train_hours": {
+    "value": 3.41,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": true,
+    "source": "meta",
+    "note": "~1.5 h sharing GPU with peft sweeps"
+   },
+   "early_stop_rule": {
+    "value": "none: fixed epochs, best val checkpoint (eval every epoch)",
+    "source": "plan"
+   },
+   "arm_definition": {
+    "value": "peft + the entire vision tower (embeddings, 24 encoder layers, pre/post layernorm) at a low lr; text tower frozen (5 prompt embeddings fixed)",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 313220871,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 437610760,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "heads": 0.0001,
+     "vision_tower": 5e-06
+    },
+    "source": "meta"
+   },
+   "full_type": {
+    "value": "c",
+    "source": "derived",
+    "note": "text tower frozen; vision tower at 5e-6 vs heads 1e-4",
+    "label": "partial: part of the foundation still frozen"
+   }
+  },
+  {
+   "slug": "owlv2",
+   "arm": "peft",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "RTX A6000 48GB (vast.ai, $0.535/h)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "1008x1008",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 60,
+    "source": "meta",
+    "note": "fixed schedule"
+   },
+   "epochs_run": {
+    "value": 60,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 58,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 58,
+    "source": "derived",
+    "note": "summary.json steps 3480 / 60 epochs"
+   },
+   "optimizer_steps": {
+    "value": 3480,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "effective_batch": {
+    "value": 8,
+    "source": "meta"
+   },
+   "train_hours": {
+    "value": 0.34,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": true,
+    "source": "meta",
+    "note": "shared GPU with the full arm"
+   },
+   "early_stop_rule": {
+    "value": "none: fixed 60 epochs, eval every 2, best val checkpoint",
+    "source": "plan"
+   },
+   "arm_definition": {
+    "value": "ViT-L/14 vision tower and CLIP text tower frozen; trained: detector final layer_norm, class_head (dense0 + logit_shift + logit_scale), box_head, objectness_head",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 4994823,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 437610760,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "heads": 0.001,
+     "vision_tower": null
+    },
+    "source": "meta"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "owlv2",
+   "arm": "seeds/full_seed1",
+   "seed": {
+    "value": 1,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "gpu": {
+    "value": "RTX A6000 48GB (vast.ai, same ffm-owlv2 box)",
+    "source": "plan"
+   },
+   "image_size": {
+    "value": "1008x1008",
+    "source": "derived",
+    "note": "same recipe as seed 0 meta"
+   },
+   "max_epochs": {
+    "value": 12,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "epochs_run": {
+    "value": 12,
+    "source": "log",
+    "note": "summary.json; fixed schedule"
+   },
+   "selected_epoch": {
+    "value": 12,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "steps_per_epoch": {
+    "value": 116,
+    "source": "derived"
+   },
+   "optimizer_steps": {
+    "value": 1392,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "effective_batch": {
+    "value": 4,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "train_hours": {
+    "value": 3.304,
+    "source": "log",
+    "note": "summary.json train_minutes"
+   },
+   "box_shared": {
+    "value": null,
+    "source": null,
+    "note": "same box as other owlv2 runs; overlap with other runs not recorded"
+   },
+   "early_stop_rule": {
+    "value": "none: fixed epochs, best val checkpoint",
+    "source": "plan"
+   },
+   "arm_definition": {
+    "value": "peft + the entire vision tower (embeddings, 24 encoder layers, pre/post layernorm) at a low lr; text tower frozen (5 prompt embeddings fixed)",
+    "source": "meta",
+    "note": "seed-0 meta, same recipe"
+   },
+   "trainable_params": {
+    "value": 313220871,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "total_params": {
+    "value": 437610760,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "lr": {
+    "value": {
+     "heads": 0.0001,
+     "vision_tower": 5e-06
+    },
+    "source": "log",
+    "note": "summary.json"
+   },
+   "full_type": {
+    "value": "c",
+    "source": "derived",
+    "label": "partial: part of the foundation still frozen"
+   }
+  },
+  {
+   "slug": "owlv2",
+   "arm": "seeds/peft_seed1",
+   "seed": {
+    "value": 1,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "gpu": {
+    "value": "RTX A6000 48GB (vast.ai, same ffm-owlv2 box)",
+    "source": "plan"
+   },
+   "image_size": {
+    "value": "1008x1008",
+    "source": "derived",
+    "note": "same recipe as seed 0 meta"
+   },
+   "max_epochs": {
+    "value": 60,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "epochs_run": {
+    "value": 60,
+    "source": "log",
+    "note": "summary.json; fixed schedule"
+   },
+   "selected_epoch": {
+    "value": 52,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "steps_per_epoch": {
+    "value": 58,
+    "source": "derived"
+   },
+   "optimizer_steps": {
+    "value": 3480,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "effective_batch": {
+    "value": 8,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "train_hours": {
+    "value": 0.471,
+    "source": "log",
+    "note": "summary.json train_minutes"
+   },
+   "box_shared": {
+    "value": null,
+    "source": null,
+    "note": "same box as other owlv2 runs; overlap with other runs not recorded"
+   },
+   "early_stop_rule": {
+    "value": "none: fixed epochs, best val checkpoint",
+    "source": "plan"
+   },
+   "arm_definition": {
+    "value": "ViT-L/14 vision tower and CLIP text tower frozen; trained: detector final layer_norm, class_head (dense0 + logit_shift + logit_scale), box_head, objectness_head",
+    "source": "meta",
+    "note": "seed-0 meta, same recipe"
+   },
+   "trainable_params": {
+    "value": 4994823,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "total_params": {
+    "value": 437610760,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "lr": {
+    "value": {
+     "heads": 0.001,
+     "vision_tower": null
+    },
+    "source": "log",
+    "note": "summary.json"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "owlv2",
+   "arm": "seeds/peft_seed2",
+   "seed": {
+    "value": 2,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "gpu": {
+    "value": "RTX A6000 48GB (vast.ai, same ffm-owlv2 box)",
+    "source": "plan"
+   },
+   "image_size": {
+    "value": "1008x1008",
+    "source": "derived",
+    "note": "same recipe as seed 0 meta"
+   },
+   "max_epochs": {
+    "value": 60,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "epochs_run": {
+    "value": 60,
+    "source": "log",
+    "note": "summary.json; fixed schedule"
+   },
+   "selected_epoch": {
+    "value": 58,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "steps_per_epoch": {
+    "value": 58,
+    "source": "derived"
+   },
+   "optimizer_steps": {
+    "value": 3480,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "effective_batch": {
+    "value": 8,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "train_hours": {
+    "value": 0.456,
+    "source": "log",
+    "note": "summary.json train_minutes"
+   },
+   "box_shared": {
+    "value": null,
+    "source": null,
+    "note": "same box as other owlv2 runs; overlap with other runs not recorded"
+   },
+   "early_stop_rule": {
+    "value": "none: fixed epochs, best val checkpoint",
+    "source": "plan"
+   },
+   "arm_definition": {
+    "value": "ViT-L/14 vision tower and CLIP text tower frozen; trained: detector final layer_norm, class_head (dense0 + logit_shift + logit_scale), box_head, objectness_head",
+    "source": "meta",
+    "note": "seed-0 meta, same recipe"
+   },
+   "trainable_params": {
+    "value": 4994823,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "total_params": {
+    "value": 437610760,
+    "source": "log",
+    "note": "summary.json"
+   },
+   "lr": {
+    "value": {
+     "heads": 0.001,
+     "vision_tower": null
+    },
+    "source": "log",
+    "note": "summary.json"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "paligemma2",
+   "arm": "full",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "1x A100 SXM4 80GB (vast.ai, $1.233/h incl. storage); arms run sequentially (peft used ~60 GB with eager attention, so full OOMed when run concurrently)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "448x448",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 15,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 15,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 14,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 58,
+    "source": "log",
+    "note": "'step 870/870' over 15 epochs"
+   },
+   "optimizer_steps": {
+    "value": 870,
+    "source": "log"
+   },
+   "effective_batch": {
+    "value": 8,
+    "source": "meta",
+    "note": "4 x accum 2"
+   },
+   "train_hours": {
+    "value": 0.92,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": false,
+    "source": "plan",
+    "note": "arms ran sequentially (full OOMed concurrently, rerun alone)"
+   },
+   "early_stop_rule": {
+    "value": "best val mAP@50:95 (pycocotools monitor, every epoch from 3, patience 4)",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "all Gemma-2 2B LM params + multi-modal projector trainable; SigLIP frozen (by design per the brief, not forced by memory); fp32 master weights + bf16 autocast, AdamW",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 2619800064,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 3033127152,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "trainable": 1e-05
+    },
+    "source": "meta"
+   },
+   "full_type": {
+    "value": "c",
+    "source": "derived",
+    "note": "SigLIP frozen",
+    "label": "partial: part of the foundation still frozen"
+   }
+  },
+  {
+   "slug": "paligemma2",
+   "arm": "peft",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "1x A100 SXM4 80GB (vast.ai, $1.233/h incl. storage); arms run sequentially (peft used ~60 GB with eager attention, so full OOMed when run concurrently)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "448x448",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 15,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 15,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 13,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 58,
+    "source": "log",
+    "note": "'step 870/870' over 15 epochs"
+   },
+   "optimizer_steps": {
+    "value": 870,
+    "source": "log"
+   },
+   "effective_batch": {
+    "value": 8,
+    "source": "meta",
+    "note": "4 x accum 2"
+   },
+   "train_hours": {
+    "value": 0.84,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": false,
+    "source": "plan",
+    "note": "arms ran sequentially (full OOMed concurrently, rerun alone)"
+   },
+   "early_stop_rule": {
+    "value": "best val mAP@50:95 (pycocotools monitor, every epoch from 3, patience 4)",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "LoRA r=16 alpha=32 dropout 0.05 on Gemma-2 q,k,v,o (all layers) + multi-modal projector trainable (Q1 recipe: connector unfrozen); SigLIP and rest of Gemma frozen; bf16 base weights",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 9046272,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 3042173424,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "trainable": 0.0002
+    },
+    "source": "meta"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "qwen3vl",
+   "arm": "full",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "1x A100-SXM4-80GB (vast.ai, $1.362/h)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "native 1920x1080 -> 1920x1088",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 4,
+    "source": "meta",
+    "note": "fixed schedule"
+   },
+   "epochs_run": {
+    "value": 4,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 4,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 58,
+    "source": "meta"
+   },
+   "optimizer_steps": {
+    "value": 232,
+    "source": "log",
+    "note": "'step 232/232'"
+   },
+   "effective_batch": {
+    "value": 8,
+    "source": "meta",
+    "note": "1 x accum 8"
+   },
+   "train_hours": {
+    "value": 0.63,
+    "source": "meta",
+    "note": "selected run only"
+   },
+   "box_shared": {
+    "value": null,
+    "source": null,
+    "note": "plan lists full separately from the concurrent peft pair; whether it overlapped is not stated"
+   },
+   "early_stop_rule": {
+    "value": "none: fixed epochs, checkpoint each epoch, best val selected",
+    "source": "plan"
+   },
+   "arm_definition": {
+    "value": "full fine-tune of the whole language model (embeddings, 36 decoder layers, tied lm_head); vision tower + merger + deepstack mergers frozen. fp32 master weights + fp32 AdamW states, bf16 autocast. 4B, not 8B: 8B full FT with fp32 master weights/Adam (~140 GB) does not fit one 80 GB GPU, and bf16-only weights would round away lr=1e-5 updates.",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 4022468096,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 4437815808,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "trainable": 1e-05
+    },
+    "source": "meta"
+   },
+   "full_type": {
+    "value": "c",
+    "source": "derived",
+    "note": "vision tower + mergers frozen (and 4B, not 8B)",
+    "label": "partial: part of the foundation still frozen"
+   }
+  },
+  {
+   "slug": "qwen3vl",
+   "arm": "peft",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "1x A100-SXM4-80GB (vast.ai, $1.362/h)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "native 1920x1080 -> 1920x1088",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 5,
+    "source": "meta",
+    "note": "fixed schedule"
+   },
+   "epochs_run": {
+    "value": 5,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 5,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 58,
+    "source": "meta"
+   },
+   "optimizer_steps": {
+    "value": 290,
+    "source": "log",
+    "note": "'step 290/290'"
+   },
+   "effective_batch": {
+    "value": 8,
+    "source": "meta",
+    "note": "1 x accum 8"
+   },
+   "train_hours": {
+    "value": 1.67,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": true,
+    "source": "meta",
+    "note": "peft 8B and peft_4b concurrent"
+   },
+   "early_stop_rule": {
+    "value": "none: fixed epochs, checkpoint each epoch, best val selected",
+    "source": "plan"
+   },
+   "arm_definition": {
+    "value": "LoRA r=16 alpha=32 dropout 0.05 on LLM q,k,v,o; vision tower + merger + deepstack mergers frozen; base bf16",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 15335424,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 8782459120,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "trainable": 0.0002
+    },
+    "source": "meta"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "qwen3vl",
+   "arm": "peft_4b",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "1x A100-SXM4-80GB (vast.ai, $1.362/h)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "native 1920x1080 -> 1920x1088",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 5,
+    "source": "meta",
+    "note": "fixed schedule"
+   },
+   "epochs_run": {
+    "value": 5,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 5,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 58,
+    "source": "meta"
+   },
+   "optimizer_steps": {
+    "value": 290,
+    "source": "log",
+    "note": "'step 290/290'"
+   },
+   "effective_batch": {
+    "value": 8,
+    "source": "meta",
+    "note": "1 x accum 8"
+   },
+   "train_hours": {
+    "value": 1.41,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": true,
+    "source": "meta",
+    "note": "peft 8B and peft_4b concurrent"
+   },
+   "early_stop_rule": {
+    "value": "none: fixed epochs, checkpoint each epoch, best val selected",
+    "source": "plan"
+   },
+   "arm_definition": {
+    "value": "same LoRA recipe on the 4B (like-for-like control for the 4B full arm)",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 11796480,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 4449612288,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "trainable": 0.0002
+    },
+    "source": "meta"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "sam3",
+   "arm": "full",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "NVIDIA A100-SXM4-80GB (vast.ai)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "1008x1008 (train random resize 480-1008 + pad)",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 20,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 20,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 15,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 232,
+    "source": "log",
+    "note": "'Train Epoch: [N][k/232]'"
+   },
+   "optimizer_steps": {
+    "value": 4640,
+    "source": "derived"
+   },
+   "effective_batch": {
+    "value": 2,
+    "source": "meta"
+   },
+   "train_hours": {
+    "value": 1.895,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": true,
+    "source": "meta",
+    "note": "both arms concurrent on one A100"
+   },
+   "early_stop_rule": {
+    "value": "stop after 5 val passes without val mAP@50:95 improvement, or at epoch 20 (FFMTrainer)",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "Nothing frozen: upstream's full fine-tune (layer-wise lr decay 0.9 on the ViT trunk).",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 838210869,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 838210869,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "transformer_heads": 8e-05,
+     "vision_backbone": 2.5e-05,
+     "vision_layer_decay": 0.9,
+     "text_backbone": 5e-06
+    },
+    "source": "meta",
+    "note": "recipe string; trunk and text frozen in peft"
+   },
+   "full_type": {
+    "value": "b",
+    "source": "derived",
+    "note": "ViT trunk 2.5e-5 with layer decay 0.9, text 5e-6, rest 8e-5",
+    "label": "all weights, pretrained parts at reduced lr (discriminative / layer-wise decay)"
+   }
+  },
+  {
+   "slug": "sam3",
+   "arm": "peft",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "NVIDIA A100-SXM4-80GB (vast.ai)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": "1008x1008 (train random resize 480-1008 + pad)",
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 20,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 12,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 7,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 232,
+    "source": "log",
+    "note": "'Train Epoch: [N][k/232]'"
+   },
+   "optimizer_steps": {
+    "value": 2784,
+    "source": "derived"
+   },
+   "effective_batch": {
+    "value": 2,
+    "source": "meta"
+   },
+   "train_hours": {
+    "value": 1.048,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": true,
+    "source": "meta",
+    "note": "both arms concurrent on one A100"
+   },
+   "early_stop_rule": {
+    "value": "stop after 5 val passes without val mAP@50:95 improvement, or at epoch 20 (FFMTrainer)",
+    "source": "meta"
+   },
+   "arm_definition": {
+    "value": "PE ViT trunk (backbone.vision_backbone.trunk) and PE text transformer (backbone.language_backbone.encoder) frozen; trained: vision neck convs, text resizer, fusion encoder, DETR decoder + presence head, dot-product scoring head, geometry encoder.",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 38510901,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 838210869,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "transformer_heads": 8e-05,
+     "vision_backbone": null,
+     "vision_layer_decay": null,
+     "text_backbone": null
+    },
+    "source": "meta",
+    "note": "recipe string; trunk and text frozen in peft"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "smolvlm2",
+   "arm": "full",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "NVIDIA RTX A6000 48GB (vast.ai, $0.422/h); both arms concurrently",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": null,
+    "source": null,
+    "note": "not in meta.json, logs or plan as a pixel size"
+   },
+   "max_epochs": {
+    "value": 12,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 8,
+    "source": "meta",
+    "note": "manual stop; run was mid-epoch 9"
+   },
+   "selected_epoch": {
+    "value": 6,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 29,
+    "source": "log",
+    "note": "'step x/348' over 12 epochs"
+   },
+   "optimizer_steps": {
+    "value": 240,
+    "source": "log",
+    "note": "last logged step (every 10) was 240, in epoch 9; true count 240-249"
+   },
+   "effective_batch": {
+    "value": 16,
+    "source": "meta",
+    "note": "4 x accum 4"
+   },
+   "train_hours": {
+    "value": 3.0,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": true,
+    "source": "meta",
+    "note": "both arms concurrent on one A6000"
+   },
+   "early_stop_rule": {
+    "value": "manual stop: 4 val passes all < 0.002 (designed rule: val every 2 epochs, patience 3)",
+    "source": "meta+plan"
+   },
+   "arm_definition": {
+    "value": "LLM + connector trainable (fp32 master, bf16 autocast, AdamW8bit); SigLIP vision tower frozen",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 1833797632,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 2246784880,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "trainable": 1e-05
+    },
+    "source": "meta"
+   },
+   "full_type": {
+    "value": "c",
+    "source": "derived",
+    "note": "SigLIP frozen",
+    "label": "partial: part of the foundation still frozen"
+   }
+  },
+  {
+   "slug": "smolvlm2",
+   "arm": "peft",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "NVIDIA RTX A6000 48GB (vast.ai, $0.422/h); both arms concurrently",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": null,
+    "source": null,
+    "note": "not in meta.json, logs or plan as a pixel size"
+   },
+   "max_epochs": {
+    "value": 12,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 8,
+    "source": "meta",
+    "note": "manual stop; run was mid-epoch 9"
+   },
+   "selected_epoch": {
+    "value": 4,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 29,
+    "source": "log",
+    "note": "'step x/348' over 12 epochs"
+   },
+   "optimizer_steps": {
+    "value": 260,
+    "source": "log",
+    "note": "last logged step (every 10) was 260, in epoch 9; true count 260-269"
+   },
+   "effective_batch": {
+    "value": 16,
+    "source": "meta",
+    "note": "4 x accum 4"
+   },
+   "train_hours": {
+    "value": 3.0,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": true,
+    "source": "meta",
+    "note": "both arms concurrent on one A6000"
+   },
+   "early_stop_rule": {
+    "value": "manual stop: 4 val passes all < 0.002 (designed rule: val every 2 epochs, patience 3)",
+    "source": "meta+plan"
+   },
+   "arm_definition": {
+    "value": "QLoRA: base 4-bit NF4; LoRA r=16 alpha=32 dropout 0.05 on text_model q/k/v/o; connector trainable, unquantised; SigLIP frozen",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 27525120,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 2274310000,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "trainable": 0.0002
+    },
+    "source": "meta"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "yoloe",
+   "arm": "yoloe_full",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "RTX 4090 (vast.ai)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": 1280,
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 80,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 48,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 28,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 8.17,
+    "source": "derived",
+    "note": "116 batches of 4/epoch, accumulate to nbs 64 (mean incl. warmup)"
+   },
+   "optimizer_steps": {
+    "value": 392,
+    "source": "derived",
+    "note": "simulated Ultralytics accumulation rule (warmup ramps accumulate 1 -> 64/batch over max(3 ep, 100 it))"
+   },
+   "effective_batch": {
+    "value": 64,
+    "source": "meta",
+    "note": "nominal (nbs 64); per-step batch 4"
+   },
+   "train_hours": {
+    "value": 0.378,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": null,
+    "source": null,
+    "note": "9 runs on one RTX 4090 box; overlap not recorded"
+   },
+   "early_stop_rule": {
+    "value": "patience 20 epochs on val fitness",
+    "source": "plan+log"
+   },
+   "arm_definition": {
+    "value": "Full fine-tune, YOLOEPETrainer with nothing frozen (docs fine-tune recipe).",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 58820118,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 58820118,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "lr0": 0.0002
+    },
+    "source": "meta",
+    "note": "uniform, linear decay to 1%"
+   },
+   "full_type": {
+    "value": "a",
+    "source": "derived",
+    "note": "nothing frozen, single lr0",
+    "label": "all weights, uniform recipe"
+   }
+  },
+  {
+   "slug": "yoloe",
+   "arm": "yoloe_full_640",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "RTX 4090 (vast.ai)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": 640,
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 80,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 80,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 70,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 7.55,
+    "source": "derived",
+    "note": "29 batches of 16/epoch, accumulate to nbs 64 (mean incl. warmup)"
+   },
+   "optimizer_steps": {
+    "value": 604,
+    "source": "derived",
+    "note": "simulated Ultralytics accumulation rule (warmup ramps accumulate 1 -> 64/batch over max(3 ep, 100 it))"
+   },
+   "effective_batch": {
+    "value": 64,
+    "source": "meta",
+    "note": "nominal (nbs 64); per-step batch 16"
+   },
+   "train_hours": {
+    "value": 0.178,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": null,
+    "source": null,
+    "note": "9 runs on one RTX 4090 box; overlap not recorded"
+   },
+   "early_stop_rule": {
+    "value": "patience 20 epochs on val fitness",
+    "source": "plan+log"
+   },
+   "arm_definition": {
+    "value": "Full fine-tune, YOLOEPETrainer with nothing frozen (docs fine-tune recipe).",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 58820118,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 58820118,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "lr0": 0.0002
+    },
+    "source": "meta",
+    "note": "uniform, linear decay to 1%"
+   },
+   "full_type": {
+    "value": "a",
+    "source": "derived",
+    "note": "nothing frozen, single lr0",
+    "label": "all weights, uniform recipe"
+   }
+  },
+  {
+   "slug": "yoloe",
+   "arm": "yoloe_peft",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "RTX 4090 (vast.ai)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": 1280,
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 40,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 40,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 39,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 8.03,
+    "source": "derived",
+    "note": "58 batches of 8/epoch, accumulate to nbs 64 (mean incl. warmup)"
+   },
+   "optimizer_steps": {
+    "value": 321,
+    "source": "derived",
+    "note": "simulated Ultralytics accumulation rule (warmup ramps accumulate 1 -> 64/batch over max(3 ep, 100 it))"
+   },
+   "effective_batch": {
+    "value": 64,
+    "source": "meta",
+    "note": "nominal (nbs 64); per-step batch 8"
+   },
+   "train_hours": {
+    "value": 0.118,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": null,
+    "source": null,
+    "note": "9 runs on one RTX 4090 box; overlap not recorded"
+   },
+   "early_stop_rule": {
+    "value": "patience 15 epochs on val fitness",
+    "source": "plan"
+   },
+   "arm_definition": {
+    "value": "Official Ultralytics YOLOE linear probe (YOLOEPETrainer + docs freeze list): text embeddings of the 5 class prompts fused into the classifier; only the last 1x1 conv of each class branch trains (cv3.{0,1,2}.2 and one2one_cv3.{0,1,2}.2).",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 11550,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 58820118,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "lr0": 0.01
+    },
+    "source": "meta",
+    "note": "uniform, linear decay to 1%"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "yoloe",
+   "arm": "yoloe_peft_640",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "RTX 4090 (vast.ai)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": 640,
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 40,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 40,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 36,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 7.85,
+    "source": "derived",
+    "note": "29 batches of 16/epoch, accumulate to nbs 64 (mean incl. warmup)"
+   },
+   "optimizer_steps": {
+    "value": 314,
+    "source": "derived",
+    "note": "simulated Ultralytics accumulation rule (warmup ramps accumulate 1 -> 64/batch over max(3 ep, 100 it))"
+   },
+   "effective_batch": {
+    "value": 64,
+    "source": "meta",
+    "note": "nominal (nbs 64); per-step batch 16"
+   },
+   "train_hours": {
+    "value": 0.04,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": null,
+    "source": null,
+    "note": "9 runs on one RTX 4090 box; overlap not recorded"
+   },
+   "early_stop_rule": {
+    "value": "patience 15 epochs on val fitness",
+    "source": "plan"
+   },
+   "arm_definition": {
+    "value": "Official Ultralytics YOLOE linear probe (YOLOEPETrainer + docs freeze list): text embeddings of the 5 class prompts fused into the classifier; only the last 1x1 conv of each class branch trains (cv3.{0,1,2}.2 and one2one_cv3.{0,1,2}.2).",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 11550,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 58820118,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "lr0": 0.01
+    },
+    "source": "meta",
+    "note": "uniform, linear decay to 1%"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  },
+  {
+   "slug": "yoloe",
+   "arm": "yoloworld_full",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "RTX 4090 (vast.ai)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": 1280,
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 80,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 47,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 27,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 7.91,
+    "source": "derived",
+    "note": "58 batches of 8/epoch, accumulate to nbs 64 (mean incl. warmup)"
+   },
+   "optimizer_steps": {
+    "value": 372,
+    "source": "derived",
+    "note": "simulated Ultralytics accumulation rule (warmup ramps accumulate 1 -> 64/batch over max(3 ep, 100 it))"
+   },
+   "effective_batch": {
+    "value": 64,
+    "source": "meta",
+    "note": "nominal (nbs 64); per-step batch 8"
+   },
+   "train_hours": {
+    "value": 0.369,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": null,
+    "source": null,
+    "note": "9 runs on one RTX 4090 box; overlap not recorded"
+   },
+   "early_stop_rule": {
+    "value": "patience 20 epochs on val fitness",
+    "source": "plan+log"
+   },
+   "arm_definition": {
+    "value": "Full fine-tune with WorldTrainer (CLIP text encoder frozen as upstream always does).",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 72886361,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 72886377,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "lr0": 0.0002
+    },
+    "source": "meta",
+    "note": "uniform, linear decay to 1%"
+   },
+   "full_type": {
+    "value": "a",
+    "source": "derived",
+    "note": "reclassified by lead: the CLIP text encoder is outside the detector graph (class embeddings precomputed once); 72,886,361 of 72,886,377 detector params train, uniform recipe",
+    "label": "partial: part of the foundation still frozen"
+   }
+  },
+  {
+   "slug": "yoloe",
+   "arm": "yoloworld_peft",
+   "seed": {
+    "value": 0,
+    "source": "meta"
+   },
+   "gpu": {
+    "value": "RTX 4090 (vast.ai)",
+    "source": "meta"
+   },
+   "image_size": {
+    "value": 1280,
+    "source": "meta"
+   },
+   "max_epochs": {
+    "value": 40,
+    "source": "meta"
+   },
+   "epochs_run": {
+    "value": 40,
+    "source": "meta"
+   },
+   "selected_epoch": {
+    "value": 39,
+    "source": "meta"
+   },
+   "steps_per_epoch": {
+    "value": 8.03,
+    "source": "derived",
+    "note": "58 batches of 8/epoch, accumulate to nbs 64 (mean incl. warmup)"
+   },
+   "optimizer_steps": {
+    "value": 321,
+    "source": "derived",
+    "note": "simulated Ultralytics accumulation rule (warmup ramps accumulate 1 -> 64/batch over max(3 ep, 100 it))"
+   },
+   "effective_batch": {
+    "value": 64,
+    "source": "meta",
+    "note": "nominal (nbs 64); per-step batch 8"
+   },
+   "train_hours": {
+    "value": 0.135,
+    "source": "meta"
+   },
+   "box_shared": {
+    "value": null,
+    "source": null,
+    "note": "9 runs on one RTX 4090 box; overlap not recorded"
+   },
+   "early_stop_rule": {
+    "value": "patience 15 epochs on val fitness",
+    "source": "plan"
+   },
+   "arm_definition": {
+    "value": "WorldTrainer; backbone + neck (layers 0-21) frozen, CLIP text encoder frozen, WorldDetect head (box branch, class-embedding branch, contrastive heads) trains. Text embeddings = CLIP ViT-B/32 of the 5 class names.",
+    "source": "meta"
+   },
+   "trainable_params": {
+    "value": 9214086,
+    "source": "meta"
+   },
+   "total_params": {
+    "value": 72886377,
+    "source": "meta"
+   },
+   "lr": {
+    "value": {
+     "lr0": 0.003
+    },
+    "source": "meta",
+    "note": "uniform, linear decay to 1%"
+   },
+   "full_type": {
+    "value": "peft",
+    "source": "derived",
+    "label": "peft"
+   }
+  }
+ ]
+}

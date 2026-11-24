@@ -1,0 +1,7 @@
+No upstream training repo is cloned: training is plain HF transformers + peft
+(models/qwen3vl/train.py), inference is vLLM (models/qwen3vl/predict.py).
+Model: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct  rev 0c351dd01ed87e9c1b53cbc748cba10e6187ff3b
+Model: https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct  rev ebb281ec70b05090aa6165b016eac8ec08e71b17
+Box env (vast.ai A100-SXM4-80GB): torch 2.14.0, transformers 5.22.2, peft 0.21.3, vllm 0.34.0
+Prompt/vocabulary: object-detection-eval inference/vlm/qwen3_vl.py + vlm_zeroshot.yaml (row qwen3_vl)
+Cookbook format reference: https://github.com/QwenLM/Qwen3-VL (cookbooks/2d_grounding.ipynb)

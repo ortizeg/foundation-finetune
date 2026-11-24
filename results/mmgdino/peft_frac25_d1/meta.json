@@ -1,0 +1,74 @@
+{
+  "slug": "mmgdino",
+  "arm": "peft",
+  "run": "peft_frac25_d1",
+  "model_id": "openmmlab-community/mm_grounding_dino_base_all",
+  "model": "MM-Grounding-DINO Swin-B (all-data pretraining), HF transformers port",
+  "upstream": [
+    "Implementation route: HF transformers port (route b), custom training loop in train.py.",
+    "transformers: https://github.com/huggingface/transformers  version 4.57.3 (pip, pinned; 5.x needs torch>=2.6, the box image has 2.5.1)",
+    "model: https://huggingface.co/openmmlab-community/mm_grounding_dino_base_all  revision b32293f50a56f7218d9f73ff940ffb9eba84d63c",
+    "original: https://github.com/open-mmlab/mmdetection/tree/main/configs/mm_grounding_dino (MM-Grounding-DINO, Swin-B, \"all\" pretraining data)"
+  ],
+  "hf_checkpoint": "ortizeg/ffm-mmgdino-peft_frac25_d1 (private)",
+  "arm_definition": "Swin-B image backbone and BERT-base text encoder frozen; trained: input projections, feature enhancer (deformable self-attn + text self-attn + bi-directional image-text fusion), text projection, query-selection head, 6-layer decoder, contrastive class heads and box heads.",
+  "trainable_params": 37204515,
+  "total_params": 232976283,
+  "trainable_fraction": 0.15969228507263977,
+  "text_prompt": "basketball player. basketball. referee. basketball hoop. jersey number.",
+  "image_size": "train: shortest side random in 672,704,736,768,800,832,864,896 (max long side 1600) + hflip; eval/test: shortest side 800 (1422x800 for 1920x1080)",
+  "epochs_max": 80,
+  "selected_epoch": 38,
+  "lr": 0.0001,
+  "backbone_text_lr_mult": null,
+  "batch_size": 4,
+  "optimizer": "AdamW wd 0.0001, warmup 200 iters, cosine, clip 0.1, bf16 autocast, aux decoder losses on, two-stage encoder loss on",
+  "early_stopping": "val mAP every 2 epochs, patience 5 evals",
+  "seed": 0,
+  "gpu": "1x L40S 48GB (vast.ai)",
+  "train_hours": 0.6005266939269172,
+  "cost_usd": 0.449,
+  "val_metrics_monitor_pycocotools": {
+    "map": 0.680368420047053,
+    "map50": 0.9370715075526272
+  },
+  "val_metrics": {
+    "mAP_50_95": 0.680748462677002,
+    "mAP_50": 0.9375113844871521,
+    "mAP_75": 0.800531804561615,
+    "per_class_ap50": {
+      "player": 0.9860201478004456,
+      "ball": 0.8386010527610779,
+      "referee": 0.9719511866569519,
+      "rim": 0.9232563972473145,
+      "number": 0.9677280783653259
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.6991994380950928,
+    "mAP_50": 0.9590040445327759,
+    "mAP_75": 0.8128498196601868,
+    "per_class_ap50": {
+      "player": 0.9837537407875061,
+      "ball": 0.9041928052902222,
+      "referee": 0.9507073163986206,
+      "rim": 0.9997893571853638,
+      "number": 0.9565770030021667
+    }
+  },
+  "decode": "class score = mean sigmoid over the phrase's tokens (mmdet convention); top-300 over 900 queries x 5 classes; threshold 0.01; no NMS; no tiling",
+  "confidence": "real model score (see decode)",
+  "experiment": "E3",
+  "subset_id": "frac25_draw1",
+  "n_images": 141,
+  "image_fraction": 0.30387931034482757,
+  "n_clips": 5,
+  "steps_per_epoch": 35,
+  "max_steps": 2800,
+  "epochs_run": 48,
+  "steps_run": 1680,
+  "max_steps_pct_of_full": 0.603448275862069,
+  "vast_instance": 61099470,
+  "box_hours": 0.7211442799038357,
+  "dph": 0.6222222222222222
+}

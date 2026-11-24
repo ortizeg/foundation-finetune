@@ -1,0 +1,54 @@
+{
+  "upstream": "https://github.com/huggingface/transformers (Owlv2ForObjectDetection)",
+  "upstream_version": "transformers==4.51.3 (pip; same as the zero-shot row)",
+  "model_id": "google/owlv2-large-patch14-ensemble",
+  "hf_repo": "ortizeg/ffm-owlv2-peft (private)",
+  "arm": "peft",
+  "arm_definition": "ViT-L/14 vision tower and CLIP text tower frozen; trained: detector final layer_norm, class_head (dense0 + logit_shift + logit_scale), box_head, objectness_head",
+  "trainable_params": 4994823,
+  "total_params": 437610760,
+  "trainable_fraction": 0.011413848690557792,
+  "prompts": [
+    "basketball player",
+    "basketball",
+    "referee",
+    "basketball hoop",
+    "jersey number"
+  ],
+  "image_size": "1008x1008 (OWLv2-L/14 native: processor pads to square bottom/right, resizes to 1008; 72x72=5184 tokens)",
+  "epochs": 60,
+  "selected_epoch": 58,
+  "batch_size": 8,
+  "lr": {
+    "heads": 0.001,
+    "vision_tower": null
+  },
+  "weight_decay": {
+    "heads": 0.0001,
+    "vision_tower": null
+  },
+  "schedule": "AdamW, linear warmup 5% then cosine to 0, grad clip 1.0",
+  "loss": "Hungarian matching (cost 2*focal-cls + 5*L1 + 2*GIoU) + sigmoid focal cls (a=0.25,g=2) over the 5 text queries, L1, GIoU, focal objectness; weights {\"cls_focal\": 2.0, \"l1\": 5.0, \"giou\": 2.0, \"objectness_focal\": 1.0}",
+  "augmentation": "horizontal flip p=0.5 (applied before the processor pads)",
+  "precision": "peft: frozen fp32 backbone tokens cached as fp16; full: bf16 autocast backbone, heads fp32; predictions fp32",
+  "decode": "per (token, class) sigmoid score >= 0.01, top 300; class-wise NMS iou=None (chosen on val); boxes * max(W,H) as transformers' _scale_boxes",
+  "tiling": "none (the zero-shot row uses 2x2 tiles + full frame; fine-tuned rows use the full frame only)",
+  "gpu": "RTX A6000 48GB (vast.ai, $0.535/h)",
+  "train_hours": 0.34,
+  "cost_usd": 0.32,
+  "seed": 0,
+  "val_metrics": {
+    "mAP_50_95": 0.5572771430015564,
+    "mAP_50": 0.9045824408531189,
+    "mAP_75": 0.6136465072631836,
+    "per_class_ap50": {
+      "player": 0.9730002880096436,
+      "ball": 0.7965214848518372,
+      "referee": 0.8975231647491455,
+      "rim": 0.9177282452583313,
+      "number": 0.938139021396637
+    }
+  },
+  "val_map_monitor_pycocotools": 0.5570412338077163,
+  "notes": "Selected from a 5-config head-lr sweep on val (lr 1e-4/3e-4/1e-3/1e-3x120ep/3e-3); train_hours = the selected run (20 min wall, shared GPU with the full arm); cost = share of box time attributable to peft (token cache + sweep runs not overlapping full), approx. Backbone tokens cached once from the frozen fp32 ViT. Zero-shot reference (same checkpoint, same prompts, tiled 2x2+full frame): val 0.2875 / test 0.3148; same pipeline as this arm untiled at epoch 0: val 0.2477."
+}

@@ -1,0 +1,81 @@
+{
+  "slug": "mmgdino",
+  "arm": "peft",
+  "run": "peft_640_s1",
+  "model_id": "openmmlab-community/mm_grounding_dino_base_all",
+  "model": "MM-Grounding-DINO Swin-B (all-data pretraining), HF transformers port",
+  "upstream": [
+    "Implementation route: HF transformers port (route b), custom training loop in train.py.",
+    "transformers: https://github.com/huggingface/transformers  version 4.57.3 (pip, pinned; 5.x needs torch>=2.6, the box image has 2.5.1)",
+    "model: https://huggingface.co/openmmlab-community/mm_grounding_dino_base_all  revision b32293f50a56f7218d9f73ff940ffb9eba84d63c",
+    "original: https://github.com/open-mmlab/mmdetection/tree/main/configs/mm_grounding_dino (MM-Grounding-DINO, Swin-B, \"all\" pretraining data)"
+  ],
+  "hf_checkpoint": "ortizeg/ffm-mmgdino-peft_640_s1 (private)",
+  "arm_definition": "Swin-B image backbone and BERT-base text encoder frozen; trained: input projections, feature enhancer (deformable self-attn + text self-attn + bi-directional image-text fusion), text projection, query-selection head, 6-layer decoder, contrastive class heads and box heads.",
+  "trainable_params": 37204515,
+  "total_params": 232976283,
+  "trainable_fraction": 0.15969228507263977,
+  "text_prompt": "basketball player. basketball. referee. basketball hoop. jersey number.",
+  "image_size": "long side 640, aspect kept, no upscaling (1920x1080 -> 640x360, batch tensor padded to 384x640) for train, in-loop val and predict (--max-size 640). The round-1 train scales (short side 672..896) all exceed the 640 cap, so train is a fixed 640x360 + hflip (the round-1 multi-scale jitter collapses); eval_short 800 is likewise capped to 640x360.",
+  "epochs_max": 40,
+  "selected_epoch": 30,
+  "lr": 0.0001,
+  "backbone_text_lr_mult": null,
+  "batch_size": 4,
+  "optimizer": "AdamW wd 0.0001, warmup 200 iters, cosine, clip 0.1, bf16 autocast, aux decoder losses on, two-stage encoder loss on",
+  "early_stopping": "val mAP every 2 epochs, patience 5 evals",
+  "seed": 1,
+  "gpu": "1x RTX A6000 48GB (vast.ai)",
+  "train_hours": 0.49,
+  "cost_usd": 0.41,
+  "val_metrics_monitor_pycocotools": {
+    "map": 0.577599039044201,
+    "map50": 0.9268409699107207
+  },
+  "val_metrics": {
+    "mAP_50_95": 0.5779759883880615,
+    "mAP_50": 0.9271652102470398,
+    "mAP_75": 0.5918401479721069,
+    "per_class_ap50": {
+      "player": 0.9743430018424988,
+      "ball": 0.8314983248710632,
+      "referee": 0.9560254812240601,
+      "rim": 0.9796823263168335,
+      "number": 0.8942769765853882
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.5677430629730225,
+    "mAP_50": 0.9120663404464722,
+    "mAP_75": 0.55995774269104,
+    "per_class_ap50": {
+      "player": 0.9800455570220947,
+      "ball": 0.8001517653465271,
+      "referee": 0.9735056757926941,
+      "rim": 0.9620916247367859,
+      "number": 0.8445370197296143
+    }
+  },
+  "decode": "class score = mean sigmoid over the phrase's tokens (mmdet convention); top-300 over 900 queries x 5 classes; threshold 0.01; no NMS; no tiling",
+  "confidence": "real model score (see decode)",
+  "input_shape": [
+    4,
+    3,
+    384,
+    640
+  ],
+  "predict_input_shape": [
+    1,
+    3,
+    384,
+    640
+  ],
+  "image_hw": [
+    360,
+    640
+  ],
+  "experiment": "E5 reverse resolution parity (docs/plans/round2.md)",
+  "notes": "E5 peft_640 seed 1: round-1 peft command (run_seed.sh) with only --max-size 640 added (models/mmgdino/run_e5.sh). Own RTX A6000 (label ffm-mmgdino-e5-peft_640_s1, instance 61365983, $0.524/h, ~0.785 box-hours). ran all 40 epochs. Test predicted once on the box.",
+  "selection_note": "best val at epoch 30 (ran all 40 epochs)",
+  "pins_added": "scipy 1.17.1 (pip, required by the HF Hungarian matcher)"
+}

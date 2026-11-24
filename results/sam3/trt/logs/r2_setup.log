@@ -1,0 +1,55 @@
+  DEPRECATION: Building 'iopath' using the legacy setup.py bdist_wheel mechanism, which will be removed in a future version. pip 25.3 will enforce this behaviour change. A possible replacement is to use the standardized build interface by setting the `--use-pep517` option, (possibly combined with `--no-build-isolation`), or adding a `pyproject.toml` file to the source tree of 'iopath'. Discussion can be found at https://github.com/pypa/pip/issues/6334
+  DEPRECATION: Building 'fvcore' using the legacy setup.py bdist_wheel mechanism, which will be removed in a future version. pip 25.3 will enforce this behaviour change. A possible replacement is to use the standardized build interface by setting the `--use-pep517` option, (possibly combined with `--no-build-isolation`), or adding a `pyproject.toml` file to the source tree of 'fvcore'. Discussion can be found at https://github.com/pypa/pip/issues/6334
+  DEPRECATION: Building 'antlr4-python3-runtime' using the legacy setup.py bdist_wheel mechanism, which will be removed in a future version. pip 25.3 will enforce this behaviour change. A possible replacement is to use the standardized build interface by setting the `--use-pep517` option, (possibly combined with `--no-build-isolation`), or adding a `pyproject.toml` file to the source tree of 'antlr4-python3-runtime'. Discussion can be found at https://github.com/pypa/pip/issues/6334
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+/workspace/sam3/sam3/model/model_misc.py:71: UserWarning: Flash Attention is disabled as it requires a GPU with Ampere (8.0) CUDA capability.
+  OLD_GPU, USE_FLASH_ATTN, MATH_KERNEL_ON = get_sdpa_settings()
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+checkpoint: /root/.cache/huggingface/hub/models--facebook--sam3/snapshots/3c879f39826c281e95690f02c7821c4de09afae7/sam3.pt
+torch 2.7.1+cu128 cuda True
+ERROR: Could not find a version that satisfies the requirement onnxruntime-gpu==1.20.1 (from versions: 1.15.0, 1.15.1, 1.16.0, 1.16.3, 1.17.0, 1.17.1, 1.18.0, 1.18.1, 1.19.0, 1.19.2, 1.20.0, 1.20.2, 1.21.0, 1.21.1, 1.22.0, 1.23.0, 1.23.2, 1.24.1, 1.24.4, 1.25.0, 1.25.1, 1.26.0, 1.27.0, 1.28.0, 1.29.0, 1.30.0, 1.31.0, 1.31.1, 1.32.0)
+ERROR: No matching distribution found for onnxruntime-gpu==1.20.1
+Traceback (most recent call last):
+  File "/workspace/ffm/models/sam3/trt/export_onnx.py", line 35, in <module>
+    import torch
+  File "/opt/conda/lib/python3.11/site-packages/torch/__init__.py", line 53, in <module>
+    from torch._utils_internal import (
+  File "/opt/conda/lib/python3.11/site-packages/torch/_utils_internal.py", line 6, in <module>
+    import tempfile
+  File "/opt/conda/lib/python3.11/tempfile.py", line 46, in <module>
+    from random import Random as _Random
+  File "/opt/conda/lib/python3.11/random.py", line 56, in <module>
+    from bisect import bisect as _bisect
+  File "/workspace/ffm/models/sam3/trt/bisect.py", line 17, in <module>
+    import numpy as np
+  File "/opt/conda/lib/python3.11/site-packages/numpy/__init__.py", line 157, in <module>
+    from . import random
+  File "/opt/conda/lib/python3.11/site-packages/numpy/random/__init__.py", line 180, in <module>
+    from . import _pickle
+  File "/opt/conda/lib/python3.11/site-packages/numpy/random/_pickle.py", line 1, in <module>
+    from .mtrand import RandomState
+  File "numpy/random/mtrand.pyx", line 1, in init numpy.random.mtrand
+  File "bit_generator.pyx", line 40, in init numpy.random.bit_generator
+  File "/opt/conda/lib/python3.11/secrets.py", line 19, in <module>
+    from random import SystemRandom
+ImportError: cannot import name 'SystemRandom' from partially initialized module 'random' (most likely due to a circular import) (/opt/conda/lib/python3.11/random.py)
+Traceback (most recent call last):
+  File "/workspace/ffm/models/sam3/trt/fold_if.py", line 17, in <module>
+    import numpy as np
+  File "/opt/conda/lib/python3.11/site-packages/numpy/__init__.py", line 157, in <module>
+    from . import random
+  File "/opt/conda/lib/python3.11/site-packages/numpy/random/__init__.py", line 180, in <module>
+    from . import _pickle
+  File "/opt/conda/lib/python3.11/site-packages/numpy/random/_pickle.py", line 1, in <module>
+    from .mtrand import RandomState
+  File "numpy/random/mtrand.pyx", line 1, in init numpy.random.mtrand
+  File "bit_generator.pyx", line 40, in init numpy.random.bit_generator
+  File "/opt/conda/lib/python3.11/secrets.py", line 19, in <module>
+    from random import SystemRandom
+  File "/opt/conda/lib/python3.11/random.py", line 56, in <module>
+    from bisect import bisect as _bisect
+  File "/workspace/ffm/models/sam3/trt/bisect.py", line 18, in <module>
+    import onnx
+ModuleNotFoundError: No module named 'onnx'
+SETUPDONE

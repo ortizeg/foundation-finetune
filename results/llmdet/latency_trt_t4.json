@@ -1,0 +1,428 @@
+{
+  "model": "LLMDet-large fine-tuned (peft, seed 0; ortizeg/ffm-llmdet-peft)",
+  "runtime": "TensorRT 10.3.0 (pip tensorrt-cu12), fp16",
+  "gpu": "Tesla T4",
+  "input": "pixel_values 1x3x750x1333 float32 (1920x1080 frames, short 800 / cap 1333, ImageNet-normalised outside the engine) + orig_target_sizes 1x2 int64 [w,h]",
+  "engine_scope": "to-boxes: Swin-L backbone, neck, text projection, fusion encoder, two-stage query selection, decoder, class/box heads, closed-set decode (sigmoid over prompt tokens, mean per class phrase, top-300 (query, class) pairs, cxcywh->xyxy scaled to orig size + clamp). Outside: PIL decode, resize/normalise (torch on GPU), score threshold on host.",
+  "baked_constants": "BERT text-encoder output (last_hidden_state) for the fixed prompt 'player . ball . referee . rim . number .', token ids / attention and phrase masks, class<-token map. No text encoder in the engine.",
+  "deformable_attention": "HF pure-PyTorch grid_sample path -> ONNX GridSample (opset 17); no plugin",
+  "reported_variant": "plugin_fp16",
+  "gpu_compute_median_ms": 334.7501678466797,
+  "gpu_compute_p99_ms": 338.1084289550781,
+  "e2e_median_ms": 344.3625885993242,
+  "e2e_p90_ms": 346.2876258417964,
+  "val_map_50_95_pytorch": 0.7392569184303284,
+  "val_map_50_95_trt": 0.7270957827568054,
+  "delta_map_pt": -1.22,
+  "pytorch_fp16_t4_e2e_median_ms": 734.93,
+  "variants": {
+    "gridsample_fp16": {
+      "fp32_layers": [],
+      "gpu_compute": {
+        "runs": [
+          {
+            "median_ms": 1457.934326171875,
+            "p99_ms": 1468.0518798828125,
+            "iters": 300
+          },
+          {
+            "median_ms": 1454.4080810546875,
+            "p99_ms": 1461.233642578125,
+            "iters": 300
+          }
+        ],
+        "reported_median_ms": 1454.4080810546875,
+        "reported_p99_ms": 1461.233642578125
+      },
+      "e2e": null,
+      "val_map_50_95_trt": 0.7338930368423462,
+      "val_metrics_trt": {
+        "mAP_50_95": 0.7338930368423462,
+        "mAP_50": 0.9747582077980042,
+        "mAP_75": 0.8544950485229492,
+        "per_class_ap50": {
+          "player": 0.9853876829147339,
+          "ball": 0.9248471856117249,
+          "referee": 0.986093282699585,
+          "rim": 1.0,
+          "number": 0.9774627685546875
+        }
+      },
+      "delta_map_pt_vs_pytorch": -0.54,
+      "trt_version": "10.3.0",
+      "gpu": "Tesla T4",
+      "onnx": "llmdet_folded.onnx"
+    },
+    "plugin_fp16": {
+      "fp32_layers": [],
+      "gpu_compute": {
+        "runs": [
+          {
+            "median_ms": 332.3233642578125,
+            "p99_ms": 337.46234130859375,
+            "iters": 300
+          },
+          {
+            "median_ms": 334.7501678466797,
+            "p99_ms": 338.1084289550781,
+            "iters": 300
+          }
+        ],
+        "reported_median_ms": 334.7501678466797,
+        "reported_p99_ms": 338.1084289550781
+      },
+      "e2e": {
+        "protocol": {
+          "batch": 1,
+          "conf": 0.25,
+          "warmup_images": 10,
+          "passes": 3,
+          "images": 94,
+          "path": "PIL RGB in -> merged5 boxes out",
+          "runtime": "TensorRT 10.3.0 Python runtime"
+        },
+        "runs": [
+          {
+            "median_ms": 340.4976222664118,
+            "p90_ms": 344.84794922173023,
+            "mean_ms": 338.8708453090425,
+            "n": 282
+          },
+          {
+            "median_ms": 344.3625885993242,
+            "p90_ms": 346.2876258417964,
+            "mean_ms": 344.1834402046041,
+            "n": 282
+          }
+        ],
+        "stable_within_10pct": true,
+        "reported_median_ms": 344.3625885993242,
+        "reported_p90_ms": 346.2876258417964,
+        "environment": {
+          "python": "3.11.10",
+          "dtype": "trt-plugin_fp16",
+          "torch": "2.5.1+cu124",
+          "cuda": "12.4",
+          "gpu": "Tesla T4",
+          "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+        },
+        "measured_at": "2026-11-17T18:34:20.019424+00:00"
+      },
+      "val_map_50_95_trt": 0.7270957827568054,
+      "val_metrics_trt": {
+        "mAP_50_95": 0.7270957827568054,
+        "mAP_50": 0.9738703370094299,
+        "mAP_75": 0.8491479158401489,
+        "per_class_ap50": {
+          "player": 0.9863123893737793,
+          "ball": 0.9231566786766052,
+          "referee": 0.986007034778595,
+          "rim": 0.9997958540916443,
+          "number": 0.9740797281265259
+        }
+      },
+      "delta_map_pt_vs_pytorch": -1.22,
+      "trt_version": "10.3.0",
+      "gpu": "Tesla T4",
+      "onnx": "llmdet_folded.onnx"
+    },
+    "plugin_mixed": {
+      "fp32_layers": [
+        "multiscaledeformableattnplugin",
+        "layernorm",
+        "softmax"
+      ],
+      "gpu_compute": {
+        "runs": [
+          {
+            "median_ms": 355.1040954589844,
+            "p99_ms": 363.8479309082031,
+            "iters": 300
+          },
+          {
+            "median_ms": 362.91908264160156,
+            "p99_ms": 366.213134765625,
+            "iters": 300
+          }
+        ],
+        "reported_median_ms": 362.91908264160156,
+        "reported_p99_ms": 366.213134765625
+      },
+      "e2e": null,
+      "val_map_50_95_trt": 0.7253159284591675,
+      "val_metrics_trt": {
+        "mAP_50_95": 0.7253159284591675,
+        "mAP_50": 0.9763643145561218,
+        "mAP_75": 0.8504459857940674,
+        "per_class_ap50": {
+          "player": 0.9851205945014954,
+          "ball": 0.9252666234970093,
+          "referee": 0.9950851202011108,
+          "rim": 1.0,
+          "number": 0.9763493537902832
+        }
+      },
+      "delta_map_pt_vs_pytorch": -1.39,
+      "trt_version": "10.3.0",
+      "gpu": "Tesla T4",
+      "onnx": "llmdet_folded.onnx"
+    },
+    "plugin_mixed2": {
+      "fp32_layers": [
+        "deformable_layer/self_attn",
+        "fusion_layer",
+        "decoder/layers",
+        "layernorm"
+      ],
+      "gpu_compute": {
+        "runs": [
+          {
+            "median_ms": 389.2451934814453,
+            "p99_ms": 395.4915771484375,
+            "iters": 300
+          },
+          {
+            "median_ms": 392.6869659423828,
+            "p99_ms": 397.1891174316406,
+            "iters": 300
+          }
+        ],
+        "reported_median_ms": 392.6869659423828,
+        "reported_p99_ms": 397.1891174316406
+      },
+      "e2e": null,
+      "val_map_50_95_trt": 0.7261828780174255,
+      "val_metrics_trt": {
+        "mAP_50_95": 0.7261828780174255,
+        "mAP_50": 0.9757161736488342,
+        "mAP_75": 0.8511357307434082,
+        "per_class_ap50": {
+          "player": 0.9857353568077087,
+          "ball": 0.9236146807670593,
+          "referee": 0.9940819144248962,
+          "rim": 1.0,
+          "number": 0.9751490950584412
+        }
+      },
+      "delta_map_pt_vs_pytorch": -1.31,
+      "trt_version": "10.3.0",
+      "gpu": "Tesla T4",
+      "onnx": "llmdet_folded.onnx"
+    },
+    "plugin_bbfp32": {
+      "fp32_layers": [
+        "backbone",
+        "input_proj"
+      ],
+      "gpu_compute": {
+        "runs": [
+          {
+            "median_ms": 344.3349609375,
+            "p99_ms": 351.1319580078125,
+            "iters": 300
+          },
+          {
+            "median_ms": 351.3612976074219,
+            "p99_ms": 353.9700012207031,
+            "iters": 300
+          }
+        ],
+        "reported_median_ms": 351.3612976074219,
+        "reported_p99_ms": 353.9700012207031
+      },
+      "e2e": null,
+      "val_map_50_95_trt": 0.7297277450561523,
+      "val_metrics_trt": {
+        "mAP_50_95": 0.7297277450561523,
+        "mAP_50": 0.9752491116523743,
+        "mAP_75": 0.8548954129219055,
+        "per_class_ap50": {
+          "player": 0.9863684177398682,
+          "ball": 0.9273539185523987,
+          "referee": 0.986199676990509,
+          "rim": 1.0,
+          "number": 0.976323664188385
+        }
+      },
+      "delta_map_pt_vs_pytorch": -0.95,
+      "trt_version": "10.3.0",
+      "gpu": "Tesla T4",
+      "onnx": "llmdet_folded.onnx"
+    },
+    "plugin_fp32": {
+      "fp32_layers": [],
+      "gpu_compute": {
+        "runs": [
+          {
+            "median_ms": 1161.983642578125,
+            "p99_ms": 1173.3499755859375,
+            "iters": 100
+          },
+          {
+            "median_ms": 1164.9016723632812,
+            "p99_ms": 1171.5648193359375,
+            "iters": 100
+          }
+        ],
+        "reported_median_ms": 1164.9016723632812,
+        "reported_p99_ms": 1171.5648193359375
+      },
+      "e2e": null,
+      "val_map_50_95_trt": 0.7374895215034485,
+      "val_metrics_trt": {
+        "mAP_50_95": 0.7374895215034485,
+        "mAP_50": 0.975265622138977,
+        "mAP_75": 0.8633071184158325,
+        "per_class_ap50": {
+          "player": 0.9836311936378479,
+          "ball": 0.9318950176239014,
+          "referee": 0.9861364364624023,
+          "rim": 1.0,
+          "number": 0.9746654629707336
+        }
+      },
+      "delta_map_pt_vs_pytorch": -0.18,
+      "trt_version": "10.3.0",
+      "gpu": "Tesla T4",
+      "onnx": "llmdet_folded.onnx"
+    }
+  },
+  "notes": "fp16 costs -1.2 pt val mAP@50:95 vs PyTorch (0.7271 vs 0.7393), above the brief's 0.5-pt bar. The export itself is faithful: the same graph built in fp32 scores 0.7375 (-0.18 pt, 1165 ms). Pinning the MSDA plugin + LayerNorm + Softmax (0.7253), the whole encoder deformable/fusion + decoder (0.7262), or the Swin-L backbone (0.7297) to fp32 does not recover it, so the fp16 loss is spread across the network rather than in one block. mAP@50 is unaffected (0.974 vs 0.975). The GridSample (no-plugin) engine loses less (0.7339, -0.54) but is 4.3x slower (1454 ms) than the plugin engine. Power: the T4 sits at its 70 W SW power cap under this load (SM ~1.3 GHz), as it would for any sustained heavy engine.",
+  "variant_descriptions": {
+    "gridsample_fp16": "deformable attention as ONNX GridSample (HF pure-PyTorch path), fp16. Myelin lowers the 6 encoder GridSample blocks (~47k queries x 5 levels) into gather/select kernels costing ~190 ms each; see trt/gridsample_fp16_profile.json. Exported before the static-shape patches (llmdet.onnx, 30.5k nodes).",
+    "plugin_fp16": "REPORTED. Static-shape export + TensorRT's built-in MultiscaleDeformableAttnPlugin_TRT (libnvinfer_plugin, ships in the pip wheel) for all 12 deformable-attention ops, polygraphy constant folding, full fp16.",
+    "plugin_mixed": "plugin_fp16 with the 12 MSDA plugin outputs + all LayerNormalization + Softmax layers pinned to fp32 (OBEY_PRECISION_CONSTRAINTS).",
+    "plugin_mixed2": "plugin_fp16 with every float layer under encoder deformable self-attn, encoder fusion (bi-attention) layers, all decoder layers and LayerNorms pinned to fp32.",
+    "plugin_bbfp32": "plugin_fp16 with the Swin-L backbone + input projections pinned to fp32.",
+    "plugin_fp32": "Diagnostic: same plugin graph built without the FP16 flag (TF32 off on T4: plain fp32). 100 timed iters."
+  },
+  "pytorch_reference_note": "val 0.7393 in meta.json is the bf16-autocast PyTorch run (predict.py, kernels-community MSDA kernel).",
+  "deviations": [
+    "GPU compute timed with 50 warmup / 300 iters per run (fp32 diagnostic 20/100) instead of trt_time.py's 200/1000 default, because one iteration is ~0.35-1.5 s; same time_engine() code, two same-config runs.",
+    "Engine built and timed from models/llmdet/trt/run_trt.py, which calls common/trt_time.time_engine() and mirrors trt_time.build() (same flags) but also serialises the engine, registers libnvinfer_plugin and supports fp32 layer pinning.",
+    "Static batch 1 and a fixed 750x1333 input: every basketball frame is 1920x1080, so short 800 / cap 1333 always gives 750x1333."
+  ],
+  "cost_usd": 0.49,
+  "box": "vast.ai Tesla T4 instance 61095709 (offer 13080911, $0.170/h, ~2.9 h), destroyed 2026-11-17 ~19:13 UTC",
+  "e5_640": {
+    "model": "LLMDet-large fine-tuned at long side 640 (peft, seed 0; ortizeg/ffm-llmdet-peft_640_s0)",
+    "experiment": "Round 2 E5 (reverse resolution parity)",
+    "runtime": "TensorRT 10.3.0 (pip tensorrt-cu12), fp16, MSDA plugin (same path as round-1 plugin_fp16)",
+    "gpu": "Tesla T4",
+    "input": "pixel_values 1x3x360x640 float32 (1920x1080 frames, long side 640, aspect kept; ImageNet-normalised outside the engine) + orig_target_sizes 1x2 int64 [w,h]",
+    "static_level_sizes": [
+      [
+        90,
+        160
+      ],
+      [
+        45,
+        80
+      ],
+      [
+        23,
+        40
+      ],
+      [
+        12,
+        20
+      ],
+      [
+        6,
+        10
+      ]
+    ],
+    "export": "export_onnx.py --static --msda-plugin --device cpu (LLMDET_HW=360,640) -> polygraphy surgeon sanitize --fold-constants --num-passes 4; engine build 456 s",
+    "warmup": 200,
+    "iters": 1000,
+    "gpu_compute": {
+      "runs": [
+        {
+          "median_ms": 104.85236740112305,
+          "p99_ms": 429.8285217285156,
+          "iters": 1000
+        },
+        {
+          "median_ms": 106.56840133666992,
+          "p99_ms": 429.6786804199219,
+          "iters": 1000
+        }
+      ],
+      "reported_median_ms": 106.56840133666992,
+      "reported_p99_ms": 429.6786804199219,
+      "first_timing_pair": [
+        {
+          "median_ms": 90.61318588256836,
+          "p99_ms": 97.60979461669922,
+          "iters": 1000
+        },
+        {
+          "median_ms": 101.76927947998047,
+          "p99_ms": 118.56419372558594,
+          "iters": 1000
+        }
+      ],
+      "timing_note": "First pair (right after the build) was 90.6 / 101.8 ms, 12% apart, so the engine was re-timed with a second pair: 104.9 / 106.6 ms (within 2%), reported. The p99 of the second pair (~430 ms) reflects occasional stalls with the T4 at 83 C; medians are stable."
+    },
+    "gpu_compute_median_ms": 106.56840133666992,
+    "e2e": {
+      "protocol": {
+        "batch": 1,
+        "conf": 0.25,
+        "warmup_images": 10,
+        "passes": 3,
+        "images": 94,
+        "path": "PIL RGB in -> merged5 boxes out",
+        "runtime": "TensorRT 10.3.0 Python runtime"
+      },
+      "runs": [
+        {
+          "median_ms": 106.98863491415977,
+          "p90_ms": 110.83079129457474,
+          "mean_ms": 107.09918372280208,
+          "n": 282
+        },
+        {
+          "median_ms": 112.83553764224052,
+          "p90_ms": 150.18673986196518,
+          "mean_ms": 139.34979443801632,
+          "n": 282
+        }
+      ],
+      "stable_within_10pct": true,
+      "reported_median_ms": 112.83553764224052,
+      "reported_p90_ms": 150.18673986196518,
+      "environment": {
+        "python": "3.11.10",
+        "dtype": "trt-e5_640_fp16",
+        "torch": "2.5.1+cu124",
+        "cuda": "12.4",
+        "gpu": "Tesla T4",
+        "nvidia_smi": "Tesla T4, 560.35.03, 15360 MiB, 1590 MHz"
+      },
+      "measured_at": "2026-11-19T03:59:59.985624+00:00"
+    },
+    "e2e_median_ms": 112.83553764224052,
+    "val_map_50_95_pytorch": 0.682144045829773,
+    "val_map_50_95_trt": 0.6746860146522522,
+    "val_metrics_trt": {
+      "mAP_50_95": 0.6746860146522522,
+      "mAP_50": 0.9593441486358643,
+      "mAP_75": 0.7799662947654724,
+      "per_class_ap50": {
+        "player": 0.9834964871406555,
+        "ball": 0.8826205730438232,
+        "referee": 0.9745878577232361,
+        "rim": 0.9870147705078125,
+        "number": 0.9690011739730835
+      }
+    },
+    "delta_map_pt": -0.75,
+    "native_comparison": {
+      "gpu_compute_median_ms": 334.7501678466797,
+      "e2e_median_ms": 344.3625885993242,
+      "input": "1x3x750x1333"
+    },
+    "notes": "Val only (test not touched by TRT). Box ffm-llmdet-e5-trt (vast T4, $0.167/h, 0.86 h, ~$0.14), destroyed."
+  }
+}

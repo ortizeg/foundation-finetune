@@ -1,0 +1,4 @@
+start 2026-11-23T18:01:54Z sw_s800_lr2_mx0 seed 0 batch 16 opts input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 1.25e-05 mixup_prob 0.0
+ckpt start_epoch 178 best_ap 0.6658457968014098
+wrote /workspace/out/sw_s800_lr2_mx0/valid.json 96 images 2186 boxes
+FINISHED sw_s800_lr2_mx0 2026-11-23T18:34:58Z

@@ -1,0 +1,14 @@
+image processor size {'longest_edge': 2100000, 'shortest_edge': 65536}
+params trainable=15335424 total=8782459120 frac=0.00175
+epoch 1 step 1/290 loss 0.4015 lr 1.43e-05 tokens 2741 mem 19.5G elapsed 0.3m
+epoch 1 step 58/290 loss 0.2648 lr 1.88e-04 tokens 2845 mem 19.6G elapsed 21.1m
+saved /workspace/ckpt/peft8b/epoch_1
+epoch 2 step 116/290 loss 0.2492 lr 1.41e-04 tokens 2850 mem 19.6G elapsed 44.3m
+saved /workspace/ckpt/peft8b/epoch_2
+epoch 3 step 174/290 loss 0.2434 lr 7.63e-05 tokens 2671 mem 19.6G elapsed 65.3m
+saved /workspace/ckpt/peft8b/epoch_3
+epoch 4 step 232/290 loss 0.2320 lr 2.17e-05 tokens 2889 mem 19.6G elapsed 85.6m
+saved /workspace/ckpt/peft8b/epoch_4
+epoch 5 step 290/290 loss 0.2546 lr 6.48e-09 tokens 2810 mem 19.6G elapsed 100.4m
+saved /workspace/ckpt/peft8b/epoch_5
+done in 1.67h

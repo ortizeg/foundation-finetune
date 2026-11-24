@@ -1,0 +1,15 @@
+params trainable=4022468096 total=4437815808 frac=0.90641
+epoch 1 step 1/348 loss 0.4019 lr 5.88e-07 tokens 2741 mem 62.3G elapsed 0.2m
+epoch 1 step 58/348 loss 0.2878 lr 9.64e-06 tokens 2845 mem 71.8G elapsed 8.9m
+saved /workspace/ckpt/full4b_e6/epoch_1
+epoch 2 step 116/348 loss 0.2507 lr 7.99e-06 tokens 2850 mem 71.8G elapsed 18.3m
+saved /workspace/ckpt/full4b_e6/epoch_2
+epoch 3 step 174/348 loss 0.2390 lr 5.45e-06 tokens 2671 mem 71.8G elapsed 27.5m
+saved /workspace/ckpt/full4b_e6/epoch_3
+epoch 4 step 232/348 loss 0.2032 lr 2.78e-06 tokens 2889 mem 71.8G elapsed 36.8m
+saved /workspace/ckpt/full4b_e6/epoch_4
+epoch 5 step 290/348 loss 0.2031 lr 7.64e-07 tokens 2810 mem 71.8G elapsed 46.0m
+saved /workspace/ckpt/full4b_e6/epoch_5
+epoch 6 step 348/348 loss 0.1666 lr 2.25e-10 tokens 2812 mem 71.8G elapsed 55.3m
+saved /workspace/ckpt/full4b_e6/epoch_6
+done in 0.93h

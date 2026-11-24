@@ -1,0 +1,37 @@
+─── 25/32 7.9it/s 3.1s<0.9s
+[K    326/327      4.76G     0.5702     0.1804   0.001087        162        640: 81% ━━━━━━━━━╸── 26/32 7.3it/s 3.3s<0.8s
+[K    326/327      4.76G     0.5713     0.1812   0.001089        162        640: 84% ━━━━━━━━━━── 27/32 7.3it/s 3.4s<0.7s
+[K    326/327      4.76G     0.5716     0.1808   0.001096        150        640: 88% ━━━━━━━━━━── 28/32 7.4it/s 3.5s<0.5s
+[K    326/327      4.76G     0.5713     0.1812   0.001092        159        640: 91% ━━━━━━━━━━╸─ 29/32 7.4it/s 3.7s<0.4s
+[K    326/327      4.76G     0.5706     0.1806   0.001092        163        640: 94% ━━━━━━━━━━━─ 30/32 7.8it/s 3.8s<0.3s
+[K    326/327      4.76G     0.5688     0.1791   0.001085         43        640: 97% ━━━━━━━━━━━╸ 31/32 8.1it/s 3.9s<0.1s
+[K    326/327      4.76G     0.5688     0.1791   0.001085         43        640: 100% ━━━━━━━━━━━━ 32/32 8.2it/s 3.9s
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 33% ━━━━──────── 2/6 4.9it/s 0.1s<0.8s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 67% ━━━━━━━━──── 4/6 8.0it/s 0.3s<0.3s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 6/6 15.5it/s 0.4s
+                   all         96       1953      0.909      0.873      0.926      0.654
+[34m[1mEarlyStopping: [0mTraining stopped early as no improvement observed in last 100 epochs. Best results observed at epoch 226, best model saved as best.pt.
+To update EarlyStopping(patience=100) pass a new patience value, i.e. `patience=300` or use `patience=0` to disable EarlyStopping.
+
+326 epochs completed in 0.488 hours.
+Optimizer stripped from /workspace/runs/yolo26m_frac50_d1/weights/last.pt, 44.0MB
+Optimizer stripped from /workspace/runs/yolo26m_frac50_d1/weights/best.pt, 44.0MB
+
+Validating /workspace/runs/yolo26m_frac50_d1/weights/best.pt...
+Ultralytics 8.4.21 🚀 Python-3.11.10 torch-2.15.0+cu132 CUDA:0 (NVIDIA GeForce RTX 4090, 24081MiB)
+YOLO26m summary (fused): 132 layers, 20,353,307 parameters, 0 gradients, 67.9 GFLOPs
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 33% ━━━━──────── 2/6 4.5it/s 0.1s<0.9s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 50% ━━━━━━────── 3/6 3.2it/s 3.0s<0.9s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 83% ━━━━━━━━━━── 5/6 2.7it/s 4.5s<0.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 6/6 1.3it/s 4.6s
+                   all         96       1953      0.926      0.873      0.937      0.671
+                player         96        951      0.939      0.919      0.965      0.762
+                  ball         88         97       0.87       0.68      0.787      0.508
+               referee         96        287      0.987      0.815      0.976      0.756
+                   rim         96         96      0.971          1      0.995      0.713
+                number         96        522      0.864      0.949       0.96      0.616
+Speed: 0.1ms preprocess, 14.7ms inference, 0.0ms loss, 0.6ms postprocess per image
+Results saved to [1m/workspace/runs/yolo26m_frac50_d1[0m
+DONE {"trainable_params": 21780598, "total_params": 21780598, "train_hours": 0.49443804250823126, "name": "yolo26m_frac50_d1", "data": "/workspace/data/subsets/frac50_draw1/yolo/data.yaml", "lr_mult": 2.0, "epochs": 327, "close_mosaic": 10, "imgsz": 640, "batch": 8, "seed": 0, "project": "/workspace/runs", "cache": "disk", "lr0": 0.001428}

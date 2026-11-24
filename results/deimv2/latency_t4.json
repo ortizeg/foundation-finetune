@@ -1,0 +1,135 @@
+{
+  "gpu": "Tesla T4 (vast.ai instance 61042646)",
+  "selected_arms": {
+    "M": "full (val 0.6884 > peft 0.6820)",
+    "L": "l_full (val 0.7049 > l_peft 0.6831)"
+  },
+  "pytorch_fp16": {
+    "protocol": "common/latency.py (batch 1, PIL in -> merged5 boxes out, incl. preprocessing + postprocess), fp16 via torch.autocast (model.half() breaks DINOv3 RoPE dtype)",
+    "DEIMv2-M (full)": {
+      "model": "DEIMv2-M (full)",
+      "protocol": {
+        "batch": 1,
+        "conf": 0.25,
+        "warmup_images": 10,
+        "passes": 3,
+        "images": 94,
+        "path": "PIL RGB in -> merged5 boxes out",
+        "runtime": "native PyTorch"
+      },
+      "runs": [
+        {
+          "median_ms": 68.06314003188163,
+          "p90_ms": 84.26390599925071,
+          "mean_ms": 71.3671498448119,
+          "n": 282
+        },
+        {
+          "median_ms": 66.0408340045251,
+          "p90_ms": 72.87851901492104,
+          "mean_ms": 67.55891635003401,
+          "n": 282
+        }
+      ],
+      "stable_within_10pct": true,
+      "reported_median_ms": 66.0408340045251,
+      "reported_p90_ms": 72.87851901492104,
+      "environment": {
+        "python": "3.11.10",
+        "dtype": "fp16",
+        "torch": "2.5.1+cu124",
+        "cuda": "12.4",
+        "gpu": "Tesla T4",
+        "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+      },
+      "measured_at": "2026-11-17T08:30:41.803386+00:00",
+      "notes": "DEIMv2 deploy-mode model + postprocessor, fp16 via torch.autocast (model.half() breaks DINOv3 RoPE); PIL -> Resize 640 -> normalize -> forward -> top-300 -> conf filter"
+    },
+    "DEIMv2-L (l_full)": {
+      "model": "DEIMv2-L (full)",
+      "protocol": {
+        "batch": 1,
+        "conf": 0.25,
+        "warmup_images": 10,
+        "passes": 3,
+        "images": 94,
+        "path": "PIL RGB in -> merged5 boxes out",
+        "runtime": "native PyTorch"
+      },
+      "runs": [
+        {
+          "median_ms": 70.19425497855991,
+          "p90_ms": 87.01361296698451,
+          "mean_ms": 73.82765137867058,
+          "n": 282
+        },
+        {
+          "median_ms": 70.64502203138545,
+          "p90_ms": 79.41648800624534,
+          "mean_ms": 71.70119476715162,
+          "n": 282
+        }
+      ],
+      "stable_within_10pct": true,
+      "reported_median_ms": 70.64502203138545,
+      "reported_p90_ms": 79.41648800624534,
+      "environment": {
+        "python": "3.11.10",
+        "dtype": "fp16",
+        "torch": "2.5.1+cu124",
+        "cuda": "12.4",
+        "gpu": "Tesla T4",
+        "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+      },
+      "measured_at": "2026-11-17T08:31:33.513238+00:00",
+      "notes": "DEIMv2 deploy-mode model + postprocessor, fp16 via torch.autocast (model.half() breaks DINOv3 RoPE); PIL -> Resize 640 -> normalize -> forward -> top-300 -> conf filter"
+    }
+  },
+  "tensorrt_fp16": {
+    "protocol": "common/trt_time.py, tensorrt-cu12 10.3.0, static 1x3x640x640 + orig_target_sizes 1x2 int64, GPU compute with device-resident IO (trtexec --noDataTransfers equivalent); directly comparable to DEIM-M 6.67 ms re-measured on a vast T4 (results/anchor_t4/deim.json; published 6.61 ms)",
+    "export": "M: upstream tools/deployment/export_onnx.py with trace batch 1 + --check --simplify (export_onnx_b1.py). L: models/deimv2/export_onnx_fixedrope.py (same, plus DINOv3 RoPE frozen to its 40x40 eval value, because the traced max(H,W) If-node is unparsable by TRT 10.3)",
+    "DEIMv2-M (full)": {
+      "onnx": "m.onnx",
+      "trt_version": "10.3.0",
+      "precision": "fp16",
+      "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent)",
+      "gpu": "Tesla T4",
+      "runs": [
+        {
+          "median_ms": 10.945791721343994,
+          "p99_ms": 11.209024429321289,
+          "iters": 1000
+        },
+        {
+          "median_ms": 11.08193588256836,
+          "p99_ms": 11.414175987243652,
+          "iters": 1000
+        }
+      ],
+      "reported_median_ms": 11.08193588256836
+    },
+    "DEIMv2-L (l_full)": {
+      "onnx": "lf.onnx",
+      "trt_version": "10.3.0",
+      "precision": "fp16",
+      "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent)",
+      "gpu": "Tesla T4",
+      "runs": [
+        {
+          "median_ms": 12.937967777252197,
+          "p99_ms": 13.224096298217773,
+          "iters": 1000
+        },
+        {
+          "median_ms": 13.156527996063232,
+          "p99_ms": 13.428352355957031,
+          "iters": 1000
+        }
+      ],
+      "reported_median_ms": 13.156527996063232
+    },
+    "reference_DEIM-M_anchor_ms": 6.673,
+    "caveat": "M was timed while the L engine build (CPU-only Myelin compile, GPU idle) ran on the same box; its two runs agree within 1.3% (10.95 / 11.08 ms). L was timed on an otherwise idle box. Engine builds were CPU-bound for ~25-40 min each on the vast T4 host."
+  },
+  "cost_usd_t4": 0.27
+}

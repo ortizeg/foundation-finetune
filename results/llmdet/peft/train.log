@@ -1,0 +1,60 @@
+ep 11 step 1240/2320 loss 4.6380 lr 4.47e-05 mem 27.2G
+ep 11 step 1260/2320 loss 4.2524 lr 4.33e-05 mem 27.2G
+Done (t=0.00s)
+EPOCH {"epoch": 11, "loss": 4.963695199325167, "val_map": 0.726824000241665, "val_map50": 0.9748425805523996, "val_ap50": {"player": 0.9800752486667009, "ball": 0.9176947502036324, "referee": 0.9937960444233013, "rim": 0.9994927426416111, "number": 0.9831541168267519}, "epoch_s": 299.7975778579712}
+ep 12 step 1280/2320 loss 5.9998 lr 4.20e-05 mem 27.2G
+ep 12 step 1300/2320 loss 4.1550 lr 4.06e-05 mem 27.2G
+ep 12 step 1320/2320 loss 4.9305 lr 3.93e-05 mem 27.2G
+ep 12 step 1340/2320 loss 5.6913 lr 3.80e-05 mem 27.2G
+ep 12 step 1360/2320 loss 4.9373 lr 3.67e-05 mem 27.2G
+ep 12 step 1380/2320 loss 5.1638 lr 3.54e-05 mem 27.2G
+Done (t=0.00s)
+EPOCH {"epoch": 12, "loss": 4.974687968862468, "val_map": 0.7357922270623061, "val_map50": 0.9773734194758061, "val_ap50": {"player": 0.9821855942002162, "ball": 0.9380432165798684, "referee": 0.9891421935815694, "rim": 0.9996937838113708, "number": 0.9778023092060064}, "epoch_s": 307.13574409484863}
+ep 13 step 1400/2320 loss 5.6090 lr 3.41e-05 mem 27.2G
+ep 13 step 1420/2320 loss 5.8969 lr 3.28e-05 mem 27.2G
+ep 13 step 1440/2320 loss 5.0315 lr 3.16e-05 mem 27.2G
+ep 13 step 1460/2320 loss 5.5358 lr 3.03e-05 mem 27.2G
+ep 13 step 1480/2320 loss 5.2477 lr 2.91e-05 mem 27.2G
+ep 13 step 1500/2320 loss 4.7136 lr 2.78e-05 mem 27.2G
+Done (t=0.00s)
+EPOCH {"epoch": 13, "loss": 5.099282451744737, "val_map": 0.7388047671423194, "val_map50": 0.9745180679977419, "val_ap50": {"player": 0.9836158602298212, "ball": 0.9275397475610656, "referee": 0.9859094558360888, "rim": 1.0, "number": 0.9755252763617338}, "epoch_s": 308.89377665519714}
+ep 14 step 1520/2320 loss 4.4775 lr 2.66e-05 mem 27.2G
+ep 14 step 1540/2320 loss 5.3448 lr 2.55e-05 mem 27.2G
+ep 14 step 1560/2320 loss 5.0262 lr 2.43e-05 mem 27.2G
+ep 14 step 1580/2320 loss 5.8747 lr 2.31e-05 mem 27.2G
+ep 14 step 1600/2320 loss 5.2844 lr 2.20e-05 mem 27.2G
+ep 14 step 1620/2320 loss 5.0893 lr 2.09e-05 mem 27.2G
+Done (t=0.00s)
+EPOCH {"epoch": 14, "loss": 5.0742748050854125, "val_map": 0.7314489332890698, "val_map50": 0.9742885384235609, "val_ap50": {"player": 0.9789810778183548, "ball": 0.9279338535606549, "referee": 0.9871029363997588, "rim": 1.0, "number": 0.9774248243390359}, "epoch_s": 309.6780309677124}
+ep 15 step 1640/2320 loss 5.4306 lr 1.98e-05 mem 27.2G
+ep 15 step 1660/2320 loss 4.6110 lr 1.87e-05 mem 27.2G
+ep 15 step 1680/2320 loss 4.8049 lr 1.77e-05 mem 27.2G
+ep 15 step 1700/2320 loss 4.8546 lr 1.67e-05 mem 27.2G
+ep 15 step 1720/2320 loss 5.7344 lr 1.57e-05 mem 27.2G
+ep 15 step 1740/2320 loss 5.5327 lr 1.47e-05 mem 27.2G
+Done (t=0.00s)
+EPOCH {"epoch": 15, "loss": 5.092441285478658, "val_map": 0.7373057827674958, "val_map50": 0.9769110785428908, "val_ap50": {"player": 0.9826938540895559, "ball": 0.937137632977742, "referee": 0.9866591189511005, "rim": 1.0, "number": 0.9780647866960555}, "epoch_s": 314.0080316066742}
+ep 16 step 1760/2320 loss 4.9964 lr 1.37e-05 mem 27.2G
+ep 16 step 1780/2320 loss 5.0685 lr 1.28e-05 mem 27.2G
+ep 16 step 1800/2320 loss 4.1820 lr 1.19e-05 mem 27.2G
+ep 16 step 1820/2320 loss 5.4791 lr 1.11e-05 mem 27.2G
+ep 16 step 1840/2320 loss 4.6636 lr 1.02e-05 mem 27.2G
+Done (t=0.00s)
+EPOCH {"epoch": 16, "loss": 5.094347988737041, "val_map": 0.7319045981704839, "val_map50": 0.9753263469033108, "val_ap50": {"player": 0.9810728449510083, "ball": 0.9299581655109919, "referee": 0.9865335312474419, "rim": 1.0, "number": 0.9790671928071116}, "epoch_s": 306.7827818393707}
+ep 17 step 1860/2320 loss 4.9582 lr 9.43e-06 mem 27.2G
+ep 17 step 1880/2320 loss 5.1102 lr 8.65e-06 mem 27.2G
+ep 17 step 1900/2320 loss 6.0199 lr 7.91e-06 mem 27.2G
+ep 17 step 1920/2320 loss 4.4899 lr 7.19e-06 mem 27.2G
+ep 17 step 1940/2320 loss 5.5472 lr 6.51e-06 mem 27.2G
+ep 17 step 1960/2320 loss 4.7280 lr 5.86e-06 mem 27.2G
+Done (t=0.00s)
+EPOCH {"epoch": 17, "loss": 5.097268735540324, "val_map": 0.7322748612488493, "val_map50": 0.9734134163661605, "val_ap50": {"player": 0.982618165134724, "ball": 0.9203151560090274, "referee": 0.9856706930141539, "rim": 1.0, "number": 0.9784630676728973}, "epoch_s": 302.1764464378357}
+ep 18 step 1980/2320 loss 5.2255 lr 5.24e-06 mem 27.2G
+ep 18 step 2000/2320 loss 5.5729 lr 4.65e-06 mem 27.2G
+ep 18 step 2020/2320 loss 4.8014 lr 4.10e-06 mem 27.2G
+ep 18 step 2040/2320 loss 4.3877 lr 3.58e-06 mem 27.2G
+ep 18 step 2060/2320 loss 4.6108 lr 3.09e-06 mem 27.2G
+ep 18 step 2080/2320 loss 5.4462 lr 2.64e-06 mem 27.2G
+Done (t=0.00s)
+EPOCH {"epoch": 18, "loss": 5.035210584772044, "val_map": 0.7350371111849405, "val_map50": 0.9755342267481164, "val_ap50": {"player": 0.9833839024218625, "ball": 0.9296888720797596, "referee": 0.984549934837381, "rim": 1.0, "number": 0.9800484244015789}, "epoch_s": 304.4694697856903}
+DONE best_epoch=13 best_val_map=0.7388

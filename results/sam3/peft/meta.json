@@ -1,0 +1,126 @@
+{
+  "model": "SAM 3 image detector (segmentation head off), upstream sam3 package",
+  "model_id": "facebook/sam3 (sam3.pt)",
+  "upstream": {
+    "repo": "https://github.com/facebookresearch/sam3",
+    "commit": "eef6839bcfc3458dd52ea80535dc6bd62aea86b1"
+  },
+  "prompt": "player, ball, referee, rim, number (one text query per class, batched on one image encoding)",
+  "arm": "peft",
+  "arm_definition": "PE ViT trunk (backbone.vision_backbone.trunk) and PE text transformer (backbone.language_backbone.encoder) frozen; trained: vision neck convs, text resizer, fusion encoder, DETR decoder + presence head, dot-product scoring head, geometry encoder.",
+  "trainable_params": 38510901,
+  "total_params": 838210869,
+  "trainable_fraction": 0.04594416801817921,
+  "image_size": "1008 x 1008 (train: random resize 480-1008 + pad to 1008)",
+  "augmentation": "upstream RF100-VL fine-tune recipe: random resize 480-1008 + pad, normalise 0.5/0.5",
+  "recipe": "upstream configs/roboflow_v100/roboflow_v100_full_ft_100_images.yaml adapted (models/sam3/configs/sam3_ffm.yaml): box-only losses (L1 5.0, GIoU 2.0, IA-BCE focal 20.0 + presence 20.0, o2m aux 2.0), Hungarian matcher; AdamW wd 0.1, grad clip 0.1, bf16 AMP; lr transformer/heads 8e-5, vision backbone 2.5e-5 (layer decay 0.9), text backbone 5e-6; inverse-sqrt schedule, 20-step warmup/cooldown; all 464 train images",
+  "batch": "2 (one GPU)",
+  "epochs_max": 20,
+  "epochs_run": 12,
+  "early_stop_rule": "stop after 5 val passes without val mAP@50:95 improvement, or at epoch 20 (FFMTrainer)",
+  "early_stop_outcome": "early-stopped after epoch 12 (5 val passes without improvement)",
+  "selected_epoch": 7,
+  "epoch_numbering": "1-based ([ffm] epoch N = upstream Trainer/epoch N-1)",
+  "selection": "best val mAP@50:95 from upstream's COCO evaluator on merged5 valid, every epoch; best.pt = trainable tensors + buffers",
+  "selection_val_AP_upstream_evaluator": 0.6673493945587529,
+  "seed": 0,
+  "gpu": "NVIDIA A100-SXM4-80GB (vast.ai)",
+  "train_hours": 1.048,
+  "dph": 1.26,
+  "cost_usd_train_compute": 1.32,
+  "decode": "score = sigmoid(logit) x sigmoid(presence); score >= 0.01; top 300 per image across classes; no NMS; real model scores",
+  "val_metrics": {
+    "mAP_50_95": 0.6680830717086792,
+    "mAP_50": 0.9515056610107422,
+    "mAP_75": 0.7182745337486267,
+    "per_class_ap50": {
+      "player": 0.9883484840393066,
+      "ball": 0.8811792731285095,
+      "referee": 0.9698291420936584,
+      "rim": 0.9672957062721252,
+      "number": 0.9508756995201111
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.7020274996757507,
+    "mAP_50": 0.9282429814338684,
+    "mAP_75": 0.787964940071106,
+    "per_class_ap50": {
+      "player": 0.9890463352203369,
+      "ball": 0.8482676148414612,
+      "referee": 0.9922351837158203,
+      "rim": 0.9593925476074219,
+      "number": 0.8522732257843018
+    }
+  },
+  "zeroshot_val_mAP_50_95": 0.47914546728134155,
+  "val_history": [
+    {
+      "epoch": 1,
+      "val_AP": 0.6220899693899338,
+      "improved": true
+    },
+    {
+      "epoch": 2,
+      "val_AP": 0.6304480023717999,
+      "improved": true
+    },
+    {
+      "epoch": 3,
+      "val_AP": 0.6445541253363054,
+      "improved": true
+    },
+    {
+      "epoch": 4,
+      "val_AP": 0.6392136061191875,
+      "improved": false
+    },
+    {
+      "epoch": 5,
+      "val_AP": 0.6470836629466186,
+      "improved": true
+    },
+    {
+      "epoch": 6,
+      "val_AP": 0.6546846075245287,
+      "improved": true
+    },
+    {
+      "epoch": 7,
+      "val_AP": 0.6673493945587529,
+      "improved": true
+    },
+    {
+      "epoch": 8,
+      "val_AP": 0.6590389100586804,
+      "improved": false
+    },
+    {
+      "epoch": 9,
+      "val_AP": 0.6672188212806367,
+      "improved": false
+    },
+    {
+      "epoch": 10,
+      "val_AP": 0.6646370864472739,
+      "improved": false
+    },
+    {
+      "epoch": 11,
+      "val_AP": 0.6663112882079195,
+      "improved": false
+    },
+    {
+      "epoch": 12,
+      "val_AP": 0.6575203816985077,
+      "improved": false
+    }
+  ],
+  "hf_repo": "ortizeg/ffm-sam3-peft",
+  "hf_private": true,
+  "workarounds": [
+    "patch_vit_mlp (ffm_sam3.build): upstream vitdet.Mlp.forward at eef6839 always calls perflib.fused.addmm_act, which raises 'Expected grad to be disabled' under autograd and hard-codes a bf16 GEMM; replaced with act(fc1(x)) when grad is on and the fused kernel when grad is off, in bf16 where supported else fp16 (T4). Applied in training, prediction and latency.",
+    "setup_box.sh installs undeclared deps psutil, einops, pycocotools and pins setuptools < 81 (pkg_resources)."
+  ],
+  "notes": "Both arms trained concurrently on one A100 (per-arm train_hours are wall-clock on a shared GPU, so per-arm cost double-counts the box; see docs/plans/sam3.md for the box-level cost). No separate smoke train run: the first steps and epoch-1 val pass of the full run served as smoke test. Test predicted once."
+}

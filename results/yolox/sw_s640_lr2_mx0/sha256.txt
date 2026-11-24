@@ -1,0 +1,1 @@
+d527fcac0da996793c21a320102c1dc7085b5dd52ebdb5216cc15253055a7eb2  /workspace/out/sw_s640_lr2_mx0/best_ckpt.pth

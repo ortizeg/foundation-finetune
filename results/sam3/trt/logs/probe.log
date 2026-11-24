@@ -1,0 +1,15 @@
+[0;93m2026-11-17 17:25:20.500430863 [W:onnxruntime:, graph.cc:5809 CleanUnusedInitializersAndNodeArgs] Removing initializer '21692'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-11-17 17:25:20.500526391 [W:onnxruntime:, graph.cc:5809 CleanUnusedInitializersAndNodeArgs] Removing initializer '21689'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-11-17 17:25:20.501046200 [W:onnxruntime:, graph.cc:5809 CleanUnusedInitializersAndNodeArgs] Removing initializer '/trunk/Constant_3_output_0'. It is not used by any node and should be removed from the model.[m
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:604] Reading dangerously large protocol message.  If the message turns out to be larger than 2147483647 bytes, parsing will be halted for security reasons.  To increase the limit (or to disable these warnings), see CodedInputStream::SetTotalBytesLimit() in google/protobuf/io/coded_stream.h.
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:81] The total number of bytes read was 1900834129
+[11/17/2026-17:30:55] [TRT] [W] UNSUPPORTED_STATE: Skipping tactic 0 due to insufficient memory on requested size of 8785532160 detected for tactic 0x0000000000000000.Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[11/17/2026-17:32:34] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+/trunk/blocks.0/Add_3_output_0: fp32 max|x| 18.7  trt max|x| 22.1  rel err 4.189e-01  nan 0
+/trunk/blocks.7/Add_1_output_0: fp32 max|x| 49.7  trt max|x| 75.6  rel err 1.030e+00  nan 0
+/trunk/blocks.15/Add_1_output_0: fp32 max|x| 156.9  trt max|x| 183.1  rel err 1.129e+00  nan 0
+/trunk/blocks.23/Add_1_output_0: fp32 max|x| 308.3  trt max|x| 327.8  rel err 1.069e+00  nan 0
+/trunk/blocks.31/Add_1_output_0: fp32 max|x| 225.0  trt max|x| 270.8  rel err 1.336e+00  nan 0
+/convs.2/conv_3x3/Conv_output_0: fp32 max|x| 5.6  trt max|x| 13.4  rel err 2.346e+00  nan 0
+/encode.2/linear2/Add_output_0: fp32 max|x| 1.1  trt max|x| 1.8  rel err 1.157e+00  nan 0
+PROBEDONE

@@ -1,0 +1,123 @@
+{
+  "primary": "yoloe_full_1280",
+  "note": "Native PyTorch fp16 (Ultralytics half=True -> quantize=16), batch 1, conf 0.25, PIL in -> merged5 boxes out, common/latency.py protocol, same-config rerun. Weights pulled from the private HF repos. YOLOE-26x is NMS-free (end2end); YOLO-World runs NMS.",
+  "runs": {
+    "yoloe_full_1280": {
+      "model": "YOLOE-26x full FT @1280",
+      "protocol": {
+        "batch": 1,
+        "conf": 0.25,
+        "warmup_images": 10,
+        "passes": 3,
+        "images": 94,
+        "path": "PIL RGB in -> merged5 boxes out",
+        "runtime": "native PyTorch"
+      },
+      "runs": [
+        {
+          "median_ms": 56.21384552796371,
+          "p90_ms": 57.642397994641215,
+          "mean_ms": 56.37761002987729,
+          "n": 282
+        },
+        {
+          "median_ms": 57.28909102617763,
+          "p90_ms": 58.777501981239766,
+          "mean_ms": 57.33827692815697,
+          "n": 282
+        }
+      ],
+      "stable_within_10pct": true,
+      "reported_median_ms": 57.28909102617763,
+      "reported_p90_ms": 58.777501981239766,
+      "environment": {
+        "python": "3.11.10",
+        "dtype": "fp16",
+        "torch": "2.5.1+cu124",
+        "cuda": "12.4",
+        "gpu": "Tesla T4",
+        "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+      },
+      "measured_at": "2026-11-17T07:47:23.697803+00:00",
+      "notes": "Ultralytics native PyTorch, half=True, imgsz=1280, predict() end to end incl. letterbox + NMS/top-k; masks not computed (detection-only checkpoint)."
+    },
+    "yoloe_full_640": {
+      "model": "YOLOE-26x full FT @640",
+      "protocol": {
+        "batch": 1,
+        "conf": 0.25,
+        "warmup_images": 10,
+        "passes": 3,
+        "images": 94,
+        "path": "PIL RGB in -> merged5 boxes out",
+        "runtime": "native PyTorch"
+      },
+      "runs": [
+        {
+          "median_ms": 28.62043250934221,
+          "p90_ms": 32.544775982387364,
+          "mean_ms": 29.859977719004114,
+          "n": 282
+        },
+        {
+          "median_ms": 28.93463196232915,
+          "p90_ms": 36.37772798538208,
+          "mean_ms": 30.57577915560679,
+          "n": 282
+        }
+      ],
+      "stable_within_10pct": true,
+      "reported_median_ms": 28.93463196232915,
+      "reported_p90_ms": 36.37772798538208,
+      "environment": {
+        "python": "3.11.10",
+        "dtype": "fp16",
+        "torch": "2.5.1+cu124",
+        "cuda": "12.4",
+        "gpu": "Tesla T4",
+        "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+      },
+      "measured_at": "2026-11-17T07:47:49.006007+00:00",
+      "notes": "Ultralytics native PyTorch, half=True, imgsz=640, predict() end to end incl. letterbox + NMS/top-k; masks not computed (detection-only checkpoint)."
+    },
+    "yoloworld_full_1280": {
+      "model": "YOLO-World-v2-x full FT @1280",
+      "protocol": {
+        "batch": 1,
+        "conf": 0.25,
+        "warmup_images": 10,
+        "passes": 3,
+        "images": 94,
+        "path": "PIL RGB in -> merged5 boxes out",
+        "runtime": "native PyTorch"
+      },
+      "runs": [
+        {
+          "median_ms": 78.12894249218516,
+          "p90_ms": 79.69817100092769,
+          "mean_ms": 77.96408400184752,
+          "n": 282
+        },
+        {
+          "median_ms": 80.58125647949055,
+          "p90_ms": 81.70000102836639,
+          "mean_ms": 80.30462361263699,
+          "n": 282
+        }
+      ],
+      "stable_within_10pct": true,
+      "reported_median_ms": 80.58125647949055,
+      "reported_p90_ms": 81.70000102836639,
+      "environment": {
+        "python": "3.11.10",
+        "dtype": "fp16",
+        "torch": "2.5.1+cu124",
+        "cuda": "12.4",
+        "gpu": "Tesla T4",
+        "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+      },
+      "measured_at": "2026-11-17T07:48:43.051717+00:00",
+      "notes": "Ultralytics native PyTorch, half=True, imgsz=1280, predict() end to end incl. letterbox + NMS/top-k; masks not computed (detection-only checkpoint)."
+    }
+  }
+}

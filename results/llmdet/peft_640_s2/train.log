@@ -1,0 +1,420 @@
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:02,  1.35it/s]Fetching 4 files:  50%|█████     | 2/4 [00:01<00:01,  1.39it/s]Fetching 4 files: 100%|██████████| 4/4 [00:01<00:00,  2.77it/s]
+arm=peft trainable=38,959,779 total=343,052,631 (11.4%)
+SHAPE train batch pixel_values=(2, 3, 360, 640) short=480 long_cap=640
+ep 1 step 20/2320 loss 9.3431 lr 1.00e-05 mem 8.2G
+ep 1 step 40/2320 loss 9.6541 lr 2.00e-05 mem 8.2G
+ep 1 step 60/2320 loss 7.6332 lr 3.00e-05 mem 8.2G
+ep 1 step 80/2320 loss 9.4601 lr 3.99e-05 mem 8.2G
+ep 1 step 100/2320 loss 8.4952 lr 4.98e-05 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.79s).
+Accumulating evaluation results...
+DONE (t=0.19s).
+EPOCH {"epoch": 1, "loss": 8.862684101893985, "val_map": 0.4922602901462387, "val_map50": 0.7718814215803245, "val_ap50": {"player": 0.9624722949259414, "ball": 0.6475214652663301, "referee": 0.900489957750245, "rim": 0.44967364508627067, "number": 0.8992497448728342}, "epoch_s": 80.03604817390442}
+ep 2 step 120/2320 loss 6.5285 lr 5.96e-05 mem 8.2G
+ep 2 step 140/2320 loss 6.1880 lr 6.94e-05 mem 8.2G
+ep 2 step 160/2320 loss 6.7667 lr 7.91e-05 mem 8.2G
+ep 2 step 180/2320 loss 6.2524 lr 8.87e-05 mem 8.2G
+ep 2 step 200/2320 loss 7.1041 lr 9.82e-05 mem 8.2G
+ep 2 step 220/2320 loss 5.0427 lr 9.78e-05 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.17s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.69s).
+Accumulating evaluation results...
+DONE (t=0.17s).
+EPOCH {"epoch": 2, "loss": 6.259588179917171, "val_map": 0.5906968510390151, "val_map50": 0.9109448317493679, "val_ap50": {"player": 0.9684911607243297, "ball": 0.8187180942584806, "referee": 0.9097554347783561, "rim": 0.9254173047640607, "number": 0.9323421642216121}, "epoch_s": 77.35237646102905}
+ep 3 step 240/2320 loss 4.8447 lr 9.74e-05 mem 8.2G
+ep 3 step 260/2320 loss 6.4074 lr 9.70e-05 mem 8.2G
+ep 3 step 280/2320 loss 5.7930 lr 9.65e-05 mem 8.2G
+ep 3 step 300/2320 loss 5.1738 lr 9.60e-05 mem 8.2G
+ep 3 step 320/2320 loss 4.8540 lr 9.54e-05 mem 8.2G
+ep 3 step 340/2320 loss 6.0089 lr 9.48e-05 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.16s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.28s).
+Accumulating evaluation results...
+DONE (t=0.17s).
+EPOCH {"epoch": 3, "loss": 5.900728131162709, "val_map": 0.6176826552950149, "val_map50": 0.9339175282948733, "val_ap50": {"player": 0.9705933669609939, "ball": 0.8380189423738247, "referee": 0.9569454732325807, "rim": 0.960401835391676, "number": 0.9436280235152915}, "epoch_s": 78.38475275039673}
+ep 4 step 360/2320 loss 6.8437 lr 9.42e-05 mem 8.2G
+ep 4 step 380/2320 loss 5.1181 lr 9.36e-05 mem 8.2G
+ep 4 step 400/2320 loss 5.0296 lr 9.29e-05 mem 8.2G
+ep 4 step 420/2320 loss 4.5646 lr 9.22e-05 mem 8.2G
+ep 4 step 440/2320 loss 4.9729 lr 9.14e-05 mem 8.2G
+ep 4 step 460/2320 loss 5.0680 lr 9.06e-05 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.14s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.16s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.39s).
+Accumulating evaluation results...
+DONE (t=0.16s).
+EPOCH {"epoch": 4, "loss": 5.368541199585487, "val_map": 0.6152969732946925, "val_map50": 0.9374319646863648, "val_ap50": {"player": 0.9634716305739903, "ball": 0.8577211178612012, "referee": 0.9627069117482764, "rim": 0.9537111338322405, "number": 0.9495490294161151}, "epoch_s": 78.25214529037476}
+ep 5 step 480/2320 loss 5.5670 lr 8.98e-05 mem 8.2G
+ep 5 step 500/2320 loss 6.4874 lr 8.90e-05 mem 8.2G
+ep 5 step 520/2320 loss 4.9320 lr 8.82e-05 mem 8.2G
+ep 5 step 540/2320 loss 4.7872 lr 8.73e-05 mem 8.2G
+ep 5 step 560/2320 loss 5.8281 lr 8.63e-05 mem 8.2G
+ep 5 step 580/2320 loss 4.9910 lr 8.54e-05 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.27s).
+Accumulating evaluation results...
+DONE (t=0.18s).
+EPOCH {"epoch": 5, "loss": 5.443627191000972, "val_map": 0.6367236553996808, "val_map50": 0.9467019471450993, "val_ap50": {"player": 0.9693135360195464, "ball": 0.8860692852048088, "referee": 0.9656395226365516, "rim": 0.9578448680426055, "number": 0.9546425238219834}, "epoch_s": 77.92488598823547}
+ep 6 step 600/2320 loss 5.1545 lr 8.44e-05 mem 8.2G
+ep 6 step 620/2320 loss 5.5679 lr 8.34e-05 mem 8.2G
+ep 6 step 640/2320 loss 5.8026 lr 8.24e-05 mem 8.2G
+ep 6 step 660/2320 loss 4.3234 lr 8.14e-05 mem 8.2G
+ep 6 step 680/2320 loss 5.6618 lr 8.03e-05 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.14s).
+Accumulating evaluation results...
+DONE (t=0.17s).
+EPOCH {"epoch": 6, "loss": 5.287128863663509, "val_map": 0.6367911667368712, "val_map50": 0.9431590113428848, "val_ap50": {"player": 0.9729851821471831, "ball": 0.8598132638286379, "referee": 0.9656493956195745, "rim": 0.9582759232399382, "number": 0.959071291879091}, "epoch_s": 78.75863814353943}
+ep 7 step 700/2320 loss 5.2352 lr 7.92e-05 mem 8.2G
+ep 7 step 720/2320 loss 6.6038 lr 7.81e-05 mem 8.2G
+ep 7 step 740/2320 loss 5.6246 lr 7.70e-05 mem 8.2G
+ep 7 step 760/2320 loss 4.3449 lr 7.58e-05 mem 8.2G
+ep 7 step 780/2320 loss 5.1062 lr 7.47e-05 mem 8.2G
+ep 7 step 800/2320 loss 4.3238 lr 7.35e-05 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.20s).
+Accumulating evaluation results...
+DONE (t=0.17s).
+EPOCH {"epoch": 7, "loss": 5.14028000831604, "val_map": 0.6484299638750776, "val_map50": 0.953143326133778, "val_ap50": {"player": 0.9704765025871436, "ball": 0.8892948443168875, "referee": 0.9673723546250066, "rim": 0.969871091719183, "number": 0.9687018374206693}, "epoch_s": 78.77889490127563}
+ep 8 step 820/2320 loss 5.1526 lr 7.23e-05 mem 8.2G
+ep 8 step 840/2320 loss 5.1103 lr 7.11e-05 mem 8.2G
+ep 8 step 860/2320 loss 4.7865 lr 6.98e-05 mem 8.2G
+ep 8 step 880/2320 loss 4.6303 lr 6.86e-05 mem 8.2G
+ep 8 step 900/2320 loss 4.7286 lr 6.73e-05 mem 8.2G
+ep 8 step 920/2320 loss 4.8216 lr 6.60e-05 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.15s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.15s).
+Accumulating evaluation results...
+DONE (t=0.17s).
+EPOCH {"epoch": 8, "loss": 5.164394670519336, "val_map": 0.6538002976873073, "val_map50": 0.9508739795632821, "val_ap50": {"player": 0.9713636322862257, "ball": 0.8948090884272442, "referee": 0.9640224962752558, "rim": 0.9675036460551991, "number": 0.9566710347724857}, "epoch_s": 77.99716663360596}
+ep 9 step 940/2320 loss 5.0049 lr 6.47e-05 mem 8.2G
+ep 9 step 960/2320 loss 5.1445 lr 6.34e-05 mem 8.2G
+ep 9 step 980/2320 loss 4.8702 lr 6.21e-05 mem 8.2G
+ep 9 step 1000/2320 loss 4.4945 lr 6.08e-05 mem 8.2G
+ep 9 step 1020/2320 loss 5.3129 lr 5.95e-05 mem 8.2G
+ep 9 step 1040/2320 loss 4.5724 lr 5.82e-05 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.16s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.03s).
+Accumulating evaluation results...
+DONE (t=0.17s).
+EPOCH {"epoch": 9, "loss": 4.996951107321115, "val_map": 0.6573325107385863, "val_map50": 0.9519507361942922, "val_ap50": {"player": 0.9806824205769891, "ball": 0.8895467111526856, "referee": 0.962250836465339, "rim": 0.9687143701564933, "number": 0.9585593426199538}, "epoch_s": 77.5636932849884}
+ep 10 step 1060/2320 loss 3.8943 lr 5.68e-05 mem 8.2G
+ep 10 step 1080/2320 loss 4.3344 lr 5.55e-05 mem 8.2G
+ep 10 step 1100/2320 loss 4.1127 lr 5.41e-05 mem 8.2G
+ep 10 step 1120/2320 loss 5.4820 lr 5.28e-05 mem 8.2G
+ep 10 step 1140/2320 loss 5.4034 lr 5.14e-05 mem 8.2G
+ep 10 step 1160/2320 loss 5.2968 lr 5.01e-05 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.28s).
+Accumulating evaluation results...
+DONE (t=0.17s).
+EPOCH {"epoch": 10, "loss": 4.741706209963765, "val_map": 0.6559203012177834, "val_map50": 0.9569158607234135, "val_ap50": {"player": 0.9756419831801662, "ball": 0.8985378402875144, "referee": 0.9714880908558886, "rim": 0.9744834150439747, "number": 0.9644279742495234}, "epoch_s": 78.07020950317383}
+ep 11 step 1180/2320 loss 4.8293 lr 4.87e-05 mem 8.2G
+ep 11 step 1200/2320 loss 5.0162 lr 4.74e-05 mem 8.2G
+ep 11 step 1220/2320 loss 4.4396 lr 4.60e-05 mem 8.2G
+ep 11 step 1240/2320 loss 4.6065 lr 4.47e-05 mem 8.2G
+ep 11 step 1260/2320 loss 4.1726 lr 4.33e-05 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.04s).
+Accumulating evaluation results...
+DONE (t=0.17s).
+EPOCH {"epoch": 11, "loss": 4.560332505867399, "val_map": 0.6702841304833246, "val_map50": 0.961505822523947, "val_ap50": {"player": 0.9811630982902717, "ball": 0.887320331698082, "referee": 0.9695107769612504, "rim": 0.9986542343554744, "number": 0.9708806713146564}, "epoch_s": 78.48145365715027}
+ep 12 step 1280/2320 loss 4.0581 lr 4.20e-05 mem 8.2G
+ep 12 step 1300/2320 loss 4.6059 lr 4.06e-05 mem 8.2G
+ep 12 step 1320/2320 loss 5.1494 lr 3.93e-05 mem 8.2G
+ep 12 step 1340/2320 loss 4.8938 lr 3.80e-05 mem 8.2G
+ep 12 step 1360/2320 loss 4.9751 lr 3.67e-05 mem 8.2G
+ep 12 step 1380/2320 loss 4.3531 lr 3.54e-05 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.13s).
+Accumulating evaluation results...
+DONE (t=0.17s).
+EPOCH {"epoch": 12, "loss": 4.601879499081908, "val_map": 0.668426305618087, "val_map50": 0.9646566589798548, "val_ap50": {"player": 0.9774752992162948, "ball": 0.8952098759444644, "referee": 0.9758075045344538, "rim": 0.9983825695856602, "number": 0.9764080456184008}, "epoch_s": 77.54715585708618}
+ep 13 step 1400/2320 loss 4.5247 lr 3.41e-05 mem 8.2G
+ep 13 step 1420/2320 loss 4.4057 lr 3.28e-05 mem 8.2G
+ep 13 step 1440/2320 loss 4.7515 lr 3.16e-05 mem 8.2G
+ep 13 step 1460/2320 loss 4.7085 lr 3.03e-05 mem 8.2G
+ep 13 step 1480/2320 loss 4.4003 lr 2.91e-05 mem 8.2G
+ep 13 step 1500/2320 loss 4.4834 lr 2.78e-05 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.17s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.03s).
+Accumulating evaluation results...
+DONE (t=0.17s).
+EPOCH {"epoch": 13, "loss": 4.551082881360219, "val_map": 0.6759703768805727, "val_map50": 0.9642828010198524, "val_ap50": {"player": 0.9816636467710257, "ball": 0.9040243651175085, "referee": 0.9821681813533782, "rim": 0.9805946290117733, "number": 0.9729631828455767}, "epoch_s": 77.83601498603821}
+ep 14 step 1520/2320 loss 4.6289 lr 2.66e-05 mem 8.2G
+ep 14 step 1540/2320 loss 4.1327 lr 2.55e-05 mem 8.2G
+ep 14 step 1560/2320 loss 3.7659 lr 2.43e-05 mem 8.2G
+ep 14 step 1580/2320 loss 4.3038 lr 2.31e-05 mem 8.2G
+ep 14 step 1600/2320 loss 4.3004 lr 2.20e-05 mem 8.2G
+ep 14 step 1620/2320 loss 4.6950 lr 2.09e-05 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.15s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.22s).
+Accumulating evaluation results...
+DONE (t=0.17s).
+EPOCH {"epoch": 14, "loss": 4.616051759185462, "val_map": 0.6779791264277322, "val_map50": 0.962619519794985, "val_ap50": {"player": 0.9821390990995412, "ball": 0.9047416820122197, "referee": 0.9836707395621043, "rim": 0.9692543430167194, "number": 0.9732917352843402}, "epoch_s": 78.23688054084778}
+ep 15 step 1640/2320 loss 5.0373 lr 1.98e-05 mem 8.2G
+ep 15 step 1660/2320 loss 4.5760 lr 1.87e-05 mem 8.2G
+ep 15 step 1680/2320 loss 4.0449 lr 1.77e-05 mem 8.2G
+ep 15 step 1700/2320 loss 4.6355 lr 1.67e-05 mem 8.2G
+ep 15 step 1720/2320 loss 4.8684 lr 1.57e-05 mem 8.2G
+ep 15 step 1740/2320 loss 4.6380 lr 1.47e-05 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.97s).
+Accumulating evaluation results...
+DONE (t=0.17s).
+EPOCH {"epoch": 15, "loss": 4.677694729689894, "val_map": 0.676590889281751, "val_map50": 0.9574959930007687, "val_ap50": {"player": 0.9802021807805805, "ball": 0.8986645245194403, "referee": 0.9837692150181826, "rim": 0.9550644209578125, "number": 0.969779623727827}, "epoch_s": 77.55048823356628}
+ep 16 step 1760/2320 loss 4.0934 lr 1.37e-05 mem 8.2G
+ep 16 step 1780/2320 loss 5.1657 lr 1.28e-05 mem 8.2G
+ep 16 step 1800/2320 loss 5.1978 lr 1.19e-05 mem 8.2G
+ep 16 step 1820/2320 loss 5.1370 lr 1.11e-05 mem 8.2G
+ep 16 step 1840/2320 loss 4.3305 lr 1.02e-05 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.16s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.21s).
+Accumulating evaluation results...
+DONE (t=0.17s).
+EPOCH {"epoch": 16, "loss": 4.644742514552741, "val_map": 0.6777514658635676, "val_map50": 0.9606748611949547, "val_ap50": {"player": 0.9825879957199697, "ball": 0.8959980861371527, "referee": 0.9845216768449864, "rim": 0.9605253255457308, "number": 0.979741221726934}, "epoch_s": 78.5010633468628}
+ep 17 step 1860/2320 loss 4.9107 lr 9.43e-06 mem 8.2G
+ep 17 step 1880/2320 loss 4.8430 lr 8.65e-06 mem 8.2G
+ep 17 step 1900/2320 loss 4.2721 lr 7.91e-06 mem 8.2G
+ep 17 step 1920/2320 loss 4.3773 lr 7.19e-06 mem 8.2G
+ep 17 step 1940/2320 loss 4.7790 lr 6.51e-06 mem 8.2G
+ep 17 step 1960/2320 loss 4.4116 lr 5.86e-06 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.16s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.01s).
+Accumulating evaluation results...
+DONE (t=0.17s).
+EPOCH {"epoch": 17, "loss": 4.638485172699237, "val_map": 0.6787869212094281, "val_map50": 0.9611211751235589, "val_ap50": {"player": 0.983795698482991, "ball": 0.8970351841478239, "referee": 0.9860778772357481, "rim": 0.9593384178161406, "number": 0.9793586979350908}, "epoch_s": 78.67898654937744}
+ep 18 step 1980/2320 loss 5.4659 lr 5.24e-06 mem 8.2G
+ep 18 step 2000/2320 loss 4.0689 lr 4.65e-06 mem 8.2G
+ep 18 step 2020/2320 loss 4.8252 lr 4.10e-06 mem 8.2G
+ep 18 step 2040/2320 loss 4.7131 lr 3.58e-06 mem 8.2G
+ep 18 step 2060/2320 loss 4.4578 lr 3.09e-06 mem 8.2G
+ep 18 step 2080/2320 loss 4.1422 lr 2.64e-06 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.10s).
+Accumulating evaluation results...
+DONE (t=0.17s).
+EPOCH {"epoch": 18, "loss": 4.650597867266885, "val_map": 0.6778605124524621, "val_map50": 0.9612944422306183, "val_ap50": {"player": 0.9817147932514185, "ball": 0.9027745408234163, "referee": 0.9854778571150423, "rim": 0.9547825506843103, "number": 0.9817224692789048}, "epoch_s": 78.06234812736511}
+ep 19 step 2100/2320 loss 6.0091 lr 2.22e-06 mem 8.2G
+ep 19 step 2120/2320 loss 4.6285 lr 1.84e-06 mem 8.2G
+ep 19 step 2140/2320 loss 4.8210 lr 1.49e-06 mem 8.2G
+ep 19 step 2160/2320 loss 4.0541 lr 1.18e-06 mem 8.2G
+ep 19 step 2180/2320 loss 5.0343 lr 1.00e-06 mem 8.2G
+ep 19 step 2200/2320 loss 4.8684 lr 1.00e-06 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.96s).
+Accumulating evaluation results...
+DONE (t=0.17s).
+EPOCH {"epoch": 19, "loss": 4.627872791783563, "val_map": 0.6773673026405469, "val_map50": 0.961389578853619, "val_ap50": {"player": 0.9824718130698006, "ball": 0.9001147527943456, "referee": 0.9851694579168553, "rim": 0.956758507122859, "number": 0.9824333633642347}, "epoch_s": 77.83688712120056}
+ep 20 step 2220/2320 loss 4.7540 lr 1.00e-06 mem 8.2G
+ep 20 step 2240/2320 loss 4.9973 lr 1.00e-06 mem 8.2G
+ep 20 step 2260/2320 loss 4.2298 lr 1.00e-06 mem 8.2G
+ep 20 step 2280/2320 loss 4.5831 lr 1.00e-06 mem 8.2G
+ep 20 step 2300/2320 loss 5.2422 lr 1.00e-06 mem 8.2G
+ep 20 step 2320/2320 loss 4.9650 lr 1.00e-06 mem 8.2G
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.18s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.97s).
+Accumulating evaluation results...
+DONE (t=0.17s).
+EPOCH {"epoch": 20, "loss": 4.620308898646256, "val_map": 0.6780799717106525, "val_map50": 0.9605004743654193, "val_ap50": {"player": 0.9828843293415654, "ball": 0.9006511832602345, "referee": 0.9848256215299711, "rim": 0.9558664894267206, "number": 0.9782747482686049}, "epoch_s": 78.26242280006409}
+DONE best_epoch=17 best_val_map=0.6788

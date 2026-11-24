@@ -1,0 +1,4 @@
+wrote /workspace/out/mid/valid.json: 96 images, 3000 boxes, nms=None
+monitor mAP: 0.5395
+wrote /workspace/out/mid/test.json: 94 images, 2929 boxes, nms=None
+monitor mAP: 0.5086

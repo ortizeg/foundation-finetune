@@ -1,0 +1,94 @@
+arm=peft trainable=4994823 total=437610760 frac=0.0114
+data loaded: train rows 928, valid rows 96
+epoch 0 (pretrained) val mAP nonms=0.2477 nms0.5=0.2456
+epoch 1 step 58 loss=1.0047 cls=0.1016 l1=0.0178 giou=0.2771 obj=0.1585 elapsed=0.3m
+epoch 2 step 116 loss=1.0470 cls=0.0836 l1=0.0205 giou=0.3557 obj=0.0660 elapsed=0.6m
+epoch 2 val mAP nonms=0.1948 nms0.5=0.1907
+epoch 3 step 174 loss=1.1766 cls=0.0807 l1=0.0270 giou=0.4046 obj=0.0708 elapsed=1.0m
+epoch 4 step 232 loss=1.0245 cls=0.0541 l1=0.0248 giou=0.3718 obj=0.0486 elapsed=1.3m
+epoch 4 val mAP nonms=0.2455 nms0.5=0.2397
+epoch 5 step 290 loss=0.8425 cls=0.0483 l1=0.0183 giou=0.3053 obj=0.0439 elapsed=1.7m
+epoch 6 step 348 loss=0.8648 cls=0.0460 l1=0.0199 giou=0.3107 obj=0.0517 elapsed=2.0m
+epoch 6 val mAP nonms=0.3525 nms0.5=0.3462
+epoch 7 step 406 loss=0.8115 cls=0.0415 l1=0.0177 giou=0.3013 obj=0.0375 elapsed=2.4m
+epoch 8 step 464 loss=0.7062 cls=0.0400 l1=0.0147 giou=0.2578 obj=0.0369 elapsed=2.7m
+epoch 8 val mAP nonms=0.3634 nms0.5=0.3567
+epoch 9 step 522 loss=0.7362 cls=0.0381 l1=0.0166 giou=0.2695 obj=0.0382 elapsed=3.1m
+epoch 10 step 580 loss=0.7010 cls=0.0397 l1=0.0149 giou=0.2555 obj=0.0362 elapsed=3.4m
+epoch 10 val mAP nonms=0.3696 nms0.5=0.3628
+epoch 11 step 638 loss=0.6521 cls=0.0355 l1=0.0138 giou=0.2386 obj=0.0351 elapsed=3.8m
+epoch 12 step 696 loss=0.6829 cls=0.0353 l1=0.0153 giou=0.2521 obj=0.0316 elapsed=4.1m
+epoch 12 val mAP nonms=0.4071 nms0.5=0.4008
+epoch 13 step 754 loss=0.6266 cls=0.0334 l1=0.0136 giou=0.2308 obj=0.0303 elapsed=4.5m
+epoch 14 step 812 loss=0.6327 cls=0.0341 l1=0.0134 giou=0.2340 obj=0.0293 elapsed=4.8m
+epoch 14 val mAP nonms=0.4335 nms0.5=0.4258
+epoch 15 step 870 loss=0.6222 cls=0.0336 l1=0.0132 giou=0.2306 obj=0.0278 elapsed=5.3m
+epoch 16 step 928 loss=0.6039 cls=0.0305 l1=0.0132 giou=0.2252 obj=0.0267 elapsed=5.6m
+epoch 16 val mAP nonms=0.4886 nms0.5=0.4793
+epoch 17 step 986 loss=0.5900 cls=0.0326 l1=0.0124 giou=0.2179 obj=0.0267 elapsed=6.0m
+epoch 18 step 1044 loss=0.5857 cls=0.0293 l1=0.0125 giou=0.2189 obj=0.0266 elapsed=6.3m
+epoch 18 val mAP nonms=0.4875 nms0.5=0.4783
+epoch 19 step 1102 loss=0.5781 cls=0.0298 l1=0.0122 giou=0.2157 obj=0.0260 elapsed=6.7m
+epoch 20 step 1160 loss=0.5651 cls=0.0311 l1=0.0122 giou=0.2086 obj=0.0247 elapsed=7.0m
+epoch 20 val mAP nonms=0.4943 nms0.5=0.4881
+epoch 21 step 1218 loss=0.5724 cls=0.0289 l1=0.0122 giou=0.2142 obj=0.0250 elapsed=7.4m
+epoch 22 step 1276 loss=0.5676 cls=0.0301 l1=0.0125 giou=0.2105 obj=0.0238 elapsed=7.7m
+epoch 22 val mAP nonms=0.4863 nms0.5=0.4781
+epoch 23 step 1334 loss=0.5873 cls=0.0263 l1=0.0134 giou=0.2223 obj=0.0232 elapsed=8.1m
+epoch 24 step 1392 loss=0.5561 cls=0.0258 l1=0.0120 giou=0.2108 obj=0.0229 elapsed=8.4m
+epoch 24 val mAP nonms=0.4900 nms0.5=0.4804
+epoch 25 step 1450 loss=0.5375 cls=0.0261 l1=0.0117 giou=0.2026 obj=0.0219 elapsed=8.8m
+epoch 26 step 1508 loss=0.5364 cls=0.0239 l1=0.0114 giou=0.2050 obj=0.0217 elapsed=9.1m
+epoch 26 val mAP nonms=0.5049 nms0.5=0.4943
+epoch 27 step 1566 loss=0.5275 cls=0.0257 l1=0.0114 giou=0.1990 obj=0.0210 elapsed=9.5m
+epoch 28 step 1624 loss=0.5322 cls=0.0238 l1=0.0118 giou=0.2031 obj=0.0197 elapsed=9.8m
+epoch 28 val mAP nonms=0.4894 nms0.5=0.4786
+epoch 29 step 1682 loss=0.5248 cls=0.0228 l1=0.0118 giou=0.2004 obj=0.0193 elapsed=10.2m
+epoch 30 step 1740 loss=0.5099 cls=0.0232 l1=0.0112 giou=0.1944 obj=0.0185 elapsed=10.5m
+epoch 30 val mAP nonms=0.5135 nms0.5=0.5030
+epoch 31 step 1798 loss=0.5050 cls=0.0230 l1=0.0111 giou=0.1926 obj=0.0183 elapsed=10.9m
+epoch 32 step 1856 loss=0.4807 cls=0.0215 l1=0.0107 giou=0.1837 obj=0.0171 elapsed=11.2m
+epoch 32 val mAP nonms=0.5368 nms0.5=0.5258
+epoch 33 step 1914 loss=0.4863 cls=0.0214 l1=0.0110 giou=0.1856 obj=0.0174 elapsed=11.6m
+epoch 34 step 1972 loss=0.4870 cls=0.0226 l1=0.0108 giou=0.1853 obj=0.0171 elapsed=11.9m
+epoch 34 val mAP nonms=0.5283 nms0.5=0.5210
+epoch 35 step 2030 loss=0.4681 cls=0.0199 l1=0.0105 giou=0.1800 obj=0.0158 elapsed=12.2m
+epoch 36 step 2088 loss=0.4716 cls=0.0199 l1=0.0106 giou=0.1809 obj=0.0172 elapsed=12.5m
+epoch 36 val mAP nonms=0.5361 nms0.5=0.5271
+epoch 37 step 2146 loss=0.4640 cls=0.0204 l1=0.0104 giou=0.1784 obj=0.0145 elapsed=12.9m
+epoch 38 step 2204 loss=0.4595 cls=0.0176 l1=0.0106 giou=0.1787 obj=0.0139 elapsed=13.2m
+epoch 38 val mAP nonms=0.5230 nms0.5=0.5139
+epoch 39 step 2262 loss=0.4524 cls=0.0183 l1=0.0103 giou=0.1752 obj=0.0138 elapsed=13.6m
+epoch 40 step 2320 loss=0.4482 cls=0.0168 l1=0.0103 giou=0.1751 obj=0.0131 elapsed=13.8m
+epoch 40 val mAP nonms=0.5366 nms0.5=0.5281
+epoch 41 step 2378 loss=0.4391 cls=0.0165 l1=0.0101 giou=0.1720 obj=0.0120 elapsed=14.2m
+epoch 42 step 2436 loss=0.4302 cls=0.0168 l1=0.0099 giou=0.1675 obj=0.0121 elapsed=14.5m
+epoch 42 val mAP nonms=0.5512 nms0.5=0.5432
+epoch 43 step 2494 loss=0.4258 cls=0.0157 l1=0.0099 giou=0.1667 obj=0.0116 elapsed=14.9m
+epoch 44 step 2552 loss=0.4219 cls=0.0153 l1=0.0098 giou=0.1658 obj=0.0109 elapsed=15.2m
+epoch 44 val mAP nonms=0.5460 nms0.5=0.5383
+epoch 45 step 2610 loss=0.4195 cls=0.0144 l1=0.0098 giou=0.1660 obj=0.0099 elapsed=15.5m
+epoch 46 step 2668 loss=0.4164 cls=0.0139 l1=0.0098 giou=0.1649 obj=0.0099 elapsed=15.8m
+epoch 46 val mAP nonms=0.5444 nms0.5=0.5377
+epoch 47 step 2726 loss=0.4105 cls=0.0133 l1=0.0097 giou=0.1627 obj=0.0101 elapsed=16.2m
+epoch 48 step 2784 loss=0.4088 cls=0.0137 l1=0.0097 giou=0.1619 obj=0.0093 elapsed=16.5m
+epoch 48 val mAP nonms=0.5429 nms0.5=0.5339
+epoch 49 step 2842 loss=0.4028 cls=0.0125 l1=0.0096 giou=0.1605 obj=0.0089 elapsed=16.9m
+epoch 50 step 2900 loss=0.3987 cls=0.0121 l1=0.0096 giou=0.1591 obj=0.0084 elapsed=17.1m
+epoch 50 val mAP nonms=0.5470 nms0.5=0.5397
+epoch 51 step 2958 loss=0.3931 cls=0.0122 l1=0.0094 giou=0.1568 obj=0.0080 elapsed=17.5m
+epoch 52 step 3016 loss=0.3917 cls=0.0115 l1=0.0095 giou=0.1569 obj=0.0076 elapsed=17.8m
+epoch 52 val mAP nonms=0.5487 nms0.5=0.5421
+epoch 53 step 3074 loss=0.3884 cls=0.0118 l1=0.0094 giou=0.1550 obj=0.0077 elapsed=18.2m
+epoch 54 step 3132 loss=0.3858 cls=0.0108 l1=0.0094 giou=0.1550 obj=0.0073 elapsed=18.5m
+epoch 54 val mAP nonms=0.5536 nms0.5=0.5473
+epoch 55 step 3190 loss=0.3845 cls=0.0106 l1=0.0094 giou=0.1547 obj=0.0070 elapsed=18.8m
+epoch 56 step 3248 loss=0.3808 cls=0.0106 l1=0.0093 giou=0.1531 obj=0.0069 elapsed=18.9m
+epoch 56 val mAP nonms=0.5532 nms0.5=0.5464
+epoch 57 step 3306 loss=0.3791 cls=0.0105 l1=0.0093 giou=0.1523 obj=0.0072 elapsed=19.3m
+epoch 58 step 3364 loss=0.3792 cls=0.0105 l1=0.0093 giou=0.1525 obj=0.0068 elapsed=19.6m
+epoch 58 val mAP nonms=0.5570 nms0.5=0.5503
+epoch 59 step 3422 loss=0.3770 cls=0.0099 l1=0.0093 giou=0.1521 obj=0.0065 elapsed=19.9m
+epoch 60 step 3480 loss=0.3761 cls=0.0099 l1=0.0092 giou=0.1518 obj=0.0065 elapsed=20.2m
+epoch 60 val mAP nonms=0.5567 nms0.5=0.5500
+DONE {"arm": "peft", "trainable_params": 4994823, "total_params": 437610760, "best_epoch": 58, "best_val_map_monitor": 0.5570412338077163, "nms_iou": null, "epochs": 60, "bs": 8, "lr_head": 0.001, "lr_backbone": null, "wd_head": 0.0001, "wd_backbone": null, "prompts": ["basketball player", "basketball", "referee", "basketball hoop", "jersey number"], "base_model": "google/owlv2-large-patch14-ensemble", "steps": 3480, "train_minutes": 20.351987266540526, "seed": 0, "loss": {"cls_focal": 2.0, "l1": 5.0, "giou": 2.0, "objectness_focal": 1.0}}

@@ -1,0 +1,20 @@
+{
+  "onnx": "yolox_m_yolox_e1_1280_s0_1280.onnx",
+  "trt_version": "10.3.0",
+  "precision": "fp16",
+  "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent)",
+  "gpu": "Tesla T4",
+  "runs": [
+    {
+      "median_ms": 16.737407684326172,
+      "p99_ms": 17.031200408935547,
+      "iters": 1000
+    },
+    {
+      "median_ms": 16.827872276306152,
+      "p99_ms": 17.217504501342773,
+      "iters": 1000
+    }
+  ],
+  "reported_median_ms": 16.827872276306152
+}

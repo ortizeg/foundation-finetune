@@ -1,0 +1,18 @@
+{
+  "tag": "fp16_a3d_fp32norm",
+  "trt_version": "10.3.0",
+  "fp32_norm": true,
+  "gpu": "Tesla T4",
+  "gpu_compute_runs": [
+    {
+      "median_ms": 416.59552001953125,
+      "p99_ms": 423.05767822265625,
+      "iters": 300
+    },
+    {
+      "median_ms": 424.4181365966797,
+      "p99_ms": 426.98870849609375,
+      "iters": 300
+    }
+  ]
+}

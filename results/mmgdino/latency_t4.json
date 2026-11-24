@@ -1,0 +1,39 @@
+{
+  "model": "MM-Grounding-DINO Swin-B (peft)",
+  "protocol": {
+    "batch": 1,
+    "conf": 0.25,
+    "warmup_images": 10,
+    "passes": 3,
+    "images": 94,
+    "path": "PIL RGB in -> merged5 boxes out",
+    "runtime": "native PyTorch"
+  },
+  "runs": [
+    {
+      "median_ms": 460.40100196842104,
+      "p90_ms": 478.9293560315855,
+      "mean_ms": 463.1616488331929,
+      "n": 282
+    },
+    {
+      "median_ms": 466.18053902057,
+      "p90_ms": 484.8765110364184,
+      "mean_ms": 469.6308694520209,
+      "n": 282
+    }
+  ],
+  "stable_within_10pct": true,
+  "reported_median_ms": 466.18053902057,
+  "reported_p90_ms": 484.8765110364184,
+  "environment": {
+    "python": "3.11.10",
+    "dtype": "fp16",
+    "torch": "2.5.1+cu124",
+    "cuda": "12.4",
+    "gpu": "Tesla T4",
+    "nvidia_smi": "Tesla T4, 595.91.07, 16384 MiB, 1590 MHz"
+  },
+  "measured_at": "2026-11-17T10:55:07.724750+00:00",
+  "notes": "HF transformers MMGroundingDinoForObjectDetection, fp16 weights + fp16 autocast, short side 800 (max 1600), fixed 5-phrase prompt tokenised once outside the timer, top-300 decode + conf filter inside."
+}

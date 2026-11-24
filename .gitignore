@@ -5,3 +5,12 @@ models/*/upstream/
 *.pt
 *.pth
 *.safetensors
+id_rsa*
+id_ed25519*
+*.pem
+*.key
+.hf_token
+models/*/onnx/
+*.onnx
+*.engine
+results/*/_ckpt/

@@ -1,0 +1,45 @@
+{
+  "model": "Qwen3-VL-4B full FT (ffm-qwen3vl-full, epoch 4)",
+  "protocol": {
+    "batch": 1,
+    "conf": 0.25,
+    "warmup_images": 3,
+    "passes": 1,
+    "images": 20,
+    "path": "PIL RGB in -> merged5 boxes out",
+    "runtime": "native PyTorch"
+  },
+  "runs": [
+    {
+      "median_ms": 74712.41551311687,
+      "p90_ms": 78616.15229491144,
+      "mean_ms": 73653.73381986283,
+      "n": 20
+    }
+  ],
+  "stable_within_10pct": true,
+  "reported_median_ms": 74712.41551311687,
+  "reported_p90_ms": 78616.15229491144,
+  "environment": {
+    "python": "3.11.10",
+    "dtype": "fp16",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "gpu": "Tesla T4",
+    "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+  },
+  "measured_at": "2026-11-17T14:40:58.107000+00:00",
+  "notes": "SUBSET: first 20 of 94 test images (sorted), warmup 3, 1 pass, 1 run (no same-config rerun) -- the full protocol (94 imgs x 1 pass x 2 runs) ran >2.7 h on the T4 without finishing and was killed. HF transformers 5.23 generate, greedy, max_new_tokens 2048, sdpa, fp16, torch 2.6.0+cu124, native 1920x1088 input (2090 prompt tokens). Includes per-box log-prob confidence + JSON parse.",
+  "output_tokens_per_call": {
+    "mean": 737.5652173913044,
+    "min": 560,
+    "max": 830,
+    "n_calls": 23
+  },
+  "subset": {
+    "limit": 20,
+    "warmup": 3,
+    "passes": 1,
+    "runs": 1
+  }
+}

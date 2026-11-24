@@ -1,0 +1,20 @@
+{
+  "onnx": "deim_m_640.onnx",
+  "trt_version": "10.3.0",
+  "precision": "fp16",
+  "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent)",
+  "gpu": "Tesla T4",
+  "runs": [
+    {
+      "median_ms": 6.651904106140137,
+      "p99_ms": 6.810431957244873,
+      "iters": 1000
+    },
+    {
+      "median_ms": 6.673408031463623,
+      "p99_ms": 6.806719779968262,
+      "iters": 1000
+    }
+  ],
+  "reported_median_ms": 6.673408031463623
+}

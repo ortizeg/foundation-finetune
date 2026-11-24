@@ -1,0 +1,15 @@
+[0;93m2026-11-18 01:33:33.423400334 [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer '21690'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-11-18 01:33:33.423492545 [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer '21693'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-11-18 01:33:33.423884334 [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer '/trunk/Constant_3_output_0'. It is not used by any node and should be removed from the model.[m
+[1;31m2026-11-18 01:33:47.157410961 [E:onnxruntime:, sequential_executor.cc:516 ExecuteKernel] Non-zero status code returned while running Softmax node. Name:'/encoder/layers.0/self_attn/Softmax' Status Message: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:376 void* onnxruntime::BFCArena::AllocateRawInternal(size_t, bool, onnxruntime::Stream*, bool, onnxruntime::WaitNotificationFn) Failed to allocate memory for requested buffer of size 4299816960
+[m
+providers ['CUDAExecutionProvider', 'CPUExecutionProvider']
+Traceback (most recent call last):
+  File "/workspace/ffm/models/sam3/trt/ort_check.py", line 34, in <module>
+    s, lab, b = sess.run(["scores", "labels", "boxes"], {"images": x})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 266, in run
+    return self._sess.run(output_names, input_feed, run_options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+onnxruntime.capi.onnxruntime_pybind11_state.RuntimeException: [ONNXRuntimeError] : 6 : RUNTIME_EXCEPTION : Non-zero status code returned while running Softmax node. Name:'/encoder/layers.0/self_attn/Softmax' Status Message: /onnxruntime_src/onnxruntime/core/framework/bfc_arena.cc:376 void* onnxruntime::BFCArena::AllocateRawInternal(size_t, bool, onnxruntime::Stream*, bool, onnxruntime::WaitNotificationFn) Failed to allocate memory for requested buffer of size 4299816960
+

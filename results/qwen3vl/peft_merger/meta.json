@@ -1,0 +1,69 @@
+{
+  "upstream": "none (plain HF transformers 5.22.2 + peft 0.21.3 train loop; vLLM 0.34.0 inference) -- see models/qwen3vl/UPSTREAM",
+  "prompt": "object-detection-eval qwen3_vl zero-shot prompt, verbatim (vocab: basketball player, orange basketball, referee, basketball hoop and backboard, jersey number on a uniform)",
+  "image_size": "native 1920x1080 -> 1920x1088 (image_processor longest_edge=2,100,000 px; 2040 visual tokens; 2090 prompt tokens). Zero-shot row used 2x upscale (min_pixels 4.096M).",
+  "decoding": "greedy (temperature 0), max_new_tokens 2048, vLLM",
+  "confidence": "exp(mean token log-prob) over each box's tokens from the first coordinate to the end of the label string (vLLM logprobs of the greedy tokens). Not a constant.",
+  "score_threshold": "none (every parsed box kept, <=300/image, exact-duplicate boxes dropped)",
+  "batch": "1 image per micro-step, grad accumulation 8 (58 optimizer steps/epoch)",
+  "schedule": "AdamW, linear warmup 5% then cosine to 0, grad clip 1.0, bf16 autocast, gradient checkpointing",
+  "loss": "CE on assistant answer tokens only",
+  "seed": 0,
+  "data": "merged5 train (464 images), selection on valid (96), test predicted once",
+  "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "lr": 0.0002,
+  "weight_decay": 0.0,
+  "epochs": 5,
+  "total_params": 8782459120,
+  "arm": "peft_merger",
+  "arm_definition": "corrected recipe: same as peft (LoRA r=16 alpha=32 dropout 0.05 on LLM q,k,v,o, lr 2e-4, 5 ep, accum 8, seed 0) PLUS visual.merger and visual.deepstack_merger_list trainable (upstream tune_mm_mlp=True; PRD Q1 'connector unfrozen'). Vision tower frozen. Code: results/qwen3vl/audit/recipe_merger_4b/{mk_merger.py,merge_pred.py}; merged per epoch for vLLM.",
+  "recipe": "LoRA q,k,v,o + merger unfrozen",
+  "trainable_params": 175832320,
+  "gpu": "1x A100-SXM4-80GB (vast.ai, $1.117/h)",
+  "selected_epoch": 4,
+  "selection": "argmax val mAP@50:95 over epochs 1-5; test predicted once for the selected epoch",
+  "val_sweep_mAP_50_95": {
+    "epoch_1": 0.4706838130950928,
+    "epoch_2": 0.5237518548965454,
+    "epoch_3": 0.5456038117408752,
+    "epoch_4": 0.5544356107711792,
+    "epoch_5": 0.5528044104576111
+  },
+  "val_metrics": {
+    "mAP_50_95": 0.5544356107711792,
+    "mAP_50": 0.8661109805107117,
+    "mAP_75": 0.5877874493598938,
+    "per_class_ap50": {
+      "player": 0.9489260911941528,
+      "ball": 0.6453062295913696,
+      "referee": 0.9267873167991638,
+      "rim": 0.9387851357460022,
+      "number": 0.8707498908042908
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.5699347257614136,
+    "mAP_50": 0.8619888424873352,
+    "mAP_75": 0.6018667221069336,
+    "per_class_ap50": {
+      "player": 0.9463784694671631,
+      "ball": 0.6506026983261108,
+      "referee": 0.9564240574836731,
+      "rim": 0.9796656966209412,
+      "number": 0.7768732309341431
+    }
+  },
+  "previous_recipe_merger_frozen": {
+    "arm": "peft",
+    "val_mAP_50_95": 0.517003059387207,
+    "test_mAP_50_95": 0.5477739572525024
+  },
+  "train_minutes": 45.6,
+  "box_hours": 1.22,
+  "hf_repo": "ortizeg/ffm-qwen3vl-peft-merger (private; LoRA adapter + merger.pt)",
+  "cost_usd": {
+    "model_total_usd": 1.36,
+    "breakdown": "A100-SXM4-80GB 1.22 h x 1.117 (whole box life: install, train, 5 val predicts, 1 test predict, HF push)"
+  },
+  "box_hours_note": "first 8B box 61153376 never booted and was auto-destroyed; billed ~0"
+}

@@ -1,0 +1,39 @@
+{
+  "model": "SAM 3 (full)",
+  "protocol": {
+    "batch": 1,
+    "conf": 0.25,
+    "warmup_images": 10,
+    "passes": 3,
+    "images": 94,
+    "path": "PIL RGB in -> merged5 boxes out",
+    "runtime": "native PyTorch"
+  },
+  "runs": [
+    {
+      "median_ms": 1126.483025989728,
+      "p90_ms": 1134.197763982229,
+      "mean_ms": 1123.1862564809812,
+      "n": 282
+    },
+    {
+      "median_ms": 1137.504578975495,
+      "p90_ms": 1141.8297220370732,
+      "mean_ms": 1137.9188573157583,
+      "n": 282
+    }
+  ],
+  "stable_within_10pct": true,
+  "reported_median_ms": 1137.504578975495,
+  "reported_p90_ms": 1141.8297220370732,
+  "environment": {
+    "python": "3.11.13",
+    "dtype": "fp16 autocast",
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8",
+    "gpu": "Tesla T4",
+    "nvidia_smi": "Tesla T4, 595.91.07, 16384 MiB, 1590 MHz"
+  },
+  "measured_at": "2026-11-17T10:36:55.359540+00:00",
+  "notes": "Native PyTorch, fp32 weights under fp16 autocast, 1008x1008 input, five text prompts batched against one image encoding; text features for the fixed vocabulary cached at start-up. Segmentation head off (boxes only). Peft and full share the architecture, so one timing covers both arms."
+}

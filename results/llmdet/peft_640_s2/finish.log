@@ -1,0 +1,82 @@
+stop peft_640_s2 at epoch 20 (best 17) Thu Nov 19 03:55:41 UTC 2026
+SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080
+wrote 96 images, 28781 boxes -> /workspace/runs/peft_640_s2/valid.json
+SHAPE predict test pixel_values=(1, 3, 360, 640) orig=1920x1080
+wrote 94 images, 28195 boxes -> /workspace/runs/peft_640_s2/test.json
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...s2/best/model.safetensors:   3%|▎         | 42.3MB / 1.38GB            [A[A
+
+  ...s2/best/model.safetensors:   3%|▎         | 42.3MB / 1.38GB            [A[AProcessing Files (0 / 1)      :   3%|▎         | 42.3MB / 1.38GB, 3.97MB/s  
+
+  ...s2/best/model.safetensors:   4%|▍         | 57.1MB / 1.38GB            [A[AProcessing Files (0 / 1)      :   4%|▍         | 57.1MB / 1.38GB, 5.26MB/s  
+
+  ...s2/best/model.safetensors:  13%|█▎        |  185MB / 1.38GB            [A[AProcessing Files (0 / 1)      :  13%|█▎        |  185MB / 1.38GB, 12.2MB/s  
+
+  ...s2/best/model.safetensors:  24%|██▍       |  337MB / 1.38GB            [A[AProcessing Files (0 / 1)      :  24%|██▍       |  337MB / 1.38GB, 23.9MB/s  
+
+  ...s2/best/model.safetensors:  35%|███▍      |  481MB / 1.38GB            [A[AProcessing Files (0 / 1)      :  35%|███▍      |  481MB / 1.38GB, 34.7MB/s  
+
+  ...s2/best/model.safetensors:  46%|████▌     |  633MB / 1.38GB            [A[AProcessing Files (0 / 1)      :  46%|████▌     |  633MB / 1.38GB, 45.9MB/s  
+
+  ...s2/best/model.safetensors:  56%|█████▋    |  777MB / 1.38GB            [A[AProcessing Files (0 / 1)      :  56%|█████▋    |  777MB / 1.38GB, 56.3MB/s  
+
+  ...s2/best/model.safetensors:  57%|█████▋    |  779MB / 1.38GB            [A[AProcessing Files (0 / 1)      :  57%|█████▋    |  779MB / 1.38GB, 55.3MB/s  
+
+  ...s2/best/model.safetensors:  57%|█████▋    |  779MB / 1.38GB            [A[AProcessing Files (0 / 1)      :  57%|█████▋    |  779MB / 1.38GB, 54.2MB/s  
+
+  ...s2/best/model.safetensors:  63%|██████▎   |  871MB / 1.38GB            [A[AProcessing Files (0 / 1)      :  63%|██████▎   |  871MB / 1.38GB, 60.3MB/s  
+
+  ...s2/best/model.safetensors:  73%|███████▎  | 1.01GB / 1.38GB            [A[AProcessing Files (0 / 1)      :  73%|███████▎  | 1.01GB / 1.38GB, 69.7MB/s  
+
+  ...s2/best/model.safetensors:  83%|████████▎ | 1.14GB / 1.38GB            [A[AProcessing Files (0 / 1)      :  83%|████████▎ | 1.14GB / 1.38GB, 78.8MB/s  
+
+  ...s2/best/model.safetensors:  88%|████████▊ | 1.22GB / 1.38GB            [A[AProcessing Files (0 / 1)      :  88%|████████▊ | 1.22GB / 1.38GB, 82.8MB/s  
+New Data Upload               :   0%|          |  555kB /  160MB, 42.7kB/s  [A
+
+  ...s2/best/model.safetensors:  88%|████████▊ | 1.22GB / 1.38GB            [A[AProcessing Files (0 / 1)      :  88%|████████▊ | 1.22GB / 1.38GB, 81.3MB/s  
+New Data Upload               :   1%|          | 1.11MB /  160MB, 84.4kB/s  [A
+
+  ...s2/best/model.safetensors:  88%|████████▊ | 1.22GB / 1.38GB            [A[AProcessing Files (0 / 1)      :  88%|████████▊ | 1.22GB / 1.38GB, 79.8MB/s  
+New Data Upload               :   1%|          | 1.66MB /  160MB,  125kB/s  [A
+
+  ...s2/best/model.safetensors:  89%|████████▊ | 1.22GB / 1.38GB            [A[AProcessing Files (0 / 1)      :  89%|████████▊ | 1.22GB / 1.38GB, 78.4MB/s  
+New Data Upload               :   2%|▏         | 3.88MB /  160MB,  293kB/s  [A
+
+  ...s2/best/model.safetensors:  89%|████████▉ | 1.23GB / 1.38GB            [A[AProcessing Files (0 / 1)      :  89%|████████▉ | 1.23GB / 1.38GB, 77.5MB/s  
+New Data Upload               :   7%|▋         | 11.1MB /  160MB,  837kB/s  [A
+
+  ...s2/best/model.safetensors:  90%|█████████ | 1.24GB / 1.38GB            [A[AProcessing Files (0 / 1)      :  90%|█████████ | 1.24GB / 1.38GB, 77.3MB/s  
+New Data Upload               :  17%|█▋        | 27.7MB /  160MB, 2.09MB/s  [A
+
+  ...s2/best/model.safetensors:  93%|█████████▎| 1.27GB / 1.38GB            [A[AProcessing Files (0 / 1)      :  93%|█████████▎| 1.27GB / 1.38GB, 78.2MB/s  
+New Data Upload               :  37%|███▋      | 59.9MB /  160MB, 4.50MB/s  [A
+
+  ...s2/best/model.safetensors:  95%|█████████▌| 1.31GB / 1.38GB            [A[AProcessing Files (0 / 1)      :  95%|█████████▌| 1.31GB / 1.38GB, 79.3MB/s  
+New Data Upload               :  58%|█████▊    | 93.7MB /  160MB, 6.98MB/s  [A
+
+  ...s2/best/model.safetensors:  97%|█████████▋| 1.33GB / 1.38GB            [A[AProcessing Files (0 / 1)      :  97%|█████████▋| 1.33GB / 1.38GB, 79.5MB/s  
+New Data Upload               :  72%|███████▏  |  116MB /  160MB, 8.53MB/s  [A
+
+  ...s2/best/model.safetensors:  97%|█████████▋| 1.34GB / 1.38GB            [A[AProcessing Files (0 / 1)      :  97%|█████████▋| 1.34GB / 1.38GB, 78.8MB/s  
+New Data Upload               :  79%|███████▊  |  126MB /  160MB, 9.12MB/s  [A
+
+  ...s2/best/model.safetensors:  98%|█████████▊| 1.35GB / 1.38GB            [A[AProcessing Files (0 / 1)      :  98%|█████████▊| 1.35GB / 1.38GB, 62.2MB/s  
+New Data Upload               :  84%|████████▎ |  134MB /  160MB, 7.75MB/s  [A
+
+  ...s2/best/model.safetensors: 100%|█████████▉| 1.38GB / 1.38GB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 1.38GB / 1.38GB, 52.7MB/s  
+New Data Upload               : 100%|█████████▉|  160MB /  160MB, 8.23MB/s  [A
+
+  ...s2/best/model.safetensors: 100%|█████████▉| 1.38GB / 1.38GB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 1.38GB / 1.38GB, 50.8MB/s  
+New Data Upload               : 100%|█████████▉|  160MB /  160MB, 7.94MB/s  [A
+
+  ...s2/best/model.safetensors: 100%|█████████▉| 1.38GB / 1.38GB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 1.38GB / 1.38GB, 40.8MB/s  
+New Data Upload               : 100%|█████████▉|  160MB /  160MB, 6.37MB/s  [A
+
+  ...s2/best/model.safetensors: 100%|█████████▉| 1.38GB / 1.38GB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 1.38GB / 1.38GB, 31.1MB/s  
+New Data Upload               : 100%|██████████|  160MB /  160MB, 4.86MB/s  [AProcessing Files (0 / 1)      : 100%|█████████▉| 1.38GB / 1.38GB, 31.1MB/s  
+New Data Upload               : 100%|██████████|  160MB /  160MB, 4.86MB/s  
+  ...s2/best/model.safetensors: 100%|█████████▉| 1.38GB / 1.38GB            
+pushed ortizeg/ffm-llmdet-peft_640_s2 True
+FINISHED peft_640_s2 Thu Nov 19 03:57:19 UTC 2026

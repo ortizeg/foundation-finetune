@@ -1,0 +1,8 @@
+{
+ "selected_epoch": 85,
+ "selected_val_map_upstream_eval": 0.7107487990249933,
+ "checkpoint": "best_stg1.pth",
+ "epochs_run": 120,
+ "stop_epoch": 90,
+ "n_parameters": 19474487
+}

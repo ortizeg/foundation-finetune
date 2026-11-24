@@ -1,0 +1,17 @@
+{
+  "trainable_params": 21780598,
+  "total_params": 21780598,
+  "train_hours": 2.320607393251525,
+  "name": "yolo26m_e1b_1280_s0",
+  "data": "/workspace/data/merged5/yolo/data.yaml",
+  "lr_mult": 1.0,
+  "epochs": 300,
+  "close_mosaic": 10,
+  "imgsz": 1600,
+  "batch": 8,
+  "seed": 0,
+  "mixup": 0.5,
+  "project": "/workspace/runs",
+  "cache": "disk",
+  "lr0": 0.000714
+}

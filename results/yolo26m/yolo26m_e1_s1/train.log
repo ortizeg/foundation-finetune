@@ -1,0 +1,37 @@
+40: 79% ━━━━━━━━━╸── 46/58 8.1it/s 5.6s<1.5s
+[K    300/300      4.79G     0.5412     0.1678   0.001017        162        640: 83% ━━━━━━━━━╸── 48/58 8.7it/s 5.8s<1.2s
+[K    300/300      4.79G     0.5395      0.167   0.001018        148        640: 84% ━━━━━━━━━━── 49/58 8.8it/s 5.9s<1.0s
+[K    300/300      4.79G     0.5379     0.1663   0.001016        155        640: 86% ━━━━━━━━━━── 50/58 9.1it/s 6.0s<0.9s
+[K    300/300      4.79G     0.5381     0.1665   0.001014        160        640: 88% ━━━━━━━━━━╸─ 51/58 8.2it/s 6.2s<0.9s
+[K    300/300      4.79G     0.5374     0.1659   0.001013        164        640: 91% ━━━━━━━━━━╸─ 53/58 8.6it/s 6.4s<0.6s
+[K    300/300      4.79G     0.5373     0.1661   0.001015        158        640: 95% ━━━━━━━━━━━─ 55/58 8.9it/s 6.6s<0.3s
+[K    300/300      4.79G     0.5376     0.1662   0.001015        161        640: 97% ━━━━━━━━━━━╸ 56/58 9.1it/s 6.7s<0.2s
+[K    300/300      4.79G     0.5376     0.1659   0.001014        167        640: 98% ━━━━━━━━━━━╸ 57/58 8.9it/s 6.8s<0.1s
+[K    300/300      4.79G     0.5376     0.1659   0.001014        167        640: 100% ━━━━━━━━━━━━ 58/58 8.5it/s 6.8s
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 33% ━━━━──────── 2/6 4.7it/s 0.1s<0.8s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 67% ━━━━━━━━──── 4/6 7.8it/s 0.3s<0.3s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 6/6 15.5it/s 0.4s
+                   all         96       1953      0.965      0.922      0.957      0.726
+
+300 epochs completed in 0.648 hours.
+Optimizer stripped from /workspace/runs/yolo26m_e1_s1/weights/last.pt, 44.0MB
+Optimizer stripped from /workspace/runs/yolo26m_e1_s1/weights/best.pt, 44.0MB
+
+Validating /workspace/runs/yolo26m_e1_s1/weights/best.pt...
+Ultralytics 8.4.21 🚀 Python-3.11.10 torch-2.15.0+cu132 CUDA:0 (NVIDIA GeForce RTX 4090, 24081MiB)
+YOLO26m summary (fused): 132 layers, 20,353,307 parameters, 0 gradients, 67.9 GFLOPs
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 33% ━━━━──────── 2/6 4.3it/s 0.1s<0.9s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 50% ━━━━━━────── 3/6 3.1it/s 2.7s<1.0s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 83% ━━━━━━━━━━── 5/6 2.7it/s 3.7s<0.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 6/6 1.6it/s 3.8s
+                   all         96       1953      0.959      0.922      0.958      0.735
+                player         96        951      0.973      0.958      0.984       0.84
+                  ball         88         97      0.949      0.794      0.856      0.598
+               referee         96        287      0.996      0.923      0.993      0.845
+                   rim         96         96      0.993          1      0.995      0.784
+                number         96        522      0.884      0.937      0.961      0.607
+Speed: 0.1ms preprocess, 8.1ms inference, 0.0ms loss, 1.3ms postprocess per image
+Results saved to [1m/workspace/runs/yolo26m_e1_s1[0m
+DONE {"trainable_params": 21780598, "total_params": 21780598, "train_hours": 0.6536271156867345, "name": "yolo26m_e1_s1", "data": "/workspace/data/merged5/yolo/data.yaml", "lr_mult": 2.0, "epochs": 300, "close_mosaic": 10, "imgsz": 640, "batch": 8, "seed": 1, "project": "/workspace/runs", "cache": "disk", "lr0": 0.001428}

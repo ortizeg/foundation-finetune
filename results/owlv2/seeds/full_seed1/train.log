@@ -1,0 +1,33 @@
+arm=full trainable=313220871 total=437610760 frac=0.7158
+data loaded: train rows 928, valid rows 96
+epoch 0 (pretrained) val mAP nonms=0.2476 nms0.5=0.2455
+epoch 1 step 116 loss=0.8498 cls=0.0760 l1=0.0148 giou=0.2472 obj=0.1293 elapsed=17.6m
+epoch 1 val mAP nonms=0.4401 nms0.5=0.4313
+epoch 2 step 232 loss=0.6363 cls=0.0366 l1=0.0129 giou=0.2297 obj=0.0394 elapsed=37.7m
+epoch 2 val mAP nonms=0.4724 nms0.5=0.4606
+epoch 3 step 348 loss=0.5812 cls=0.0286 l1=0.0133 giou=0.2153 obj=0.0271 elapsed=56.5m
+epoch 3 val mAP nonms=0.5489 nms0.5=0.5390
+epoch 4 step 464 loss=0.5285 cls=0.0219 l1=0.0111 giou=0.2033 obj=0.0227 elapsed=75.0m
+epoch 4 val mAP nonms=0.5033 nms0.5=0.4930
+epoch 5 step 580 loss=0.4669 cls=0.0199 l1=0.0097 giou=0.1797 obj=0.0193 elapsed=90.3m
+epoch 5 val mAP nonms=0.5448 nms0.5=0.5359
+epoch 6 step 696 loss=0.4356 cls=0.0162 l1=0.0094 giou=0.1700 obj=0.0164 elapsed=105.6m
+epoch 6 val mAP nonms=0.6032 nms0.5=0.5941
+epoch 7 step 812 loss=0.4231 cls=0.0138 l1=0.0093 giou=0.1672 obj=0.0143 elapsed=120.9m
+epoch 7 val mAP nonms=0.5862 nms0.5=0.5775
+epoch 8 step 928 loss=0.3842 cls=0.0112 l1=0.0083 giou=0.1544 obj=0.0117 elapsed=136.2m
+epoch 8 val mAP nonms=0.6347 nms0.5=0.6264
+epoch 9 step 1044 loss=0.3445 cls=0.0104 l1=0.0075 giou=0.1377 obj=0.0107 elapsed=151.5m
+epoch 9 val mAP nonms=0.6370 nms0.5=0.6291
+epoch 10 step 1160 loss=0.3231 cls=0.0080 l1=0.0071 giou=0.1314 obj=0.0087 elapsed=166.8m
+epoch 10 val mAP nonms=0.6444 nms0.5=0.6368
+epoch 11 step 1276 loss=0.3068 cls=0.0069 l1=0.0068 giou=0.1255 obj=0.0077 elapsed=182.1m
+epoch 11 val mAP nonms=0.6454 nms0.5=0.6385
+epoch 12 step 1392 loss=0.2990 cls=0.0072 l1=0.0066 giou=0.1217 obj=0.0081 elapsed=197.4m
+epoch 12 val mAP nonms=0.6472 nms0.5=0.6401
+DONE {"arm": "full", "trainable_params": 313220871, "total_params": 437610760, "best_epoch": 12, "best_val_map_monitor": 0.6472136956770268, "nms_iou": null, "epochs": 12, "bs": 4, "lr_head": 0.0001, "lr_backbone": 5e-06, "wd_head": 0.0001, "wd_backbone": 0.05, "prompts": ["basketball player", "basketball", "referee", "basketball hoop", "jersey number"], "base_model": "google/owlv2-large-patch14-ensemble", "steps": 1392, "train_minutes": 198.23933635552723, "seed": 1, "loss": {"cls_focal": 2.0, "l1": 5.0, "giou": 2.0, "objectness_focal": 1.0}}
+wrote /workspace/runs/full_seed1/valid.json: 96 images, 12425 boxes, nms=None
+monitor mAP: 0.6470
+wrote /workspace/runs/full_seed1/test.json: 94 images, 11899 boxes, nms=None
+monitor mAP: 0.6376
+SEEDS_FULL_DONE

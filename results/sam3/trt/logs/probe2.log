@@ -1,0 +1,18 @@
+[0;93m2026-11-17 17:33:46.392949347 [W:onnxruntime:, graph.cc:5809 CleanUnusedInitializersAndNodeArgs] Removing initializer '21692'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-11-17 17:33:46.393044808 [W:onnxruntime:, graph.cc:5809 CleanUnusedInitializersAndNodeArgs] Removing initializer '21689'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-11-17 17:33:46.393699595 [W:onnxruntime:, graph.cc:5809 CleanUnusedInitializersAndNodeArgs] Removing initializer '/trunk/Constant_3_output_0'. It is not used by any node and should be removed from the model.[m
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:604] Reading dangerously large protocol message.  If the message turns out to be larger than 2147483647 bytes, parsing will be halted for security reasons.  To increase the limit (or to disable these warnings), see CodedInputStream::SetTotalBytesLimit() in google/protobuf/io/coded_stream.h.
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:81] The total number of bytes read was 1900834342
+[11/17/2026-17:39:47] [TRT] [W] UNSUPPORTED_STATE: Skipping tactic 0 due to insufficient memory on requested size of 8785532160 detected for tactic 0x0000000000000000.Try decreasing the workspace size with IBuilderConfig::setMemoryPoolLimit().
+[11/17/2026-17:41:32] [TRT] [W] Using default stream in enqueueV3() may lead to performance issues due to additional calls to cudaStreamSynchronize() by TensorRT to ensure correct synchronization. Please use non-default stream instead.
+/trunk/patch_embed/proj/Conv_output_0: fp32 max|x| 9.2  trt max|x| 9.2  rel err 3.794e-03  nan 0
+/trunk/Add_output_0: fp32 max|x| 9.2  trt max|x| 9.2  rel err 3.748e-03  nan 0
+/trunk/ln_pre/LayerNormalization_output_0: fp32 max|x| 21.6  trt max|x| 21.5  rel err 5.720e-03  nan 0
+/trunk/blocks.0/norm1/LayerNormalization_output_0: fp32 max|x| 15.8  trt max|x| 15.8  rel err 2.805e-03  nan 0
+/trunk/blocks.0/attn/qkv/Add_output_0: fp32 max|x| 12.1  trt max|x| 12.1  rel err 2.299e-03  nan 0
+/trunk/blocks.0/attn/Add_output_0: fp32 max|x| 8.8  trt max|x| 8.8  rel err 2.973e-03  nan 0
+/trunk/blocks.0/attn/Softmax_output_0: fp32 max|x| 1.0  trt max|x| 1.0  rel err 2.761e-02  nan 0
+/trunk/blocks.0/attn/proj/Add_output_0: fp32 max|x| 6.7  trt max|x| 6.7  rel err 2.671e-03  nan 0
+/trunk/blocks.0/Add_2_output_0: fp32 max|x| 20.3  trt max|x| 20.3  rel err 6.099e-03  nan 0
+/trunk/blocks.0/mlp/fc2/Add_output_0: fp32 max|x| 10.8  trt max|x| 10.8  rel err 6.103e-03  nan 0
+/trunk/blocks.0/Add_3_output_0: fp32 max|x| 18.7  trt max|x| 18.7  rel err 7.408e-03  nan 0

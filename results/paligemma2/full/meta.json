@@ -1,0 +1,59 @@
+{
+ "upstream": "huggingface/transformers 4.51.3 PaliGemmaForConditionalGeneration (+ peft 0.15.2, torch 2.5.1+cu124); format per google-research/big_vision",
+ "model_id": "google/paligemma2-3b-pt-448",
+ "image_size": "448x448 (1920x1080 squashed, aspect not preserved)",
+ "prompt_prefix": "<image>detect player ; ball ; referee ; rim ; number",
+ "target_format": "<locY1><locX1><locY2><locX2> label joined by ' ; ', 1024 bins (floor(c*1024)), decode bin centre; objects sorted by class then (y1,x1)",
+ "confidence": "exp(mean log-prob) of each box's 4 loc tokens + label tokens, greedy decoding (real confidence, not constant)",
+ "decoding": "greedy, max_new_tokens=320, no score threshold (all emitted boxes kept; generative output, ~19 boxes/image)",
+ "gpu": "1x A100 SXM4 80GB (vast.ai, $1.233/h incl. storage); arms run sequentially (peft used ~60 GB with eager attention, so full OOMed when run concurrently)",
+ "batch": "4 x grad-accum 2 (effective 8)",
+ "schedule": "cosine, 5% warmup, grad clip 1.0, gradient checkpointing, eager attention in training",
+ "augmentation": "hflip p=0.5; zoom-in crop 60-100% of frame p=0.5 (boxes kept if >=50% inside)",
+ "max_epochs": 15,
+ "selection": "best val mAP@50:95 (pycocotools monitor, every epoch from 3, patience 4)",
+ "seed": 0,
+ "quantisation_ceiling_valid": {
+  "mAP_50_95": 0.961,
+  "mAP_50": 1.0,
+  "note": "GT -> loc tokens -> parsed -> official scorer"
+ },
+ "hf_repo_private": true,
+ "notes": "validation predictions re-run with predict.py (sdpa attention, bf16) from the selected checkpoint; test predicted once.",
+ "arm": "full",
+ "arm_definition": "all Gemma-2 2B LM params + multi-modal projector trainable; SigLIP frozen (by design per the brief, not forced by memory); fp32 master weights + bf16 autocast, AdamW",
+ "trainable_params": 2619800064,
+ "total_params": 3033127152,
+ "trainable_frac": 0.8637,
+ "lr": 1e-05,
+ "weight_decay": 0.05,
+ "epochs_run": 15,
+ "selected_epoch": 14,
+ "train_hours": 0.92,
+ "cost_usd_train_share": 1.13,
+ "hf_repo": "ortizeg/ffm-paligemma2-full (fp32 weights, 12 GB)",
+ "val_metrics": {
+  "mAP_50_95": 0.26841241121292114,
+  "mAP_50": 0.5750988125801086,
+  "mAP_75": 0.25088706612586975,
+  "per_class_ap50": {
+   "player": 0.876833975315094,
+   "ball": 0.20553657412528992,
+   "referee": 0.7380486130714417,
+   "rim": 0.7215855717658997,
+   "number": 0.33348944783210754
+  }
+ },
+ "test_metrics": {
+  "mAP_50_95": 0.2645456790924072,
+  "mAP_50": 0.5444741249084473,
+  "mAP_75": 0.22968660295009613,
+  "per_class_ap50": {
+   "player": 0.8700565695762634,
+   "ball": 0.21442483365535736,
+   "referee": 0.7930223345756531,
+   "rim": 0.6016418933868408,
+   "number": 0.24322496354579926
+  }
+ }
+}

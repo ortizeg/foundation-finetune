@@ -1,0 +1,18 @@
+{
+ "fraction_target": 0.5,
+ "draw_seed": 0,
+ "clips": [
+  "boston-celtics-new-york-knicks-game-1-q1-04_28-04_20",
+  "boston-celtics-new-york-knicks-game-1-q1-06_00-05_54",
+  "boston-celtics-new-york-knicks-game-1-q2-08_43-08_38",
+  "boston-celtics-new-york-knicks-game-4-q1-00_05-00_01",
+  "boston-celtics-new-york-knicks-game-4-q1-01_22-01_16",
+  "boston-celtics-new-york-knicks-game-4-q1-10_10-10_02",
+  "boston-celtics-new-york-knicks-game-4-q2-06_31-06_22",
+  "boston-celtics-new-york-knicks-game-4-q2-07_01-06_53"
+ ],
+ "n_clips": 8,
+ "n_images": 254,
+ "n_annotations": 5303,
+ "image_fraction": 0.5474137931034483
+}

@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/workspace/ffm/models/sam3/trt/fold_if.py", line 99, in <module>
+    main()
+  File "/workspace/ffm/models/sam3/trt/fold_if.py", line 89, in main
+    model = onnx.load(src)
+            ^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/onnx/__init__.py", line 212, in load_model
+    model = _get_serializer(format, f).deserialize_proto(_load_bytes(f), ModelProto())
+                                                         ^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/onnx/__init__.py", line 149, in _load_bytes
+    with open(f, "rb") as readable:
+         ^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/t4/sam3_full_ropemm.onnx'
+    raise RuntimeError("; ".join(str(parser.get_error(i)) for i in range(parser.num_errors)))
+RuntimeError
+RUN7DONE

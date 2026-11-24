@@ -1,0 +1,6 @@
+{
+  "images": 94,
+  "processor_median_ms": 600.2225289994385,
+  "forward_decode_median_ms": 1225.108858459862,
+  "note": "processor = transformers 4.51.3 Owlv2ImageProcessor (numpy/scipy, CPU, single process); forward = fp16 ViT-L/14 @1008 + fp32 heads + top-300 decode"
+}

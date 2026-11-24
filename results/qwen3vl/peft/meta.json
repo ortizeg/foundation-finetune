@@ -1,0 +1,55 @@
+{
+  "upstream": "none (plain HF transformers 5.22.2 + peft 0.21.3 train loop; vLLM 0.34.0 inference) -- see models/qwen3vl/UPSTREAM",
+  "prompt": "object-detection-eval qwen3_vl zero-shot prompt, verbatim (vocab: basketball player, orange basketball, referee, basketball hoop and backboard, jersey number on a uniform)",
+  "image_size": "native 1920x1080 -> 1920x1088 (image_processor longest_edge=2,100,000 px; 2040 visual tokens; 2090 prompt tokens). Zero-shot row used 2x upscale (min_pixels 4.096M).",
+  "decoding": "greedy (temperature 0), max_new_tokens 2048, vLLM",
+  "confidence": "exp(mean token log-prob) over each box's tokens from the first coordinate to the end of the label string (vLLM logprobs of the greedy tokens). Not a constant.",
+  "score_threshold": "none (every parsed box kept, <=300/image, exact-duplicate boxes dropped)",
+  "batch": "1 image per micro-step, grad accumulation 8 (58 optimizer steps/epoch)",
+  "schedule": "AdamW, linear warmup 5% then cosine to 0, grad clip 1.0, bf16 autocast, gradient checkpointing",
+  "loss": "CE on assistant answer tokens only",
+  "gpu": "1x A100-SXM4-80GB (vast.ai, $1.362/h)",
+  "seed": 0,
+  "data": "merged5 train (464 images), selection on valid (96), test predicted once",
+  "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "arm": "peft",
+  "arm_definition": "LoRA r=16 alpha=32 dropout 0.05 on LLM q,k,v,o; vision tower + merger + deepstack mergers frozen; base bf16",
+  "lr": 0.0002,
+  "weight_decay": 0.0,
+  "epochs": 5,
+  "selected_epoch": 5,
+  "trainable_params": 15335424,
+  "total_params": 8782459120,
+  "train_hours_wallclock": 1.67,
+  "train_hours_note": "peft (8B) and peft_4b ran concurrently on one GPU; wallclock overlaps",
+  "val_metrics": {
+    "mAP_50_95": 0.517003059387207,
+    "mAP_50": 0.8314321637153625,
+    "mAP_75": 0.5241543650627136,
+    "per_class_ap50": {
+      "player": 0.9596323370933533,
+      "ball": 0.5965917706489563,
+      "referee": 0.8555154204368591,
+      "rim": 0.925594687461853,
+      "number": 0.8198266625404358
+    }
+  },
+  "zero_shot_val_same_resolution": {
+    "mAP_50_95": 0.21625573933124542,
+    "mAP_50": 0.3354673683643341,
+    "mAP_75": 0.23134034872055054,
+    "per_class_ap50": {
+      "player": 0.8022646903991699,
+      "ball": 0.3099246621131897,
+      "referee": 0.5587560534477234,
+      "rim": 0.0,
+      "number": 0.006391506176441908
+    }
+  },
+  "hf_repo": "ortizeg/ffm-qwen3vl-peft",
+  "cost_usd": {
+    "model_total_usd": 6.5,
+    "breakdown": "A100 4.30 h x 1.362 = 5.86; T4 (bad DNS) 1.01 h x 0.127 = 0.13; T4 latency 3.45 h x 0.149 = 0.51",
+    "note": "shared A100 box (all arms) $5.86; peft 8B ~1.67 h overlapped with peft_4b"
+  }
+}

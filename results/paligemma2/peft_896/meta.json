@@ -1,0 +1,65 @@
+{
+ "upstream": "huggingface/transformers 4.51.3 PaliGemmaForConditionalGeneration (+ peft 0.15.2, torch 2.5.1+cu124); format per google-research/big_vision",
+ "model_id": "google/paligemma2-3b-pt-896",
+ "image_size": "896x896 (1920x1080 squashed; 4096 image tokens)",
+ "prompt_prefix": "<image>detect player ; ball ; referee ; rim ; number",
+ "target_format": "<locY1><locX1><locY2><locX2> label joined by ' ; ', 1024 bins (floor(c*1024)), decode bin centre; objects sorted by class then (y1,x1)",
+ "confidence": "exp(mean log-prob) of each box's 4 loc tokens + label tokens, greedy decoding (real confidence, not constant)",
+ "decoding": "greedy, max_new_tokens=320, no score threshold (all emitted boxes kept; generative output, ~19 boxes/image)",
+ "gpu": "1x A100 SXM4 80GB (vast.ai, ~$1.11/h)",
+ "batch": "2 x grad-accum 4 (effective 8)",
+ "schedule": "cosine, 5% warmup, grad clip 1.0, gradient checkpointing, eager attention in training",
+ "augmentation": "hflip p=0.5; zoom-in crop 60-100% of frame p=0.5 (boxes kept if >=50% inside)",
+ "max_epochs": 15,
+ "selection": "best val mAP@50:95 (pycocotools monitor, every epoch from 3, patience 4)",
+ "seed": 0,
+ "quantisation_ceiling_valid": {
+  "mAP_50_95": 0.961,
+  "mAP_50": 1.0,
+  "note": "GT -> loc tokens -> parsed -> official scorer"
+ },
+ "hf_repo_private": true,
+ "notes": "896 px recipe check. test predicted after a user-approved RECIPE change found in audit; selection on val only. Test predicted once from the selected epoch-13 checkpoint (private HF ortizeg/ffm-paligemma2-peft_896) with the same predict.py settings; valid re-predicted first on an A100 SXM4 40GB and reproduced 0.4465 exactly (valid_repro_metrics.json). Compare peft@448 val 0.293 / test 0.278.",
+ "arm": "peft_896",
+ "arm_definition": "LoRA r=16 alpha=32 dropout 0.05 on Gemma-2 q,k,v,o (all layers) + multi-modal projector trainable (Q1 recipe: connector unfrozen); SigLIP and rest of Gemma frozen; bf16 base weights",
+ "trainable_params": 9046272,
+ "total_params": 3045712368,
+ "trainable_frac": 0.00297,
+ "lr": 0.0002,
+ "weight_decay": 0.0,
+ "epochs_run": 15,
+ "selected_epoch": 13,
+ "train_hours": 3.167,
+ "cost_usd_train_share": 1.04,
+ "hf_repo": "ortizeg/ffm-paligemma2-peft_896 (LoRA adapter + projector)",
+ "val_metrics": {
+  "mAP_50_95": 0.44648686051368713,
+  "mAP_50": 0.8000686764717102,
+  "mAP_75": 0.4004421830177307,
+  "per_class_ap50": {
+   "player": 0.8960516452789307,
+   "ball": 0.6046528816223145,
+   "referee": 0.8515495657920837,
+   "rim": 0.9584842324256897,
+   "number": 0.689605176448822
+  }
+ },
+ "box_hours": 3.45,
+ "cost_usd": 3.83,
+ "test_metrics": {
+  "mAP_50_95": 0.43206968903541565,
+  "mAP_50": 0.7734115719795227,
+  "mAP_75": 0.3895430564880371,
+  "per_class_ap50": {
+   "player": 0.9179521203041077,
+   "ball": 0.48881927132606506,
+   "referee": 0.8657898306846619,
+   "rim": 0.9786010980606079,
+   "number": 0.6158953905105591
+  }
+ },
+ "test_predict_box": "1x A100 SXM4 40GB (vast.ai, ~$0.54/h), ~1.1 box-h incl. slow HF download, about $0.6",
+ "t4_latency_median_ms": 10539.35286856722,
+ "t4_latency_note": "T4 latency at 896: median 10,539 ms/image, p90 11,469 ms (run 2; run 1 median 10,532 ms, within 0.1%). Same protocol as the 448 run (fp16, LoRA merged, greedy max_new_tokens 320, batch 1, conf 0.25, 94 test images x 3 passes x 2 runs, warmup 10). vs 448 peft median 9,925 / p90 11,432 ms: +6% median. Decode dominates; 4x the image tokens only adds prefill. results/paligemma2/latency_t4_896.json",
+ "t4_latency_p90_ms": 11469.076378969476
+}

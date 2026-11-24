@@ -1,0 +1,4 @@
+Implementation route: HF transformers port (route b), custom training loop in train.py.
+transformers: https://github.com/huggingface/transformers  version 4.57.3 (pip, pinned; 5.x needs torch>=2.6, the box image has 2.5.1)
+model: https://huggingface.co/openmmlab-community/mm_grounding_dino_base_all  revision b32293f50a56f7218d9f73ff940ffb9eba84d63c
+original: https://github.com/open-mmlab/mmdetection/tree/main/configs/mm_grounding_dino (MM-Grounding-DINO, Swin-B, "all" pretraining data)

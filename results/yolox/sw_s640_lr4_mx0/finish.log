@@ -1,0 +1,4 @@
+start 2026-11-23T17:21:07Z sw_s640_lr4_mx0 seed 0 batch 16 opts input_size 640,640 test_size 640,640 multiscale_range 4 basic_lr_per_img 2.5e-05 mixup_prob 0.0
+ckpt start_epoch 173 best_ap 0.6605054904268786
+wrote /workspace/out/sw_s640_lr4_mx0/valid.json 96 images 2170 boxes
+FINISHED sw_s640_lr4_mx0 2026-11-23T18:10:07Z

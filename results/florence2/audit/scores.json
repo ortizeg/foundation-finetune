@@ -1,0 +1,151 @@
+{
+ "oracle_valid_tokenizer_path": [
+  0.9581,
+  1.0,
+  {
+   "player": 1.0,
+   "ball": 1.0,
+   "referee": 1.0,
+   "rim": 1.0,
+   "number": 1.0
+  }
+ ],
+ "peft/valid": [
+  0.513,
+  0.7527,
+  {
+   "player": 0.955,
+   "ball": 0.329,
+   "referee": 0.873,
+   "rim": 0.829,
+   "number": 0.778
+  }
+ ],
+ "peft/valid/conf=c_label": [
+  0.4506,
+  0.6999
+ ],
+ "peft/valid/conf=c_loc": [
+  0.5255,
+  0.7719
+ ],
+ "peft/valid/conf=c_first": [
+  0.4506,
+  0.6999
+ ],
+ "peft/train60": [
+  0.7263,
+  0.9222,
+  {
+   "player": 0.988,
+   "ball": 0.711,
+   "referee": 0.98,
+   "rim": 1.0,
+   "number": 0.931
+  }
+ ],
+ "peft/train60/conf=c_label": [
+  0.6902,
+  0.9105
+ ],
+ "peft/train60/conf=c_loc": [
+  0.7323,
+  0.9301
+ ],
+ "peft/train60/conf=c_first": [
+  0.6902,
+  0.9105
+ ],
+ "lora_all64/valid": [
+  0.4982,
+  0.7535,
+  {
+   "player": 0.959,
+   "ball": 0.348,
+   "referee": 0.845,
+   "rim": 0.87,
+   "number": 0.746
+  }
+ ],
+ "lora_all64/valid/conf=c_label": [
+  0.4526,
+  0.7139
+ ],
+ "lora_all64/valid/conf=c_loc": [
+  0.5056,
+  0.7669
+ ],
+ "lora_all64/valid/conf=c_first": [
+  0.4526,
+  0.7139
+ ],
+ "lora_all64/train60": [
+  0.8784,
+  0.9715,
+  {
+   "player": 0.99,
+   "ball": 0.899,
+   "referee": 0.989,
+   "rim": 1.0,
+   "number": 0.979
+  }
+ ],
+ "lora_all64/train60/conf=c_label": [
+  0.8596,
+  0.97
+ ],
+ "lora_all64/train60/conf=c_loc": [
+  0.8791,
+  0.9714
+ ],
+ "lora_all64/train60/conf=c_first": [
+  0.8597,
+  0.97
+ ],
+ "full/valid": [
+  0.6716,
+  0.9157,
+  {
+   "player": 0.959,
+   "ball": 0.799,
+   "referee": 0.954,
+   "rim": 0.929,
+   "number": 0.938
+  }
+ ],
+ "full/valid/conf=c_label": [
+  0.6442,
+  0.9088
+ ],
+ "full/valid/conf=c_loc": [
+  0.6771,
+  0.9179
+ ],
+ "full/valid/conf=c_first": [
+  0.6442,
+  0.9088
+ ],
+ "full/train60": [
+  0.8189,
+  0.9827,
+  {
+   "player": 0.976,
+   "ball": 0.99,
+   "referee": 0.972,
+   "rim": 1.0,
+   "number": 0.976
+  }
+ ],
+ "full/train60/conf=c_label": [
+  0.8015,
+  0.9862
+ ],
+ "full/train60/conf=c_loc": [
+  0.8253,
+  0.982
+ ],
+ "full/train60/conf=c_first": [
+  0.8015,
+  0.9862
+ ]
+}

@@ -1,0 +1,12 @@
+repo: https://github.com/ortizeg/YOLOX (fork of Megvii-BaseDetection/YOLOX), branch feat/taxonomy-ablation @ 8d71c7f
+  (training code = 64c55e2, the published YOLOX-M commit; exp exps/default/yolox_m_basketball_merged5_adamw.py,
+  a copy of which is models/yolox/yolox_m_basketball_merged5_adamw.py)
+weights: official COCO yolox_m.pth (release 0.1.1rc0), sha256 60076992b32da82951c90cfa7bd6ab70eba9eda243e08b940a396f60ac2d19b6
+published recipe (YOLOX/training_results/taxonomy_ablation/RESULTS.md): input 800 (multiscale +-5x32 = 640..960),
+  test_size 800 (val selection), 200 ep, warmup 10, no-aug last 30, eval every 5, AdamW wd 0.05,
+  lr = basic_lr_per_img 6.25e-6 x batch (1e-4 at batch 16), yoloxwarmcos min_lr_ratio 0.05, EMA,
+  mosaic 1.0 (scale 0.5-1.5), mixup 0.5, hsv 1.0, flip 0.5, degrees 10, translate 0.2, shear 2,
+  batch 16, fp16, --cache ram; selection = YOLOX best_ckpt (max val COCO AP, EMA weights); deployed at 640.
+command: python -m yolox.tools.train -f <exp> -expn <arm> -d 1 -b 16 --fp16 -c yolox_m.pth --cache ram -o --logger tensorboard seed N [opts]
+1280 arms: same + input_size (1600,1600) test_size (1600,1600) multiscale_range 10 (= 1280..1920), predicted at 1280.
+license: Apache-2.0 (code and COCO weights)

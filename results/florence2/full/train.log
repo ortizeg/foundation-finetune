@@ -1,0 +1,162 @@
+2026-11-17 06:14:11.546 +00:00 | INFO     | __main__:main:99 - args {'arm': 'full', 'out': PosixPath('/workspace/runs/full'), 'epochs': 30, 'batch': 8, 'lr': 1.5e-05, 'vision_lr': 3e-06, 'wd': 0.05, 'warmup': 0.05, 'eval_every': 2, 'patience': 4, 'max_steps': 0, 'eval_limit': 0, 'seed': 0, 'size': 768}
+2026-11-17 06:14:18.038 +00:00 | INFO     | ff2:log_params:304 - trainable 776,465,408 / total 776,465,408 (100.00%)
+2026-11-17 06:14:35.445 +00:00 | INFO     | __main__:main:150 - ep 1 step 10 loss 4.4352 lr 1.90e-06
+2026-11-17 06:14:46.881 +00:00 | INFO     | __main__:main:150 - ep 1 step 20 loss 3.4691 lr 3.62e-06
+2026-11-17 06:14:58.293 +00:00 | INFO     | __main__:main:150 - ep 1 step 30 loss 2.7180 lr 5.34e-06
+2026-11-17 06:15:09.771 +00:00 | INFO     | __main__:main:150 - ep 1 step 40 loss 2.3689 lr 7.07e-06
+2026-11-17 06:15:21.248 +00:00 | INFO     | __main__:main:150 - ep 1 step 50 loss 2.1924 lr 8.79e-06
+2026-11-17 06:15:33.983 +00:00 | INFO     | __main__:main:150 - ep 2 step 60 loss 2.0257 lr 1.05e-05
+2026-11-17 06:15:45.432 +00:00 | INFO     | __main__:main:150 - ep 2 step 70 loss 1.9407 lr 1.22e-05
+2026-11-17 06:15:56.984 +00:00 | INFO     | __main__:main:150 - ep 2 step 80 loss 1.9723 lr 1.40e-05
+2026-11-17 06:16:08.454 +00:00 | INFO     | __main__:main:150 - ep 2 step 90 loss 1.9054 lr 1.50e-05
+2026-11-17 06:16:19.970 +00:00 | INFO     | __main__:main:150 - ep 2 step 100 loss 1.8235 lr 1.50e-05
+2026-11-17 06:16:31.434 +00:00 | INFO     | __main__:main:150 - ep 2 step 110 loss 1.7490 lr 1.50e-05
+2026-11-17 06:17:12.611 +00:00 | INFO     | __main__:main:161 - EVAL ep 2 val mAP 0.5740 mAP50 0.8144 boxes/img 19.8 (34s) elapsed 0.05h mem 44.9GiB
+2026-11-17 06:17:18.284 +00:00 | INFO     | __main__:main:168 - new best 0.5740 at ep 2
+2026-11-17 06:17:24.237 +00:00 | INFO     | __main__:main:150 - ep 3 step 120 loss 1.6700 lr 1.50e-05
+2026-11-17 06:17:35.712 +00:00 | INFO     | __main__:main:150 - ep 3 step 130 loss 1.7027 lr 1.50e-05
+2026-11-17 06:17:47.277 +00:00 | INFO     | __main__:main:150 - ep 3 step 140 loss 1.6195 lr 1.50e-05
+2026-11-17 06:17:58.868 +00:00 | INFO     | __main__:main:150 - ep 3 step 150 loss 1.6414 lr 1.49e-05
+2026-11-17 06:18:10.411 +00:00 | INFO     | __main__:main:150 - ep 3 step 160 loss 1.6049 lr 1.49e-05
+2026-11-17 06:18:21.929 +00:00 | INFO     | __main__:main:150 - ep 3 step 170 loss 1.6788 lr 1.49e-05
+2026-11-17 06:18:34.657 +00:00 | INFO     | __main__:main:150 - ep 4 step 180 loss 1.5354 lr 1.49e-05
+2026-11-17 06:18:46.179 +00:00 | INFO     | __main__:main:150 - ep 4 step 190 loss 1.5871 lr 1.49e-05
+2026-11-17 06:18:57.760 +00:00 | INFO     | __main__:main:150 - ep 4 step 200 loss 1.5673 lr 1.48e-05
+2026-11-17 06:19:09.304 +00:00 | INFO     | __main__:main:150 - ep 4 step 210 loss 1.4901 lr 1.48e-05
+2026-11-17 06:19:20.832 +00:00 | INFO     | __main__:main:150 - ep 4 step 220 loss 1.5108 lr 1.48e-05
+2026-11-17 06:19:32.334 +00:00 | INFO     | __main__:main:150 - ep 4 step 230 loss 1.5093 lr 1.47e-05
+2026-11-17 06:20:06.138 +00:00 | INFO     | __main__:main:161 - EVAL ep 4 val mAP 0.6507 mAP50 0.8892 boxes/img 19.8 (32s) elapsed 0.10h mem 44.9GiB
+2026-11-17 06:20:11.831 +00:00 | INFO     | __main__:main:168 - new best 0.6507 at ep 4
+2026-11-17 06:20:22.316 +00:00 | INFO     | __main__:main:150 - ep 5 step 240 loss 1.4677 lr 1.47e-05
+2026-11-17 06:20:33.715 +00:00 | INFO     | __main__:main:150 - ep 5 step 250 loss 1.4423 lr 1.46e-05
+2026-11-17 06:20:45.214 +00:00 | INFO     | __main__:main:150 - ep 5 step 260 loss 1.4031 lr 1.46e-05
+2026-11-17 06:20:56.686 +00:00 | INFO     | __main__:main:150 - ep 5 step 270 loss 1.4791 lr 1.46e-05
+2026-11-17 06:21:08.218 +00:00 | INFO     | __main__:main:150 - ep 5 step 280 loss 1.4327 lr 1.45e-05
+2026-11-17 06:21:19.697 +00:00 | INFO     | __main__:main:150 - ep 5 step 290 loss 1.4524 lr 1.44e-05
+2026-11-17 06:21:32.362 +00:00 | INFO     | __main__:main:150 - ep 6 step 300 loss 1.3861 lr 1.44e-05
+2026-11-17 06:21:43.881 +00:00 | INFO     | __main__:main:150 - ep 6 step 310 loss 1.3755 lr 1.43e-05
+2026-11-17 06:21:55.350 +00:00 | INFO     | __main__:main:150 - ep 6 step 320 loss 1.3646 lr 1.43e-05
+2026-11-17 06:22:06.875 +00:00 | INFO     | __main__:main:150 - ep 6 step 330 loss 1.3387 lr 1.42e-05
+2026-11-17 06:22:18.411 +00:00 | INFO     | __main__:main:150 - ep 6 step 340 loss 1.3156 lr 1.41e-05
+2026-11-17 06:23:03.630 +00:00 | INFO     | __main__:main:161 - EVAL ep 6 val mAP 0.6515 mAP50 0.8847 boxes/img 20.4 (36s) elapsed 0.15h mem 44.9GiB
+2026-11-17 06:23:08.600 +00:00 | INFO     | __main__:main:168 - new best 0.6515 at ep 6
+2026-11-17 06:23:12.018 +00:00 | INFO     | __main__:main:150 - ep 7 step 350 loss 1.3820 lr 1.41e-05
+2026-11-17 06:23:23.439 +00:00 | INFO     | __main__:main:150 - ep 7 step 360 loss 1.3144 lr 1.40e-05
+2026-11-17 06:23:34.846 +00:00 | INFO     | __main__:main:150 - ep 7 step 370 loss 1.2577 lr 1.39e-05
+2026-11-17 06:23:46.255 +00:00 | INFO     | __main__:main:150 - ep 7 step 380 loss 1.3247 lr 1.39e-05
+2026-11-17 06:23:57.692 +00:00 | INFO     | __main__:main:150 - ep 7 step 390 loss 1.3434 lr 1.38e-05
+2026-11-17 06:24:09.137 +00:00 | INFO     | __main__:main:150 - ep 7 step 400 loss 1.3148 lr 1.37e-05
+2026-11-17 06:24:21.983 +00:00 | INFO     | __main__:main:150 - ep 8 step 410 loss 1.2818 lr 1.36e-05
+2026-11-17 06:24:33.448 +00:00 | INFO     | __main__:main:150 - ep 8 step 420 loss 1.2476 lr 1.35e-05
+2026-11-17 06:24:44.966 +00:00 | INFO     | __main__:main:150 - ep 8 step 430 loss 1.2725 lr 1.35e-05
+2026-11-17 06:24:56.512 +00:00 | INFO     | __main__:main:150 - ep 8 step 440 loss 1.2866 lr 1.34e-05
+2026-11-17 06:25:08.062 +00:00 | INFO     | __main__:main:150 - ep 8 step 450 loss 1.2173 lr 1.33e-05
+2026-11-17 06:25:19.548 +00:00 | INFO     | __main__:main:150 - ep 8 step 460 loss 1.2796 lr 1.32e-05
+2026-11-17 06:25:56.396 +00:00 | INFO     | __main__:main:161 - EVAL ep 8 val mAP 0.6521 mAP50 0.8970 boxes/img 20.8 (32s) elapsed 0.19h mem 44.9GiB
+2026-11-17 06:26:01.418 +00:00 | INFO     | __main__:main:168 - new best 0.6521 at ep 8
+2026-11-17 06:26:09.352 +00:00 | INFO     | __main__:main:150 - ep 9 step 470 loss 1.2804 lr 1.31e-05
+2026-11-17 06:26:20.809 +00:00 | INFO     | __main__:main:150 - ep 9 step 480 loss 1.1677 lr 1.30e-05
+2026-11-17 06:26:32.287 +00:00 | INFO     | __main__:main:150 - ep 9 step 490 loss 1.1787 lr 1.29e-05
+2026-11-17 06:26:43.785 +00:00 | INFO     | __main__:main:150 - ep 9 step 500 loss 1.1920 lr 1.28e-05
+2026-11-17 06:26:55.352 +00:00 | INFO     | __main__:main:150 - ep 9 step 510 loss 1.1586 lr 1.27e-05
+2026-11-17 06:27:06.913 +00:00 | INFO     | __main__:main:150 - ep 9 step 520 loss 1.2769 lr 1.26e-05
+2026-11-17 06:27:19.525 +00:00 | INFO     | __main__:main:150 - ep 10 step 530 loss 1.1325 lr 1.25e-05
+2026-11-17 06:27:30.984 +00:00 | INFO     | __main__:main:150 - ep 10 step 540 loss 1.0962 lr 1.24e-05
+2026-11-17 06:27:42.450 +00:00 | INFO     | __main__:main:150 - ep 10 step 550 loss 1.1720 lr 1.23e-05
+2026-11-17 06:27:53.881 +00:00 | INFO     | __main__:main:150 - ep 10 step 560 loss 1.1808 lr 1.22e-05
+2026-11-17 06:28:05.327 +00:00 | INFO     | __main__:main:150 - ep 10 step 570 loss 1.1696 lr 1.21e-05
+2026-11-17 06:28:16.789 +00:00 | INFO     | __main__:main:150 - ep 10 step 580 loss 1.1339 lr 1.19e-05
+2026-11-17 06:28:47.107 +00:00 | INFO     | __main__:main:161 - EVAL ep 10 val mAP 0.6683 mAP50 0.9078 boxes/img 20.5 (30s) elapsed 0.24h mem 44.9GiB
+2026-11-17 06:28:51.720 +00:00 | INFO     | __main__:main:168 - new best 0.6683 at ep 10
+2026-11-17 06:29:04.315 +00:00 | INFO     | __main__:main:150 - ep 11 step 590 loss 1.0560 lr 1.18e-05
+2026-11-17 06:29:15.765 +00:00 | INFO     | __main__:main:150 - ep 11 step 600 loss 1.1166 lr 1.17e-05
+2026-11-17 06:29:27.220 +00:00 | INFO     | __main__:main:150 - ep 11 step 610 loss 1.1171 lr 1.16e-05
+2026-11-17 06:29:38.691 +00:00 | INFO     | __main__:main:150 - ep 11 step 620 loss 1.1234 lr 1.15e-05
+2026-11-17 06:29:50.094 +00:00 | INFO     | __main__:main:150 - ep 11 step 630 loss 1.1346 lr 1.13e-05
+2026-11-17 06:30:02.653 +00:00 | INFO     | __main__:main:150 - ep 12 step 640 loss 0.9574 lr 1.12e-05
+2026-11-17 06:30:14.147 +00:00 | INFO     | __main__:main:150 - ep 12 step 650 loss 1.0870 lr 1.11e-05
+2026-11-17 06:30:25.569 +00:00 | INFO     | __main__:main:150 - ep 12 step 660 loss 1.0548 lr 1.10e-05
+2026-11-17 06:30:37.106 +00:00 | INFO     | __main__:main:150 - ep 12 step 670 loss 1.0268 lr 1.08e-05
+2026-11-17 06:30:48.585 +00:00 | INFO     | __main__:main:150 - ep 12 step 680 loss 1.0882 lr 1.07e-05
+2026-11-17 06:31:00.115 +00:00 | INFO     | __main__:main:150 - ep 12 step 690 loss 1.0530 lr 1.06e-05
+2026-11-17 06:31:38.575 +00:00 | INFO     | __main__:main:161 - EVAL ep 12 val mAP 0.6695 mAP50 0.9082 boxes/img 20.5 (32s) elapsed 0.29h mem 44.9GiB
+2026-11-17 06:31:43.289 +00:00 | INFO     | __main__:main:168 - new best 0.6695 at ep 12
+2026-11-17 06:31:49.339 +00:00 | INFO     | __main__:main:150 - ep 13 step 700 loss 1.0578 lr 1.05e-05
+2026-11-17 06:32:00.780 +00:00 | INFO     | __main__:main:150 - ep 13 step 710 loss 1.0123 lr 1.03e-05
+2026-11-17 06:32:12.314 +00:00 | INFO     | __main__:main:150 - ep 13 step 720 loss 1.0335 lr 1.02e-05
+2026-11-17 06:32:23.867 +00:00 | INFO     | __main__:main:150 - ep 13 step 730 loss 1.0495 lr 1.01e-05
+2026-11-17 06:32:35.368 +00:00 | INFO     | __main__:main:150 - ep 13 step 740 loss 1.0356 lr 9.93e-06
+2026-11-17 06:32:46.936 +00:00 | INFO     | __main__:main:150 - ep 13 step 750 loss 1.0075 lr 9.79e-06
+2026-11-17 06:32:59.636 +00:00 | INFO     | __main__:main:150 - ep 14 step 760 loss 0.9921 lr 9.66e-06
+2026-11-17 06:33:11.128 +00:00 | INFO     | __main__:main:150 - ep 14 step 770 loss 0.9973 lr 9.52e-06
+2026-11-17 06:33:22.627 +00:00 | INFO     | __main__:main:150 - ep 14 step 780 loss 0.9731 lr 9.38e-06
+2026-11-17 06:33:34.233 +00:00 | INFO     | __main__:main:150 - ep 14 step 790 loss 0.9869 lr 9.24e-06
+2026-11-17 06:33:45.901 +00:00 | INFO     | __main__:main:150 - ep 14 step 800 loss 1.0142 lr 9.11e-06
+2026-11-17 06:33:57.531 +00:00 | INFO     | __main__:main:150 - ep 14 step 810 loss 0.9902 lr 8.97e-06
+2026-11-17 06:34:32.065 +00:00 | INFO     | __main__:main:161 - EVAL ep 14 val mAP 0.6604 mAP50 0.8993 boxes/img 20.5 (32s) elapsed 0.34h mem 44.9GiB
+2026-11-17 06:34:42.573 +00:00 | INFO     | __main__:main:150 - ep 15 step 820 loss 0.9511 lr 8.83e-06
+2026-11-17 06:34:54.138 +00:00 | INFO     | __main__:main:150 - ep 15 step 830 loss 1.0077 lr 8.69e-06
+2026-11-17 06:35:05.789 +00:00 | INFO     | __main__:main:150 - ep 15 step 840 loss 0.9387 lr 8.54e-06
+2026-11-17 06:35:17.414 +00:00 | INFO     | __main__:main:150 - ep 15 step 850 loss 0.9643 lr 8.40e-06
+2026-11-17 06:35:28.900 +00:00 | INFO     | __main__:main:150 - ep 15 step 860 loss 0.9447 lr 8.26e-06
+2026-11-17 06:35:40.420 +00:00 | INFO     | __main__:main:150 - ep 15 step 870 loss 0.9548 lr 8.12e-06
+2026-11-17 06:35:53.231 +00:00 | INFO     | __main__:main:150 - ep 16 step 880 loss 0.8307 lr 7.98e-06
+2026-11-17 06:36:04.773 +00:00 | INFO     | __main__:main:150 - ep 16 step 890 loss 0.9634 lr 7.83e-06
+2026-11-17 06:36:16.302 +00:00 | INFO     | __main__:main:150 - ep 16 step 900 loss 0.9106 lr 7.69e-06
+2026-11-17 06:36:27.796 +00:00 | INFO     | __main__:main:150 - ep 16 step 910 loss 0.9376 lr 7.55e-06
+2026-11-17 06:36:39.275 +00:00 | INFO     | __main__:main:150 - ep 16 step 920 loss 0.8835 lr 7.41e-06
+2026-11-17 06:37:20.697 +00:00 | INFO     | __main__:main:161 - EVAL ep 16 val mAP 0.6713 mAP50 0.9165 boxes/img 20.9 (32s) elapsed 0.38h mem 44.9GiB
+2026-11-17 06:37:25.582 +00:00 | INFO     | __main__:main:168 - new best 0.6713 at ep 16
+2026-11-17 06:37:28.989 +00:00 | INFO     | __main__:main:150 - ep 17 step 930 loss 0.8963 lr 7.26e-06
+2026-11-17 06:37:40.503 +00:00 | INFO     | __main__:main:150 - ep 17 step 940 loss 0.9442 lr 7.12e-06
+2026-11-17 06:37:52.017 +00:00 | INFO     | __main__:main:150 - ep 17 step 950 loss 0.9166 lr 6.98e-06
+2026-11-17 06:38:03.501 +00:00 | INFO     | __main__:main:150 - ep 17 step 960 loss 0.8658 lr 6.84e-06
+2026-11-17 06:38:14.977 +00:00 | INFO     | __main__:main:150 - ep 17 step 970 loss 0.8666 lr 6.70e-06
+2026-11-17 06:38:26.461 +00:00 | INFO     | __main__:main:150 - ep 17 step 980 loss 0.9327 lr 6.55e-06
+2026-11-17 06:38:39.146 +00:00 | INFO     | __main__:main:150 - ep 18 step 990 loss 0.9012 lr 6.41e-06
+2026-11-17 06:38:50.681 +00:00 | INFO     | __main__:main:150 - ep 18 step 1000 loss 0.8230 lr 6.27e-06
+2026-11-17 06:39:02.155 +00:00 | INFO     | __main__:main:150 - ep 18 step 1010 loss 0.9237 lr 6.13e-06
+2026-11-17 06:39:13.614 +00:00 | INFO     | __main__:main:150 - ep 18 step 1020 loss 0.9138 lr 5.99e-06
+2026-11-17 06:39:25.179 +00:00 | INFO     | __main__:main:150 - ep 18 step 1030 loss 0.8340 lr 5.85e-06
+2026-11-17 06:39:36.648 +00:00 | INFO     | __main__:main:150 - ep 18 step 1040 loss 0.8915 lr 5.71e-06
+2026-11-17 06:40:12.436 +00:00 | INFO     | __main__:main:161 - EVAL ep 18 val mAP 0.6651 mAP50 0.9033 boxes/img 20.7 (31s) elapsed 0.43h mem 44.9GiB
+2026-11-17 06:40:20.586 +00:00 | INFO     | __main__:main:150 - ep 19 step 1050 loss 0.8401 lr 5.58e-06
+2026-11-17 06:40:32.021 +00:00 | INFO     | __main__:main:150 - ep 19 step 1060 loss 0.8434 lr 5.44e-06
+2026-11-17 06:40:43.412 +00:00 | INFO     | __main__:main:150 - ep 19 step 1070 loss 0.8573 lr 5.30e-06
+2026-11-17 06:40:54.921 +00:00 | INFO     | __main__:main:150 - ep 19 step 1080 loss 0.8696 lr 5.17e-06
+2026-11-17 06:41:06.350 +00:00 | INFO     | __main__:main:150 - ep 19 step 1090 loss 0.8867 lr 5.03e-06
+2026-11-17 06:41:17.778 +00:00 | INFO     | __main__:main:150 - ep 19 step 1100 loss 0.8166 lr 4.90e-06
+2026-11-17 06:41:30.324 +00:00 | INFO     | __main__:main:150 - ep 20 step 1110 loss 0.8316 lr 4.76e-06
+2026-11-17 06:41:41.826 +00:00 | INFO     | __main__:main:150 - ep 20 step 1120 loss 0.8559 lr 4.63e-06
+2026-11-17 06:41:53.287 +00:00 | INFO     | __main__:main:150 - ep 20 step 1130 loss 0.8563 lr 4.50e-06
+2026-11-17 06:42:04.790 +00:00 | INFO     | __main__:main:150 - ep 20 step 1140 loss 0.7870 lr 4.37e-06
+2026-11-17 06:42:16.283 +00:00 | INFO     | __main__:main:150 - ep 20 step 1150 loss 0.8534 lr 4.24e-06
+2026-11-17 06:42:27.792 +00:00 | INFO     | __main__:main:150 - ep 20 step 1160 loss 0.8593 lr 4.11e-06
+2026-11-17 06:42:58.644 +00:00 | INFO     | __main__:main:161 - EVAL ep 20 val mAP 0.6682 mAP50 0.9076 boxes/img 20.4 (31s) elapsed 0.48h mem 44.9GiB
+2026-11-17 06:43:11.367 +00:00 | INFO     | __main__:main:150 - ep 21 step 1170 loss 0.8425 lr 3.99e-06
+2026-11-17 06:43:22.834 +00:00 | INFO     | __main__:main:150 - ep 21 step 1180 loss 0.8209 lr 3.86e-06
+2026-11-17 06:43:34.408 +00:00 | INFO     | __main__:main:150 - ep 21 step 1190 loss 0.7707 lr 3.74e-06
+2026-11-17 06:43:45.954 +00:00 | INFO     | __main__:main:150 - ep 21 step 1200 loss 0.7991 lr 3.62e-06
+2026-11-17 06:43:57.368 +00:00 | INFO     | __main__:main:150 - ep 21 step 1210 loss 0.8334 lr 3.49e-06
+2026-11-17 06:44:10.029 +00:00 | INFO     | __main__:main:150 - ep 22 step 1220 loss 0.8029 lr 3.37e-06
+2026-11-17 06:44:21.564 +00:00 | INFO     | __main__:main:150 - ep 22 step 1230 loss 0.8008 lr 3.26e-06
+2026-11-17 06:44:33.089 +00:00 | INFO     | __main__:main:150 - ep 22 step 1240 loss 0.8259 lr 3.14e-06
+2026-11-17 06:44:44.554 +00:00 | INFO     | __main__:main:150 - ep 22 step 1250 loss 0.7481 lr 3.02e-06
+2026-11-17 06:44:56.066 +00:00 | INFO     | __main__:main:150 - ep 22 step 1260 loss 0.8072 lr 2.91e-06
+2026-11-17 06:45:07.598 +00:00 | INFO     | __main__:main:150 - ep 22 step 1270 loss 0.7957 lr 2.80e-06
+2026-11-17 06:45:50.014 +00:00 | INFO     | __main__:main:161 - EVAL ep 22 val mAP 0.6609 mAP50 0.9001 boxes/img 20.5 (35s) elapsed 0.52h mem 44.9GiB
+2026-11-17 06:45:55.754 +00:00 | INFO     | __main__:main:150 - ep 23 step 1280 loss 0.8020 lr 2.69e-06
+2026-11-17 06:46:07.299 +00:00 | INFO     | __main__:main:150 - ep 23 step 1290 loss 0.7910 lr 2.58e-06
+2026-11-17 06:46:18.805 +00:00 | INFO     | __main__:main:150 - ep 23 step 1300 loss 0.7903 lr 2.47e-06
+2026-11-17 06:46:30.350 +00:00 | INFO     | __main__:main:150 - ep 23 step 1310 loss 0.7709 lr 2.37e-06
+2026-11-17 06:46:41.912 +00:00 | INFO     | __main__:main:150 - ep 23 step 1320 loss 0.7454 lr 2.27e-06
+2026-11-17 06:46:53.372 +00:00 | INFO     | __main__:main:150 - ep 23 step 1330 loss 0.8370 lr 2.16e-06
+2026-11-17 06:47:06.030 +00:00 | INFO     | __main__:main:150 - ep 24 step 1340 loss 0.7912 lr 2.06e-06
+2026-11-17 06:47:17.497 +00:00 | INFO     | __main__:main:150 - ep 24 step 1350 loss 0.7815 lr 1.97e-06
+2026-11-17 06:47:28.998 +00:00 | INFO     | __main__:main:150 - ep 24 step 1360 loss 0.8029 lr 1.87e-06
+2026-11-17 06:47:40.518 +00:00 | INFO     | __main__:main:150 - ep 24 step 1370 loss 0.7350 lr 1.78e-06
+2026-11-17 06:47:52.035 +00:00 | INFO     | __main__:main:150 - ep 24 step 1380 loss 0.8032 lr 1.69e-06
+2026-11-17 06:48:03.534 +00:00 | INFO     | __main__:main:150 - ep 24 step 1390 loss 0.7917 lr 1.60e-06
+2026-11-17 06:48:37.807 +00:00 | INFO     | __main__:main:161 - EVAL ep 24 val mAP 0.6602 mAP50 0.9036 boxes/img 20.6 (32s) elapsed 0.57h mem 44.9GiB
+2026-11-17 06:48:37.807 +00:00 | INFO     | __main__:main:172 - early stop at ep 24
+2026-11-17 06:48:37.808 +00:00 | INFO     | __main__:main:182 - DONE best 0.6713 at ep 16

@@ -1,0 +1,10 @@
+start 2026-11-24T05:09:17Z yolox_e1_1280_s2 seed 2 batch 16 opts input_size 1600,1600 test_size 1600,1600 multiscale_range 10 basic_lr_per_img 2.5e-05 mixup_prob 0.5
+ckpt start_epoch 145 best_ap 0.7575204992715282
+wrote /workspace/out/yolox_e1_1280_s2/valid.json 96 images 2148 boxes
+ckpt start_epoch 145 best_ap 0.7575204992715282
+wrote /workspace/out/yolox_e1_1280_s2/test.json 94 images 2221 boxes
+/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py:9662: UserWarning: Warnings while validating metadata in README.md:
+- empty or missing yaml metadata in repo card
+  warnings.warn(f"Warnings while validating metadata in README.md:\n{message}")
+pushed ortizeg/ffm-yolox-yolox_e1_1280_s2
+FINISHED yolox_e1_1280_s2 2026-11-24T06:14:39Z

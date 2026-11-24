@@ -1,0 +1,65 @@
+{
+  "slug": "yolo26m",
+  "arm": "yolo26m_frac25_d0",
+  "upstream": {
+    "repo": "https://github.com/ultralytics/ultralytics",
+    "version": "8.4.21 (PyPI)"
+  },
+  "model_id": "yolo26m.pt (COCO-pretrained, Ultralytics release v8.4.0)",
+  "arm_definition": "Full fine-tune, published YOLO26m recipe (AdamW, batch 8, nbs 64, linear lrf 0.01, warmup 3 ep, Ultralytics default aug) with this arm's overrides.",
+  "recipe": {
+    "lr0": 0.001428,
+    "lr_mult_vs_published": 2.0,
+    "epochs": 498,
+    "close_mosaic": 10,
+    "imgsz": 640,
+    "batch": 8,
+    "optimizer": "AdamW momentum 0.9 wd 0.0005",
+    "patience": 100,
+    "deterministic": true
+  },
+  "seed": 0,
+  "data": "/workspace/data/subsets/frac25_draw0/yolo/data.yaml",
+  "subset_id": "frac25_draw0",
+  "train_images": 163,
+  "image_fraction": 0.35129310344827586,
+  "trainable_params": 21780598,
+  "total_params": 21780598,
+  "epochs_run": 498,
+  "selected_epoch": 481,
+  "selection": "Ultralytics best.pt = max val fitness (0.9*mAP50-95 + 0.1*mAP50, Ultralytics validator on valid)",
+  "native_val_mAP50_95_at_selected": 0.70486,
+  "optimizer_steps_per_epoch": 21,
+  "batches_run": 10458,
+  "optimizer_steps_note": "nbs 64 / batch 8 = 8-batch gradient accumulation; optimizer steps = batches_run/8",
+  "optimizer_steps": 1307,
+  "gpu": "RTX 4090",
+  "train_hours": 0.525,
+  "box_hours": 0.88,
+  "cost_usd": 0.336,
+  "dph": 0.382,
+  "predict": "conf 0.001, max_det 300, imgsz 640, end2end (NMS-free) head; boxes only",
+  "hf_repo_private": "ortizeg/ffm-yolo26m-yolo26m_frac25_d0",
+  "valid_metrics": {
+    "mAP_50_95": 0.6625527143478394,
+    "mAP_50": 0.9270052909851074,
+    "per_class_ap50": {
+      "player": 0.9526715874671936,
+      "ball": 0.7901805639266968,
+      "referee": 0.9749043583869934,
+      "rim": 0.9993938207626343,
+      "number": 0.9178763031959534
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.6866635084152222,
+    "mAP_50": 0.9053575396537781,
+    "per_class_ap50": {
+      "player": 0.9487628936767578,
+      "ball": 0.7544755339622498,
+      "referee": 0.9566969275474548,
+      "rim": 0.9997893571853638,
+      "number": 0.8670629858970642
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "trainable_params": 21780598,
+  "total_params": 21780598,
+  "train_hours": 0.5251958196692996,
+  "name": "yolo26m_frac25_d0",
+  "data": "/workspace/data/subsets/frac25_draw0/yolo/data.yaml",
+  "lr_mult": 2.0,
+  "epochs": 498,
+  "close_mosaic": 10,
+  "imgsz": 640,
+  "batch": 8,
+  "seed": 0,
+  "project": "/workspace/runs",
+  "cache": "disk",
+  "lr0": 0.001428
+}

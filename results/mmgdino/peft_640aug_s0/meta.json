@@ -1,0 +1,138 @@
+{
+  "slug": "mmgdino",
+  "arm": "peft",
+  "run": "peft_640aug_s0",
+  "model_id": "openmmlab-community/mm_grounding_dino_base_all",
+  "model": "MM-Grounding-DINO Swin-B (all-data pretraining), HF transformers port",
+  "upstream": [
+    "Implementation route: HF transformers port (route b), custom training loop in train.py.",
+    "transformers: https://github.com/huggingface/transformers  version 4.57.3 (pip, pinned; 5.x needs torch>=2.6, the box image has 2.5.1)",
+    "model: https://huggingface.co/openmmlab-community/mm_grounding_dino_base_all  revision b32293f50a56f7218d9f73ff940ffb9eba84d63c",
+    "original: https://github.com/open-mmlab/mmdetection/tree/main/configs/mm_grounding_dino (MM-Grounding-DINO, Swin-B, \"all\" pretraining data)"
+  ],
+  "hf_checkpoint": "ortizeg/ffm-mmgdino-peft_640aug_s0 (private)",
+  "arm_definition": "Swin-B image backbone and BERT-base text encoder frozen; trained: input projections, feature enhancer (deformable self-attn + text self-attn + bi-directional image-text fusion), text projection, query-selection head, 6-layer decoder, contrastive class heads and box heads.",
+  "trainable_params": 37204515,
+  "total_params": 232976283,
+  "trainable_fraction": 0.15969228507263977,
+  "text_prompt": "basketball player. basketball. referee. basketball hoop. jersey number.",
+  "image_size": "E6 (matched augmentation): train shortest side random in {302,317,331,346,360,374,389,403} = round-1 scales {672..896} x r, r = 640/1422.2 = 0.45 (long cap 1600 x 0.45 = 720, not binding; images 537x302..716x403) + hflip; in-loop val and predict exactly as E5: short 800 capped at long side 640 -> 640x360, padded to 384x640.",
+  "epochs_max": 40,
+  "selected_epoch": 40,
+  "lr": 0.0001,
+  "backbone_text_lr_mult": null,
+  "batch_size": 4,
+  "optimizer": "AdamW wd 0.0001, warmup 200 iters, cosine, clip 0.1, bf16 autocast, aux decoder losses on, two-stage encoder loss on",
+  "early_stopping": "val mAP every 2 epochs, patience 5 evals",
+  "seed": 0,
+  "gpu": "1x RTX A6000 48GB (vast.ai)",
+  "train_hours": 0.663,
+  "cost_usd": 0.39,
+  "val_metrics_monitor_pycocotools": {
+    "map": 0.5721414940782521,
+    "map50": 0.9290574739293069
+  },
+  "val_metrics": {
+    "mAP_50_95": 0.5723742246627808,
+    "mAP_50": 0.9292452335357666,
+    "mAP_75": 0.5766584873199463,
+    "per_class_ap50": {
+      "player": 0.9803758263587952,
+      "ball": 0.8115588426589966,
+      "referee": 0.974581241607666,
+      "rim": 0.9797855019569397,
+      "number": 0.8999247550964355
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.5695639848709106,
+    "mAP_50": 0.9264757037162781,
+    "mAP_75": 0.5529416799545288,
+    "per_class_ap50": {
+      "player": 0.9826156497001648,
+      "ball": 0.8193227052688599,
+      "referee": 0.9851431846618652,
+      "rim": 0.995604395866394,
+      "number": 0.8496926426887512
+    }
+  },
+  "decode": "class score = mean sigmoid over the phrase's tokens (mmdet convention); top-300 over 900 queries x 5 classes; threshold 0.01; no NMS; no tiling",
+  "confidence": "real model score (see decode)",
+  "train_scales_short": [
+    302,
+    317,
+    331,
+    346,
+    360,
+    374,
+    389,
+    403
+  ],
+  "train_max_size": 720,
+  "eval_max_size": 640,
+  "train_shapes_first200_batches": {
+    "batch_tensor_hw": {
+      "n_distinct": 7,
+      "min_hw": [
+        320,
+        576
+      ],
+      "max_hw": [
+        416,
+        736
+      ],
+      "counts": {
+        "320x576": 1,
+        "352x608": 3,
+        "352x640": 13,
+        "384x640": 16,
+        "384x672": 40,
+        "416x704": 47,
+        "416x736": 80
+      }
+    },
+    "image_hw": {
+      "n_distinct": 8,
+      "min_hw": [
+        302,
+        537
+      ],
+      "max_hw": [
+        403,
+        716
+      ],
+      "counts": {
+        "302x537": 102,
+        "317x564": 105,
+        "331x588": 98,
+        "346x615": 109,
+        "360x640": 92,
+        "374x665": 121,
+        "389x692": 84,
+        "403x716": 89
+      }
+    }
+  },
+  "input_shape": [
+    4,
+    3,
+    416,
+    736
+  ],
+  "input_shape_note": "train tensor varies, see train_shapes_first200_batches; first batch [4, 3, 384, 672]",
+  "predict_input_shape": [
+    1,
+    3,
+    384,
+    640
+  ],
+  "image_hw": [
+    360,
+    640
+  ],
+  "epochs_run": 40,
+  "experiment": "E6 E5 with matched augmentation (docs/plans/round2.md)",
+  "notes": "E6 peft_640aug seed 0: models/mmgdino/run_e6.sh. Own RTX A6000 (label ffm-mmgdino-e6-peft_640aug_s0, $0.444/h, ~0.88 box-hours). ran all 40 epochs, last epoch 40. Test predicted once on the box.",
+  "selection_note": "best val at epoch 40 (last epoch 40)",
+  "pins_added": "scipy 1.17.1 (pip, required by the HF Hungarian matcher)"
+}

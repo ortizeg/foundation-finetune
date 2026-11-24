@@ -1,0 +1,63 @@
+{
+  "protocol": "common/trt_time.py: TensorRT 10.3.0 pip wheel, fp16, static batch 1, GPU compute with device-resident IO (trtexec --noDataTransfers equivalent), 200 warmup + 1000 timed iters, 2 same-config runs; ONNX decode-in-graph, no NMS (as the published YOLOX-M ONNX)",
+  "gpu": "Tesla T4 (verified vast host, instance 62296897, driver 580.126.09, max SM clock 1590 MHz)",
+  "1280": {
+    "arm": "yolox_e1_1280_s0",
+    "note": "engine graph is identical for every 1280 arm (lr/mixup do not change it)",
+    "onnx": "yolox_m_yolox_e1_1280_s0_1280.onnx",
+    "trt_version": "10.3.0",
+    "precision": "fp16",
+    "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent)",
+    "gpu": "Tesla T4",
+    "runs": [
+      {
+        "median_ms": 16.737407684326172,
+        "p99_ms": 17.031200408935547,
+        "iters": 1000
+      },
+      {
+        "median_ms": 16.827872276306152,
+        "p99_ms": 17.217504501342773,
+        "iters": 1000
+      }
+    ],
+    "reported_median_ms": 16.827872276306152
+  },
+  "640": {
+    "arm": "published yolox_m_basketball_640.onnx (= yolox_640 latency; same graph as the merged5 640 exports except the 5-class head)",
+    "onnx": "yolox_m_basketball_640.onnx",
+    "trt_version": "10.3.0",
+    "precision": "fp16",
+    "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent)",
+    "gpu": "Tesla T4",
+    "runs": [
+      {
+        "median_ms": 5.183215856552124,
+        "p99_ms": 5.274400234222412,
+        "iters": 1000
+      },
+      {
+        "median_ms": 5.195775985717773,
+        "p99_ms": 5.338079929351807,
+        "iters": 1000
+      }
+    ],
+    "reported_median_ms": 5.195775985717773
+  },
+  "anchor_check": {
+    "reference_ms": 5.83955192565918,
+    "reference_file": "results/anchor_t4/yolox.json",
+    "this_box_ms": 5.195775985717773,
+    "this_box_first_session_ms": 5.284671783447266,
+    "ratio_ref_over_this_box": 1.1239,
+    "note": "this T4 is ~11% faster than the reference T4; scaled numbers below are this-box x ratio"
+  },
+  "reported_median_ms": {
+    "640": 5.196,
+    "1280": 16.828
+  },
+  "scaled_to_reference_box_ms": {
+    "640": 5.84,
+    "1280": 18.913
+  }
+}

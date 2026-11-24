@@ -1,0 +1,169 @@
+{
+  "model": "LLMDet-large (Swin-L), HF transformers port",
+  "model_id": "iSEE-Laboratory/llmdet_large",
+  "upstream": {
+    "repo": "https://github.com/iSEE-Laboratory/LLMDet",
+    "code_path": "transformers==4.57.1 MMGroundingDinoForObjectDetection (no upstream mmdet clone); kernels==0.10.5 kernels-community/deformable-detr@a4431ff2"
+  },
+  "prompt": "player . ball . referee . rim . number .",
+  "arm": "peft",
+  "arm_definition": "Swin-L image backbone (model.backbone) and BERT text encoder (model.text_backbone) frozen and kept in eval mode; trained: input projections/neck, fusion encoder, decoder, query embeddings, text projection, class/box heads (incl. two-stage encoder heads).",
+  "trainable_params": 38959779,
+  "total_params": 343052631,
+  "trainable_fraction": 0.1135679352944534,
+  "image_size": {
+    "train_short_side": "480,512,544,576,608,640,672,704,736,768,800",
+    "test_short_side": "800",
+    "long_cap": "1333"
+  },
+  "augmentation": "horizontal flip p=0.5, multi-scale short side",
+  "optimizer": "AdamW lr 0.0001 (backbone/text x0.1 in full), wd 0.0001, cosine with 200 warmup steps, grad clip 0.1, bf16 autocast",
+  "batch": "2 x accum 2 = 4",
+  "epochs_max": 20,
+  "epochs_run": 18,
+  "early_stop_rule": "lead's rule: stop when val mAP@50:95 has not improved for 5 consecutive epochs, or at epoch 20 (--epochs 20 --patience 5; cosine schedule spans 20 epochs)",
+  "selected_epoch": 13,
+  "selection": "best val mAP@50:95 (pycocotools monitor, maxDets 300) over epochs",
+  "seed": 0,
+  "gpu": "NVIDIA A100 80GB PCIe (vast.ai)",
+  "train_hours": 1.513,
+  "cost_usd_train_compute": 1.35,
+  "dph": 0.894,
+  "decode": "closed-set: per-class score = mean sigmoid over the class phrase's tokens; top 300 (query, class) pairs with score >= 0.01; no NMS; real model scores",
+  "val_metrics": {
+    "mAP_50_95": 0.7392569184303284,
+    "mAP_50": 0.9750285148620605,
+    "mAP_75": 0.8644375801086426,
+    "per_class_ap50": {
+      "player": 0.9861681461334229,
+      "ball": 0.9275397658348083,
+      "referee": 0.9859094619750977,
+      "rim": 1.0,
+      "number": 0.9755252599716187
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.7756092548370361,
+    "mAP_50": 0.9713358283042908,
+    "mAP_75": 0.910834550857544,
+    "per_class_ap50": {
+      "player": 0.9761805534362793,
+      "ball": 0.9266223907470703,
+      "referee": 0.988229513168335,
+      "rim": 0.9979861974716187,
+      "number": 0.9676605463027954
+    }
+  },
+  "val_history": [
+    {
+      "epoch": 1,
+      "loss": 7.1803451570971255,
+      "val_map": 0.6570127376495111,
+      "val_map50": 0.8798438854495401
+    },
+    {
+      "epoch": 2,
+      "loss": 5.026126443312086,
+      "val_map": 0.6741501839695409,
+      "val_map50": 0.9301171881738389
+    },
+    {
+      "epoch": 3,
+      "loss": 4.8426721476275345,
+      "val_map": 0.7113753004527779,
+      "val_map50": 0.9517588631325211
+    },
+    {
+      "epoch": 4,
+      "loss": 5.006853336917943,
+      "val_map": 0.7164459992964732,
+      "val_map50": 0.953525623838474
+    },
+    {
+      "epoch": 5,
+      "loss": 5.17088339143786,
+      "val_map": 0.7132079376614173,
+      "val_map50": 0.965375590764427
+    },
+    {
+      "epoch": 6,
+      "loss": 5.1230711351180895,
+      "val_map": 0.7093250428674863,
+      "val_map50": 0.9567232677243077
+    },
+    {
+      "epoch": 7,
+      "loss": 5.303336402465558,
+      "val_map": 0.7204176546912626,
+      "val_map50": 0.9649440693479401
+    },
+    {
+      "epoch": 8,
+      "loss": 5.289140350859741,
+      "val_map": 0.7161097987961591,
+      "val_map50": 0.9632173837964143
+    },
+    {
+      "epoch": 9,
+      "loss": 5.0510699122116485,
+      "val_map": 0.7343903229786762,
+      "val_map50": 0.9670628399006108
+    },
+    {
+      "epoch": 10,
+      "loss": 4.927314511660872,
+      "val_map": 0.7298002577189998,
+      "val_map50": 0.9749348583748931
+    },
+    {
+      "epoch": 11,
+      "loss": 4.963695199325167,
+      "val_map": 0.726824000241665,
+      "val_map50": 0.9748425805523996
+    },
+    {
+      "epoch": 12,
+      "loss": 4.974687968862468,
+      "val_map": 0.7357922270623061,
+      "val_map50": 0.9773734194758061
+    },
+    {
+      "epoch": 13,
+      "loss": 5.099282451744737,
+      "val_map": 0.7388047671423194,
+      "val_map50": 0.9745180679977419
+    },
+    {
+      "epoch": 14,
+      "loss": 5.0742748050854125,
+      "val_map": 0.7314489332890698,
+      "val_map50": 0.9742885384235609
+    },
+    {
+      "epoch": 15,
+      "loss": 5.092441285478658,
+      "val_map": 0.7373057827674958,
+      "val_map50": 0.9769110785428908
+    },
+    {
+      "epoch": 16,
+      "loss": 5.094347988737041,
+      "val_map": 0.7319045981704839,
+      "val_map50": 0.9753263469033108
+    },
+    {
+      "epoch": 17,
+      "loss": 5.097268735540324,
+      "val_map": 0.7322748612488493,
+      "val_map50": 0.9734134163661605
+    },
+    {
+      "epoch": 18,
+      "loss": 5.035210584772044,
+      "val_map": 0.7350371111849405,
+      "val_map50": 0.9755342267481164
+    }
+  ],
+  "hf_repo": "ortizeg/ffm-llmdet-peft",
+  "notes": "Trained concurrently with the full arm on one A100 (per-arm train_hours are wall-clock on a shared GPU, so cost_usd_train_compute double-counts the shared box; see docs/plans/llmdet.md for the box-level cost). A first launch of both arms was killed at epoch 3/2 by a watcher bug and restarted from scratch; test was never predicted for it. Test predicted once."
+}

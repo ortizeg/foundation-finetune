@@ -1,0 +1,65 @@
+{
+  "slug": "yolo26m",
+  "arm": "yolo26m_1280_s0",
+  "upstream": {
+    "repo": "https://github.com/ultralytics/ultralytics",
+    "version": "8.4.21 (PyPI)"
+  },
+  "model_id": "yolo26m.pt (COCO-pretrained, Ultralytics release v8.4.0)",
+  "arm_definition": "Full fine-tune, published YOLO26m recipe (AdamW, batch 8, nbs 64, linear lrf 0.01, warmup 3 ep, Ultralytics default aug) with this arm's overrides.",
+  "recipe": {
+    "lr0": 0.001428,
+    "lr_mult_vs_published": 2.0,
+    "epochs": 300,
+    "close_mosaic": 10,
+    "imgsz": 1280,
+    "batch": 8,
+    "optimizer": "AdamW momentum 0.9 wd 0.0005",
+    "patience": 100,
+    "deterministic": true
+  },
+  "seed": 0,
+  "data": "/workspace/data/merged5/yolo/data.yaml",
+  "subset_id": null,
+  "train_images": 464,
+  "image_fraction": 1.0,
+  "trainable_params": 21780598,
+  "total_params": 21780598,
+  "epochs_run": 300,
+  "selected_epoch": 233,
+  "selection": "Ultralytics best.pt = max val fitness (0.9*mAP50-95 + 0.1*mAP50, Ultralytics validator on valid)",
+  "native_val_mAP50_95_at_selected": 0.80042,
+  "optimizer_steps_per_epoch": 58,
+  "batches_run": 17400,
+  "optimizer_steps_note": "nbs 64 / batch 8 = 8-batch gradient accumulation; optimizer steps = batches_run/8",
+  "optimizer_steps": 2175,
+  "gpu": "RTX 4090",
+  "train_hours": 2.919,
+  "box_hours": 3.04,
+  "cost_usd": 0.9,
+  "dph": 0.296,
+  "predict": "conf 0.001, max_det 300, imgsz 1280, end2end (NMS-free) head; boxes only",
+  "hf_repo_private": "ortizeg/ffm-yolo26m-yolo26m_1280_s0",
+  "valid_metrics": {
+    "mAP_50_95": 0.7607446312904358,
+    "mAP_50": 0.9723907709121704,
+    "per_class_ap50": {
+      "player": 0.9774035215377808,
+      "ball": 0.9271364808082581,
+      "referee": 0.9869444370269775,
+      "rim": 1.0,
+      "number": 0.9704692959785461
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.7722911238670349,
+    "mAP_50": 0.9661291837692261,
+    "per_class_ap50": {
+      "player": 0.9878753423690796,
+      "ball": 0.9182297587394714,
+      "referee": 0.9749759435653687,
+      "rim": 0.9993702173233032,
+      "number": 0.950194776058197
+    }
+  }
+}

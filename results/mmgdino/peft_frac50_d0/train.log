@@ -1,0 +1,177 @@
+{"t": 1794934685, "event": "params", "arm": "peft", "trainable": 37204515, "total": 232976283, "frac": 0.15969228507263977, "args": {"arm": "peft", "data": "/workspace/data/merged5", "train_dir": "/workspace/data/subsets/frac50_draw0/train", "out": "/workspace/runs/peft_frac50_d0", "epochs": "46", "lr": "0.0001", "lr_mult": "0.1", "wd": "0.0001", "bs": "4", "accum": "1", "clip": "0.1", "warmup_iters": "200", "scales": "672,704,736,768,800,832,864,896", "max_size": "1600", "eval_short": "800", "eval_every": "2", "patience": "5", "max_iters": "0", "grad_ckpt": "False", "seed": "0"}}
+{"t": 1794934685, "event": "data", "train_dir": "/workspace/data/subsets/frac50_draw0/train", "n_images": 254, "steps_per_epoch": 63, "max_steps": 2898}
+{"t": 1794934734, "event": "iter", "ep": 1, "it": 50, "loss": 16.424661350250243, "lr": 2.5e-05, "mem_gb": 31.94445037841797}
+{"t": 1794934746, "event": "epoch", "ep": 1, "loss": 15.944795290629068, "hours": 0.016831318338712056}
+{"t": 1794934781, "event": "iter", "ep": 2, "it": 100, "loss": 12.76582772022969, "lr": 5e-05, "mem_gb": 31.945483207702637}
+{"t": 1794934805, "event": "epoch", "ep": 2, "loss": 12.11578711252364, "hours": 0.033256802492671544}
+{"t": 1794934819, "event": "val", "ep": 2, "map": 0.5941455562944233, "map50": 0.8284561218022336, "hours": 0.0370578306251102}
+{"t": 1794934843, "event": "iter", "ep": 3, "it": 150, "loss": 10.13903566201528, "lr": 7.500000000000001e-05, "mem_gb": 31.945483207702637}
+{"t": 1794934880, "event": "epoch", "ep": 3, "loss": 9.34617038757082, "hours": 0.053963478141360814}
+{"t": 1794934891, "event": "iter", "ep": 4, "it": 200, "loss": 8.145668029785156, "lr": 0.0001, "mem_gb": 31.94637441635132}
+{"t": 1794934938, "event": "iter", "ep": 4, "it": 250, "loss": 7.376473436355591, "lr": 9.991863639131775e-05, "mem_gb": 31.94637441635132}
+{"t": 1794934940, "event": "epoch", "ep": 4, "loss": 7.498490984477694, "hours": 0.07080112622843848}
+{"t": 1794934954, "event": "val", "ep": 4, "map": 0.6372298909612163, "map50": 0.8940653182605278, "hours": 0.07458030601342519}
+{"t": 1794935001, "event": "iter", "ep": 5, "it": 300, "loss": 6.749845594167709, "lr": 9.966814737213225e-05, "mem_gb": 31.94637441635132}
+{"t": 1794935015, "event": "epoch", "ep": 5, "loss": 6.733909455556718, "hours": 0.09148841440677642}
+{"t": 1794935049, "event": "iter", "ep": 6, "it": 350, "loss": 6.288108389718192, "lr": 9.924934787812821e-05, "mem_gb": 31.94637441635132}
+{"t": 1794935075, "event": "epoch", "ep": 6, "loss": 6.254929640936473, "hours": 0.10826341483328078}
+{"t": 1794935089, "event": "val", "ep": 6, "map": 0.6559088036804388, "map50": 0.9247485591580057, "hours": 0.11204925152990552}
+{"t": 1794935112, "event": "iter", "ep": 7, "it": 400, "loss": 5.90949179909446, "lr": 9.866365709535179e-05, "mem_gb": 31.94637441635132}
+{"t": 1794935151, "event": "epoch", "ep": 7, "loss": 5.9837611137874545, "hours": 0.1293577520052592}
+{"t": 1794935160, "event": "iter", "ep": 8, "it": 450, "loss": 5.735819657643636, "lr": 9.791305975443947e-05, "mem_gb": 31.94637441635132}
+{"t": 1794935208, "event": "iter", "ep": 8, "it": 500, "loss": 5.839412660598755, "lr": 9.700009940496035e-05, "mem_gb": 31.94637441635132}
+{"t": 1794935212, "event": "epoch", "ep": 8, "loss": 5.8070600676158115, "hours": 0.14618163479699028}
+{"t": 1794935225, "event": "val", "ep": 8, "map": 0.6831980538649595, "map50": 0.937831111245862, "hours": 0.14997875392436982}
+{"t": 1794935270, "event": "iter", "ep": 9, "it": 550, "loss": 5.8288194511247715, "lr": 9.592786979608854e-05, "mem_gb": 31.94637441635132}
+{"t": 1794935286, "event": "epoch", "ep": 9, "loss": 5.823867850833469, "hours": 0.16696632597181532}
+{"t": 1794935318, "event": "iter", "ep": 10, "it": 600, "loss": 5.594566085121849, "lr": 9.470000439281379e-05, "mem_gb": 31.94637441635132}
+{"t": 1794935347, "event": "epoch", "ep": 10, "loss": 5.526014252314492, "hours": 0.18393802497122022}
+{"t": 1794935361, "event": "val", "ep": 10, "map": 0.6873620345477143, "map50": 0.9538151933851626, "hours": 0.18772145006391738}
+{"t": 1794935382, "event": "iter", "ep": 11, "it": 650, "loss": 5.413821458816528, "lr": 9.332066406321702e-05, "mem_gb": 31.94637441635132}
+{"t": 1794935423, "event": "epoch", "ep": 11, "loss": 5.448107227446541, "hours": 0.20494304478168487}
+{"t": 1794935430, "event": "iter", "ep": 12, "it": 700, "loss": 5.29995972769601, "lr": 9.17945229785346e-05, "mem_gb": 31.94637441635132}
+{"t": 1794935477, "event": "iter", "ep": 12, "it": 750, "loss": 5.378753623962402, "lr": 9.012675277379208e-05, "mem_gb": 31.94637441635132}
+{"t": 1794935483, "event": "epoch", "ep": 12, "loss": 5.367168146466452, "hours": 0.22163220723470053}
+{"t": 1794935497, "event": "val", "ep": 12, "map": 0.6929988920321506, "map50": 0.9483545192594808, "hours": 0.22535614841514162}
+{"t": 1794935539, "event": "iter", "ep": 13, "it": 800, "loss": 5.418171525001526, "lr": 8.8323005022682e-05, "mem_gb": 31.94637441635132}
+{"t": 1794935558, "event": "epoch", "ep": 13, "loss": 5.346834402235728, "hours": 0.24228638304604425}
+{"t": 1794935587, "event": "iter", "ep": 14, "it": 850, "loss": 5.3078414547827935, "lr": 8.638939208607361e-05, "mem_gb": 31.94637441635132}
+{"t": 1794935617, "event": "epoch", "ep": 14, "loss": 5.214133141532777, "hours": 0.2587585817443}
+{"t": 1794935630, "event": "val", "ep": 14, "map": 0.6962011977534938, "map50": 0.9563118418395217, "hours": 0.2625328665309482}
+{"t": 1794935649, "event": "iter", "ep": 15, "it": 900, "loss": 5.0790833367241754, "lr": 8.433246639905245e-05, "mem_gb": 31.94637441635132}
+{"t": 1794935691, "event": "epoch", "ep": 15, "loss": 5.112947138528975, "hours": 0.27939355790615084}
+{"t": 1794935696, "event": "iter", "ep": 16, "it": 950, "loss": 4.8758721351623535, "lr": 8.215919826668051e-05, "mem_gb": 31.94637441635132}
+{"t": 1794935745, "event": "iter", "ep": 16, "it": 1000, "loss": 5.284098386764526, "lr": 7.987695224372019e-05, "mem_gb": 31.94637441635132}
+{"t": 1794935753, "event": "epoch", "ep": 16, "loss": 5.279782272520519, "hours": 0.29647133429845174}
+{"t": 1794935766, "event": "val", "ep": 16, "map": 0.6945495504830109, "map50": 0.9615133847350552, "hours": 0.3003106674883101}
+{"t": 1794935807, "event": "iter", "ep": 17, "it": 1050, "loss": 5.394809143883841, "lr": 7.749346217836394e-05, "mem_gb": 31.94637441635132}
+{"t": 1794935827, "event": "epoch", "ep": 17, "loss": 5.425203906165229, "hours": 0.3172096974982156}
+{"t": 1794935855, "event": "iter", "ep": 18, "it": 1100, "loss": 5.535254955291748, "lr": 7.501680500453925e-05, "mem_gb": 31.94637441635132}
+{"t": 1794935888, "event": "epoch", "ep": 18, "loss": 5.583639349256243, "hours": 0.3339666239420573}
+{"t": 1794935901, "event": "val", "ep": 18, "map": 0.6975828047339288, "map50": 0.9538593285654677, "hours": 0.3377792641851637}
+{"t": 1794935918, "event": "iter", "ep": 19, "it": 1150, "loss": 5.626324445009232, "lr": 7.245537337159876e-05, "mem_gb": 31.94637441635132}
+{"t": 1794935961, "event": "epoch", "ep": 19, "loss": 5.77045500467694, "hours": 0.35441126432683734}
+{"t": 1794935964, "event": "iter", "ep": 20, "it": 1200, "loss": 5.980717500050862, "lr": 6.981784720414535e-05, "mem_gb": 31.94637441635132}
+{"t": 1794936012, "event": "iter", "ep": 20, "it": 1250, "loss": 6.013279638290405, "lr": 6.71131642883675e-05, "mem_gb": 31.94637441635132}
+{"t": 1794936021, "event": "epoch", "ep": 20, "loss": 6.042555884709434, "hours": 0.3710775044229295}
+{"t": 1794936035, "event": "val", "ep": 20, "map": 0.69202629984781, "map50": 0.9573894598564042, "hours": 0.37482143316004013}
+{"t": 1794936072, "event": "iter", "ep": 21, "it": 1300, "loss": 6.159104216098785, "lr": 6.435048998455897e-05, "mem_gb": 31.94637441635132}
+{"t": 1794936093, "event": "epoch", "ep": 21, "loss": 6.142239971766396, "hours": 0.391023642288314}
+{"t": 1794936119, "event": "iter", "ep": 22, "it": 1350, "loss": 6.277379654071949, "lr": 6.153918616845792e-05, "mem_gb": 31.94637441635132}
+{"t": 1794936152, "event": "epoch", "ep": 22, "loss": 6.221193010844882, "hours": 0.4073744571871228}
+{"t": 1794936166, "event": "val", "ep": 22, "map": 0.6843630449299435, "map50": 0.9497871254324782, "hours": 0.41116827103826736}
+{"t": 1794936179, "event": "iter", "ep": 23, "it": 1400, "loss": 6.093796116965158, "lr": 5.868877950665415e-05, "mem_gb": 31.94637441635132}
+{"t": 1794936226, "event": "epoch", "ep": 23, "loss": 6.247891327691456, "hours": 0.42788323362668357}
+{"t": 1794936227, "event": "iter", "ep": 24, "it": 1450, "loss": 7.014733791351318, "lr": 5.5808929173569424e-05, "mem_gb": 31.94637441635132}
+{"t": 1794936274, "event": "iter", "ep": 24, "it": 1500, "loss": 6.384359302520752, "lr": 5.290939411940855e-05, "mem_gb": 31.94637441635132}
+{"t": 1794936285, "event": "epoch", "ep": 24, "loss": 6.400579641735743, "hours": 0.44432285673088495}
+{"t": 1794936298, "event": "val", "ep": 24, "map": 0.6780117259816714, "map50": 0.949432716016875, "hours": 0.44803589357270135}
+{"t": 1794936335, "event": "iter", "ep": 25, "it": 1550, "loss": 6.247990532925255, "lr": 5e-05, "mem_gb": 31.94637441635132}
+{"t": 1794936358, "event": "epoch", "ep": 25, "loss": 6.2443983365619, "hours": 0.4647675098313226}
+{"t": 1794936383, "event": "iter", "ep": 26, "it": 1600, "loss": 6.179798240661621, "lr": 4.709060588059146e-05, "mem_gb": 31.94637441635132}
+{"t": 1794936419, "event": "epoch", "ep": 26, "loss": 6.222578283340212, "hours": 0.48152952558464474}
+{"t": 1794936432, "event": "val", "ep": 26, "map": 0.696187957886095, "map50": 0.9511602191987301, "hours": 0.4851918188068602}
+{"t": 1794936444, "event": "iter", "ep": 27, "it": 1650, "loss": 6.298304279645284, "lr": 4.419107082643057e-05, "mem_gb": 31.94637441635132}
+{"t": 1794936490, "event": "iter", "ep": 27, "it": 1700, "loss": 6.353969583511352, "lr": 4.131122049334586e-05, "mem_gb": 31.94637441635132}
+{"t": 1794936491, "event": "epoch", "ep": 27, "loss": 6.341920557476225, "hours": 0.5015226312478384}
+{"t": 1794936536, "event": "iter", "ep": 28, "it": 1750, "loss": 6.2147845832669, "lr": 3.846081383154209e-05, "mem_gb": 31.94637441635132}
+{"t": 1794936549, "event": "epoch", "ep": 28, "loss": 6.196892897288005, "hours": 0.5177500381072362}
+{"t": 1794936563, "event": "val", "ep": 28, "map": 0.6955398265893454, "map50": 0.950248865790481, "hours": 0.5214882461892234}
+{"t": 1794936563, "event": "early_stop", "ep": 28}
+{"t": 1794936563, "event": "done", "best_map": 0.6975828047339288, "best_ep": 18, "hours": 0.5214882832765579}
+{"images": 96, "boxes": 28800, "map": 0.6975828047339288, "map50": 0.9538593285654677}
+{"images": 94, "boxes": 28200}
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...d0/best/model.safetensors:   0%|          | 4.14MB /  936MB            [A[A
+
+  ...d0/best/model.safetensors:   0%|          | 4.14MB /  936MB            [A[AProcessing Files (0 / 1)      :   0%|          | 4.14MB /  936MB,  355kB/s  
+
+  ...d0/best/model.safetensors:  16%|█▌        |  148MB /  936MB            [A[AProcessing Files (0 / 1)      :  16%|█▌        |  148MB /  936MB, 9.89MB/s  
+
+  ...d0/best/model.safetensors:  31%|███       |  292MB /  936MB            [A[AProcessing Files (0 / 1)      :  31%|███       |  292MB /  936MB, 19.6MB/s  
+
+  ...d0/best/model.safetensors:  31%|███       |  292MB /  936MB            [A[AProcessing Files (0 / 1)      :  31%|███       |  292MB /  936MB, 19.3MB/s  
+
+  ...d0/best/model.safetensors:  31%|███▏      |  293MB /  936MB            [A[AProcessing Files (0 / 1)      :  31%|███▏      |  293MB /  936MB, 19.0MB/s  
+
+  ...d0/best/model.safetensors:  31%|███▏      |  293MB /  936MB            [A[AProcessing Files (0 / 1)      :  31%|███▏      |  293MB /  936MB, 18.7MB/s  
+
+  ...d0/best/model.safetensors:  31%|███▏      |  294MB /  936MB            [A[AProcessing Files (0 / 1)      :  31%|███▏      |  294MB /  936MB, 18.4MB/s  
+New Data Upload               :   0%|          |  555kB /  201MB, 38.1kB/s  [A
+
+  ...d0/best/model.safetensors:  32%|███▏      |  296MB /  936MB            [A[AProcessing Files (0 / 1)      :  32%|███▏      |  296MB /  936MB, 18.0MB/s  
+New Data Upload               :   1%|▏         | 2.77MB /  201MB,  189kB/s  [A
+
+  ...d0/best/model.safetensors:  32%|███▏      |  299MB /  936MB            [A[AProcessing Files (0 / 1)      :  32%|███▏      |  299MB /  936MB, 17.9MB/s  
+New Data Upload               :   3%|▎         | 6.09MB /  201MB,  414kB/s  [A
+
+  ...d0/best/model.safetensors:  33%|███▎      |  307MB /  936MB            [A[AProcessing Files (0 / 1)      :  33%|███▎      |  307MB /  936MB, 18.1MB/s  
+New Data Upload               :   7%|▋         | 13.3MB /  201MB,  901kB/s  [A
+
+  ...d0/best/model.safetensors:  34%|███▎      |  314MB /  936MB            [A[AProcessing Files (0 / 1)      :  34%|███▎      |  314MB /  936MB, 18.3MB/s  
+New Data Upload               :  10%|█         | 21.0MB /  201MB, 1.42MB/s  [A
+
+  ...d0/best/model.safetensors:  35%|███▌      |  328MB /  936MB            [A[AProcessing Files (0 / 1)      :  35%|███▌      |  328MB /  936MB, 18.9MB/s  
+New Data Upload               :  17%|█▋        | 34.8MB /  201MB, 2.34MB/s  [A
+
+  ...d0/best/model.safetensors:  36%|███▋      |  340MB /  936MB            [A[AProcessing Files (0 / 1)      :  36%|███▋      |  340MB /  936MB, 19.4MB/s  
+New Data Upload               :  23%|██▎       | 46.4MB /  201MB, 3.10MB/s  [A
+
+  ...d0/best/model.safetensors:  38%|███▊      |  351MB /  936MB            [A[AProcessing Files (0 / 1)      :  38%|███▊      |  351MB /  936MB, 19.9MB/s  
+New Data Upload               :  29%|██▉       | 58.0MB /  201MB, 3.84MB/s  [A
+
+  ...d0/best/model.safetensors:  39%|███▉      |  363MB /  936MB            [A[AProcessing Files (0 / 1)      :  39%|███▉      |  363MB /  936MB, 20.3MB/s  
+New Data Upload               :  35%|███▍      | 69.6MB /  201MB, 4.57MB/s  [A
+
+  ...d0/best/model.safetensors:  40%|████      |  376MB /  936MB            [A[AProcessing Files (0 / 1)      :  40%|████      |  376MB /  936MB, 20.8MB/s  
+New Data Upload               :  41%|████      | 82.3MB /  201MB, 5.37MB/s  [A
+
+  ...d0/best/model.safetensors:  42%|████▏     |  391MB /  936MB            [A[AProcessing Files (0 / 1)      :  42%|████▏     |  391MB /  936MB, 21.5MB/s  
+New Data Upload               :  49%|████▊     | 97.8MB /  201MB, 6.34MB/s  [A
+
+  ...d0/best/model.safetensors:  43%|████▎     |  406MB /  936MB            [A[AProcessing Files (0 / 1)      :  43%|████▎     |  406MB /  936MB, 22.2MB/s  
+New Data Upload               :  56%|█████▌    |  113MB /  201MB, 7.26MB/s  [A
+
+  ...d0/best/model.safetensors:  45%|████▍     |  419MB /  936MB            [A[AProcessing Files (0 / 1)      :  45%|████▍     |  419MB /  936MB, 22.7MB/s  
+New Data Upload               :  63%|██████▎   |  126MB /  201MB, 8.03MB/s  [A
+
+  ...d0/best/model.safetensors:  48%|████▊     |  446MB /  936MB            [A[AProcessing Files (0 / 1)      :  48%|████▊     |  446MB /  936MB, 24.2MB/s  
+New Data Upload               :  66%|██████▌   |  133MB /  201MB, 8.35MB/s  [A
+
+  ...d0/best/model.safetensors:  65%|██████▍   |  607MB /  936MB            [A[AProcessing Files (0 / 1)      :  65%|██████▍   |  607MB /  936MB, 34.8MB/s  
+New Data Upload               :  70%|███████   |  141MB /  201MB, 8.81MB/s  [A
+
+  ...d0/best/model.safetensors:  83%|████████▎ |  774MB /  936MB            [A[AProcessing Files (0 / 1)      :  83%|████████▎ |  774MB /  936MB, 45.7MB/s  
+New Data Upload               :  74%|███████▎  |  148MB /  201MB, 9.12MB/s  [A
+
+  ...d0/best/model.safetensors:  94%|█████████▍|  883MB /  936MB            [A[AProcessing Files (0 / 1)      :  94%|█████████▍|  883MB /  936MB, 52.4MB/s  
+New Data Upload               :  75%|███████▍  |  155MB /  207MB, 9.41MB/s  [A
+
+  ...d0/best/model.safetensors:  95%|█████████▌|  890MB /  936MB            [A[AProcessing Files (0 / 1)      :  95%|█████████▌|  890MB /  936MB, 52.0MB/s  
+New Data Upload               :  78%|███████▊  |  161MB /  207MB, 9.71MB/s  [A
+
+  ...d0/best/model.safetensors:  96%|█████████▌|  901MB /  936MB            [A[AProcessing Files (0 / 1)      :  96%|█████████▌|  901MB /  936MB, 51.8MB/s  
+New Data Upload               :  83%|████████▎ |  172MB /  207MB, 10.3MB/s  [A
+
+  ...d0/best/model.safetensors:  97%|█████████▋|  909MB /  936MB            [A[AProcessing Files (0 / 1)      :  97%|█████████▋|  909MB /  936MB, 51.5MB/s  
+New Data Upload               :  87%|████████▋ |  180MB /  207MB, 10.7MB/s  [A
+
+  ...d0/best/model.safetensors:  98%|█████████▊|  918MB /  936MB            [A[AProcessing Files (0 / 1)      :  98%|█████████▊|  918MB /  936MB, 51.2MB/s  
+New Data Upload               :  91%|█████████ |  189MB /  207MB, 11.1MB/s  [A
+
+  ...d0/best/model.safetensors:  99%|█████████▉|  926MB /  936MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▉|  926MB /  936MB, 50.9MB/s  
+New Data Upload               :  95%|█████████▌|  197MB /  207MB, 11.5MB/s  [A
+
+  ...d0/best/model.safetensors: 100%|█████████▉|  933MB /  936MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  933MB /  936MB, 50.5MB/s  
+New Data Upload               :  98%|█████████▊|  204MB /  207MB, 11.7MB/s  [A
+
+  ...d0/best/model.safetensors: 100%|█████████▉|  936MB /  936MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  936MB /  936MB, 49.9MB/s  
+New Data Upload               : 100%|█████████▉|  207MB /  207MB, 11.8MB/s  [A
+
+  ...d0/best/model.safetensors: 100%|██████████|  936MB /  936MB            [A[AProcessing Files (1 / 1)      : 100%|██████████|  936MB /  936MB, 45.7MB/s  
+New Data Upload               : 100%|██████████|  207MB /  207MB, 10.8MB/s  [AProcessing Files (1 / 1)      : 100%|██████████|  936MB /  936MB, 45.7MB/s  
+New Data Upload               : 100%|██████████|  207MB /  207MB, 10.8MB/s  
+  ...d0/best/model.safetensors: 100%|██████████|  936MB /  936MB            
+pushed /workspace/runs/peft_frac50_d0/best -> ortizeg/ffm-mmgdino-peft_frac50_d0

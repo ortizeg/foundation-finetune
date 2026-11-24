@@ -1,0 +1,42 @@
+{
+  "trainable_params": 9214086,
+  "total_params": 72886377,
+  "train_hours": 0.13594241473409865,
+  "model": "yoloworld",
+  "arm": "peft",
+  "lr0": 0.001,
+  "epochs": 40,
+  "batch": 8,
+  "imgsz": 1280,
+  "names": [
+    "person",
+    "basketball",
+    "referee",
+    "basketball hoop",
+    "jersey number on a uniform"
+  ],
+  "freeze": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21"
+  ]
+}

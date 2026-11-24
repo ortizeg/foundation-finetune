@@ -1,0 +1,12 @@
+{
+  "mAP_50_95": 1.0,
+  "mAP_50": 1.0,
+  "mAP_75": 1.0,
+  "per_class_ap50": {
+    "player": 1.0,
+    "ball": 1.0,
+    "referee": 1.0,
+    "rim": 1.0,
+    "number": 1.0
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "slug": "mmgdino",
+  "arm": "full",
+  "model_id": "openmmlab-community/mm_grounding_dino_base_all",
+  "model": "MM-Grounding-DINO Swin-B (all-data pretraining), HF transformers port",
+  "upstream": [
+    "Implementation route: HF transformers port (route b), custom training loop in train.py.",
+    "transformers: https://github.com/huggingface/transformers  version 4.57.3 (pip, pinned; 5.x needs torch>=2.6, the box image has 2.5.1)",
+    "model: https://huggingface.co/openmmlab-community/mm_grounding_dino_base_all  revision b32293f50a56f7218d9f73ff940ffb9eba84d63c",
+    "original: https://github.com/open-mmlab/mmdetection/tree/main/configs/mm_grounding_dino (MM-Grounding-DINO, Swin-B, \"all\" pretraining data)"
+  ],
+  "hf_checkpoint": "ortizeg/ffm-mmgdino-full (private)",
+  "arm_definition": "All parameters trained (Swin-B and BERT at lr x 0.1 of the head lr, AdamW, grad clip 0.1).",
+  "trainable_params": 232976283,
+  "total_params": 232976283,
+  "trainable_fraction": 1.0,
+  "text_prompt": "basketball player. basketball. referee. basketball hoop. jersey number.",
+  "image_size": "train: shortest side random in 672,704,736,768,800,832,864,896 (max long side 1600) + hflip; eval/test: shortest side 800 (1422x800 for 1920x1080)",
+  "epochs_max": 40,
+  "selected_epoch": 14,
+  "lr": 0.0001,
+  "backbone_text_lr_mult": 0.1,
+  "batch_size": 4,
+  "optimizer": "AdamW wd 0.0001, warmup 200 iters, cosine, clip 0.1, bf16 autocast, aux decoder losses on, two-stage encoder loss on",
+  "early_stopping": "val mAP every 2 epochs, patience 5 evals",
+  "seed": 0,
+  "gpu": "1x RTX A6000 48GB (vast.ai)",
+  "train_hours": 1.52,
+  "cost_usd": 1.52,
+  "val_metrics_monitor_pycocotools": {
+    "map": 0.7122837249931637,
+    "map50": 0.969315298322867
+  },
+  "val_metrics": {
+    "mAP_50_95": 0.7126721143722534,
+    "mAP_50": 0.9698673486709595,
+    "mAP_75": 0.822333812713623,
+    "per_class_ap50": {
+      "player": 0.9858905673027039,
+      "ball": 0.9210720062255859,
+      "referee": 0.9797453284263611,
+      "rim": 0.982938826084137,
+      "number": 0.9796899557113647
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.744264543056488,
+    "mAP_50": 0.9642983078956604,
+    "mAP_75": 0.8678813576698303,
+    "per_class_ap50": {
+      "player": 0.9821825623512268,
+      "ball": 0.9131609797477722,
+      "referee": 0.9666822552680969,
+      "rim": 1.0,
+      "number": 0.9594656229019165
+    }
+  },
+  "decode": "class score = mean sigmoid over the phrase's tokens (mmdet convention); top-300 over 900 queries x 5 classes; threshold 0.01; no NMS; no tiling",
+  "confidence": "real model score (see decode)",
+  "selection_note": "Two full runs, chosen on val. Run A (this checkpoint): lr 1e-4, backbone/text lr 1e-5, best val epoch 14; train loss diverged after epoch ~16 and val dropped to 0.63 at epoch 20; early-stopped at epoch 24. Run B: lr 5e-5 (backbone/text 5e-6), 30 epochs, stable, best val 0.7111 at epoch 30 (pycocotools monitor). A beat B on val 0.7123 vs 0.7111 (noise-level), so A was selected and is the only full checkpoint predicted on test. Run B logs: results/mmgdino/full/alt_run_lr5e-5/.",
+  "train_hours_note": "train_hours is run A only; run B took another 1.87 h. cost_usd covers both runs plus a share of setup/smoke time.",
+  "total_gpu_hours_both_runs": 3.39,
+  "latency_t4_median_ms": 466.2,
+  "latency_note": "timed on the peft checkpoint; same architecture/input size for both arms"
+}

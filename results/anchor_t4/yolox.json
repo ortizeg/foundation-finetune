@@ -1,0 +1,20 @@
+{
+  "onnx": "yolox_m_basketball_640.onnx",
+  "trt_version": "10.3.0",
+  "precision": "fp16",
+  "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent)",
+  "gpu": "Tesla T4",
+  "runs": [
+    {
+      "median_ms": 5.826335906982422,
+      "p99_ms": 5.996096134185791,
+      "iters": 1000
+    },
+    {
+      "median_ms": 5.83955192565918,
+      "p99_ms": 6.001760005950928,
+      "iters": 1000
+    }
+  ],
+  "reported_median_ms": 5.83955192565918
+}

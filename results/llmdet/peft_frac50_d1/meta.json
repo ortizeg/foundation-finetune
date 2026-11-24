@@ -1,0 +1,211 @@
+{
+  "model": "LLMDet-large (Swin-L), HF transformers port",
+  "model_id": "iSEE-Laboratory/llmdet_large",
+  "upstream": {
+    "repo": "https://github.com/iSEE-Laboratory/LLMDet",
+    "code_path": "transformers==4.57.1 MMGroundingDinoForObjectDetection (no upstream mmdet clone); kernels==0.10.5 kernels-community/deformable-detr@a4431ff2"
+  },
+  "prompt": "player . ball . referee . rim . number .",
+  "arm": "peft",
+  "arm_definition": "Swin-L image backbone (model.backbone) and BERT text encoder (model.text_backbone) frozen and kept in eval mode; trained: input projections/neck, fusion encoder, decoder, query embeddings, text projection, class/box heads (incl. two-stage encoder heads).",
+  "trainable_params": 38959779,
+  "total_params": 343052631,
+  "trainable_fraction": 0.1135679352944534,
+  "image_size": {
+    "train_short_side": "480,512,544,576,608,640,672,704,736,768,800",
+    "test_short_side": "800",
+    "long_cap": "1333"
+  },
+  "augmentation": "horizontal flip p=0.5, multi-scale short side",
+  "optimizer": "AdamW lr 0.0001 (backbone/text x0.1 in full), wd 0.0001, cosine with 200 warmup steps, grad clip 0.1, bf16 autocast",
+  "batch": "2 x accum 2 = 4",
+  "epochs_max": 38,
+  "epochs_run": 21,
+  "early_stop_rule": "lead's rule: stop when val mAP@50:95 has not improved for 5 consecutive epochs, or at the epoch cap (38; cosine schedule spans the cap); patience may not stop before epoch 21 (E3 step floor: 60% of the full seed-0 peft run's 2088 steps)",
+  "steps_per_epoch": 62,
+  "optimizer_steps": 1312,
+  "n_train_images": 250,
+  "subset": "frac50_draw1",
+  "subset_info": {
+    "fraction_target": 0.5,
+    "draw_seed": 1,
+    "clips": [
+      "boston-celtics-new-york-knicks-game-1-q1-03_16-03_11",
+      "boston-celtics-new-york-knicks-game-1-q2-08_43-08_38",
+      "boston-celtics-new-york-knicks-game-4-q1-00_05-00_01",
+      "boston-celtics-new-york-knicks-game-4-q1-00_57-00_54",
+      "boston-celtics-new-york-knicks-game-4-q1-05_27-05_21",
+      "boston-celtics-new-york-knicks-game-4-q2-06_31-06_22",
+      "boston-celtics-orlando-magic-game-4-q1-05_31-05_24",
+      "boston-celtics-orlando-magic-game-4-q1-08_18-08_14"
+    ],
+    "n_clips": 8,
+    "n_images": 250,
+    "n_annotations": 5089,
+    "image_fraction": 0.5387931034482759
+  },
+  "train_image_fraction": 0.5387931034482759,
+  "round": "2",
+  "selected_epoch": 12,
+  "selection": "best val mAP@50:95 (pycocotools monitor, maxDets 300) over epochs",
+  "seed": 0,
+  "gpu": "RTX 6000 Ada 48GB (vast.ai)",
+  "train_hours": 0.438,
+  "cost_usd_train_compute": 0.27,
+  "dph": 0.622,
+  "decode": "closed-set: per-class score = mean sigmoid over the class phrase's tokens; top 300 (query, class) pairs with score >= 0.01; no NMS; real model scores",
+  "val_metrics": {
+    "mAP_50_95": 0.7203327417373657,
+    "mAP_50": 0.9685810804367065,
+    "mAP_75": 0.8411322236061096,
+    "per_class_ap50": {
+      "player": 0.9761360883712769,
+      "ball": 0.9140983819961548,
+      "referee": 0.9806167483329773,
+      "rim": 0.9984767436981201,
+      "number": 0.9735774397850037
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.7516794204711914,
+    "mAP_50": 0.9535284042358398,
+    "mAP_75": 0.8776171803474426,
+    "per_class_ap50": {
+      "player": 0.9718183875083923,
+      "ball": 0.8679803609848022,
+      "referee": 0.9705212116241455,
+      "rim": 0.9988413453102112,
+      "number": 0.9584805369377136
+    }
+  },
+  "val_history": [
+    {
+      "epoch": 1,
+      "loss": 8.16581019973755,
+      "val_map": 0.5911008578776568,
+      "val_map50": 0.8125346464014115
+    },
+    {
+      "epoch": 2,
+      "loss": 6.281426795959472,
+      "val_map": 0.6485714258446242,
+      "val_map50": 0.8937748943394013
+    },
+    {
+      "epoch": 3,
+      "loss": 5.112847560882568,
+      "val_map": 0.6693463611242402,
+      "val_map50": 0.9279119078320802
+    },
+    {
+      "epoch": 4,
+      "loss": 4.641666408538819,
+      "val_map": 0.6809153128298918,
+      "val_map50": 0.9365337402920368
+    },
+    {
+      "epoch": 5,
+      "loss": 4.459483222961426,
+      "val_map": 0.6763575167097309,
+      "val_map50": 0.9491268558501407
+    },
+    {
+      "epoch": 6,
+      "loss": 4.5288944396972655,
+      "val_map": 0.6819322994292785,
+      "val_map50": 0.943199797573684
+    },
+    {
+      "epoch": 7,
+      "loss": 4.684848245620728,
+      "val_map": 0.6996136537929724,
+      "val_map50": 0.9511070116690061
+    },
+    {
+      "epoch": 8,
+      "loss": 4.9302620048522945,
+      "val_map": 0.7022345714026818,
+      "val_map50": 0.9508710120590766
+    },
+    {
+      "epoch": 9,
+      "loss": 5.2512899627685545,
+      "val_map": 0.6907121104938115,
+      "val_map50": 0.9469462342016253
+    },
+    {
+      "epoch": 10,
+      "loss": 5.642494354248047,
+      "val_map": 0.6760803190652525,
+      "val_map50": 0.947207397783296
+    },
+    {
+      "epoch": 11,
+      "loss": 5.454303733825683,
+      "val_map": 0.7099221904540045,
+      "val_map50": 0.9557390874725867
+    },
+    {
+      "epoch": 12,
+      "loss": 5.287811580657959,
+      "val_map": 0.720024964487416,
+      "val_map50": 0.9683053403549694
+    },
+    {
+      "epoch": 13,
+      "loss": 5.26618737411499,
+      "val_map": 0.7062611825138896,
+      "val_map50": 0.9640318148413506
+    },
+    {
+      "epoch": 14,
+      "loss": 5.5170219612121585,
+      "val_map": 0.6914237246911412,
+      "val_map50": 0.9507789084299528
+    },
+    {
+      "epoch": 15,
+      "loss": 5.415948047637939,
+      "val_map": 0.7020987648417875,
+      "val_map50": 0.9561497386345206
+    },
+    {
+      "epoch": 16,
+      "loss": 5.3097229690551755,
+      "val_map": 0.703165524128969,
+      "val_map50": 0.9610715750508905
+    },
+    {
+      "epoch": 17,
+      "loss": 5.362362125396729,
+      "val_map": 0.6955127668595331,
+      "val_map50": 0.9510108179071625
+    },
+    {
+      "epoch": 18,
+      "loss": 5.247194484710693,
+      "val_map": 0.7006322524300503,
+      "val_map50": 0.9534939491345729
+    },
+    {
+      "epoch": 19,
+      "loss": 5.11743635559082,
+      "val_map": 0.6949792144575164,
+      "val_map50": 0.9535307469218254
+    },
+    {
+      "epoch": 20,
+      "loss": 5.248937278747559,
+      "val_map": 0.7008896348594277,
+      "val_map50": 0.9595596917500951
+    },
+    {
+      "epoch": 21,
+      "loss": 5.17268981552124,
+      "val_map": 0.7029703373958895,
+      "val_map50": 0.9650918054454685
+    }
+  ],
+  "hf_repo": "ortizeg/ffm-llmdet-peft_frac50_d1",
+  "notes": "Round 2 (E3 data scaling), seed 0, own box 61098082 (destroyed). Test predicted once."
+}

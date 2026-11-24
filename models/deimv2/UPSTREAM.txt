@@ -1,0 +1,6 @@
+repo: https://github.com/Intellindust-AI-Lab/DEIMv2
+commit: f005f50ce565e63f6c298feccb51901a98c3d035
+init checkpoint: https://huggingface.co/Intellindust/DEIMv2_DINOv3_M_COCO (model.safetensors, revision c5db2fc6f4d9e59635cfc2effaf097bc9a293beb)
+license: Apache-2.0 (code); DINOv3-derived weights under the DINOv3 license
+note: named UPSTREAM.txt because macOS's case-insensitive FS collides UPSTREAM with the upstream/ clone dir
+L init checkpoint: https://huggingface.co/Intellindust/DEIMv2_DINOv3_L_COCO (model.safetensors, revision 6ce90ce18c14271c8ce145c35626d9a6544f881b); backbone DINOv3 ViT-S/16 (facebook/dinov3-vits16-pretrain-lvd1689m, gated, DINOv3 license) is contained in that checkpoint

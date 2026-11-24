@@ -1,0 +1,57 @@
+{
+  "tag": "fp16",
+  "trt_version": "10.3.0",
+  "fp32_norm": false,
+  "gpu": "Tesla T4",
+  "gpu_compute_runs": [
+    {
+      "median_ms": 723.0108032226562,
+      "p99_ms": 728.5189819335938,
+      "iters": 300
+    },
+    {
+      "median_ms": 721.62939453125,
+      "p99_ms": 727.9429321289062,
+      "iters": 300
+    }
+  ],
+  "e2e": {
+    "model": "SAM 3 (full) TensorRT fp16",
+    "protocol": {
+      "batch": 1,
+      "conf": 0.25,
+      "warmup_images": 10,
+      "passes": 3,
+      "images": 94,
+      "path": "PIL RGB in -> merged5 boxes out",
+      "runtime": "TensorRT 10.3.0 fp16"
+    },
+    "runs": [
+      {
+        "median_ms": 744.1601566970348,
+        "p90_ms": 746.7307168990374,
+        "mean_ms": 743.4243702970392,
+        "n": 282
+      },
+      {
+        "median_ms": 743.9671596512198,
+        "p90_ms": 744.9629222974181,
+        "mean_ms": 742.98616658883,
+        "n": 282
+      }
+    ],
+    "stable_within_10pct": true,
+    "reported_median_ms": 743.9671596512198,
+    "reported_p90_ms": 744.9629222974181,
+    "environment": {
+      "python": "3.11.13",
+      "dtype": "TRT fp16",
+      "torch": "2.7.1+cu128",
+      "cuda": "12.8",
+      "gpu": "Tesla T4",
+      "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+    },
+    "measured_at": "2026-11-17T17:10:11.043577+00:00",
+    "notes": "TensorRT engine; PIL -> GPU resize/normalise -> engine -> filter"
+  }
+}

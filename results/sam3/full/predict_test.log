@@ -1,0 +1,12 @@
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+2026-11-17 10:14:00,970 [ffm] patched vitdet.addmm_act (grad path unfused, fused dtype torch.bfloat16)
+2026-11-17 10:14:11,060 HTTP Request: HEAD https://huggingface.co/facebook/sam3/resolve/main/config.json "HTTP/1.1 200 OK"
+2026-11-17 10:14:11,136 HTTP Request: HEAD https://huggingface.co/facebook/sam3/resolve/main/sam3.pt "HTTP/1.1 302 Found"
+2026-11-17 10:14:17,033 [ffm] loaded 1106 tensors from /workspace/runs/full/checkpoints/best.pt (0 left at base)
+2026-11-17 10:14:17,624 0/94 263 boxes
+2026-11-17 10:14:19,858 20/94 240 boxes
+2026-11-17 10:14:22,068 40/94 229 boxes
+2026-11-17 10:14:24,283 60/94 300 boxes
+2026-11-17 10:14:26,506 80/94 271 boxes
+2026-11-17 10:14:27,984 wrote /workspace/out/full/test.json: 94 images, 24252 boxes, 11s

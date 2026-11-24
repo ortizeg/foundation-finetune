@@ -1,0 +1,4 @@
+2026-11-17 06:51:41.283 +00:00 | INFO     | __main__:main:41 - valid beams=1 n=96 boxes/img 20.9 63s monitor {'map': 0.5117851285718046, 'map50': 0.7468298263530203}
+2026-11-17 06:54:42.858 +00:00 | INFO     | __main__:main:41 - valid beams=3 n=96 boxes/img 20.7 168s monitor {'map': 0.5117576494898303, 'map50': 0.7478061639888229}
+2026-11-17 06:55:48.396 +00:00 | INFO     | __main__:main:41 - valid beams=1 n=96 boxes/img 20.9 53s monitor {'map': 0.6713038785258509, 'map50': 0.9167318015875657}
+2026-11-17 06:58:40.701 +00:00 | INFO     | __main__:main:41 - valid beams=3 n=96 boxes/img 20.9 160s monitor {'map': 0.6755726142328486, 'map50': 0.9145877808494214}

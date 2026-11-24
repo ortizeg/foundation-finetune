@@ -1,0 +1,19 @@
+{
+  "trainable_params": 72886361,
+  "total_params": 72886377,
+  "train_hours": 0.36873913758330873,
+  "model": "yoloworld",
+  "arm": "full",
+  "lr0": 0.0002,
+  "epochs": 80,
+  "batch": 8,
+  "imgsz": 1280,
+  "names": [
+    "person",
+    "basketball",
+    "referee",
+    "basketball hoop",
+    "jersey number on a uniform"
+  ],
+  "freeze": null
+}

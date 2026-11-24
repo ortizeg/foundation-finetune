@@ -1,0 +1,64 @@
+{
+  "slug": "mmgdino",
+  "arm": "peft",
+  "run": "peft_s2",
+  "model_id": "openmmlab-community/mm_grounding_dino_base_all",
+  "model": "MM-Grounding-DINO Swin-B (all-data pretraining), HF transformers port",
+  "upstream": [
+    "Implementation route: HF transformers port (route b), custom training loop in train.py.",
+    "transformers: https://github.com/huggingface/transformers  version 4.57.3 (pip, pinned; 5.x needs torch>=2.6, the box image has 2.5.1)",
+    "model: https://huggingface.co/openmmlab-community/mm_grounding_dino_base_all  revision b32293f50a56f7218d9f73ff940ffb9eba84d63c",
+    "original: https://github.com/open-mmlab/mmdetection/tree/main/configs/mm_grounding_dino (MM-Grounding-DINO, Swin-B, \"all\" pretraining data)"
+  ],
+  "hf_checkpoint": "ortizeg/ffm-mmgdino-peft_s2 (private)",
+  "arm_definition": "Swin-B image backbone and BERT-base text encoder frozen; trained: input projections, feature enhancer (deformable self-attn + text self-attn + bi-directional image-text fusion), text projection, query-selection head, 6-layer decoder, contrastive class heads and box heads.",
+  "trainable_params": 37204515,
+  "total_params": 232976283,
+  "trainable_fraction": 0.15969228507263977,
+  "text_prompt": "basketball player. basketball. referee. basketball hoop. jersey number.",
+  "image_size": "train: shortest side random in 672,704,736,768,800,832,864,896 (max long side 1600) + hflip; eval/test: shortest side 800 (1422x800 for 1920x1080)",
+  "epochs_max": 40,
+  "selected_epoch": 18,
+  "lr": 0.0001,
+  "backbone_text_lr_mult": null,
+  "batch_size": 4,
+  "optimizer": "AdamW wd 0.0001, warmup 200 iters, cosine, clip 0.1, bf16 autocast, aux decoder losses on, two-stage encoder loss on",
+  "early_stopping": "val mAP every 2 epochs, patience 5 evals",
+  "seed": 2,
+  "gpu": "1x RTX A6000 48GB (vast.ai)",
+  "train_hours": 1.257,
+  "cost_usd": 0.8,
+  "val_metrics_monitor_pycocotools": {
+    "map": 0.7168049360820165,
+    "map50": 0.9688150536149914
+  },
+  "val_metrics": {
+    "mAP_50_95": 0.7172855138778687,
+    "mAP_50": 0.9696713089942932,
+    "mAP_75": 0.824717104434967,
+    "per_class_ap50": {
+      "player": 0.9894064664840698,
+      "ball": 0.8929911255836487,
+      "referee": 0.987502932548523,
+      "rim": 0.9988155364990234,
+      "number": 0.9796403646469116
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.7465173006057739,
+    "mAP_50": 0.9716402292251587,
+    "mAP_75": 0.8805066347122192,
+    "per_class_ap50": {
+      "player": 0.9890878796577454,
+      "ball": 0.9169872403144836,
+      "referee": 0.9844775199890137,
+      "rim": 1.0,
+      "number": 0.9676485061645508
+    }
+  },
+  "decode": "class score = mean sigmoid over the phrase's tokens (mmdet convention); top-300 over 900 queries x 5 classes; threshold 0.01; no NMS; no tiling",
+  "confidence": "real model score (see decode)",
+  "notes": "Seed-2 repeat of the peft arm (follow-up queue item 3): exact seed-0 command, only --seed changes. Own RTX A6000 (label ffm-mmgdino-s2, $0.517/h, ~1.55 box-hours incl. one failed launch for missing scipy). Loss spike in epoch 14 (val 0.009) recovered by epoch 16; early stop after epoch 28 (best 18). Test predicted once.",
+  "selection_note": "best val at epoch 18 of 28 run (early stop, patience 5 evals)",
+  "pins_added": "scipy 1.17.1 (pip, required by the HF Hungarian matcher; not recorded for seed 0)"
+}

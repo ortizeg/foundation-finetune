@@ -1,0 +1,37 @@
+━━━━━━━╸─ 51/58 8.4it/s 6.4s<0.8s
+[K    374/450      4.79G     0.5398      0.189  0.0009287        283        640: 90% ━━━━━━━━━━╸─ 52/58 8.4it/s 6.5s<0.7s
+[K    374/450      4.79G      0.539     0.1888  0.0009287        265        640: 91% ━━━━━━━━━━╸─ 53/58 8.6it/s 6.6s<0.6s
+[K    374/450      4.79G     0.5385     0.1887  0.0009265        283        640: 93% ━━━━━━━━━━━─ 54/58 8.7it/s 6.7s<0.5s
+[K    374/450      4.79G     0.5385     0.1885  0.0009297        262        640: 95% ━━━━━━━━━━━─ 55/58 7.9it/s 6.9s<0.4s
+[K    374/450      4.79G     0.5398     0.1888  0.0009284        390        640: 97% ━━━━━━━━━━━╸ 56/58 8.5it/s 7.0s<0.2s
+[K    374/450      4.79G     0.5399      0.189  0.0009309        245        640: 98% ━━━━━━━━━━━╸ 57/58 8.1it/s 7.1s<0.1s
+[K    374/450      4.79G     0.5399      0.189  0.0009309        245        640: 100% ━━━━━━━━━━━━ 58/58 8.1it/s 7.1s
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 33% ━━━━──────── 2/6 5.2it/s 0.1s<0.8s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 67% ━━━━━━━━──── 4/6 8.1it/s 0.2s<0.2s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 6/6 15.7it/s 0.4s
+                   all         96       1953      0.945      0.909      0.952      0.718
+[34m[1mEarlyStopping: [0mTraining stopped early as no improvement observed in last 100 epochs. Best results observed at epoch 274, best model saved as best.pt.
+To update EarlyStopping(patience=100) pass a new patience value, i.e. `patience=300` or use `patience=0` to disable EarlyStopping.
+
+374 epochs completed in 0.846 hours.
+Optimizer stripped from /workspace/runs/yolo26m_e1_ep450/weights/last.pt, 44.1MB
+Optimizer stripped from /workspace/runs/yolo26m_e1_ep450/weights/best.pt, 44.1MB
+
+Validating /workspace/runs/yolo26m_e1_ep450/weights/best.pt...
+Ultralytics 8.4.21 🚀 Python-3.11.10 torch-2.15.0+cu132 CUDA:0 (NVIDIA GeForce RTX 4090, 24081MiB)
+YOLO26m summary (fused): 132 layers, 20,353,307 parameters, 0 gradients, 67.9 GFLOPs
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 33% ━━━━──────── 2/6 5.5it/s 0.1s<0.7s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 50% ━━━━━━────── 3/6 3.9it/s 2.9s<0.8s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 83% ━━━━━━━━━━── 5/6 3.2it/s 4.2s<0.3s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 6/6 1.4it/s 4.3s
+                   all         96       1953      0.947      0.914      0.954      0.728
+                player         96        951      0.981      0.948      0.979      0.835
+                  ball         88         97      0.914      0.767      0.859      0.606
+               referee         96        287      0.966      0.906      0.978       0.82
+                   rim         96         96      0.991          1      0.995      0.774
+                number         96        522      0.883       0.95       0.96      0.605
+Speed: 0.1ms preprocess, 12.6ms inference, 0.0ms loss, 0.1ms postprocess per image
+Results saved to [1m/workspace/runs/yolo26m_e1_ep450[0m
+DONE {"trainable_params": 21780598, "total_params": 21780598, "train_hours": 0.8529833952585856, "name": "yolo26m_e1_ep450", "data": "/workspace/data/merged5/yolo/data.yaml", "lr_mult": 1.0, "epochs": 450, "close_mosaic": 10, "imgsz": 640, "batch": 8, "seed": 0, "project": "/workspace/runs", "cache": "false", "lr0": 0.000714}

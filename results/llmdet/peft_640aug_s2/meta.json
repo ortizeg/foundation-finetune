@@ -1,0 +1,229 @@
+{
+  "model": "LLMDet-large (Swin-L), HF transformers port",
+  "model_id": "iSEE-Laboratory/llmdet_large",
+  "upstream": {
+    "repo": "https://github.com/iSEE-Laboratory/LLMDet",
+    "code_path": "transformers==4.57.1 MMGroundingDinoForObjectDetection (no upstream mmdet clone); kernels==0.10.5 kernels-community/deformable-detr@a4431ff2"
+  },
+  "prompt": "player . ball . referee . rim . number .",
+  "arm": "peft",
+  "arm_definition": "Swin-L image backbone (model.backbone) and BERT text encoder (model.text_backbone) frozen and kept in eval mode; trained: input projections/neck, fusion encoder, decoder, query embeddings, text projection, class/box heads (incl. two-stage encoder heads).",
+  "trainable_params": 38959779,
+  "total_params": 343052631,
+  "trainable_fraction": 0.1135679352944534,
+  "image_size": {
+    "train": "short side from the list below, long cap 640, aspect kept: 1920x1080 -> 230x409 ... 353x628, and 360x640 for 369/384 (round-1 480..800 / cap 1333 rescaled by r=640/1333=0.48012)",
+    "test": "long side 640: 640x360 (--short 800 --long-cap 640), identical to E5",
+    "train_short_side_list": "230,246,261,277,292,307,323,338,353,369,384",
+    "round1_short_side_list": "480,512,544,576,608,640,672,704,736,768,800",
+    "rescale_r": 0.48012003000750186,
+    "long_cap": 640
+  },
+  "augmentation": "horizontal flip p=0.5, multi-scale short side (rescaled round-1 jitter; 10 distinct realized sizes)",
+  "optimizer": "AdamW lr 0.0001 (backbone/text x0.1 in full), wd 0.0001, cosine with 200 warmup steps, grad clip 0.1, bf16 autocast",
+  "batch": "2 x accum 2 = 4",
+  "epochs_max": 20,
+  "epochs_run": 20,
+  "early_stop_rule": "lead's rule: stop when val mAP@50:95 has not improved for 5 consecutive epochs, or at the epoch cap (20; cosine schedule spans the cap)",
+  "steps_per_epoch": 116,
+  "optimizer_steps": 2320,
+  "n_train_images": 464,
+  "subset": "full",
+  "subset_info": null,
+  "train_image_fraction": 1.0,
+  "round": "2",
+  "selected_epoch": 19,
+  "selection": "best val mAP@50:95 (pycocotools monitor, maxDets 300) over epochs",
+  "seed": 2,
+  "gpu": "NVIDIA A100-SXM4-80GB (vast.ai)",
+  "train_hours": 0.396,
+  "cost_usd_train_compute": 0.43,
+  "dph": 1.08,
+  "decode": "closed-set: per-class score = mean sigmoid over the class phrase's tokens; top 300 (query, class) pairs with score >= 0.01; no NMS; real model scores",
+  "val_metrics": {
+    "mAP_50_95": 0.6752501726150513,
+    "mAP_50": 0.9680953621864319,
+    "mAP_75": 0.7647436261177063,
+    "per_class_ap50": {
+      "player": 0.9856679439544678,
+      "ball": 0.9053020477294922,
+      "referee": 0.9905977249145508,
+      "rim": 0.9859275221824646,
+      "number": 0.9729817509651184
+    }
+  },
+  "test_metrics": {
+    "mAP_50_95": 0.6984995603561401,
+    "mAP_50": 0.9669314622879028,
+    "mAP_75": 0.7611140608787537,
+    "per_class_ap50": {
+      "player": 0.9792938232421875,
+      "ball": 0.9249536395072937,
+      "referee": 0.9911423921585083,
+      "rim": 1.0,
+      "number": 0.9392673969268799
+    }
+  },
+  "val_history": [
+    {
+      "epoch": 1,
+      "loss": 10.380882959941339,
+      "val_map": 0.48662294359415986,
+      "val_map50": 0.7584271183727443
+    },
+    {
+      "epoch": 2,
+      "loss": 7.052170560277742,
+      "val_map": 0.5890137713775897,
+      "val_map50": 0.9135339779198907
+    },
+    {
+      "epoch": 3,
+      "loss": 6.102669812481979,
+      "val_map": 0.6112604790121036,
+      "val_map50": 0.9318233163811868
+    },
+    {
+      "epoch": 4,
+      "loss": 6.236332490526396,
+      "val_map": 0.6251081068419395,
+      "val_map50": 0.9421530522928785
+    },
+    {
+      "epoch": 5,
+      "loss": 6.102460848874059,
+      "val_map": 0.6097787636188677,
+      "val_map50": 0.9379250699138159
+    },
+    {
+      "epoch": 6,
+      "loss": 5.888115451253694,
+      "val_map": 0.6328223945425346,
+      "val_map50": 0.9490716169688946
+    },
+    {
+      "epoch": 7,
+      "loss": 6.107930300564601,
+      "val_map": 0.6353437191721341,
+      "val_map50": 0.9429905600327559
+    },
+    {
+      "epoch": 8,
+      "loss": 6.14732493408795,
+      "val_map": 0.643555758109111,
+      "val_map50": 0.9460410726371141
+    },
+    {
+      "epoch": 9,
+      "loss": 6.056449098833676,
+      "val_map": 0.6466426672326397,
+      "val_map50": 0.9540431000245146
+    },
+    {
+      "epoch": 10,
+      "loss": 5.751183865399196,
+      "val_map": 0.660669966390018,
+      "val_map50": 0.9629692453540989
+    },
+    {
+      "epoch": 11,
+      "loss": 5.743233586179799,
+      "val_map": 0.6656176660500057,
+      "val_map50": 0.9637823976620076
+    },
+    {
+      "epoch": 12,
+      "loss": 5.50067759587847,
+      "val_map": 0.6677481562487425,
+      "val_map50": 0.9668631364321988
+    },
+    {
+      "epoch": 13,
+      "loss": 5.333223636808066,
+      "val_map": 0.6711122656432106,
+      "val_map50": 0.9655669425101493
+    },
+    {
+      "epoch": 14,
+      "loss": 5.310992914027181,
+      "val_map": 0.6671863227591128,
+      "val_map50": 0.9669977548364548
+    },
+    {
+      "epoch": 15,
+      "loss": 5.346044170445409,
+      "val_map": 0.6643090111732565,
+      "val_map50": 0.9634833895860668
+    },
+    {
+      "epoch": 16,
+      "loss": 5.345045788534756,
+      "val_map": 0.6734761654585787,
+      "val_map50": 0.9667804522946071
+    },
+    {
+      "epoch": 17,
+      "loss": 5.342331214197751,
+      "val_map": 0.6726234922069123,
+      "val_map50": 0.9662120584642714
+    },
+    {
+      "epoch": 18,
+      "loss": 5.313441925007721,
+      "val_map": 0.671553804094173,
+      "val_map50": 0.9682635066783407
+    },
+    {
+      "epoch": 19,
+      "loss": 5.27740816104001,
+      "val_map": 0.674708946243863,
+      "val_map50": 0.9674168775272746
+    },
+    {
+      "epoch": 20,
+      "loss": 5.330861680466553,
+      "val_map": 0.674303449921636,
+      "val_map50": 0.9681140943244783
+    }
+  ],
+  "hf_repo": "ortizeg/ffm-llmdet-peft_640aug_s2",
+  "notes": "Round 2 E6 (E5 + matched augmentation): E5 peft recipe (long cap 640 train and eval, eval 640x360) with round-1 train short sides rescaled by r=640/1333, alone on its own box (label ffm-llmdet-e6-peft_640aug_s2). Test predicted once.",
+  "experiment": "E6",
+  "train_shape_stats": {
+    "n_batches": 200,
+    "n_distinct": 10,
+    "min_hw": [
+      230,
+      409
+    ],
+    "max_hw": [
+      360,
+      640
+    ],
+    "counts": {
+      "230x409": 25,
+      "246x437": 11,
+      "261x464": 23,
+      "277x492": 13,
+      "292x519": 17,
+      "307x546": 22,
+      "323x574": 12,
+      "338x601": 18,
+      "353x628": 25,
+      "360x640": 34
+    }
+  },
+  "input_shape": {
+    "log_lines": [
+      "SHAPE train batch pixel_values=(2, 3, 230, 409) short=230 long_cap=640",
+      "SHAPESTATS {\"n_batches\": 200, \"n_distinct\": 10, \"min_hw\": [230, 409], \"max_hw\": [360, 640], \"counts\": {\"230x409\": 25, \"246x437\": 11, \"261x464\": 23, \"277x492\": 13, \"292x519\": 17, \"307x546\": 22, \"323x574\": 12, \"338x601\": 18, \"353x628\": 25, \"360x640\": 34}}",
+      "SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080"
+    ],
+    "predict_lines": [
+      "SHAPE predict valid pixel_values=(1, 3, 360, 640) orig=1920x1080",
+      "SHAPE predict test pixel_values=(1, 3, 360, 640) orig=1920x1080"
+    ]
+  },
+  "box_hours": 0.53,
+  "cost_usd_box": 0.57
+}
