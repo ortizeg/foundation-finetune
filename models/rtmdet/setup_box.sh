@@ -6,7 +6,9 @@
 # checkpoint (sha256 checked).
 set -euo pipefail
 cd /workspace
-pip install -q "torch==2.1.2" "torchvision==0.16.2" --index-url https://download.pytorch.org/whl/cu121 2>&1 | tail -2
+# torch 2.1.2 on PyPI is the cu121 build; download.pytorch.org is unreachable from some vast hosts. Retry for flaky networks.
+for i in 1 2 3 4 5 6; do pip install -q "torch==2.1.2" "torchvision==0.16.2" 2>&1 | tail -2
+  python3 -c "import torch,sys;sys.exit(not torch.__version__.startswith('2.1.2'))" && break; sleep 30; done
 pip install -q "numpy==1.26.4" "mmengine==0.10.4" "mmcv==2.1.0" -f https://download.openmmlab.com/mmcv/dist/cu121/torch2.1/index.html 2>&1 | tail -2
 pip install -q "mmdet==3.3.0" "numpy==1.26.4" pycocotools "huggingface_hub<1" opencv-python-headless "torch==2.1.2" "torchvision==0.16.2" 2>&1 | tail -2
 [ -s rtmdet_m_coco.pth ] || curl -sSfL --retry 3 --max-time 600 -o rtmdet_m_coco.pth \
