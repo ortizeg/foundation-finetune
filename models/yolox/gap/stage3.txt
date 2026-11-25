@@ -1,0 +1,4 @@
+gap_qiou obj_target iou
+gap_qfl obj_target qfl
+gap_noaug60 no_aug_epochs 60
+gap_tal assigner tal

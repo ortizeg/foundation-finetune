@@ -1,4 +1,4 @@
-"""Per GT: among same-class candidates with IoU>=0.5, Spearman(IoU, score) for obj, cls, obj*cls."""
+"""python iou_corr.py [arm prefix, default yolox_e1]. Per GT: among same-class candidates with IoU>=0.5, Spearman(IoU, score) for obj, cls, obj*cls."""
 import sys
 from pathlib import Path
 import numpy as np
@@ -7,10 +7,11 @@ G = Path("/Users/ortizeg/1Projects/⛹️‍♂️ Next Play/code/foundation-fin
 sys.path.insert(0, str(G))
 from diag import CLASSES, iou_mat, load_gt  # noqa: E402
 from post import load_raw  # noqa: E402
+ARM = sys.argv[1] if len(sys.argv) > 1 else "yolox_e1"
 gt = load_gt("test")
 res = {c: {"obj": [], "cls": [], "prod": []} for c in range(5)}
 for s in range(3):
-    orig, _, _ = load_raw(f"yolox_e1_s{s}", "test")
+    orig, _, _ = load_raw(f"{ARM}_s{s}", "test")
     for k, c in orig.items():
         g = gt[k]
         gb, gc = (g["boxes"], g["cls"]) if isinstance(g, dict) else g
