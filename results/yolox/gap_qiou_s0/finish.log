@@ -1,0 +1,10 @@
+start 2026-11-25T02:17:51Z gap_qiou_s0 seed 0 batch 16 opts input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 obj_target iou
+ckpt start_epoch 178 best_ap 0.6849966668992117
+wrote /workspace/out/gap_qiou_s0/valid.json 96 images 2182 boxes
+ckpt start_epoch 178 best_ap 0.6849966668992117
+wrote /workspace/out/gap_qiou_s0/test.json 94 images 2290 boxes
+/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py:9662: UserWarning: Warnings while validating metadata in README.md:
+- empty or missing yaml metadata in repo card
+  warnings.warn(f"Warnings while validating metadata in README.md:\n{message}")
+pushed ortizeg/ffm-yolox-gap_qiou_s0
+FINISHED gap_qiou_s0 2026-11-25T02:49:14Z

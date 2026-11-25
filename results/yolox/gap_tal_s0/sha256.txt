@@ -1,0 +1,2 @@
+c2909d5c6308bcaeba149d851ceb624d5e17d4974d5f04dfa4cef3d1a3f6818d  /workspace/out/gap_tal_s0/best_ckpt.pth
+1588a81d774a7c2b2df7e51e151e2e1d1505762bd152c8ba07cfd9325b2f10d5  /workspace/out/gap_tal_s0/yolox_m_gap_tal_s0_640.onnx

@@ -189,6 +189,25 @@ Both heads track localisation quality only weakly, and the class head, despite i
 *worse* than objectness. The ranking headroom is real but no mix of the existing scores reaches it; it needs a
 score trained for it (IoU-aware objectness / quality focal loss), which is a head change and a retrain.
 
+### P2 stage 3: head changes (test, 640, Soft-NMS 0.3 unless noted)
+
+E1 reference: Soft-NMS 0.7059 (3 seeds), mAP75 0.822; YOLO26m mAP75 0.855.
+
+| arm | change | seeds | val Soft-NMS | test published | test Soft-NMS | test mAP75 |
+|---|---|---:|---:|---:|---:|---:|
+| E1 | baseline | 3 | | 0.6920 | 0.7059 | 0.822 |
+| gap_qiou | objectness target = IoU (BCE) | 3 | | 0.6874 | 0.7010 | 0.816 |
+| gap_qfl | objectness = quality focal loss on IoU | 2 (s0 lost) | 0.6911 | 0.6968 | 0.7053 (E1 same seeds 0.7094) | 0.815 |
+| gap_noaug60 | no-aug tail 15 → 60 epochs | 3 | 0.6828 | 0.6871 | 0.7012 | 0.823 |
+| gap_tal | TOOD task-aligned assigner (clean-room) | 3 | 0.6666 | 0.6746 | 0.6871 | 0.803 |
+
+Nothing beats E1 on test. QFL's published-NMS number is the best of any arm (+0.5 pt), but under Soft-NMS it trails
+E1 on the same seeds by 0.4 pt. The TAL assigner loses 1.9 pt. Its candidates are sparser (fewer than 5 candidates
+at IoU ≥ 0.5 for most GTs, so `iou_corr.py` covers only 325 GTs), which is the intended effect of TAL but did not
+translate into ranking quality on this dataset with YOLOX's schedule. IoU-aware objectness leaves the score–IoU
+correlation unchanged (player 0.22, ball 0.35, rim 0.50), and the longer no-aug tail does too (0.25 / 0.37 / 0.47).
+Conclusion: the 3.7 pt gap is not closed by YOLOX-side loss or assignment changes at this budget.
+
 ## Status
 
 - [x] P0 diagnosis
@@ -196,4 +215,5 @@ score trained for it (IoU-aware objectness / quality focal loss), which is a hea
 - [x] P2 stage 1: no knob moves test; val gains are selection noise
 - [ ] P2 stage 2: not run (stage 1 gave nothing to combine on test)
 - [x] P3 rescoring: no gain; existing scores correlate weakly with IoU
+- [x] P2 stage 3: QFL / IoU objectness / long no-aug tail / TAL assigner: none beats E1 on test
 - [ ] Write-up: where and why YOLOX-M lags, and what closes it
