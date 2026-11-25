@@ -1,0 +1,2 @@
+3a06fc36406bb0d26fb3ae33857486ae781f33878c59975aa4d2acdb6ba8ce9f  /workspace/out/gap_ota_s0/best_ckpt.pth
+0865f0e46a97e06c4accc9478a3cba4aa232c1dd80202a9afd31489e63b918c7  /workspace/out/gap_ota_s0/yolox_m_gap_ota_s0_640.onnx

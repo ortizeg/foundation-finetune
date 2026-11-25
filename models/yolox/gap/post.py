@@ -206,6 +206,7 @@ def main() -> None:
     p.add_argument("--split", required=True)
     p.add_argument("--size", type=int, required=True)
     p.add_argument("--only", nargs="*")
+    p.add_argument("--arms", nargs="*", help="raw-dump arm names (default: the tuned E1 arms at --size)")
     p.add_argument("--out", type=Path)
     p.add_argument("--dump-dir", type=Path, help="write harness-format dumps for each variant/seed here")
     a = p.parse_args()
@@ -213,7 +214,7 @@ def main() -> None:
 
     logger.remove()
     gt = load_gt(a.split)
-    arms = [f"yolox_e1_s{s}" if a.size == 640 else f"yolox_e1_1280_s{s}" for s in range(3)]
+    arms = a.arms or [f"yolox_e1_s{s}" if a.size == 640 else f"yolox_e1_1280_s{s}" for s in range(3)]
     raws = [load_raw(arm, a.split) for arm in arms]
     V = variant_fns()
     res = {}

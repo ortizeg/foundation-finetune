@@ -4,3 +4,4 @@ gap_l1 l1_from_start 1
 gap_ota simota_topk 20 center_radius 2.5
 gap_lr8 basic_lr_per_img 5e-05
 gap_lr16 basic_lr_per_img 0.0001
+gap_lr32 basic_lr_per_img 0.0002

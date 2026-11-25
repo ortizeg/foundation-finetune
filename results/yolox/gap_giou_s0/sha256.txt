@@ -1,0 +1,2 @@
+3b124dd4e3d1f09d397774a0339a7f7271f84ecc84ca60631e56ab5aa6a4b3c6  /workspace/out/gap_giou_s0/best_ckpt.pth
+a3d7b6d2f382f1a664d5eb2d94d58681009fc923aa86296456e39e48388e4ed2  /workspace/out/gap_giou_s0/yolox_m_gap_giou_s0_640.onnx

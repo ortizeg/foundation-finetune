@@ -109,10 +109,63 @@ combination at 1280 (3 seeds).
 Budget: stage 1 is 18 boxes at about $0.6 each (about 50 min each on an A100 or 4090), about $11. Stage 2 is about $15.
 Every box is harvested and destroyed as soon as it finishes (the last YOLOX run lost $26 to idle boxes).
 
+### P2 stage-1 results
+
+All arms are 3 seeds on the 640 E1 recipe through the gap exp. Every arm's test was predicted once, and nothing
+was chosen on test. Own AP, matching the harness to 4 decimals. Val is scored with the published post-processing
+(the plan's rule); test is reported both ways.
+
+| arm | val mean | Δ val vs E1 | test (published NMS) | test (Soft-NMS 0.3) | test mAP@75 (Soft-NMS) |
+|---|---:|---:|---:|---:|---:|
+| **E1 baseline** | 0.6663 | | **0.6920** | **0.7059** | 0.822 |
+| `gap_lr16` lr ×16 | 0.6850 | **+1.9** | 0.6885 | 0.7021 | 0.834 |
+| `gap_reg10` reg weight 10 | 0.6776 | +1.1 | 0.6839 | 0.6980 | 0.817 |
+| `gap_ota` topk 20, radius 2.5 | 0.6748 | +0.8 | 0.6741 | 0.6903 | 0.801 |
+| `gap_giou` GIoU | 0.6728 | +0.7 | 0.6864 | 0.7001 | 0.821 |
+| `gap_lr8` lr ×8 | 0.6725 | +0.6 | 0.6822 | 0.6960 | 0.821 |
+| `gap_lr32` lr ×32 (seed 0 only; s1/s2 never started) | 0.6724 | +0.6 | | | |
+| `gap_l1` L1 from epoch 0 | diverged | | | | |
+| *YOLO26m tuned* | | | *0.7290* | | *0.855* |
+
+Reading:
+- **No training knob moves test.** lr ×16 and reg ×10 pass the val rule (+1.9, +1.1). On test, every arm is at or
+  below E1 (−0.4 to −1.8 pt), inside or near the test seed spread (sd ≈ 0.008). On val, lr peaks at ×16
+  (×8 0.673, ×16 0.685, ×32 0.672).
+- **Val does not predict test here.** Each arm selects its checkpoint on the same 96 val images it is compared
+  on, so val deltas of 1–2 pt are partly selection noise. Any further knob needs a selection that does not reuse
+  val (cross-validation over train+val clips, for example), or it will repeat this.
+- Soft-NMS adds +1.3–1.6 pt on top of every trained arm, so the post-processing gain is independent of training.
+- `gap_l1` diverged: the L1 target `log(w / stride)` hits `inf` on mosaic-clipped boxes from epoch 18 (all 3 seeds),
+  likely why YOLOX only enables L1 after mosaic stops. Fixing it would mean editing YOLOX code, so it was dropped.
+  Logs are in `results/yolox/gap_l1_s*/`.
+- Cost about $13 of vast credit, including about $2 of duplicate boxes. The launcher's retry wrapper re-rented a box
+  whenever a hung post-`STARTED` ssh dropped. Never wrap `launch_arm.sh` in a retry loop. Checkpoints and ONNX are in
+  private HF `ortizeg/ffm-yolox-gap_<knob>_s<seed>`.
+
+### Box tightness: ranking or regression? (`models/yolox/gap/rank_vs_reg.py`, test, 3 seeds)
+
+For each GT box, over the raw candidates of its class: the tightest candidate the network produced (max IoU),
+the highest-scoring candidate overlapping the GT (what NMS keeps), and a score-weighted vote of its neighbours.
+
+| class (640) | tightest | top-scored | vote | share ≥ 0.75 IoU: tightest / top |
+|---|---:|---:|---:|---|
+| player | 0.916 | 0.886 | 0.887 | 0.963 / 0.906 |
+| ball | 0.845 | 0.811 | 0.812 | 0.856 / 0.767 |
+| referee | 0.924 | 0.905 | 0.907 | 0.982 / 0.971 |
+| rim | 0.891 | 0.866 | 0.865 | 0.986 / 0.957 |
+| number | 0.828 | 0.797 | 0.797 | 0.812 / 0.720 |
+
+At 1280 the pattern is the same: a 2–3 pt IoU gap between tightest and top-scored. In every class, a box about 3 IoU
+points tighter than the kept one already exists among the candidates, but it scores lower. YOLO26m's kept player
+boxes average 0.916 IoU, the same as YOLOX-M's *tightest* candidate. So a good part of the tightness gap is
+**ranking**: YOLOX-M's score (obj × cls) does not track localisation quality. Box voting doesn't fix it, since
+it averages in the loose boxes too. Caveat: the max over many candidates is an optimistic oracle, so the true
+ranking headroom is below the 3-pt gap.
+
 ## Status
 
 - [x] P0 diagnosis
 - [x] P1 post-processing sweep, val → test (Soft-NMS 0.3: gap 3.7 → 2.3 at 640, 3.8 → 2.5 at 1280)
-- [ ] P2 stage 1 (needs a vast 2FA session)
-- [ ] P2 stage 2
+- [x] P2 stage 1: no knob moves test; val gains are selection noise
+- [ ] P2 stage 2: not run (stage 1 gave nothing to combine on test)
 - [ ] Write-up: where and why YOLOX-M lags, and what closes it

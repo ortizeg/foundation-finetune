@@ -1,0 +1,2 @@
+92cd4e0e387cccc7acb530ae3a0f90b761458eddeec2721a8e1d8c482da76a2e  /workspace/out/gap_lr8_s2/best_ckpt.pth
+75dc715335c49e578b85a29eb493be2af8c6adb897c05fbd64fe20faa8c72735  /workspace/out/gap_lr8_s2/yolox_m_gap_lr8_s2_640.onnx

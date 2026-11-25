@@ -1,0 +1,2 @@
+4755e5a07e0e4bcd63a735b0ec53bf539ccf338639a7170f0fc81d1c11b9c3b5  /workspace/out/gap_ota_s2/best_ckpt.pth
+5ac826dc2aa675ed335a5bb2a55813768e2afacd463813dd0b5493f973f0a6e4  /workspace/out/gap_ota_s2/yolox_m_gap_ota_s2_640.onnx
