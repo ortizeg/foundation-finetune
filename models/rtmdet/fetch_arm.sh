@@ -6,7 +6,7 @@ LABEL=$1; ARM=$2
 HERE="$(cd "$(dirname "$0")/../.." && pwd)"
 source "$HERE/vast/instances/$LABEL.env"
 D="$HERE/results/rtmdet/$ARM"; R="$HERE/results/rtmdet/_raw"; mkdir -p "$D" "$R"
-SSH=(ssh -i "$SSH_KEY" -o StrictHostKeyChecking=no -o BatchMode=yes -p "$SSH_PORT" "root@$SSH_HOST")
+SSH=(ssh -i "$SSH_KEY" -o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -p "$SSH_PORT" "root@$SSH_HOST")
 for f in valid.json test.json train_log.txt train_time_$ARM.txt sha256.txt $ARM.py; do
   "${SSH[@]}" "cat /workspace/out/$ARM/$f" > "$D/$f" 2>/dev/null || rm -f "$D/$f"
 done
