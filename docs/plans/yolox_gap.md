@@ -162,10 +162,38 @@ boxes average 0.916 IoU, the same as YOLOX-M's *tightest* candidate. So a good p
 it averages in the loose boxes too. Caveat: the max over many candidates is an optimistic oracle, so the true
 ranking headroom is below the 3-pt gap.
 
+### P3: rescoring the existing heads (free, no training)
+
+Score = obj^α × cls, Soft-NMS 0.3, E1 seeds (`post.py --only soft0.3_a*`, results `p3_rescore_*.json`):
+
+| α | val 640 | test 640 | val 1280 | test 1280 |
+|---|---:|---:|---:|---:|
+| 1 (YOLOX default) | 0.6795 | 0.7059 | 0.7519 | 0.7588 |
+| 0.75 | 0.6795 | 0.7066 | 0.7524 | 0.7592 |
+| 0.5 | 0.6796 | 0.7068 | 0.7526 | 0.7591 |
+| 0.25 | 0.6783 | 0.7049 | 0.7519 | 0.7579 |
+| 0 (cls only) | 0.6573 | 0.6769 | 0.7256 | 0.7265 |
+
+No reweighting helps (≤ 0.1 pt, within noise); ranking by cls alone loses about 3 pt. Why, per GT on test 640
+(`iou_corr.py`): mean Spearman between candidate IoU (candidates ≥ 0.5 IoU) and each score —
+
+| class | obj | cls | obj × cls |
+|---|---:|---:|---:|
+| player | +0.23 | +0.18 | +0.23 |
+| ball | +0.39 | +0.21 | +0.39 |
+| referee | +0.17 | +0.05 | +0.16 |
+| rim | +0.47 | +0.35 | +0.47 |
+| number | +0.22 | −0.02 | +0.23 |
+
+Both heads track localisation quality only weakly, and the class head, despite its IoU-scaled target, tracks it
+*worse* than objectness. The ranking headroom is real but no mix of the existing scores reaches it; it needs a
+score trained for it (IoU-aware objectness / quality focal loss), which is a head change and a retrain.
+
 ## Status
 
 - [x] P0 diagnosis
 - [x] P1 post-processing sweep, val → test (Soft-NMS 0.3: gap 3.7 → 2.3 at 640, 3.8 → 2.5 at 1280)
 - [x] P2 stage 1: no knob moves test; val gains are selection noise
 - [ ] P2 stage 2: not run (stage 1 gave nothing to combine on test)
+- [x] P3 rescoring: no gain; existing scores correlate weakly with IoU
 - [ ] Write-up: where and why YOLOX-M lags, and what closes it

@@ -37,10 +37,11 @@ def load_raw(arm: str, split: str):
     return orig, flip, wh
 
 
-def to_dets(c: np.ndarray, floor: float):
-    """raw rows -> (boxes, cls, score) with YOLOX's single-label score obj * max class."""
+def to_dets(c: np.ndarray, floor: float, alpha: float = 1.0):
+    """raw rows -> (boxes, cls, score). YOLOX's single-label score is obj * max class (alpha 1);
+    alpha < 1 down-weights the binary-trained objectness (score obj**alpha * cls), alpha 0 = cls only."""
     cls = c[:, 5:].argmax(1)
-    sc = c[:, 4] * c[:, 5:].max(1)
+    sc = c[:, 4] ** alpha * c[:, 5:].max(1)
     m = sc > floor
     return c[m, :4], cls[m], sc[m]
 
@@ -149,9 +150,9 @@ def variant_fns():
     for pt in (0.6, 0.7):
         V[f"pnms{pt}_c0.001"] = mk_nms(0.45, 0.001, player_t=pt)
 
-    def mk_soft(sigma):
+    def mk_soft(sigma, alpha=1.0):
         def f(o, fl, wh, _):
-            b, c, s = to_dets(o, 0.001)
+            b, c, s = to_dets(o, 0.001, alpha)
             o_ = np.argsort(-s)[:1000]
             b, c, s = b[o_], c[o_], s[o_]
             bb, cc, ss = per_class(b, c, s, lambda bx, sx: (lambda k: (bx[k[0]], k[1]))(soft_nms(bx, sx, sigma)))
@@ -161,6 +162,8 @@ def variant_fns():
 
     for sg in (0.3, 0.5):
         V[f"soft{sg}"] = mk_soft(sg)
+    for al in (0.0, 0.25, 0.5, 0.75):
+        V[f"soft0.3_a{al}"] = mk_soft(0.3, al)
 
     def mk_flip(mode, t):
         def f(o, fl, wh, _):
