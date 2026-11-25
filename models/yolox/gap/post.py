@@ -28,8 +28,8 @@ FF = Path(__file__).resolve().parents[3]
 RAW = FF / "results/yolox/_gap/raw"
 
 
-def load_raw(arm: str, split: str):
-    z = np.load(RAW / f"{arm}_{split}.npz")
+def load_raw(arm: str, split: str, raw_dir: Path = RAW):
+    z = np.load(raw_dir / f"{arm}_{split}.npz")
     names = json.loads(str(z["names"]))
     orig = {n[0]: z[f"r{i}"] for i, n in enumerate(names)}
     flip = {n[0]: z[f"f{i}"] for i, n in enumerate(names)} if "f0" in z.files else None
@@ -211,6 +211,7 @@ def main() -> None:
     p.add_argument("--only", nargs="*")
     p.add_argument("--arms", nargs="*", help="raw-dump arm names (default: the tuned E1 arms at --size)")
     p.add_argument("--out", type=Path)
+    p.add_argument("--raw-dir", type=Path, default=RAW, help="where <arm>_<split>.npz live (RTMDet: results/rtmdet/_raw)")
     p.add_argument("--dump-dir", type=Path, help="write harness-format dumps for each variant/seed here")
     a = p.parse_args()
     from loguru import logger
@@ -218,7 +219,7 @@ def main() -> None:
     logger.remove()
     gt = load_gt(a.split)
     arms = a.arms or [f"yolox_e1_s{s}" if a.size == 640 else f"yolox_e1_1280_s{s}" for s in range(3)]
-    raws = [load_raw(arm, a.split) for arm in arms]
+    raws = [load_raw(arm, a.split, a.raw_dir) for arm in arms]
     V = variant_fns()
     res = {}
     for name, fn in V.items():
