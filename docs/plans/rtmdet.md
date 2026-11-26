@@ -205,7 +205,7 @@ Side results:
 ## Budget
 
 About $35–45. Credit was $134 after the top-up. Spent through E1: $36.8 of box time (`results/rtmdet/*/box.json`).
-Recipe-swap control: about $11. **Total box time for the study: $47.02** (`results/rtmdet/*/box.json`); every box destroyed.
+Recipe-swap control: about $11. **Total: about $53 by credit ($134 → $81)**; $47 of it is recorded in `results/rtmdet/*/box.json`, and the rest went on boxes that died or were destroyed before a harvest. Every box is destroyed.
 
 ## Status
 
