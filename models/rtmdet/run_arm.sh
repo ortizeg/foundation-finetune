@@ -9,6 +9,20 @@ ARM=${1:?arm}; SEED=${2:?seed}; shift 2
 PREDICT_TEST=${PREDICT_TEST:-1}; PUSH=${PUSH:-1}
 HERE="$(cd "$(dirname "$0")" && pwd)"
 bash "$HERE/setup_box.sh" > /workspace/setup.log 2>&1 || { echo "SETUP FAILED $ARM" >> /workspace/finish.log; exit 1; }
+# recipe-swap control (make_cfg.py --model yolox): official COCO yolox_m.pth -> MMDetection layout, checked for output
+# equivalence against the official YOLOX code (tag 0.3.0) before training
+if [[ " $* " == *" --model yolox "* ]]; then
+  ( set -e; cd /workspace
+    [ -s yolox_m.pth ] || curl -sSfL --retry 3 --max-time 300 -o yolox_m.pth \
+      https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_m.pth
+    echo "60076992b32da82951c90cfa7bd6ab70eba9eda243e08b940a396f60ac2d19b6  yolox_m.pth" | sha256sum -c
+    [ -d YOLOX_official ] || git clone -q --depth 1 --branch 0.3.0 https://github.com/Megvii-BaseDetection/YOLOX YOLOX_official
+    pip install -q loguru tabulate psutil thop
+    python3 "$HERE/convert_yolox.py" --src yolox_m.pth --dst yolox_m_coco.pth --check-yolox-src YOLOX_official
+  ) > /workspace/convert.log 2>&1 && grep -q "EQUIVALENCE OK" /workspace/convert.log \
+    || { echo "CONVERT FAILED $ARM" >> /workspace/finish.log; exit 1; }
+  tail -3 /workspace/convert.log >> /workspace/finish.log
+fi
 O=/workspace/out/$ARM; W=/workspace/work/$ARM; mkdir -p $O $W
 python3 "$HERE/make_cfg.py" --out $O/$ARM.py --seed "$SEED" "$@" >> /workspace/finish.log 2>&1 || { echo "TRAIN FAILED $ARM (cfg)" >> /workspace/finish.log; exit 1; }
 T0=$(date +%s)

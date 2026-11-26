@@ -1,0 +1,9 @@
+2026-11-25 22:00:41.538 | INFO     | write_vlm_metrics:score_vlm_metrics:96 - scored valid.json -> mAP_50_95=0.6633 mAP_50=0.9349
+2026-11-25 22:00:50.147 | INFO     | write_vlm_metrics:score_vlm_metrics:96 - scored test.json -> mAP_50_95=0.6672 mAP_50=0.9246
+/workspace/out/rtm_e1_s0/best_coco_bbox_mAP_epoch_197.pth
+11/26 02:28:01 - mmengine - INFO - The best checkpoint with 0.6630 coco/bbox_mAP at 197 epoch is saved to best_coco_bbox_mAP_epoch_197.pth.
+11/26 02:28:50 - mmengine - INFO - Saving checkpoint at 200 epochs
+11/26 02:28:56 - mmengine - INFO - Epoch(val) [200][20/20]    coco/bbox_mAP: 0.6600  coco/bbox_mAP_50: 0.9310  coco/bbox_mAP_75: 0.7490  coco/bbox_mAP_s: 0.4550  coco/bbox_mAP_m: 0.5210  coco/bbox_mAP_l: 0.8120  data_time: 0.0125  time: 0.0873
+NVIDIA GeForce RTX 4090
+{"instance_id": 62608198, "label": "ffm-rtmdet-rtm_e1_s0", "gpu": "RTX 4090", "gpu_ram_mb": 24564, "dph": 0.5244444444444445, "start": 1795655232.2352922, "end": 1795662059.790761, "box_hours": 1.897, "cost_usd": 0.995}
+destroyed 62608198

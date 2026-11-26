@@ -10,6 +10,8 @@ BGR mean/std in the data preprocessor), so it is exactly what val selection saw.
 - valid_raw.npz: every anchor whose best class score > 1e-3, as rows x1 y1 x2 y2 obj p0..p4 in original pixels with
   obj = 1 (RTMDet has no objectness), the layout models/yolox/gap/raw_dump.py writes, so post.py's NMS / Soft-NMS
   variants run on RTMDet unchanged.
+- For the --model yolox control (MMDetection's YOLOXHead), the native dump is YOLOX's own predict_by_feat and the raw
+  rows carry the real objectness (score = obj * cls, as models/yolox/gap/raw_dump.py).
 Class index == merged5 eval id (0 player, 1 ball, 2 referee, 3 rim, 4 number).
 """
 
@@ -48,9 +50,11 @@ def main() -> None:
             path = str(DATA / a.split / im["file_name"])
             data = model.data_preprocessor(pseudo_collate([pipe(dict(img_path=path, img_id=i))]), False)
             meta = [s.metainfo for s in data["data_samples"]]
-            cls_scores, bbox_preds = head(model.extract_feat(data["inputs"]))
+            outs = head(model.extract_feat(data["inputs"]))
+            cls_scores, bbox_preds = outs[0], outs[1]
+            yolox = len(outs) == 3  # YOLOXHead: (cls, reg, objectness)
             # native: the head's own predict_by_feat with the config's test_cfg (NMS 0.65, max 300)
-            res = head.predict_by_feat(cls_scores, bbox_preds, batch_img_metas=meta, rescale=True)[0]
+            res = head.predict_by_feat(*outs, batch_img_metas=meta, rescale=True)[0]
             dump[im["file_name"]] = [
                 {"bbox_xyxy": [float(x) for x in b], "class_id": int(c), "confidence": float(s)}
                 for b, c, s in zip(res.bboxes.cpu().numpy(), res.labels.cpu().numpy(), res.scores.cpu().numpy(),
@@ -58,15 +62,20 @@ def main() -> None:
             # raw: decode every anchor exactly as predict_by_feat does, before score filtering and NMS
             sizes = [c.shape[-2:] for c in cls_scores]
             priors = torch.cat(head.prior_generator.grid_priors(sizes, dtype=bbox_preds[0].dtype,
-                                                                device=bbox_preds[0].device))
+                                                                device=bbox_preds[0].device, with_stride=yolox))
             reg = torch.cat([b[0].permute(1, 2, 0).reshape(-1, 4) for b in bbox_preds])
             sc = torch.cat([c[0].permute(1, 2, 0).reshape(-1, head.cls_out_channels) for c in cls_scores]).sigmoid()
-            boxes = head.bbox_coder.decode(priors[:, :2], reg)
+            if yolox:
+                boxes = head._bbox_decode(priors, reg)
+                obj = torch.cat([o[0].permute(1, 2, 0).reshape(-1) for o in outs[2]]).sigmoid()
+            else:
+                boxes = head.bbox_coder.decode(priors[:, :2], reg)
+                obj = torch.ones_like(sc[:, 0])  # RTMDet has no objectness
             sf = boxes.new_tensor(meta[0]["scale_factor"]).repeat(2)
             boxes = (boxes / sf).cpu().numpy()
-            sc = sc.cpu().numpy()
-            keep = sc.max(1) > a.floor
-            raws[f"r{i}"] = np.concatenate([boxes[keep], np.ones((keep.sum(), 1)), sc[keep]], 1).astype(np.float32)
+            sc, obj = sc.cpu().numpy(), obj.cpu().numpy()
+            keep = (sc * obj[:, None]).max(1) > a.floor
+            raws[f"r{i}"] = np.concatenate([boxes[keep], obj[keep, None], sc[keep]], 1).astype(np.float32)
             names.append([im["file_name"], im["width"], im["height"]])
     Path(a.out).write_text(json.dumps(dump))
     np.savez_compressed(a.raw, names=json.dumps(names), **raws)

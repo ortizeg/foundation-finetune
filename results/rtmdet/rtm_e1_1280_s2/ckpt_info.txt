@@ -1,0 +1,5 @@
+/workspace/out/rtm_e1_1280_s2/best_coco_bbox_mAP_epoch_182.pth
+11/26 03:12:38 - mmengine - INFO - Saving checkpoint at 195 epochs
+11/26 03:15:19 - mmengine - INFO - Saving checkpoint at 200 epochs
+11/26 03:15:26 - mmengine - INFO - Epoch(val) [200][20/20]    coco/bbox_mAP: 0.7520  coco/bbox_mAP_50: 0.9750  coco/bbox_mAP_75: 0.8650  coco/bbox_mAP_s: 0.5790  coco/bbox_mAP_m: 0.5750  coco/bbox_mAP_l: 0.8380  data_time: 0.0179  time: 0.1640
+NVIDIA A100 80GB PCIe

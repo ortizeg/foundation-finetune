@@ -1,0 +1,5 @@
+/workspace/out/rtm_e1_s1/best_coco_bbox_mAP_epoch_194.pth
+11/26 02:27:25 - mmengine - INFO - Saving checkpoint at 195 epochs
+11/26 02:28:52 - mmengine - INFO - Saving checkpoint at 200 epochs
+11/26 02:28:58 - mmengine - INFO - Epoch(val) [200][20/20]    coco/bbox_mAP: 0.6540  coco/bbox_mAP_50: 0.9350  coco/bbox_mAP_75: 0.7390  coco/bbox_mAP_s: 0.5020  coco/bbox_mAP_m: 0.5230  coco/bbox_mAP_l: 0.8080  data_time: 0.0132  time: 0.0784
+NVIDIA GeForce RTX 4090

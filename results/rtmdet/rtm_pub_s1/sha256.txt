@@ -1,0 +1,1 @@
+96d590e7aa8154bb6e7309b825863ac5c07188080417ecd500ca6cdb9eb70e2f  /workspace/out/rtm_pub_s1/best_coco_bbox_mAP_epoch_94.pth

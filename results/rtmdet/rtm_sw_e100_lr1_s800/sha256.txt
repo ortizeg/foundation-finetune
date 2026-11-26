@@ -1,0 +1,1 @@
+9b1996aa33f5dfd8d343cc71087d346d11ff4759842590e42e69cb905afc8956  /workspace/out/rtm_sw_e100_lr1_s800/best_coco_bbox_mAP_epoch_98.pth

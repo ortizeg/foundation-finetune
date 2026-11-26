@@ -1,0 +1,31 @@
+LAUNCH rtm_sw_e100_lr2_s640 11:38:25
+LAUNCH rtm_sw_e100_lr4_s640 11:38:45
+LAUNCH rtm_sw_e100_lr1_s800 11:39:05
+LAUNCH rtm_sw_e100_lr2_s800 11:39:25
+LAUNCH rtm_sw_e100_lr4_s800 11:39:45
+LAUNCH rtm_sw_e200_lr1_s640 11:40:05
+LAUNCH rtm_sw_e200_lr2_s640 11:40:25
+LAUNCH rtm_sw_e200_lr4_s640 11:40:45
+rc=STARTED rtm_sw_e100_lr1_s800 11:40:45
+LAUNCH rtm_sw_e200_lr1_s800 11:41:05
+LAUNCH rtm_sw_e200_lr2_s800 11:41:25
+LAUNCH rtm_sw_e200_lr4_s800 11:41:45
+rc=STARTED rtm_sw_e200_lr4_s800 11:42:55
+rc=STARTED rtm_sw_e200_lr1_s640 11:45:45
+results/rtmdet/_launch/fire.sh: line 12: 27319 Terminated: 15          bash models/rtmdet/launch_arm.sh $a $s "$@" > $L 2>&1 < /dev/null
+results/rtmdet/_launch/fire.sh: line 12: 28196 Terminated: 15          bash models/rtmdet/launch_arm.sh $a $s "$@" > $L 2>&1 < /dev/null
+results/rtmdet/_launch/fire.sh: line 12: 27200 Terminated: 15          bash models/rtmdet/launch_arm.sh $a $s "$@" > $L 2>&1 < /dev/null
+results/rtmdet/_launch/fire.sh: line 12: 27829 Terminated: 15          bash models/rtmdet/launch_arm.sh $a $s "$@" > $L 2>&1 < /dev/null
+rc=FAILED rtm_sw_e200_lr2_s800: tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance' tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance' 
+rc=FAILED rtm_sw_e200_lr4_s640: tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance' tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance' 
+rc=FAILED rtm_sw_e100_lr4_s800: tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance' tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance' 
+rc=FAILED rtm_sw_e100_lr2_s800: tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance' tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance' 
+rc=FAILED rtm_sw_e100_lr2_s640: created 62548535 from offer 45786456 instance 62548535 never came up (status=unreachable:loading); destroying 
+rc=FAILED rtm_sw_e100_lr4_s640: created 62548569 from offer 52723373 instance 62548569 never came up (status=unreachable:loading); destroying 
+grep: results/rtmdet/_launch/rtm_sw_e200_lr1_s800.log: No such file or directory
+grep: results/rtmdet/_launch/rtm_sw_e200_lr1_s800.log: No such file or directory
+grep: results/rtmdet/_launch/rtm_sw_e200_lr1_s800.log: No such file or directory
+grep: results/rtmdet/_launch/rtm_sw_e200_lr1_s800.log: No such file or directory
+rc=FAILED rtm_sw_e200_lr1_s800: created 62554418 from offer 58117173 
+rc=FAILED rtm_sw_e200_lr2_s640: Timeout, server 1.193.139.160 not responding. tar: Write error 
+FIRE DONE

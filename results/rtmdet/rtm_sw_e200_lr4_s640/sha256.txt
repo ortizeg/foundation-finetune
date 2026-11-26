@@ -1,0 +1,1 @@
+0697385dc37d0b14cd1443d636906e675fcfe231ac281a2389f2beae6d6352a1  /workspace/out/rtm_sw_e200_lr4_s640/best_coco_bbox_mAP_epoch_196.pth

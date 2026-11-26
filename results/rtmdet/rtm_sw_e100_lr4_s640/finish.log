@@ -1,0 +1,61 @@
+wrote /workspace/out/rtm_sw_e100_lr4_s640/rtm_sw_e100_lr4_s640.py seed 0 epochs 100 lr 0.002 scale 640 test 640
+start 2026-11-25T21:13:55Z rtm_sw_e100_lr4_s640 seed 0 opts --epochs 100 --lr 2e-3 --scale 640
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loads checkpoint by local backend from path: /workspace/out/rtm_sw_e100_lr4_s640/best_coco_bbox_mAP_epoch_99.pth
+wrote /workspace/out/rtm_sw_e100_lr4_s640/valid.json 96 images 28800 boxes; /workspace/out/rtm_sw_e100_lr4_s640/valid_raw.npz
+/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py:9662: UserWarning: Warnings while validating metadata in README.md:
+- empty or missing yaml metadata in repo card
+  warnings.warn(f"Warnings while validating metadata in README.md:\n{message}")
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 403, in hf_raise_for_status
+    response.raise_for_status()
+  File "/opt/conda/lib/python3.11/site-packages/requests/models.py", line 1024, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://huggingface.co/ortizeg/ffm-rtmdet-rtm_sw_e100_lr4_s640.git/info/lfs/objects/batch
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/ffm/models/rtmdet/push_hf.py", line 21, in <module>
+    api.upload_folder(folder_path=str(folder), repo_id=repo, repo_type="model")
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py", line 1687, in _inner
+    return fn(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py", line 4930, in upload_folder
+    commit_info = self.create_commit(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py", line 1687, in _inner
+    return fn(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py", line 4229, in create_commit
+    self.preupload_lfs_files(
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py", line 4494, in preupload_lfs_files
+    _upload_files(**upload_kwargs, num_threads=num_threads, create_pr=create_pr)  # type: ignore [arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/_commit_api.py", line 389, in _upload_files
+    actions_chunk, errors_chunk, chosen_transfer = post_lfs_batch_info(
+                                                   ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/lfs.py", line 172, in post_lfs_batch_info
+    hf_raise_for_status(resp)
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 467, in hf_raise_for_status
+    raise _format(HfHubHTTPError, message, response) from e
+huggingface_hub.errors.HfHubHTTPError: (Request ID: Root=1-6b0757c3-3ca5b1121b8bb7eb7ee057a3;f04dda1b-7f96-43b0-a579-9e65062ec5d0)
+
+403 Forbidden: Private storage limit reached for user ortizeg, please upgrade your plan to increase your private storage limit.
+Cannot access content at: https://huggingface.co/ortizeg/ffm-rtmdet-rtm_sw_e100_lr4_s640.git/info/lfs/objects/batch.
+Make sure your token has the correct permissions.
+HF PUSH FAILED rtm_sw_e100_lr4_s640
+FINISHED rtm_sw_e100_lr4_s640 2026-11-25T21:48:52Z
