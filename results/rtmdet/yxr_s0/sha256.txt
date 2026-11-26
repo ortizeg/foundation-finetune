@@ -1,0 +1,1 @@
+c4647029f992181730107400f47a848e5d51ea81e4b75d31d598f460d35c89a6  /workspace/out/yxr_s0/best_coco_bbox_mAP_epoch_199.pth

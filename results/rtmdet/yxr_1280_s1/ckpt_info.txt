@@ -1,0 +1,5 @@
+/workspace/out/yxr_1280_s1/best_coco_bbox_mAP_epoch_190.pth
+11/26 06:23:10 - mmengine - INFO - Saving checkpoint at 195 epochs
+11/26 06:25:09 - mmengine - INFO - Saving checkpoint at 200 epochs
+11/26 06:25:13 - mmengine - INFO - Epoch(val) [200][20/20]    coco/bbox_mAP: 0.7370  coco/bbox_mAP_50: 0.9630  coco/bbox_mAP_75: 0.8500  coco/bbox_mAP_s: 0.6010  coco/bbox_mAP_m: 0.6180  coco/bbox_mAP_l: 0.8100  data_time: 0.0191  time: 0.0788
+NVIDIA A100-SXM4-80GB

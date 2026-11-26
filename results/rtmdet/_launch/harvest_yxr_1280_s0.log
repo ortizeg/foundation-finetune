@@ -1,0 +1,9 @@
+2026-11-26 01:22:38.078 | INFO     | write_vlm_metrics:score_vlm_metrics:96 - scored valid.json -> mAP_50_95=0.7508 mAP_50=0.9714
+2026-11-26 01:22:39.642 | INFO     | write_vlm_metrics:score_vlm_metrics:96 - scored test.json -> mAP_50_95=0.7576 mAP_50=0.9540
+/workspace/out/yxr_1280_s0/best_coco_bbox_mAP_epoch_198.pth
+11/26 06:18:28 - mmengine - INFO - The best checkpoint with 0.7500 coco/bbox_mAP at 198 epoch is saved to best_coco_bbox_mAP_epoch_198.pth.
+11/26 06:19:13 - mmengine - INFO - Saving checkpoint at 200 epochs
+11/26 06:19:16 - mmengine - INFO - Epoch(val) [200][20/20]    coco/bbox_mAP: 0.7460  coco/bbox_mAP_50: 0.9650  coco/bbox_mAP_75: 0.8530  coco/bbox_mAP_s: 0.6020  coco/bbox_mAP_m: 0.5830  coco/bbox_mAP_l: 0.8190  data_time: 0.0145  time: 0.0785
+NVIDIA A100 80GB PCIe
+{"instance_id": 62633649, "label": "ffm-rtmdet-yxr_1280_s0", "gpu": "A100 PCIE", "gpu_ram_mb": 81920, "dph": 0.888888888888889, "start": 1795667793.4824753, "end": 1795674181.584804, "box_hours": 1.774, "cost_usd": 1.577}
+destroyed 62633649

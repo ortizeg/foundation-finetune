@@ -1,0 +1,1 @@
+2e0325f72b46c141fb63ccdecdc9e51c33b6850525e782b575eaeac1ae941ef1  /workspace/out/yxr_1280_s0/best_coco_bbox_mAP_epoch_198.pth

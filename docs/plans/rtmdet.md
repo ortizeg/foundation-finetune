@@ -83,13 +83,13 @@ correlation (`iou_corr.py`) are reported to match the gap study.
 | 100 | ×1 (5e-4) | 0.6227 (published, `rtm_pub_s0`) | 0.6380 |
 | 100 | ×2 | 0.6435 | 0.6500 |
 | 100 | ×4 | 0.6478 | 0.6425 |
-| 200 | ×1 | 0.6428 | pending |
+| 200 | ×1 | 0.6428 | 0.6483 |
 | 200 | ×2 | 0.6501 | 0.6499 |
 | 200 | ×4 | **0.6642** | 0.6605 |
 
 Winner: `e200_lr4_s640` (200 epochs, lr 2e-3, train 640). The search adds 4.2 pt val (YOLOX's added 1.5: 0.655 → 0.670).
-`e200_lr1_s800` failed to launch in the first wave and was missed in the retries; it is being run afterwards for
-completeness (lr ×1 trails ×2 / ×4 in every other row, so it cannot plausibly move the winner).
+All 12 cells ran. `e200_lr1_s800` failed to launch in the first wave, was missed in the retries, and ran after E1
+(0.648); it does not change the winner.
 
 ### E1 (test mAP@50:95, 3 seeds, native = each model's own NMS; Soft-NMS 0.3 on the raw candidates)
 
@@ -147,6 +147,27 @@ COCO retrain. Arms (`yxr_*`), all in the same MMDetection stack:
     beats tuned YOLOX-M under Soft-NMS, RTMDet's recipe is worth porting.
 - The lr is RTMDet's searched value. YOLOX gets no lr re-search here, a caveat that favours "recipe doesn't help".
 
+### Recipe-swap results (test mAP@50:95, 3 seeds; Soft-NMS 0.3 on the raw candidates for all rows)
+
+| | 640 native | 640 Soft-NMS | 1280 native | 1280 Soft-NMS | 1280 val Soft-NMS |
+|---|---:|---:|---:|---:|---:|
+| RTMDet-M, RTMDet E1 recipe | 0.672 | 0.677 | 0.766 | 0.769 | – |
+| **YOLOX-M, RTMDet E1 recipe** (`yxr`) | s0 0.694 (s1, s2 pending) | s0 0.701 | **0.758** (0.758 / 0.757 / 0.759) | **0.764** | 0.755 |
+| YOLOX-M, its own tuned recipe (official code) | 0.692 | 0.706 | 0.746 | 0.759 | 0.752 |
+
+`yxr` native is YOLOX's NMS 0.65 (MMDetection's YOLOX test_cfg); at YOLOX's published 0.45 it is 0.753 @1280.
+
+Clip-clustered paired bootstrap @1280, Soft-NMS on all (`results/rtmdet/bootstrap_recipe_swap_1280_soft.json`):
+
+| pair | Δ [95% CI] | clips ahead |
+|---|---|---|
+| yxr − YOLOX tuned (recipe effect) | +0.5 [+0.1, +1.6] | 3/3 |
+| RTMDet − yxr (architecture effect) | +0.5 [−0.4, +0.9] | 1/3 |
+| RTMDet − YOLOX tuned (total) | +1.0 [−0.2, +1.5] | 2/3 |
+
+At 1280, RTMDet's edge over tuned YOLOX-M splits about evenly. Half comes from the training recipe: a small gain that
+is significant, but only just. The other half comes from the network, and that half is a tie.
+
 ## Budget
 
 About $35–45. Credit was $134 after the top-up. Spent through E1: $36.8 of box time (`results/rtmdet/*/box.json`).
@@ -159,5 +180,6 @@ Recipe-swap control: about $11.
 - [x] E1 @640 ×3, E1 @1280 ×3 (1280 s1 relaunched after its first box never came up)
 - [x] YOLO26s ONNX scored: test 0.6628, mAP75 0.771 (`models/yolo26s/score_existing.py`, the harness's YOLO26Detector; the same path gives YOLO26m 0.7175 vs published 0.716)
 - [x] Soft-NMS, clustered bootstrap, per-class tables
-- [ ] recipe-swap control (below)
+- [x] recipe-swap control @1280 ×3, @640 s0
+- [ ] recipe-swap @640 s1, s2 (relaunched: first boxes hit a hung host and a host too slow to download the weights)
 - [ ] write-up
