@@ -101,6 +101,9 @@ def main() -> None:
     from yolox.models import YOLOPAFPN, YOLOX, YOLOXHead
 
     off = YOLOX(YOLOPAFPN(0.67, 0.75, act="silu"), YOLOXHead(80, 0.75, act="silu")).eval()
+    for mod in off.modules():  # official Exp.get_model() -> init_yolo: every BN gets eps 1e-3, momentum 0.03
+        if isinstance(mod, torch.nn.BatchNorm2d):
+            mod.eps, mod.momentum = 1e-3, 0.03
     off.load_state_dict(src)
     torch.manual_seed(0)
     x = torch.rand(1, 3, 640, 640) * 255

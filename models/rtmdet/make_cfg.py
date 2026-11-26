@@ -11,8 +11,8 @@ The published recipe (docs/provenance/configs/rtmdet_m/rtmdet_basketball.py in o
   --test-size T   Resize + Pad of the val / test pipeline (val selection and prediction size)
   --lr, --epochs  base lr at batch 16 and schedule length (stage 2 stays the last 20 epochs)
   --model yolox   recipe-swap control: MMDetection's YOLOX-M (model dict, data preprocessor without its batch resize,
-                  COCO checkpoint /workspace/yolox_m_coco.pth) trained with this RTMDet recipe. YOLOXModeSwitchHook
-                  replaces PipelineSwitchHook so the last-20-epoch switch also turns on YOLOX's L1 loss, as YOLOX does.
+                  COCO checkpoint /workspace/yolox_m_coco.pth) trained with this RTMDet recipe. YOLOXL1Hook
+                  (yolox_l1_hook.py) turns on YOLOX's L1 loss at the last-20-epoch pipeline switch, as YOLOX does.
 
 Everything is built by walking MMDetection's config objects by transform type, so nothing is copied by hand.
 """
@@ -103,11 +103,11 @@ def main() -> None:
                                         save_best="coco/bbox_mAP", rule="greater")
     cfg.custom_hooks = [
         dict(type="EMAHook", ema_type="ExpMomentumEMA", momentum=0.0002, update_buffers=True, priority=49),
-        dict(type="PipelineSwitchHook", switch_epoch=e - a.stage2, switch_pipeline=cfg.train_pipeline_stage2)
-        if a.model == "rtmdet" else
-        dict(type="YOLOXModeSwitchHook", num_last_epochs=a.stage2, new_train_pipeline=cfg.train_pipeline_stage2,
-             priority=48),
+        dict(type="PipelineSwitchHook", switch_epoch=e - a.stage2, switch_pipeline=cfg.train_pipeline_stage2),
     ]
+    if a.model == "yolox":  # YOLOX turns its L1 loss on with the no-mosaic tail (models/rtmdet/yolox_l1_hook.py)
+        cfg.custom_hooks.append(dict(type="YOLOXL1Hook", switch_epoch=e - a.stage2))
+        cfg.custom_imports = dict(imports=["yolox_l1_hook"], allow_failed_imports=False)
     cfg.randomness = dict(seed=a.seed, deterministic=False)
     cfg.auto_scale_lr = dict(enable=False, base_batch_size=16)
     cfg.dump(a.out)

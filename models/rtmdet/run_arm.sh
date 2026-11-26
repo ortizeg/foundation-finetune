@@ -8,6 +8,7 @@ set -x
 ARM=${1:?arm}; SEED=${2:?seed}; shift 2
 PREDICT_TEST=${PREDICT_TEST:-1}; PUSH=${PUSH:-1}
 HERE="$(cd "$(dirname "$0")" && pwd)"
+export PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}"  # yolox_l1_hook (custom_imports of --model yolox)
 bash "$HERE/setup_box.sh" > /workspace/setup.log 2>&1 || { echo "SETUP FAILED $ARM" >> /workspace/finish.log; exit 1; }
 # recipe-swap control (make_cfg.py --model yolox): official COCO yolox_m.pth -> MMDetection layout, checked for output
 # equivalence against the official YOLOX code (tag 0.3.0) before training

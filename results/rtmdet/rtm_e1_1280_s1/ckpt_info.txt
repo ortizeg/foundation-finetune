@@ -1,0 +1,5 @@
+/workspace/out/rtm_e1_1280_s1/best_coco_bbox_mAP_epoch_200.pth
+11/26 04:44:04 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_e1_1280_s1/best_coco_bbox_mAP_epoch_196.pth is removed
+11/26 04:44:04 - mmengine - INFO - The best checkpoint with 0.7550 coco/bbox_mAP at 200 epoch is saved to best_coco_bbox_mAP_epoch_200.pth.
+11/26 04:44:04 - mmengine - INFO - The best checkpoint with 0.7550 coco/bbox_mAP at 200 epoch is saved to best_coco_bbox_mAP_epoch_200.pth.
+NVIDIA A100 80GB PCIe
