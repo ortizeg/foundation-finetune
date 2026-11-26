@@ -152,7 +152,7 @@ COCO retrain. Arms (`yxr_*`), all in the same MMDetection stack:
 | | 640 native | 640 Soft-NMS | 1280 native | 1280 Soft-NMS | 1280 val Soft-NMS |
 |---|---:|---:|---:|---:|---:|
 | RTMDet-M, RTMDet E1 recipe | 0.672 | 0.677 | 0.766 | 0.769 | – |
-| **YOLOX-M, RTMDet E1 recipe** (`yxr`) | 0.692 (0.694 / s1 pending / 0.690) | 0.700 | **0.758** (0.758 / 0.757 / 0.759) | **0.764** | 0.755 |
+| **YOLOX-M, RTMDet E1 recipe** (`yxr`) | 0.691 (0.694 / 0.690 / 0.690) | 0.699 | **0.758** (0.758 / 0.757 / 0.759) | **0.764** | 0.755 |
 | YOLOX-M, its own tuned recipe (official code) | 0.692 | 0.706 | 0.746 | 0.759 | 0.752 |
 
 `yxr` native is YOLOX's NMS 0.65 (MMDetection's YOLOX test_cfg); at YOLOX's published 0.45 it is 0.753 @1280.
@@ -165,8 +165,9 @@ Clip-clustered paired bootstrap @1280, Soft-NMS on all (`results/rtmdet/bootstra
 | RTMDet − yxr (architecture effect) | +0.5 [−0.4, +0.9] | 1/3 |
 | RTMDet − YOLOX tuned (total) | +1.0 [−0.2, +1.5] | 2/3 |
 
-@640 (seeds 0 and 2; `results/rtmdet/bootstrap_recipe_swap_640_soft.json`): yxr − YOLOX tuned −0.6 [−1.8, +0.7],
-1/3 clips; RTMDet − yxr **−2.4 [−4.0, −1.1]**, 0/3 clips. Val agrees on yxr ≈ YOLOX tuned (Soft-NMS 0.685 vs 0.680).
+@640 (3 seeds; `results/rtmdet/bootstrap_recipe_swap_640_soft.json`): yxr − YOLOX tuned −0.7 [−1.9, +0.3], 1/3 clips;
+RTMDet − yxr **−2.3 [−3.6, −1.1]**, 0/3 clips. Val has yxr slightly ahead of YOLOX tuned (Soft-NMS 0.686 vs 0.680), so the
+640 recipe effect is noise in both directions.
 
 At 1280, RTMDet's edge over tuned YOLOX-M splits about evenly. Half comes from the training recipe: a small gain that
 is significant, but only just. The other half comes from the network, and that half is a tie.
@@ -183,13 +184,13 @@ skipped.** All comparisons below are test mAP@50:95, 3 seeds, Soft-NMS 0.3 on ev
      suppressing overlapping players. YOLOX's player AP50 rises from 0.95 to 0.985 under Soft-NMS.
 2. **RTMDet's network is not the better one** (YOLOX-M and RTMDet-M trained with the same RTMDet recipe in the same
    MMDetection stack):
-   - At 640, RTMDet is −2.4 [−4.0, −1.1], with its deficit on the small classes (ball, rim, number).
+   - At 640, RTMDet is −2.3 [−3.6, −1.1], with its deficit on the small classes (ball, rim, number).
    - At 1280 it is +0.5 [−0.4, +0.9], a tie.
    - So none of the architecture pieces (CSPNeXt backbone, shared-conv head, soft-label assigner, QFL) is worth the
      COCO retrain. This matches the DINOX-S COCO result: an RTMDet-style head on YOLOX-S gained +0.2–0.4.
 3. **RTMDet's training recipe is at most a small tweak for YOLOX** (AdamW at 2e-3, cached mosaic and mixup, jitter to
    2× then crop, 20-epoch switch, EMA):
-   - At 640 it is neutral: −0.6 [−1.8, +0.7].
+   - At 640 it is neutral: −0.7 [−1.9, +0.3] on test, +0.6 on val.
    - At 1280 it gains +0.5 [+0.1, +1.6], which only just clears zero.
    - That's worth noting as an option if YOLOX at 1280 is deployed, but it doesn't change the ranking.
 4. **YOLO26m stays ahead of everything here:** 0.784 at 1280 against 0.769 for the best RTMDet-M. RTMDet's tricks don't
@@ -204,7 +205,7 @@ Side results:
 ## Budget
 
 About $35–45. Credit was $134 after the top-up. Spent through E1: $36.8 of box time (`results/rtmdet/*/box.json`).
-Recipe-swap control: about $11.
+Recipe-swap control: about $11. **Total box time for the study: $47.02** (`results/rtmdet/*/box.json`); every box destroyed.
 
 ## Status
 
@@ -213,6 +214,6 @@ Recipe-swap control: about $11.
 - [x] E1 @640 ×3, E1 @1280 ×3 (1280 s1 relaunched after its first box never came up)
 - [x] YOLO26s ONNX scored: test 0.6628, mAP75 0.771 (`models/yolo26s/score_existing.py`, the harness's YOLO26Detector; the same path gives YOLO26m 0.7175 vs published 0.716)
 - [x] Soft-NMS, clustered bootstrap, per-class tables
-- [x] recipe-swap control @1280 ×3, @640 s0
-- [ ] recipe-swap @640 s1, s2 (relaunched: first boxes hit a hung host and a host too slow to download the weights)
+- [x] recipe-swap control @640 ×3, @1280 ×3. 640 s1 took four boxes: a hung host, a host too slow to download the weights,
+  and OpenMMLab's download server at about 16 KB/s, so mmcv 2.1.0 was built from the PyPI sdist on that box (same source, ops checked)
 - [ ] write-up

@@ -9,6 +9,7 @@ ARM=${1:?arm}; SEED=${2:?seed}; shift 2
 PREDICT_TEST=${PREDICT_TEST:-1}; PUSH=${PUSH:-1}
 HERE="$(cd "$(dirname "$0")" && pwd)"
 export PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}"  # yolox_l1_hook (custom_imports of --model yolox)
+[[ " $* " == *" --model yolox "* ]] && export NEED_RTM_CKPT=0
 bash "$HERE/setup_box.sh" > /workspace/setup.log 2>&1 || { echo "SETUP FAILED $ARM" >> /workspace/finish.log; exit 1; }
 # recipe-swap control (make_cfg.py --model yolox): official COCO yolox_m.pth -> MMDetection layout, checked for output
 # equivalence against the official YOLOX code (tag 0.3.0) before training
@@ -20,7 +21,9 @@ if [[ " $* " == *" --model yolox "* ]]; then
            curl -sSfL --retry 3 --max-time 1200 -o yolox_m.pth \
              https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_m.pth; done
          echo "$Y  yolox_m.pth" | sha256sum -c; } \
-    && { [ -d YOLOX_official ] || git clone -q --depth 1 --branch 0.3.0 https://github.com/Megvii-BaseDetection/YOLOX YOLOX_official; } \
+    && { for i in 1 2 3 4 5; do [ -f YOLOX_official/yolox/models/yolo_head.py ] && break; rm -rf YOLOX_official
+           git clone -q --depth 1 --branch 0.3.0 https://github.com/Megvii-BaseDetection/YOLOX YOLOX_official || sleep 20; done
+         [ -f YOLOX_official/yolox/models/yolo_head.py ]; } \
     && pip install -q loguru tabulate psutil thop \
     && python3 "$HERE/convert_yolox.py" --src yolox_m.pth --dst yolox_m_coco.pth --check-yolox-src YOLOX_official
   ) > /workspace/convert.log 2>&1 && grep -q "EQUIVALENCE OK" /workspace/convert.log \

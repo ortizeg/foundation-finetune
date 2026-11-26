@@ -1,0 +1,14 @@
+converted 606 tensors; mmdet buffers not in source: 0
+equivalence: max |obj diff| 2.51e-08  max |cls diff| 1.04e-06
+EQUIVALENCE OK
+wrote /workspace/out/yxr_s1/yxr_s1.py seed 1 epochs 200 lr 0.002 scale 640 test 640 model yolox
+start 2026-11-26T09:11:00Z yxr_s1 seed 1 opts --model yolox --epochs 200 --lr 2e-3 --scale 640
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loads checkpoint by local backend from path: /workspace/out/yxr_s1/best_coco_bbox_mAP_epoch_187.pth
+wrote /workspace/out/yxr_s1/valid.json 96 images 3734 boxes; /workspace/out/yxr_s1/valid_raw.npz
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loads checkpoint by local backend from path: /workspace/out/yxr_s1/best_coco_bbox_mAP_epoch_187.pth
+wrote /workspace/out/yxr_s1/test.json 94 images 3772 boxes; /workspace/out/yxr_s1/test_raw.npz
+FINISHED yxr_s1 2026-11-26T10:06:33Z
