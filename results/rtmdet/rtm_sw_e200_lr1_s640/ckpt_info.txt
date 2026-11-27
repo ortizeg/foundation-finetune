@@ -1,0 +1,5 @@
+/workspace/out/rtm_sw_e200_lr1_s640/best_coco_bbox_mAP_epoch_198.pth
+11/25 21:28:03 - mmengine - INFO - The best checkpoint with 0.6420 coco/bbox_mAP at 198 epoch is saved to best_coco_bbox_mAP_epoch_198.pth.
+11/25 21:28:33 - mmengine - INFO - Saving checkpoint at 200 epochs
+11/25 21:28:39 - mmengine - INFO - Epoch(val) [200][20/20]    coco/bbox_mAP: 0.6420  coco/bbox_mAP_50: 0.9240  coco/bbox_mAP_75: 0.7090  coco/bbox_mAP_s: 0.4430  coco/bbox_mAP_m: 0.4960  coco/bbox_mAP_l: 0.8120  data_time: 0.0136  time: 0.0814
+NVIDIA GeForce RTX 4090

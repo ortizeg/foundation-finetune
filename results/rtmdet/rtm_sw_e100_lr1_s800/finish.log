@@ -1,0 +1,11 @@
+wrote /workspace/out/rtm_sw_e100_lr1_s800/rtm_sw_e100_lr1_s800.py seed 0 epochs 100 lr 0.0005 scale 800 test 640
+start 2026-11-25T16:41:58Z rtm_sw_e100_lr1_s800 seed 0 opts --epochs 100 --lr 5e-4 --scale 800
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loads checkpoint by local backend from path: /workspace/out/rtm_sw_e100_lr1_s800/best_coco_bbox_mAP_epoch_98.pth
+wrote /workspace/out/rtm_sw_e100_lr1_s800/valid.json 96 images 28800 boxes; /workspace/out/rtm_sw_e100_lr1_s800/valid_raw.npz
+/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py:9662: UserWarning: Warnings while validating metadata in README.md:
+- empty or missing yaml metadata in repo card
+  warnings.warn(f"Warnings while validating metadata in README.md:\n{message}")
+pushed ortizeg/ffm-rtmdet-rtm_sw_e100_lr1_s800
+FINISHED rtm_sw_e100_lr1_s800 2026-11-25T17:06:38Z

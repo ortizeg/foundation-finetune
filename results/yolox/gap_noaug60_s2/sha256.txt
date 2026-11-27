@@ -1,0 +1,2 @@
+5a9a6e5b33b3a8d41a8972300020c113d2cc74bcaaaed15971d3cac082e8ecfe  /workspace/out/gap_noaug60_s2/best_ckpt.pth
+0cc1c2db25cc46110fc9641163b077591c2b302b4a113dd35136325838918870  /workspace/out/gap_noaug60_s2/yolox_m_gap_noaug60_s2_640.onnx

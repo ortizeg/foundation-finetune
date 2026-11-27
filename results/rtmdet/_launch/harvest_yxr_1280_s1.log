@@ -1,0 +1,9 @@
+2026-11-26 01:27:55.754 | INFO     | write_vlm_metrics:score_vlm_metrics:96 - scored valid.json -> mAP_50_95=0.7433 mAP_50=0.9725
+2026-11-26 01:27:57.311 | INFO     | write_vlm_metrics:score_vlm_metrics:96 - scored test.json -> mAP_50_95=0.7566 mAP_50=0.9646
+/workspace/out/yxr_1280_s1/best_coco_bbox_mAP_epoch_190.pth
+11/26 06:23:10 - mmengine - INFO - Saving checkpoint at 195 epochs
+11/26 06:25:09 - mmengine - INFO - Saving checkpoint at 200 epochs
+11/26 06:25:13 - mmengine - INFO - Epoch(val) [200][20/20]    coco/bbox_mAP: 0.7370  coco/bbox_mAP_50: 0.9630  coco/bbox_mAP_75: 0.8500  coco/bbox_mAP_s: 0.6010  coco/bbox_mAP_m: 0.6180  coco/bbox_mAP_l: 0.8100  data_time: 0.0191  time: 0.0788
+NVIDIA A100-SXM4-80GB
+{"instance_id": 62633673, "label": "ffm-rtmdet-yxr_1280_s1", "gpu": "A100 SXM4", "gpu_ram_mb": 81920, "dph": 1.0355555555555553, "start": 1795667808.51155, "end": 1795674521.598571, "box_hours": 1.865, "cost_usd": 1.931}
+destroyed 62633673

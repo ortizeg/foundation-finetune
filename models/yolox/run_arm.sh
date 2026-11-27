@@ -10,7 +10,7 @@ B=${B:-16}
 # sweep arms: PREDICT_TEST=0 EXPORT=0 PUSH=0 (val dump only)
 PREDICT_TEST=${PREDICT_TEST:-1}; EXPORT=${EXPORT:-1}; PUSH=${PUSH:-1}
 HERE="$(cd "$(dirname "$0")" && pwd)"
-EXP=exps/default/yolox_m_basketball_merged5_adamw.py
+EXP=${EXP:-exps/default/yolox_m_basketball_merged5_adamw.py}
 bash "$HERE/setup_box.sh" > /workspace/setup.log 2>&1 || { echo "SETUP FAILED $ARM" >> /workspace/finish.log; exit 1; }
 cd /workspace/YOLOX
 export PYTHONPATH=/workspace/YOLOX

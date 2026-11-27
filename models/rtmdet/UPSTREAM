@@ -1,0 +1,4 @@
+MMDetection 3.3.0 (Apache-2.0), https://github.com/open-mmlab/mmdetection, pip mmdet==3.3.0 / mmcv==2.1.0 / mmengine==0.10.4.
+Base config: configs/rtmdet/rtmdet_m_8xb32-300e_coco.py. COCO checkpoint:
+https://download.openmmlab.com/mmdetection/v3.0/rtmdet/rtmdet_m_8xb32-300e_coco/rtmdet_m_8xb32-300e_coco_20220719_112220-229f527c.pth
+(sha256 229f527ca88498e8894a778a62a878a322b4a3ea2cae09ea537d34b7e907792b).

@@ -1,0 +1,2 @@
+{"start_epoch": 20, "best_ap": 0.5482438708623265}
+NVIDIA A100-PCIE-40GB

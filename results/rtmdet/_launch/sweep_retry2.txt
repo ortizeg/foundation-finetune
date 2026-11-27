@@ -1,0 +1,2 @@
+rtm_sw_e100_lr4_s640 0 --epochs 100 --lr 2e-3 --scale 640
+rtm_sw_e200_lr2_s640 0 --epochs 200 --lr 1e-3 --scale 640

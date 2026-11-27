@@ -1,0 +1,19 @@
+wrote /workspace/out/rtm_sw_e100_lr2_s800/rtm_sw_e100_lr2_s800.py seed 0 epochs 100 lr 0.001 scale 800 test 640
+start 2026-11-25T17:19:09Z rtm_sw_e100_lr2_s800 seed 0 opts --epochs 100 --lr 1e-3 --scale 800
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loads checkpoint by local backend from path: /workspace/out/rtm_sw_e100_lr2_s800/best_coco_bbox_mAP_epoch_99.pth
+wrote /workspace/out/rtm_sw_e100_lr2_s800/valid.json 96 images 28800 boxes; /workspace/out/rtm_sw_e100_lr2_s800/valid_raw.npz
+Traceback (most recent call last):
+  File "/workspace/ffm/models/rtmdet/push_hf.py", line 14, in <module>
+    api = HfApi(token=Path("/root/.hf_token").read_text().strip())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/.hf_token'
+HF PUSH FAILED rtm_sw_e100_lr2_s800
+FINISHED rtm_sw_e100_lr2_s800 2026-11-25T17:58:33Z

@@ -1,0 +1,68 @@
+converted 606 tensors; mmdet buffers not in source: 0
+equivalence: max |obj diff| 2.51e-08  max |cls diff| 1.04e-06
+EQUIVALENCE OK
+wrote /workspace/out/yxr_1280_s2/yxr_1280_s2.py seed 2 epochs 200 lr 0.002 scale 1280 test 1280 model yolox
+start 2026-11-26T04:45:25Z yxr_1280_s2 seed 2 opts --model yolox --epochs 200 --lr 2e-3 --scale 1280 --test-size 1280
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loads checkpoint by local backend from path: /workspace/out/yxr_1280_s2/best_coco_bbox_mAP_epoch_185.pth
+wrote /workspace/out/yxr_1280_s2/valid.json 96 images 3282 boxes; /workspace/out/yxr_1280_s2/valid_raw.npz
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loads checkpoint by local backend from path: /workspace/out/yxr_1280_s2/best_coco_bbox_mAP_epoch_185.pth
+wrote /workspace/out/yxr_1280_s2/test.json 94 images 3578 boxes; /workspace/out/yxr_1280_s2/test_raw.npz
+/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py:9662: UserWarning: Warnings while validating metadata in README.md:
+- empty or missing yaml metadata in repo card
+  warnings.warn(f"Warnings while validating metadata in README.md:\n{message}")
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 403, in hf_raise_for_status
+    response.raise_for_status()
+  File "/opt/conda/lib/python3.11/site-packages/requests/models.py", line 1024, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://huggingface.co/ortizeg/ffm-rtmdet-yxr_1280_s2.git/info/lfs/objects/batch
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/ffm/models/rtmdet/push_hf.py", line 21, in <module>
+    api.upload_folder(folder_path=str(folder), repo_id=repo, repo_type="model")
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py", line 1687, in _inner
+    return fn(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py", line 4930, in upload_folder
+    commit_info = self.create_commit(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py", line 1687, in _inner
+    return fn(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py", line 4229, in create_commit
+    self.preupload_lfs_files(
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py", line 4494, in preupload_lfs_files
+    _upload_files(**upload_kwargs, num_threads=num_threads, create_pr=create_pr)  # type: ignore [arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/_commit_api.py", line 389, in _upload_files
+    actions_chunk, errors_chunk, chosen_transfer = post_lfs_batch_info(
+                                                   ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/lfs.py", line 172, in post_lfs_batch_info
+    hf_raise_for_status(resp)
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 467, in hf_raise_for_status
+    raise _format(HfHubHTTPError, message, response) from e
+huggingface_hub.errors.HfHubHTTPError: (Request ID: Root=1-6b07d0d4-7ca5abbe70c88ad67fdc2b48;7a33f89a-3bc2-44d1-8f78-1f04d4976ce1)
+
+403 Forbidden: Private storage limit reached for user ortizeg, please upgrade your plan to increase your private storage limit.
+Cannot access content at: https://huggingface.co/ortizeg/ffm-rtmdet-yxr_1280_s2.git/info/lfs/objects/batch.
+Make sure your token has the correct permissions.
+HF PUSH FAILED yxr_1280_s2
+FINISHED yxr_1280_s2 2026-11-26T06:25:24Z

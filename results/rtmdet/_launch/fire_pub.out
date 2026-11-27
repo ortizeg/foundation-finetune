@@ -1,0 +1,5 @@
+LAUNCH rtm_pub_s1 11:37:40
+LAUNCH rtm_pub_s2 11:38:00
+rc=STARTED rtm_pub_s2 11:43:40
+rc=STARTED rtm_pub_s1 11:46:30
+FIRE DONE

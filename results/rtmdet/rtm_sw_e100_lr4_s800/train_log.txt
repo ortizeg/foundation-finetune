@@ -1,0 +1,2139 @@
+/opt/conda/lib/python3.11/site-packages/mmengine/utils/dl_utils/setup_env.py:46: UserWarning: Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/mmengine/utils/dl_utils/setup_env.py:56: UserWarning: Setting MKL_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+  warnings.warn(
+11/25 20:35:39 - mmengine - INFO - 
+------------------------------------------------------------
+System environment:
+    sys.platform: linux
+    Python: 3.11.10 | packaged by conda-forge | (main, Oct 16 2024, 01:27:36) [GCC 13.3.0]
+    CUDA available: True
+    MUSA available: False
+    numpy_random_seed: 0
+    GPU 0: NVIDIA GeForce RTX 4090
+    CUDA_HOME: /usr/local/cuda
+    NVCC: Cuda compilation tools, release 12.4, V12.4.131
+    GCC: gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
+    PyTorch: 2.1.2+cu121
+    PyTorch compiling details: PyTorch built with:
+  - GCC 9.3
+  - C++ Version: 201703
+  - Intel(R) oneAPI Math Kernel Library Version 2022.2-Product Build 20220804 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.1.1 (Git Hash 64f6bcbcbab628e96f33a62c3e975f8535a7bde4)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: AVX2
+  - CUDA Runtime 12.1
+  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90
+  - CuDNN 8.9.2
+  - Magma 2.6.1
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=12.1, CUDNN_VERSION=8.9.2, CXX_COMPILER=/opt/rh/devtoolset-9/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=0 -fabi-version=11 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DUSE_FBGEMM -DUSE_QNNPACK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-unused-parameter -Wno-unused-function -Wno-unused-result -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wno-psabi -Wno-error=pedantic -Wno-error=old-style-cast -Wno-invalid-partial-specialization -Wno-unused-private-field -Wno-aligned-allocation-unavailable -Wno-missing-braces -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Werror=cast-function-type -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_DISABLE_GPU_ASSERTS=ON, TORCH_VERSION=2.1.2, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, 
+
+    TorchVision: 0.16.2+cu121
+    OpenCV: 4.11.0
+    MMEngine: 0.10.4
+
+Runtime environment:
+    cudnn_benchmark: False
+    dist_cfg: {'backend': 'nccl'}
+    mp_cfg: {'mp_start_method': 'fork', 'opencv_num_threads': 0}
+    deterministic: False
+    seed: 0
+    Distributed launcher: pytorch
+    Distributed training: True
+    GPU number: 1
+------------------------------------------------------------
+
+11/25 20:35:39 - mmengine - INFO - Config:
+auto_scale_lr = dict(base_batch_size=16, enable=False)
+backend_args = None
+base_lr = 0.004
+custom_hooks = [
+    dict(
+        ema_type='ExpMomentumEMA',
+        momentum=0.0002,
+        priority=49,
+        type='EMAHook',
+        update_buffers=True),
+    dict(
+        switch_epoch=80,
+        switch_pipeline=[
+            dict(backend_args=None, type='LoadImageFromFile'),
+            dict(type='LoadAnnotations', with_bbox=True),
+            dict(
+                keep_ratio=True,
+                ratio_range=(
+                    0.1,
+                    2.0,
+                ),
+                scale=(
+                    800,
+                    800,
+                ),
+                type='RandomResize'),
+            dict(crop_size=(
+                800,
+                800,
+            ), type='RandomCrop'),
+            dict(type='YOLOXHSVRandomAug'),
+            dict(prob=0.5, type='RandomFlip'),
+            dict(
+                pad_val=dict(img=(
+                    114,
+                    114,
+                    114,
+                )),
+                size=(
+                    800,
+                    800,
+                ),
+                type='Pad'),
+            dict(type='PackDetInputs'),
+        ],
+        type='PipelineSwitchHook'),
+]
+data_root = 'data/coco/'
+dataset_type = 'CocoDataset'
+default_hooks = dict(
+    checkpoint=dict(
+        interval=5,
+        max_keep_ckpts=1,
+        rule='greater',
+        save_best='coco/bbox_mAP',
+        type='CheckpointHook'),
+    logger=dict(interval=50, type='LoggerHook'),
+    param_scheduler=dict(type='ParamSchedulerHook'),
+    sampler_seed=dict(type='DistSamplerSeedHook'),
+    timer=dict(type='IterTimerHook'),
+    visualization=dict(type='DetVisualizationHook'))
+default_scope = 'mmdet'
+env_cfg = dict(
+    cudnn_benchmark=False,
+    dist_cfg=dict(backend='nccl'),
+    mp_cfg=dict(mp_start_method='fork', opencv_num_threads=0))
+img_scales = [
+    (
+        640,
+        640,
+    ),
+    (
+        320,
+        320,
+    ),
+    (
+        960,
+        960,
+    ),
+]
+interval = 10
+launcher = 'pytorch'
+load_from = '/workspace/rtmdet_m_coco.pth'
+log_level = 'INFO'
+log_processor = dict(by_epoch=True, type='LogProcessor', window_size=50)
+max_epochs = 300
+model = dict(
+    backbone=dict(
+        act_cfg=dict(inplace=True, type='SiLU'),
+        arch='P5',
+        channel_attention=True,
+        deepen_factor=0.67,
+        expand_ratio=0.5,
+        norm_cfg=dict(type='SyncBN'),
+        type='CSPNeXt',
+        widen_factor=0.75),
+    bbox_head=dict(
+        act_cfg=dict(inplace=True, type='SiLU'),
+        anchor_generator=dict(
+            offset=0, strides=[
+                8,
+                16,
+                32,
+            ], type='MlvlPointGenerator'),
+        bbox_coder=dict(type='DistancePointBBoxCoder'),
+        exp_on_reg=True,
+        feat_channels=192,
+        in_channels=192,
+        loss_bbox=dict(loss_weight=2.0, type='GIoULoss'),
+        loss_cls=dict(
+            beta=2.0,
+            loss_weight=1.0,
+            type='QualityFocalLoss',
+            use_sigmoid=True),
+        norm_cfg=dict(type='SyncBN'),
+        num_classes=5,
+        pred_kernel_size=1,
+        share_conv=True,
+        stacked_convs=2,
+        type='RTMDetSepBNHead',
+        with_objectness=False),
+    data_preprocessor=dict(
+        batch_augments=None,
+        bgr_to_rgb=False,
+        mean=[
+            103.53,
+            116.28,
+            123.675,
+        ],
+        std=[
+            57.375,
+            57.12,
+            58.395,
+        ],
+        type='DetDataPreprocessor'),
+    neck=dict(
+        act_cfg=dict(inplace=True, type='SiLU'),
+        expand_ratio=0.5,
+        in_channels=[
+            192,
+            384,
+            768,
+        ],
+        norm_cfg=dict(type='SyncBN'),
+        num_csp_blocks=2,
+        out_channels=192,
+        type='CSPNeXtPAFPN'),
+    test_cfg=dict(
+        max_per_img=300,
+        min_bbox_size=0,
+        nms=dict(iou_threshold=0.65, type='nms'),
+        nms_pre=30000,
+        score_thr=0.001),
+    train_cfg=dict(
+        allowed_border=-1,
+        assigner=dict(topk=13, type='DynamicSoftLabelAssigner'),
+        debug=False,
+        pos_weight=-1),
+    type='RTMDet')
+optim_wrapper = dict(
+    optimizer=dict(lr=0.002, type='AdamW', weight_decay=0.05),
+    paramwise_cfg=dict(
+        bias_decay_mult=0, bypass_duplicate=True, norm_decay_mult=0),
+    type='OptimWrapper')
+param_scheduler = [
+    dict(
+        begin=0, by_epoch=False, end=1000, start_factor=1e-05,
+        type='LinearLR'),
+    dict(
+        T_max=50,
+        begin=50,
+        by_epoch=True,
+        convert_to_iter_based=True,
+        end=100,
+        eta_min=0.0001,
+        type='CosineAnnealingLR'),
+]
+randomness = dict(deterministic=False, seed=0)
+resume = False
+stage2_num_epochs = 20
+test_cfg = dict(type='TestLoop')
+test_dataloader = dict(
+    batch_size=5,
+    dataset=dict(
+        ann_file='test/_annotations.coco.json',
+        backend_args=None,
+        data_prefix=dict(img='test/'),
+        data_root='/workspace/data/merged5/',
+        metainfo=dict(
+            classes=(
+                'player',
+                'ball',
+                'referee',
+                'rim',
+                'number',
+            )),
+        pipeline=[
+            dict(backend_args=None, type='LoadImageFromFile'),
+            dict(keep_ratio=True, scale=(
+                640,
+                640,
+            ), type='Resize'),
+            dict(
+                pad_val=dict(img=(
+                    114,
+                    114,
+                    114,
+                )),
+                size=(
+                    640,
+                    640,
+                ),
+                type='Pad'),
+            dict(type='LoadAnnotations', with_bbox=True),
+            dict(
+                meta_keys=(
+                    'img_id',
+                    'img_path',
+                    'ori_shape',
+                    'img_shape',
+                    'scale_factor',
+                ),
+                type='PackDetInputs'),
+        ],
+        test_mode=True,
+        type='CocoDataset'),
+    drop_last=False,
+    num_workers=8,
+    persistent_workers=True,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+test_evaluator = dict(
+    ann_file='/workspace/data/merged5/test/_annotations.coco.json',
+    backend_args=None,
+    format_only=False,
+    metric='bbox',
+    proposal_nums=(
+        100,
+        1,
+        10,
+    ),
+    type='CocoMetric')
+test_pipeline = [
+    dict(backend_args=None, type='LoadImageFromFile'),
+    dict(keep_ratio=True, scale=(
+        640,
+        640,
+    ), type='Resize'),
+    dict(pad_val=dict(img=(
+        114,
+        114,
+        114,
+    )), size=(
+        640,
+        640,
+    ), type='Pad'),
+    dict(type='LoadAnnotations', with_bbox=True),
+    dict(
+        meta_keys=(
+            'img_id',
+            'img_path',
+            'ori_shape',
+            'img_shape',
+            'scale_factor',
+        ),
+        type='PackDetInputs'),
+]
+train_cfg = dict(
+    dynamic_intervals=[
+        (
+            80,
+            1,
+        ),
+    ],
+    max_epochs=100,
+    type='EpochBasedTrainLoop',
+    val_interval=5)
+train_dataloader = dict(
+    batch_sampler=None,
+    batch_size=16,
+    dataset=dict(
+        ann_file='train/_annotations.coco.json',
+        backend_args=None,
+        data_prefix=dict(img='train/'),
+        data_root='/workspace/data/merged5/',
+        filter_cfg=dict(filter_empty_gt=True, min_size=32),
+        metainfo=dict(
+            classes=(
+                'player',
+                'ball',
+                'referee',
+                'rim',
+                'number',
+            )),
+        pipeline=[
+            dict(backend_args=None, type='LoadImageFromFile'),
+            dict(type='LoadAnnotations', with_bbox=True),
+            dict(img_scale=(
+                800,
+                800,
+            ), pad_val=114.0, type='CachedMosaic'),
+            dict(
+                keep_ratio=True,
+                ratio_range=(
+                    0.1,
+                    2.0,
+                ),
+                scale=(
+                    1600,
+                    1600,
+                ),
+                type='RandomResize'),
+            dict(crop_size=(
+                800,
+                800,
+            ), type='RandomCrop'),
+            dict(type='YOLOXHSVRandomAug'),
+            dict(prob=0.5, type='RandomFlip'),
+            dict(
+                pad_val=dict(img=(
+                    114,
+                    114,
+                    114,
+                )),
+                size=(
+                    800,
+                    800,
+                ),
+                type='Pad'),
+            dict(
+                img_scale=(
+                    800,
+                    800,
+                ),
+                max_cached_images=20,
+                pad_val=(
+                    114,
+                    114,
+                    114,
+                ),
+                ratio_range=(
+                    1.0,
+                    1.0,
+                ),
+                type='CachedMixUp'),
+            dict(type='PackDetInputs'),
+        ],
+        type='CocoDataset'),
+    num_workers=8,
+    persistent_workers=True,
+    pin_memory=True,
+    sampler=dict(shuffle=True, type='DefaultSampler'))
+train_pipeline = [
+    dict(backend_args=None, type='LoadImageFromFile'),
+    dict(type='LoadAnnotations', with_bbox=True),
+    dict(img_scale=(
+        800,
+        800,
+    ), pad_val=114.0, type='CachedMosaic'),
+    dict(
+        keep_ratio=True,
+        ratio_range=(
+            0.1,
+            2.0,
+        ),
+        scale=(
+            1600,
+            1600,
+        ),
+        type='RandomResize'),
+    dict(crop_size=(
+        800,
+        800,
+    ), type='RandomCrop'),
+    dict(type='YOLOXHSVRandomAug'),
+    dict(prob=0.5, type='RandomFlip'),
+    dict(pad_val=dict(img=(
+        114,
+        114,
+        114,
+    )), size=(
+        800,
+        800,
+    ), type='Pad'),
+    dict(
+        img_scale=(
+            800,
+            800,
+        ),
+        max_cached_images=20,
+        pad_val=(
+            114,
+            114,
+            114,
+        ),
+        ratio_range=(
+            1.0,
+            1.0,
+        ),
+        type='CachedMixUp'),
+    dict(type='PackDetInputs'),
+]
+train_pipeline_stage2 = [
+    dict(backend_args=None, type='LoadImageFromFile'),
+    dict(type='LoadAnnotations', with_bbox=True),
+    dict(
+        keep_ratio=True,
+        ratio_range=(
+            0.1,
+            2.0,
+        ),
+        scale=(
+            800,
+            800,
+        ),
+        type='RandomResize'),
+    dict(crop_size=(
+        800,
+        800,
+    ), type='RandomCrop'),
+    dict(type='YOLOXHSVRandomAug'),
+    dict(prob=0.5, type='RandomFlip'),
+    dict(pad_val=dict(img=(
+        114,
+        114,
+        114,
+    )), size=(
+        800,
+        800,
+    ), type='Pad'),
+    dict(type='PackDetInputs'),
+]
+tta_model = dict(
+    tta_cfg=dict(max_per_img=100, nms=dict(iou_threshold=0.6, type='nms')),
+    type='DetTTAModel')
+tta_pipeline = [
+    dict(backend_args=None, type='LoadImageFromFile'),
+    dict(
+        transforms=[
+            [
+                dict(keep_ratio=True, scale=(
+                    640,
+                    640,
+                ), type='Resize'),
+                dict(keep_ratio=True, scale=(
+                    320,
+                    320,
+                ), type='Resize'),
+                dict(keep_ratio=True, scale=(
+                    960,
+                    960,
+                ), type='Resize'),
+            ],
+            [
+                dict(prob=1.0, type='RandomFlip'),
+                dict(prob=0.0, type='RandomFlip'),
+            ],
+            [
+                dict(
+                    pad_val=dict(img=(
+                        114,
+                        114,
+                        114,
+                    )),
+                    size=(
+                        960,
+                        960,
+                    ),
+                    type='Pad'),
+            ],
+            [
+                dict(type='LoadAnnotations', with_bbox=True),
+            ],
+            [
+                dict(
+                    meta_keys=(
+                        'img_id',
+                        'img_path',
+                        'ori_shape',
+                        'img_shape',
+                        'scale_factor',
+                        'flip',
+                        'flip_direction',
+                    ),
+                    type='PackDetInputs'),
+            ],
+        ],
+        type='TestTimeAug'),
+]
+val_cfg = dict(type='ValLoop')
+val_dataloader = dict(
+    batch_size=5,
+    dataset=dict(
+        ann_file='valid/_annotations.coco.json',
+        backend_args=None,
+        data_prefix=dict(img='valid/'),
+        data_root='/workspace/data/merged5/',
+        metainfo=dict(
+            classes=(
+                'player',
+                'ball',
+                'referee',
+                'rim',
+                'number',
+            )),
+        pipeline=[
+            dict(backend_args=None, type='LoadImageFromFile'),
+            dict(keep_ratio=True, scale=(
+                640,
+                640,
+            ), type='Resize'),
+            dict(
+                pad_val=dict(img=(
+                    114,
+                    114,
+                    114,
+                )),
+                size=(
+                    640,
+                    640,
+                ),
+                type='Pad'),
+            dict(type='LoadAnnotations', with_bbox=True),
+            dict(
+                meta_keys=(
+                    'img_id',
+                    'img_path',
+                    'ori_shape',
+                    'img_shape',
+                    'scale_factor',
+                ),
+                type='PackDetInputs'),
+        ],
+        test_mode=True,
+        type='CocoDataset'),
+    drop_last=False,
+    num_workers=8,
+    persistent_workers=True,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+val_evaluator = dict(
+    ann_file='/workspace/data/merged5/valid/_annotations.coco.json',
+    backend_args=None,
+    format_only=False,
+    metric='bbox',
+    proposal_nums=(
+        100,
+        1,
+        10,
+    ),
+    type='CocoMetric')
+vis_backends = [
+    dict(type='LocalVisBackend'),
+]
+visualizer = dict(
+    name='visualizer',
+    type='DetLocalVisualizer',
+    vis_backends=[
+        dict(type='LocalVisBackend'),
+    ])
+work_dir = '/workspace/work/rtm_sw_e100_lr4_s800'
+
+11/25 20:35:41 - mmengine - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(49          ) EMAHook                            
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_load_checkpoint:
+(49          ) EMAHook                            
+ -------------------- 
+before_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(49          ) EMAHook                            
+(NORMAL      ) IterTimerHook                      
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DistSamplerSeedHook                
+(NORMAL      ) PipelineSwitchHook                 
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(49          ) EMAHook                            
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) IterTimerHook                      
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_val_epoch:
+(49          ) EMAHook                            
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_val_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DetVisualizationHook               
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_val_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(49          ) EMAHook                            
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_save_checkpoint:
+(49          ) EMAHook                            
+ -------------------- 
+after_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_test_epoch:
+(49          ) EMAHook                            
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_test_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_test_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DetVisualizationHook               
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(49          ) EMAHook                            
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_run:
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+loading annotations into memory...
+Done (t=0.02s)
+creating index...
+index created!
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stem.0.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stem.0.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stem.1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stem.1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stem.2.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stem.2.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.0.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.0.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.main_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.main_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.short_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.short_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.final_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.final_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.0.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.0.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.0.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.0.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.0.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.0.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.1.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.1.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.1.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.1.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.1.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.blocks.1.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage1.1.attention.fc.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.0.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.0.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.main_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.main_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.short_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.short_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.final_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.final_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.0.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.0.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.0.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.0.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.0.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.0.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.1.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.1.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.1.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.1.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.1.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.1.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.2.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.2.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.2.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.2.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.2.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.2.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.3.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.3.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.3.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.3.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.3.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.blocks.3.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage2.1.attention.fc.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.0.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.0.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.main_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.main_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.short_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.short_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.final_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.final_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.0.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.0.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.0.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.0.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.0.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.0.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.1.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.1.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.1.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.1.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.1.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.1.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.2.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.2.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.2.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.2.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.2.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.2.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.3.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.3.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.3.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.3.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.3.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.blocks.3.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage3.1.attention.fc.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.0.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.0.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.1.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.1.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.1.conv2.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.1.conv2.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.main_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.main_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.short_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.short_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.final_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.final_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.blocks.0.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.blocks.0.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.blocks.0.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.blocks.0.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.blocks.0.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.blocks.0.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.blocks.1.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.blocks.1.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.blocks.1.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.blocks.1.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.blocks.1.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.blocks.1.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- backbone.stage4.2.attention.fc.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.reduce_layers.0.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.reduce_layers.0.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.reduce_layers.1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.reduce_layers.1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.0.main_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.0.main_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.0.short_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.0.short_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.0.final_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.0.final_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.0.blocks.0.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.0.blocks.0.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.0.blocks.0.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.0.blocks.0.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.0.blocks.0.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.0.blocks.0.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.0.blocks.1.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.0.blocks.1.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.0.blocks.1.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.0.blocks.1.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.0.blocks.1.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.0.blocks.1.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.1.main_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.1.main_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.1.short_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.1.short_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.1.final_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.1.final_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.1.blocks.0.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.1.blocks.0.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.1.blocks.0.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.1.blocks.0.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.1.blocks.0.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.1.blocks.0.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.1.blocks.1.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.1.blocks.1.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.1.blocks.1.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.1.blocks.1.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.1.blocks.1.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.top_down_blocks.1.blocks.1.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.downsamples.0.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.downsamples.0.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.downsamples.1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.downsamples.1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.0.main_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.0.main_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.0.short_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.0.short_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.0.final_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.0.final_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.0.blocks.0.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.0.blocks.0.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.0.blocks.0.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.0.blocks.0.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.0.blocks.0.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.0.blocks.0.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.0.blocks.1.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.0.blocks.1.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.0.blocks.1.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.0.blocks.1.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.0.blocks.1.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.0.blocks.1.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.1.main_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.1.main_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.1.short_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.1.short_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.1.final_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.1.final_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.1.blocks.0.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.1.blocks.0.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.1.blocks.0.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.1.blocks.0.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.1.blocks.0.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.1.blocks.0.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.1.blocks.1.conv1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.1.blocks.1.conv1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.1.blocks.1.conv2.depthwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.1.blocks.1.conv2.depthwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.1.blocks.1.conv2.pointwise_conv.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.bottom_up_blocks.1.blocks.1.conv2.pointwise_conv.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.out_convs.0.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.out_convs.0.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.out_convs.1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.out_convs.1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.out_convs.2.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- neck.out_convs.2.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.cls_convs.0.0.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.cls_convs.0.0.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.cls_convs.0.1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.cls_convs.0.1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - WARNING - bbox_head.cls_convs.1.0.conv is duplicate. It is skipped since bypass_duplicate=True
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.cls_convs.1.0.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.cls_convs.1.0.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - WARNING - bbox_head.cls_convs.1.1.conv is duplicate. It is skipped since bypass_duplicate=True
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.cls_convs.1.1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.cls_convs.1.1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - WARNING - bbox_head.cls_convs.2.0.conv is duplicate. It is skipped since bypass_duplicate=True
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.cls_convs.2.0.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.cls_convs.2.0.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - WARNING - bbox_head.cls_convs.2.1.conv is duplicate. It is skipped since bypass_duplicate=True
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.cls_convs.2.1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.cls_convs.2.1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.reg_convs.0.0.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.reg_convs.0.0.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.reg_convs.0.1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.reg_convs.0.1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - WARNING - bbox_head.reg_convs.1.0.conv is duplicate. It is skipped since bypass_duplicate=True
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.reg_convs.1.0.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.reg_convs.1.0.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - WARNING - bbox_head.reg_convs.1.1.conv is duplicate. It is skipped since bypass_duplicate=True
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.reg_convs.1.1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.reg_convs.1.1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - WARNING - bbox_head.reg_convs.2.0.conv is duplicate. It is skipped since bypass_duplicate=True
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.reg_convs.2.0.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.reg_convs.2.0.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - WARNING - bbox_head.reg_convs.2.1.conv is duplicate. It is skipped since bypass_duplicate=True
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.reg_convs.2.1.bn.weight:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.reg_convs.2.1.bn.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.rtm_cls.0.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.rtm_cls.1.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.rtm_cls.2.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.rtm_reg.0.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.rtm_reg.1.bias:weight_decay=0.0
+11/25 20:35:43 - mmengine - INFO - paramwise_options -- bbox_head.rtm_reg.2.bias:weight_decay=0.0
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+loading annotations into memory...
+Done (t=0.00s)
+creating index...
+index created!
+Loads checkpoint by local backend from path: /workspace/rtmdet_m_coco.pth
+The model and loaded state dict do not match exactly
+
+size mismatch for bbox_head.rtm_cls.0.weight: copying a param with shape torch.Size([80, 192, 1, 1]) from checkpoint, the shape in current model is torch.Size([5, 192, 1, 1]).
+size mismatch for bbox_head.rtm_cls.0.bias: copying a param with shape torch.Size([80]) from checkpoint, the shape in current model is torch.Size([5]).
+size mismatch for bbox_head.rtm_cls.1.weight: copying a param with shape torch.Size([80, 192, 1, 1]) from checkpoint, the shape in current model is torch.Size([5, 192, 1, 1]).
+size mismatch for bbox_head.rtm_cls.1.bias: copying a param with shape torch.Size([80]) from checkpoint, the shape in current model is torch.Size([5]).
+size mismatch for bbox_head.rtm_cls.2.weight: copying a param with shape torch.Size([80, 192, 1, 1]) from checkpoint, the shape in current model is torch.Size([5, 192, 1, 1]).
+size mismatch for bbox_head.rtm_cls.2.bias: copying a param with shape torch.Size([80]) from checkpoint, the shape in current model is torch.Size([5]).
+unexpected key in source state_dict: data_preprocessor.mean, data_preprocessor.std
+
+The model and loaded state dict do not match exactly
+
+size mismatch for bbox_head.rtm_cls.0.weight: copying a param with shape torch.Size([80, 192, 1, 1]) from checkpoint, the shape in current model is torch.Size([5, 192, 1, 1]).
+size mismatch for bbox_head.rtm_cls.0.bias: copying a param with shape torch.Size([80]) from checkpoint, the shape in current model is torch.Size([5]).
+size mismatch for bbox_head.rtm_cls.1.weight: copying a param with shape torch.Size([80, 192, 1, 1]) from checkpoint, the shape in current model is torch.Size([5, 192, 1, 1]).
+size mismatch for bbox_head.rtm_cls.1.bias: copying a param with shape torch.Size([80]) from checkpoint, the shape in current model is torch.Size([5]).
+size mismatch for bbox_head.rtm_cls.2.weight: copying a param with shape torch.Size([80, 192, 1, 1]) from checkpoint, the shape in current model is torch.Size([5, 192, 1, 1]).
+size mismatch for bbox_head.rtm_cls.2.bias: copying a param with shape torch.Size([80]) from checkpoint, the shape in current model is torch.Size([5]).
+unexpected key in source state_dict: data_preprocessor.mean, data_preprocessor.std
+
+11/25 20:35:44 - mmengine - INFO - Load checkpoint from /workspace/rtmdet_m_coco.pth
+11/25 20:35:44 - mmengine - WARNING - "FileClient" will be deprecated in future. Please use io functions in https://mmengine.readthedocs.io/en/latest/api/fileio.html#file-io
+11/25 20:35:44 - mmengine - WARNING - "HardDiskBackend" is the alias of "LocalBackend" and the former will be deprecated in future.
+11/25 20:35:44 - mmengine - INFO - Checkpoints will be saved to /workspace/work/rtm_sw_e100_lr4_s800.
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+11/25 20:36:07 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:36:07 - mmengine - INFO - Epoch(train)   [1][29/29]  base_lr: 5.6075e-05 lr: 5.6075e-05  eta: 0:37:35  time: 0.7855  data_time: 0.0732  memory: 20754  loss: 2.6898  loss_cls: 1.9714  loss_bbox: 0.7184
+11/25 20:36:28 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:36:28 - mmengine - INFO - Epoch(train)   [2][29/29]  base_lr: 1.1413e-04 lr: 1.1413e-04  eta: 0:35:51  time: 0.7035  data_time: 0.0323  memory: 20752  loss: 2.7345  loss_cls: 2.0907  loss_bbox: 0.6438
+11/25 20:36:49 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:36:49 - mmengine - INFO - Epoch(train)   [3][29/29]  base_lr: 1.7219e-04 lr: 1.7219e-04  eta: 0:34:55  time: 0.7017  data_time: 0.0298  memory: 20768  loss: 2.2637  loss_cls: 1.7536  loss_bbox: 0.5100
+11/25 20:37:10 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:37:10 - mmengine - INFO - Epoch(train)   [4][29/29]  base_lr: 2.3025e-04 lr: 2.3025e-04  eta: 0:34:20  time: 0.7054  data_time: 0.0289  memory: 20747  loss: 1.2175  loss_cls: 0.8091  loss_bbox: 0.4084
+11/25 20:37:31 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:37:31 - mmengine - INFO - Epoch(train)   [5][29/29]  base_lr: 2.8831e-04 lr: 2.8831e-04  eta: 0:33:46  time: 0.6962  data_time: 0.0285  memory: 20751  loss: 0.7702  loss_cls: 0.4073  loss_bbox: 0.3629
+11/25 20:37:31 - mmengine - INFO - Saving checkpoint at 5 epochs
+11/25 20:37:35 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.26s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.60s).
+Accumulating evaluation results...
+DONE (t=0.08s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.254
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.347
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.294
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.000
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.011
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.646
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.071
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.283
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.308
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.189
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.775
+11/25 20:37:37 - mmengine - INFO - bbox_mAP_copypaste: 0.254 0.347 0.294 0.000 0.011 0.646
+11/25 20:37:38 - mmengine - INFO - Epoch(val) [5][20/20]    coco/bbox_mAP: 0.2540  coco/bbox_mAP_50: 0.3470  coco/bbox_mAP_75: 0.2940  coco/bbox_mAP_s: 0.0000  coco/bbox_mAP_m: 0.0110  coco/bbox_mAP_l: 0.6460  data_time: 0.0320  time: 0.1195
+11/25 20:37:39 - mmengine - INFO - The best checkpoint with 0.2540 coco/bbox_mAP at 5 epoch is saved to best_coco_bbox_mAP_epoch_5.pth.
+11/25 20:38:01 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:38:01 - mmengine - INFO - Epoch(train)   [6][29/29]  base_lr: 3.4636e-04 lr: 3.4636e-04  eta: 0:33:18  time: 0.6974  data_time: 0.0293  memory: 20748  loss: 0.6463  loss_cls: 0.3063  loss_bbox: 0.3401
+11/25 20:38:22 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:38:22 - mmengine - INFO - Epoch(train)   [7][29/29]  base_lr: 4.0442e-04 lr: 4.0442e-04  eta: 0:32:52  time: 0.7007  data_time: 0.0333  memory: 20747  loss: 0.5780  loss_cls: 0.2539  loss_bbox: 0.3240
+11/25 20:38:44 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:38:44 - mmengine - INFO - Epoch(train)   [8][29/29]  base_lr: 4.6248e-04 lr: 4.6248e-04  eta: 0:32:36  time: 0.7099  data_time: 0.0322  memory: 20747  loss: 0.5531  loss_cls: 0.2316  loss_bbox: 0.3216
+11/25 20:39:05 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:39:05 - mmengine - INFO - Epoch(train)   [9][29/29]  base_lr: 5.2054e-04 lr: 5.2054e-04  eta: 0:32:10  time: 0.7054  data_time: 0.0293  memory: 20736  loss: 0.5340  loss_cls: 0.2125  loss_bbox: 0.3215
+11/25 20:39:25 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:39:25 - mmengine - INFO - Epoch(train)  [10][29/29]  base_lr: 5.7859e-04 lr: 5.7859e-04  eta: 0:31:44  time: 0.6918  data_time: 0.0288  memory: 20752  loss: 0.5161  loss_cls: 0.1937  loss_bbox: 0.3225
+11/25 20:39:25 - mmengine - INFO - Saving checkpoint at 10 epochs
+11/25 20:39:29 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.03s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.01s).
+Accumulating evaluation results...
+DONE (t=0.11s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.377
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.606
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.393
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.110
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.212
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.744
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.174
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.443
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.454
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.143
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.394
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.798
+11/25 20:39:32 - mmengine - INFO - bbox_mAP_copypaste: 0.377 0.606 0.393 0.110 0.212 0.744
+11/25 20:39:32 - mmengine - INFO - Epoch(val) [10][20/20]    coco/bbox_mAP: 0.3770  coco/bbox_mAP_50: 0.6060  coco/bbox_mAP_75: 0.3930  coco/bbox_mAP_s: 0.1100  coco/bbox_mAP_m: 0.2120  coco/bbox_mAP_l: 0.7440  data_time: 0.0133  time: 0.0861
+11/25 20:39:32 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_5.pth is removed
+11/25 20:39:33 - mmengine - INFO - The best checkpoint with 0.3770 coco/bbox_mAP at 10 epoch is saved to best_coco_bbox_mAP_epoch_10.pth.
+11/25 20:39:56 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:39:56 - mmengine - INFO - Epoch(train)  [11][29/29]  base_lr: 6.3665e-04 lr: 6.3665e-04  eta: 0:31:23  time: 0.7016  data_time: 0.0302  memory: 20760  loss: 0.5053  loss_cls: 0.1826  loss_bbox: 0.3227
+11/25 20:40:17 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:40:17 - mmengine - INFO - Epoch(train)  [12][29/29]  base_lr: 6.9471e-04 lr: 6.9471e-04  eta: 0:31:02  time: 0.7105  data_time: 0.0330  memory: 20765  loss: 0.4985  loss_cls: 0.1777  loss_bbox: 0.3208
+11/25 20:40:38 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:40:38 - mmengine - INFO - Epoch(train)  [13][29/29]  base_lr: 7.5277e-04 lr: 7.5277e-04  eta: 0:30:40  time: 0.7037  data_time: 0.0327  memory: 20752  loss: 0.4810  loss_cls: 0.1662  loss_bbox: 0.3147
+11/25 20:40:59 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:40:59 - mmengine - INFO - Epoch(train)  [14][29/29]  base_lr: 8.1082e-04 lr: 8.1082e-04  eta: 0:30:15  time: 0.6892  data_time: 0.0298  memory: 20748  loss: 0.4680  loss_cls: 0.1572  loss_bbox: 0.3108
+11/25 20:41:20 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:41:20 - mmengine - INFO - Epoch(train)  [15][29/29]  base_lr: 8.6888e-04 lr: 8.6888e-04  eta: 0:29:55  time: 0.7025  data_time: 0.0295  memory: 20745  loss: 0.4627  loss_cls: 0.1550  loss_bbox: 0.3077
+11/25 20:41:20 - mmengine - INFO - Saving checkpoint at 15 epochs
+11/25 20:41:24 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.92s).
+Accumulating evaluation results...
+DONE (t=0.11s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.480
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.802
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.467
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.287
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.352
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.753
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.255
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.548
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.563
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.327
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.567
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.801
+11/25 20:41:26 - mmengine - INFO - bbox_mAP_copypaste: 0.480 0.802 0.467 0.287 0.352 0.753
+11/25 20:41:26 - mmengine - INFO - Epoch(val) [15][20/20]    coco/bbox_mAP: 0.4800  coco/bbox_mAP_50: 0.8020  coco/bbox_mAP_75: 0.4670  coco/bbox_mAP_s: 0.2870  coco/bbox_mAP_m: 0.3520  coco/bbox_mAP_l: 0.7530  data_time: 0.0127  time: 0.0769
+11/25 20:41:26 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_10.pth is removed
+11/25 20:41:27 - mmengine - INFO - The best checkpoint with 0.4800 coco/bbox_mAP at 15 epoch is saved to best_coco_bbox_mAP_epoch_15.pth.
+11/25 20:41:51 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:41:51 - mmengine - INFO - Epoch(train)  [16][29/29]  base_lr: 9.2694e-04 lr: 9.2694e-04  eta: 0:29:37  time: 0.7194  data_time: 0.0324  memory: 20745  loss: 0.4612  loss_cls: 0.1531  loss_bbox: 0.3081
+11/25 20:42:12 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:42:12 - mmengine - INFO - Epoch(train)  [17][29/29]  base_lr: 9.8500e-04 lr: 9.8500e-04  eta: 0:29:17  time: 0.7143  data_time: 0.0296  memory: 20744  loss: 0.4527  loss_cls: 0.1478  loss_bbox: 0.3049
+11/25 20:42:33 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:42:33 - mmengine - INFO - Epoch(train)  [18][29/29]  base_lr: 1.0431e-03 lr: 1.0431e-03  eta: 0:28:52  time: 0.6970  data_time: 0.0264  memory: 20761  loss: 0.4473  loss_cls: 0.1453  loss_bbox: 0.3020
+11/25 20:42:54 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:42:54 - mmengine - INFO - Epoch(train)  [19][29/29]  base_lr: 1.1011e-03 lr: 1.1011e-03  eta: 0:28:31  time: 0.6993  data_time: 0.0325  memory: 20750  loss: 0.4397  loss_cls: 0.1414  loss_bbox: 0.2983
+11/25 20:43:15 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:43:15 - mmengine - INFO - Epoch(train)  [20][29/29]  base_lr: 1.1592e-03 lr: 1.1592e-03  eta: 0:28:10  time: 0.7077  data_time: 0.0307  memory: 20747  loss: 0.4384  loss_cls: 0.1403  loss_bbox: 0.2981
+11/25 20:43:15 - mmengine - INFO - Saving checkpoint at 20 epochs
+11/25 20:43:19 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.94s).
+Accumulating evaluation results...
+DONE (t=0.11s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.520
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.844
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.509
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.312
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.397
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.758
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.277
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.585
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.596
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.360
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.584
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.807
+11/25 20:43:21 - mmengine - INFO - bbox_mAP_copypaste: 0.520 0.844 0.509 0.312 0.397 0.758
+11/25 20:43:21 - mmengine - INFO - Epoch(val) [20][20/20]    coco/bbox_mAP: 0.5200  coco/bbox_mAP_50: 0.8440  coco/bbox_mAP_75: 0.5090  coco/bbox_mAP_s: 0.3120  coco/bbox_mAP_m: 0.3970  coco/bbox_mAP_l: 0.7580  data_time: 0.0138  time: 0.0795
+11/25 20:43:21 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_15.pth is removed
+11/25 20:43:22 - mmengine - INFO - The best checkpoint with 0.5200 coco/bbox_mAP at 20 epoch is saved to best_coco_bbox_mAP_epoch_20.pth.
+11/25 20:43:45 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:43:45 - mmengine - INFO - Epoch(train)  [21][29/29]  base_lr: 1.2172e-03 lr: 1.2172e-03  eta: 0:27:48  time: 0.7039  data_time: 0.0281  memory: 20749  loss: 0.4408  loss_cls: 0.1402  loss_bbox: 0.3006
+11/25 20:44:05 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:44:05 - mmengine - INFO - Epoch(train)  [22][29/29]  base_lr: 1.2753e-03 lr: 1.2753e-03  eta: 0:27:25  time: 0.6891  data_time: 0.0278  memory: 20765  loss: 0.4369  loss_cls: 0.1375  loss_bbox: 0.2994
+11/25 20:44:27 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:44:27 - mmengine - INFO - Epoch(train)  [23][29/29]  base_lr: 1.3333e-03 lr: 1.3333e-03  eta: 0:27:05  time: 0.7070  data_time: 0.0330  memory: 20762  loss: 0.4328  loss_cls: 0.1356  loss_bbox: 0.2972
+11/25 20:44:48 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:44:48 - mmengine - INFO - Epoch(train)  [24][29/29]  base_lr: 1.3914e-03 lr: 1.3914e-03  eta: 0:26:43  time: 0.7068  data_time: 0.0292  memory: 20748  loss: 0.4228  loss_cls: 0.1302  loss_bbox: 0.2927
+11/25 20:45:09 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:45:09 - mmengine - INFO - Epoch(train)  [25][29/29]  base_lr: 1.4495e-03 lr: 1.4495e-03  eta: 0:26:22  time: 0.7071  data_time: 0.0284  memory: 20741  loss: 0.4258  loss_cls: 0.1318  loss_bbox: 0.2940
+11/25 20:45:09 - mmengine - INFO - Saving checkpoint at 25 epochs
+11/25 20:45:13 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.25s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.94s).
+Accumulating evaluation results...
+DONE (t=0.11s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.542
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.865
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.564
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.327
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.409
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.766
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.292
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.597
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.607
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.366
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.505
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.812
+11/25 20:45:15 - mmengine - INFO - bbox_mAP_copypaste: 0.542 0.865 0.564 0.327 0.409 0.766
+11/25 20:45:15 - mmengine - INFO - Epoch(val) [25][20/20]    coco/bbox_mAP: 0.5420  coco/bbox_mAP_50: 0.8650  coco/bbox_mAP_75: 0.5640  coco/bbox_mAP_s: 0.3270  coco/bbox_mAP_m: 0.4090  coco/bbox_mAP_l: 0.7660  data_time: 0.0123  time: 0.0756
+11/25 20:45:15 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_20.pth is removed
+11/25 20:45:16 - mmengine - INFO - The best checkpoint with 0.5420 coco/bbox_mAP at 25 epoch is saved to best_coco_bbox_mAP_epoch_25.pth.
+11/25 20:45:39 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:45:39 - mmengine - INFO - Epoch(train)  [26][29/29]  base_lr: 1.5075e-03 lr: 1.5075e-03  eta: 0:26:02  time: 0.7134  data_time: 0.0276  memory: 20763  loss: 0.4237  loss_cls: 0.1300  loss_bbox: 0.2937
+11/25 20:46:01 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:46:01 - mmengine - INFO - Epoch(train)  [27][29/29]  base_lr: 1.5656e-03 lr: 1.5656e-03  eta: 0:25:41  time: 0.7103  data_time: 0.0296  memory: 20754  loss: 0.4183  loss_cls: 0.1270  loss_bbox: 0.2912
+11/25 20:46:22 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:46:22 - mmengine - INFO - Epoch(train)  [28][29/29]  base_lr: 1.6236e-03 lr: 1.6236e-03  eta: 0:25:20  time: 0.7151  data_time: 0.0278  memory: 20752  loss: 0.4175  loss_cls: 0.1265  loss_bbox: 0.2910
+11/25 20:46:44 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:46:44 - mmengine - INFO - Epoch(train)  [29][29/29]  base_lr: 1.6817e-03 lr: 1.6817e-03  eta: 0:25:01  time: 0.7276  data_time: 0.0279  memory: 20748  loss: 0.4194  loss_cls: 0.1287  loss_bbox: 0.2907
+11/25 20:47:06 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:47:06 - mmengine - INFO - Epoch(train)  [30][29/29]  base_lr: 1.7397e-03 lr: 1.7397e-03  eta: 0:24:42  time: 0.7361  data_time: 0.0311  memory: 20749  loss: 0.4234  loss_cls: 0.1300  loss_bbox: 0.2934
+11/25 20:47:06 - mmengine - INFO - Saving checkpoint at 30 epochs
+11/25 20:47:09 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.84s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.554
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.886
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.562
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.375
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.424
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.744
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.308
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.616
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.628
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.421
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.588
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.790
+11/25 20:47:12 - mmengine - INFO - bbox_mAP_copypaste: 0.554 0.886 0.562 0.375 0.424 0.744
+11/25 20:47:12 - mmengine - INFO - Epoch(val) [30][20/20]    coco/bbox_mAP: 0.5540  coco/bbox_mAP_50: 0.8860  coco/bbox_mAP_75: 0.5620  coco/bbox_mAP_s: 0.3750  coco/bbox_mAP_m: 0.4240  coco/bbox_mAP_l: 0.7440  data_time: 0.0135  time: 0.0764
+11/25 20:47:12 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_25.pth is removed
+11/25 20:47:13 - mmengine - INFO - The best checkpoint with 0.5540 coco/bbox_mAP at 30 epoch is saved to best_coco_bbox_mAP_epoch_30.pth.
+11/25 20:47:37 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:47:37 - mmengine - INFO - Epoch(train)  [31][29/29]  base_lr: 1.7978e-03 lr: 1.7978e-03  eta: 0:24:21  time: 0.7152  data_time: 0.0305  memory: 20753  loss: 0.4219  loss_cls: 0.1289  loss_bbox: 0.2930
+11/25 20:47:58 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:47:58 - mmengine - INFO - Epoch(train)  [32][29/29]  base_lr: 1.8559e-03 lr: 1.8559e-03  eta: 0:24:01  time: 0.7198  data_time: 0.0298  memory: 20760  loss: 0.4094  loss_cls: 0.1234  loss_bbox: 0.2860
+11/25 20:48:19 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:48:19 - mmengine - INFO - Epoch(train)  [33][29/29]  base_lr: 1.9139e-03 lr: 1.9139e-03  eta: 0:23:40  time: 0.7130  data_time: 0.0271  memory: 20747  loss: 0.4074  loss_cls: 0.1230  loss_bbox: 0.2844
+11/25 20:48:41 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:48:41 - mmengine - INFO - Epoch(train)  [34][29/29]  base_lr: 1.9720e-03 lr: 1.9720e-03  eta: 0:23:18  time: 0.7082  data_time: 0.0292  memory: 20759  loss: 0.4050  loss_cls: 0.1221  loss_bbox: 0.2829
+11/25 20:48:52 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:49:02 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:49:02 - mmengine - INFO - Epoch(train)  [35][29/29]  base_lr: 2.0000e-03 lr: 2.0000e-03  eta: 0:22:57  time: 0.7079  data_time: 0.0324  memory: 20759  loss: 0.4097  loss_cls: 0.1224  loss_bbox: 0.2873
+11/25 20:49:02 - mmengine - INFO - Saving checkpoint at 35 epochs
+11/25 20:49:05 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.21s).
+Accumulating evaluation results...
+DONE (t=0.11s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.544
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.866
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.557
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.346
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.447
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.743
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.299
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.609
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.619
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.400
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.528
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.790
+11/25 20:49:08 - mmengine - INFO - bbox_mAP_copypaste: 0.544 0.866 0.557 0.346 0.447 0.743
+11/25 20:49:08 - mmengine - INFO - Epoch(val) [35][20/20]    coco/bbox_mAP: 0.5440  coco/bbox_mAP_50: 0.8660  coco/bbox_mAP_75: 0.5570  coco/bbox_mAP_s: 0.3460  coco/bbox_mAP_m: 0.4470  coco/bbox_mAP_l: 0.7430  data_time: 0.0128  time: 0.0749
+11/25 20:49:29 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:49:29 - mmengine - INFO - Epoch(train)  [36][29/29]  base_lr: 2.0000e-03 lr: 2.0000e-03  eta: 0:22:35  time: 0.6975  data_time: 0.0282  memory: 20752  loss: 0.4229  loss_cls: 0.1301  loss_bbox: 0.2928
+11/25 20:49:50 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:49:50 - mmengine - INFO - Epoch(train)  [37][29/29]  base_lr: 2.0000e-03 lr: 2.0000e-03  eta: 0:22:14  time: 0.7009  data_time: 0.0268  memory: 20755  loss: 0.4217  loss_cls: 0.1306  loss_bbox: 0.2910
+11/25 20:50:11 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:50:11 - mmengine - INFO - Epoch(train)  [38][29/29]  base_lr: 2.0000e-03 lr: 2.0000e-03  eta: 0:21:52  time: 0.6968  data_time: 0.0344  memory: 20751  loss: 0.4189  loss_cls: 0.1303  loss_bbox: 0.2886
+11/25 20:50:32 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:50:32 - mmengine - INFO - Epoch(train)  [39][29/29]  base_lr: 2.0000e-03 lr: 2.0000e-03  eta: 0:21:31  time: 0.7007  data_time: 0.0287  memory: 20745  loss: 0.4084  loss_cls: 0.1234  loss_bbox: 0.2850
+11/25 20:50:53 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:50:53 - mmengine - INFO - Epoch(train)  [40][29/29]  base_lr: 2.0000e-03 lr: 2.0000e-03  eta: 0:21:09  time: 0.7010  data_time: 0.0306  memory: 20756  loss: 0.4045  loss_cls: 0.1205  loss_bbox: 0.2840
+11/25 20:50:53 - mmengine - INFO - Saving checkpoint at 40 epochs
+11/25 20:50:56 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.25s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.99s).
+Accumulating evaluation results...
+DONE (t=0.11s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.571
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.888
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.636
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.377
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.401
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.757
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.314
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.628
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.637
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.428
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.654
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.806
+11/25 20:50:59 - mmengine - INFO - bbox_mAP_copypaste: 0.571 0.888 0.636 0.377 0.401 0.757
+11/25 20:50:59 - mmengine - INFO - Epoch(val) [40][20/20]    coco/bbox_mAP: 0.5710  coco/bbox_mAP_50: 0.8880  coco/bbox_mAP_75: 0.6360  coco/bbox_mAP_s: 0.3770  coco/bbox_mAP_m: 0.4010  coco/bbox_mAP_l: 0.7570  data_time: 0.0104  time: 0.0717
+11/25 20:50:59 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_30.pth is removed
+11/25 20:51:00 - mmengine - INFO - The best checkpoint with 0.5710 coco/bbox_mAP at 40 epoch is saved to best_coco_bbox_mAP_epoch_40.pth.
+11/25 20:51:23 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:51:23 - mmengine - INFO - Epoch(train)  [41][29/29]  base_lr: 2.0000e-03 lr: 2.0000e-03  eta: 0:20:48  time: 0.6955  data_time: 0.0297  memory: 20751  loss: 0.4080  loss_cls: 0.1214  loss_bbox: 0.2866
+11/25 20:51:44 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:51:44 - mmengine - INFO - Epoch(train)  [42][29/29]  base_lr: 2.0000e-03 lr: 2.0000e-03  eta: 0:20:26  time: 0.7066  data_time: 0.0270  memory: 20745  loss: 0.4031  loss_cls: 0.1197  loss_bbox: 0.2834
+11/25 20:52:05 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:52:05 - mmengine - INFO - Epoch(train)  [43][29/29]  base_lr: 2.0000e-03 lr: 2.0000e-03  eta: 0:20:05  time: 0.7108  data_time: 0.0266  memory: 20737  loss: 0.3957  loss_cls: 0.1170  loss_bbox: 0.2787
+11/25 20:52:27 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:52:27 - mmengine - INFO - Epoch(train)  [44][29/29]  base_lr: 2.0000e-03 lr: 2.0000e-03  eta: 0:19:45  time: 0.7216  data_time: 0.0298  memory: 20754  loss: 0.4005  loss_cls: 0.1176  loss_bbox: 0.2829
+11/25 20:52:48 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:52:48 - mmengine - INFO - Epoch(train)  [45][29/29]  base_lr: 2.0000e-03 lr: 2.0000e-03  eta: 0:19:24  time: 0.7155  data_time: 0.0318  memory: 20750  loss: 0.4015  loss_cls: 0.1189  loss_bbox: 0.2826
+11/25 20:52:48 - mmengine - INFO - Saving checkpoint at 45 epochs
+11/25 20:52:52 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.03s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.03s).
+Accumulating evaluation results...
+DONE (t=0.11s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.550
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.885
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.567
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.303
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.477
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.749
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.302
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.609
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.618
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.341
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.632
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.797
+11/25 20:52:54 - mmengine - INFO - bbox_mAP_copypaste: 0.550 0.885 0.567 0.303 0.477 0.749
+11/25 20:52:54 - mmengine - INFO - Epoch(val) [45][20/20]    coco/bbox_mAP: 0.5500  coco/bbox_mAP_50: 0.8850  coco/bbox_mAP_75: 0.5670  coco/bbox_mAP_s: 0.3030  coco/bbox_mAP_m: 0.4770  coco/bbox_mAP_l: 0.7490  data_time: 0.0131  time: 0.0745
+11/25 20:53:15 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:53:15 - mmengine - INFO - Epoch(train)  [46][29/29]  base_lr: 2.0000e-03 lr: 2.0000e-03  eta: 0:19:02  time: 0.6989  data_time: 0.0292  memory: 20749  loss: 0.3994  loss_cls: 0.1180  loss_bbox: 0.2813
+11/25 20:53:36 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:53:36 - mmengine - INFO - Epoch(train)  [47][29/29]  base_lr: 2.0000e-03 lr: 2.0000e-03  eta: 0:18:41  time: 0.7035  data_time: 0.0294  memory: 20738  loss: 0.4064  loss_cls: 0.1197  loss_bbox: 0.2867
+11/25 20:53:58 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:53:58 - mmengine - INFO - Epoch(train)  [48][29/29]  base_lr: 2.0000e-03 lr: 2.0000e-03  eta: 0:18:20  time: 0.7156  data_time: 0.0279  memory: 20762  loss: 0.4031  loss_cls: 0.1185  loss_bbox: 0.2846
+11/25 20:54:19 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:54:19 - mmengine - INFO - Epoch(train)  [49][29/29]  base_lr: 2.0000e-03 lr: 2.0000e-03  eta: 0:17:59  time: 0.7085  data_time: 0.0293  memory: 20743  loss: 0.3918  loss_cls: 0.1146  loss_bbox: 0.2772
+11/25 20:54:40 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:54:40 - mmengine - INFO - Epoch(train)  [50][29/29]  base_lr: 2.0000e-03 lr: 2.0000e-03  eta: 0:17:38  time: 0.7099  data_time: 0.0328  memory: 20752  loss: 0.3857  loss_cls: 0.1124  loss_bbox: 0.2733
+11/25 20:54:40 - mmengine - INFO - Saving checkpoint at 50 epochs
+11/25 20:54:44 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.91s).
+Accumulating evaluation results...
+DONE (t=0.11s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.555
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.881
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.582
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.363
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.441
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.768
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.298
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.623
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.631
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.412
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.597
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.811
+11/25 20:54:46 - mmengine - INFO - bbox_mAP_copypaste: 0.555 0.881 0.582 0.363 0.441 0.768
+11/25 20:54:47 - mmengine - INFO - Epoch(val) [50][20/20]    coco/bbox_mAP: 0.5550  coco/bbox_mAP_50: 0.8810  coco/bbox_mAP_75: 0.5820  coco/bbox_mAP_s: 0.3630  coco/bbox_mAP_m: 0.4410  coco/bbox_mAP_l: 0.7680  data_time: 0.0128  time: 0.0782
+11/25 20:55:08 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:55:08 - mmengine - INFO - Epoch(train)  [51][29/29]  base_lr: 1.9983e-03 lr: 1.9983e-03  eta: 0:17:17  time: 0.7142  data_time: 0.0303  memory: 20756  loss: 0.3856  loss_cls: 0.1115  loss_bbox: 0.2741
+11/25 20:55:29 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:55:29 - mmengine - INFO - Epoch(train)  [52][29/29]  base_lr: 1.9928e-03 lr: 1.9928e-03  eta: 0:16:56  time: 0.7062  data_time: 0.0310  memory: 20755  loss: 0.3855  loss_cls: 0.1124  loss_bbox: 0.2731
+11/25 20:55:50 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:55:50 - mmengine - INFO - Epoch(train)  [53][29/29]  base_lr: 1.9836e-03 lr: 1.9836e-03  eta: 0:16:35  time: 0.7139  data_time: 0.0322  memory: 20746  loss: 0.3839  loss_cls: 0.1126  loss_bbox: 0.2713
+11/25 20:56:12 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:56:12 - mmengine - INFO - Epoch(train)  [54][29/29]  base_lr: 1.9707e-03 lr: 1.9707e-03  eta: 0:16:14  time: 0.7116  data_time: 0.0293  memory: 20741  loss: 0.3819  loss_cls: 0.1120  loss_bbox: 0.2699
+11/25 20:56:32 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:56:32 - mmengine - INFO - Epoch(train)  [55][29/29]  base_lr: 1.9541e-03 lr: 1.9541e-03  eta: 0:15:52  time: 0.7025  data_time: 0.0290  memory: 20748  loss: 0.3829  loss_cls: 0.1122  loss_bbox: 0.2707
+11/25 20:56:32 - mmengine - INFO - Saving checkpoint at 55 epochs
+11/25 20:56:36 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.27s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.99s).
+Accumulating evaluation results...
+DONE (t=0.11s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.570
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.896
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.603
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.378
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.438
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.768
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.304
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.625
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.636
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.424
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.557
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.810
+11/25 20:56:39 - mmengine - INFO - bbox_mAP_copypaste: 0.570 0.896 0.603 0.378 0.438 0.768
+11/25 20:56:39 - mmengine - INFO - Epoch(val) [55][20/20]    coco/bbox_mAP: 0.5700  coco/bbox_mAP_50: 0.8960  coco/bbox_mAP_75: 0.6030  coco/bbox_mAP_s: 0.3780  coco/bbox_mAP_m: 0.4380  coco/bbox_mAP_l: 0.7680  data_time: 0.0129  time: 0.0762
+11/25 20:57:00 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:57:00 - mmengine - INFO - Epoch(train)  [56][29/29]  base_lr: 1.9340e-03 lr: 1.9340e-03  eta: 0:15:31  time: 0.6988  data_time: 0.0345  memory: 20746  loss: 0.3806  loss_cls: 0.1109  loss_bbox: 0.2697
+11/25 20:57:21 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:57:21 - mmengine - INFO - Epoch(train)  [57][29/29]  base_lr: 1.9105e-03 lr: 1.9105e-03  eta: 0:15:10  time: 0.7053  data_time: 0.0300  memory: 20756  loss: 0.3752  loss_cls: 0.1068  loss_bbox: 0.2684
+11/25 20:57:43 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:57:43 - mmengine - INFO - Epoch(train)  [58][29/29]  base_lr: 1.8835e-03 lr: 1.8835e-03  eta: 0:14:49  time: 0.7169  data_time: 0.0298  memory: 20755  loss: 0.3779  loss_cls: 0.1071  loss_bbox: 0.2707
+11/25 20:58:04 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:58:04 - mmengine - INFO - Epoch(train)  [59][29/29]  base_lr: 1.8532e-03 lr: 1.8532e-03  eta: 0:14:28  time: 0.7149  data_time: 0.0318  memory: 20747  loss: 0.3761  loss_cls: 0.1069  loss_bbox: 0.2692
+11/25 20:58:25 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:58:25 - mmengine - INFO - Epoch(train)  [60][29/29]  base_lr: 1.8198e-03 lr: 1.8198e-03  eta: 0:14:06  time: 0.6932  data_time: 0.0288  memory: 20763  loss: 0.3749  loss_cls: 0.1075  loss_bbox: 0.2674
+11/25 20:58:25 - mmengine - INFO - Saving checkpoint at 60 epochs
+11/25 20:58:28 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.28s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.01s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.589
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.899
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.653
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.429
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.409
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.766
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.319
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.648
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.657
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.463
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.552
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.815
+11/25 20:58:31 - mmengine - INFO - bbox_mAP_copypaste: 0.589 0.899 0.653 0.429 0.409 0.766
+11/25 20:58:31 - mmengine - INFO - Epoch(val) [60][20/20]    coco/bbox_mAP: 0.5890  coco/bbox_mAP_50: 0.8990  coco/bbox_mAP_75: 0.6530  coco/bbox_mAP_s: 0.4290  coco/bbox_mAP_m: 0.4090  coco/bbox_mAP_l: 0.7660  data_time: 0.0124  time: 0.0739
+11/25 20:58:31 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_40.pth is removed
+11/25 20:58:32 - mmengine - INFO - The best checkpoint with 0.5890 coco/bbox_mAP at 60 epoch is saved to best_coco_bbox_mAP_epoch_60.pth.
+11/25 20:58:55 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:58:55 - mmengine - INFO - Epoch(train)  [61][29/29]  base_lr: 1.7833e-03 lr: 1.7833e-03  eta: 0:13:45  time: 0.6991  data_time: 0.0298  memory: 20758  loss: 0.3730  loss_cls: 0.1076  loss_bbox: 0.2655
+11/25 20:59:16 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:59:16 - mmengine - INFO - Epoch(train)  [62][29/29]  base_lr: 1.7439e-03 lr: 1.7439e-03  eta: 0:13:23  time: 0.6945  data_time: 0.0320  memory: 20762  loss: 0.3716  loss_cls: 0.1062  loss_bbox: 0.2654
+11/25 20:59:37 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:59:37 - mmengine - INFO - Epoch(train)  [63][29/29]  base_lr: 1.7018e-03 lr: 1.7018e-03  eta: 0:13:02  time: 0.7064  data_time: 0.0279  memory: 20750  loss: 0.3703  loss_cls: 0.1051  loss_bbox: 0.2652
+11/25 20:59:59 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 20:59:59 - mmengine - INFO - Epoch(train)  [64][29/29]  base_lr: 1.6571e-03 lr: 1.6571e-03  eta: 0:12:41  time: 0.7157  data_time: 0.0285  memory: 20764  loss: 0.3662  loss_cls: 0.1038  loss_bbox: 0.2624
+11/25 21:00:20 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:00:20 - mmengine - INFO - Epoch(train)  [65][29/29]  base_lr: 1.6101e-03 lr: 1.6101e-03  eta: 0:12:20  time: 0.7140  data_time: 0.0335  memory: 20747  loss: 0.3628  loss_cls: 0.1039  loss_bbox: 0.2589
+11/25 21:00:20 - mmengine - INFO - Saving checkpoint at 65 epochs
+11/25 21:00:24 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.02s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.575
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.899
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.608
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.379
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.468
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.753
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.323
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.640
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.648
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.429
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.569
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.801
+11/25 21:00:26 - mmengine - INFO - bbox_mAP_copypaste: 0.575 0.899 0.608 0.379 0.468 0.753
+11/25 21:00:26 - mmengine - INFO - Epoch(val) [65][20/20]    coco/bbox_mAP: 0.5750  coco/bbox_mAP_50: 0.8990  coco/bbox_mAP_75: 0.6080  coco/bbox_mAP_s: 0.3790  coco/bbox_mAP_m: 0.4680  coco/bbox_mAP_l: 0.7530  data_time: 0.0125  time: 0.0771
+11/25 21:00:48 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:00:48 - mmengine - INFO - Epoch(train)  [66][29/29]  base_lr: 1.5608e-03 lr: 1.5608e-03  eta: 0:11:59  time: 0.7181  data_time: 0.0316  memory: 20753  loss: 0.3678  loss_cls: 0.1047  loss_bbox: 0.2631
+11/25 21:01:09 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:01:09 - mmengine - INFO - Epoch(train)  [67][29/29]  base_lr: 1.5095e-03 lr: 1.5095e-03  eta: 0:11:38  time: 0.7155  data_time: 0.0279  memory: 20752  loss: 0.3647  loss_cls: 0.1029  loss_bbox: 0.2618
+11/25 21:01:30 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:01:30 - mmengine - INFO - Epoch(train)  [68][29/29]  base_lr: 1.4564e-03 lr: 1.4564e-03  eta: 0:11:17  time: 0.7045  data_time: 0.0318  memory: 20765  loss: 0.3561  loss_cls: 0.1008  loss_bbox: 0.2553
+11/25 21:01:51 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:01:51 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:01:51 - mmengine - INFO - Epoch(train)  [69][29/29]  base_lr: 1.4016e-03 lr: 1.4016e-03  eta: 0:10:56  time: 0.7047  data_time: 0.0302  memory: 20756  loss: 0.3556  loss_cls: 0.1005  loss_bbox: 0.2550
+11/25 21:02:12 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:02:12 - mmengine - INFO - Epoch(train)  [70][29/29]  base_lr: 1.3455e-03 lr: 1.3455e-03  eta: 0:10:34  time: 0.7084  data_time: 0.0299  memory: 20752  loss: 0.3538  loss_cls: 0.1003  loss_bbox: 0.2534
+11/25 21:02:12 - mmengine - INFO - Saving checkpoint at 70 epochs
+11/25 21:02:16 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.01s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.595
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.915
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.650
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.371
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.504
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.770
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.332
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.656
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.665
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.413
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.606
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.821
+11/25 21:02:19 - mmengine - INFO - bbox_mAP_copypaste: 0.595 0.915 0.650 0.371 0.504 0.770
+11/25 21:02:19 - mmengine - INFO - Epoch(val) [70][20/20]    coco/bbox_mAP: 0.5950  coco/bbox_mAP_50: 0.9150  coco/bbox_mAP_75: 0.6500  coco/bbox_mAP_s: 0.3710  coco/bbox_mAP_m: 0.5040  coco/bbox_mAP_l: 0.7700  data_time: 0.0125  time: 0.0773
+11/25 21:02:19 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_60.pth is removed
+11/25 21:02:20 - mmengine - INFO - The best checkpoint with 0.5950 coco/bbox_mAP at 70 epoch is saved to best_coco_bbox_mAP_epoch_70.pth.
+11/25 21:02:43 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:02:43 - mmengine - INFO - Epoch(train)  [71][29/29]  base_lr: 1.2882e-03 lr: 1.2882e-03  eta: 0:10:13  time: 0.7017  data_time: 0.0284  memory: 20752  loss: 0.3537  loss_cls: 0.0997  loss_bbox: 0.2540
+11/25 21:03:04 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:03:04 - mmengine - INFO - Epoch(train)  [72][29/29]  base_lr: 1.2300e-03 lr: 1.2300e-03  eta: 0:09:52  time: 0.7089  data_time: 0.0342  memory: 20742  loss: 0.3526  loss_cls: 0.0988  loss_bbox: 0.2538
+11/25 21:03:26 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:03:26 - mmengine - INFO - Epoch(train)  [73][29/29]  base_lr: 1.1711e-03 lr: 1.1711e-03  eta: 0:09:31  time: 0.7066  data_time: 0.0302  memory: 20764  loss: 0.3532  loss_cls: 0.0987  loss_bbox: 0.2545
+11/25 21:03:47 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:03:47 - mmengine - INFO - Epoch(train)  [74][29/29]  base_lr: 1.1117e-03 lr: 1.1117e-03  eta: 0:09:10  time: 0.7195  data_time: 0.0303  memory: 20772  loss: 0.3463  loss_cls: 0.0958  loss_bbox: 0.2504
+11/25 21:04:09 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:04:09 - mmengine - INFO - Epoch(train)  [75][29/29]  base_lr: 1.0521e-03 lr: 1.0521e-03  eta: 0:08:49  time: 0.7279  data_time: 0.0299  memory: 20764  loss: 0.3418  loss_cls: 0.0933  loss_bbox: 0.2485
+11/25 21:04:09 - mmengine - INFO - Saving checkpoint at 75 epochs
+11/25 21:04:13 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.29s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.04s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.597
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.909
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.659
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.377
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.535
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.768
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.332
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.660
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.667
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.415
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.657
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.812
+11/25 21:04:16 - mmengine - INFO - bbox_mAP_copypaste: 0.597 0.909 0.659 0.377 0.535 0.768
+11/25 21:04:16 - mmengine - INFO - Epoch(val) [75][20/20]    coco/bbox_mAP: 0.5970  coco/bbox_mAP_50: 0.9090  coco/bbox_mAP_75: 0.6590  coco/bbox_mAP_s: 0.3770  coco/bbox_mAP_m: 0.5350  coco/bbox_mAP_l: 0.7680  data_time: 0.0128  time: 0.0782
+11/25 21:04:16 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_70.pth is removed
+11/25 21:04:17 - mmengine - INFO - The best checkpoint with 0.5970 coco/bbox_mAP at 75 epoch is saved to best_coco_bbox_mAP_epoch_75.pth.
+11/25 21:04:41 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:04:41 - mmengine - INFO - Epoch(train)  [76][29/29]  base_lr: 9.9240e-04 lr: 9.9240e-04  eta: 0:08:28  time: 0.7315  data_time: 0.0340  memory: 20746  loss: 0.3414  loss_cls: 0.0930  loss_bbox: 0.2484
+11/25 21:05:02 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:05:02 - mmengine - INFO - Epoch(train)  [77][29/29]  base_lr: 9.3298e-04 lr: 9.3298e-04  eta: 0:08:07  time: 0.7230  data_time: 0.0320  memory: 20760  loss: 0.3402  loss_cls: 0.0935  loss_bbox: 0.2467
+11/25 21:05:23 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:05:23 - mmengine - INFO - Epoch(train)  [78][29/29]  base_lr: 8.7401e-04 lr: 8.7401e-04  eta: 0:07:46  time: 0.7085  data_time: 0.0314  memory: 20742  loss: 0.3413  loss_cls: 0.0941  loss_bbox: 0.2472
+11/25 21:05:44 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:05:44 - mmengine - INFO - Epoch(train)  [79][29/29]  base_lr: 8.1574e-04 lr: 8.1574e-04  eta: 0:07:25  time: 0.7059  data_time: 0.0305  memory: 20765  loss: 0.3392  loss_cls: 0.0940  loss_bbox: 0.2452
+11/25 21:05:47 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.99s).
+Accumulating evaluation results...
+DONE (t=0.11s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.585
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.911
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.619
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.344
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.504
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.768
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.323
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.648
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.655
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.387
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.588
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.812
+11/25 21:05:49 - mmengine - INFO - bbox_mAP_copypaste: 0.585 0.911 0.619 0.344 0.504 0.768
+11/25 21:05:49 - mmengine - INFO - Epoch(val) [79][20/20]    coco/bbox_mAP: 0.5850  coco/bbox_mAP_50: 0.9110  coco/bbox_mAP_75: 0.6190  coco/bbox_mAP_s: 0.3440  coco/bbox_mAP_m: 0.5040  coco/bbox_mAP_l: 0.7680  data_time: 0.0126  time: 0.0757
+11/25 21:06:10 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:06:10 - mmengine - INFO - Epoch(train)  [80][29/29]  base_lr: 7.5839e-04 lr: 7.5839e-04  eta: 0:07:03  time: 0.6991  data_time: 0.0282  memory: 20756  loss: 0.3374  loss_cls: 0.0939  loss_bbox: 0.2434
+11/25 21:06:10 - mmengine - INFO - Saving checkpoint at 80 epochs
+11/25 21:06:14 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.26s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.91s).
+Accumulating evaluation results...
+DONE (t=0.11s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.603
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.915
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.647
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.387
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.505
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.781
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.334
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.663
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.671
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.427
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.618
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.823
+11/25 21:06:16 - mmengine - INFO - bbox_mAP_copypaste: 0.603 0.915 0.647 0.387 0.505 0.781
+11/25 21:06:16 - mmengine - INFO - Epoch(val) [80][20/20]    coco/bbox_mAP: 0.6030  coco/bbox_mAP_50: 0.9150  coco/bbox_mAP_75: 0.6470  coco/bbox_mAP_s: 0.3870  coco/bbox_mAP_m: 0.5050  coco/bbox_mAP_l: 0.7810  data_time: 0.0123  time: 0.0752
+11/25 21:06:16 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_75.pth is removed
+11/25 21:06:17 - mmengine - INFO - The best checkpoint with 0.6030 coco/bbox_mAP at 80 epoch is saved to best_coco_bbox_mAP_epoch_80.pth.
+11/25 21:06:19 - mmengine - INFO - Switch pipeline now!
+11/25 21:06:35 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:06:35 - mmengine - INFO - Epoch(train)  [81][29/29]  base_lr: 7.0220e-04 lr: 7.0220e-04  eta: 0:06:41  time: 0.5904  data_time: 0.0298  memory: 20725  loss: 0.3180  loss_cls: 0.0854  loss_bbox: 0.2326
+11/25 21:06:38 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.27s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.91s).
+Accumulating evaluation results...
+DONE (t=0.11s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.602
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.913
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.652
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.393
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.476
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.787
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.329
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.659
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.669
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.441
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.578
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.826
+11/25 21:06:40 - mmengine - INFO - bbox_mAP_copypaste: 0.602 0.913 0.652 0.393 0.476 0.787
+11/25 21:06:40 - mmengine - INFO - Epoch(val) [81][20/20]    coco/bbox_mAP: 0.6020  coco/bbox_mAP_50: 0.9130  coco/bbox_mAP_75: 0.6520  coco/bbox_mAP_s: 0.3930  coco/bbox_mAP_m: 0.4760  coco/bbox_mAP_l: 0.7870  data_time: 0.0126  time: 0.0769
+11/25 21:06:55 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:06:55 - mmengine - INFO - Epoch(train)  [82][29/29]  base_lr: 6.4737e-04 lr: 6.4737e-04  eta: 0:06:18  time: 0.5034  data_time: 0.0132  memory: 20725  loss: 0.2969  loss_cls: 0.0751  loss_bbox: 0.2218
+11/25 21:06:57 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.99s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.622
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.924
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.683
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.463
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.483
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.796
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.342
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.674
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.681
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.505
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.569
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.832
+11/25 21:06:59 - mmengine - INFO - bbox_mAP_copypaste: 0.622 0.924 0.683 0.463 0.483 0.796
+11/25 21:06:59 - mmengine - INFO - Epoch(val) [82][20/20]    coco/bbox_mAP: 0.6220  coco/bbox_mAP_50: 0.9240  coco/bbox_mAP_75: 0.6830  coco/bbox_mAP_s: 0.4630  coco/bbox_mAP_m: 0.4830  coco/bbox_mAP_l: 0.7960  data_time: 0.0124  time: 0.0753
+11/25 21:06:59 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_80.pth is removed
+11/25 21:07:01 - mmengine - INFO - The best checkpoint with 0.6220 coco/bbox_mAP at 82 epoch is saved to best_coco_bbox_mAP_epoch_82.pth.
+11/25 21:07:17 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:07:17 - mmengine - INFO - Epoch(train)  [83][29/29]  base_lr: 5.9414e-04 lr: 5.9414e-04  eta: 0:05:56  time: 0.5097  data_time: 0.0161  memory: 20725  loss: 0.2921  loss_cls: 0.0732  loss_bbox: 0.2189
+11/25 21:07:19 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.92s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.618
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.916
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.686
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.395
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.477
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.794
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.342
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.670
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.678
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.435
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.613
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.829
+11/25 21:07:22 - mmengine - INFO - bbox_mAP_copypaste: 0.618 0.916 0.686 0.395 0.477 0.794
+11/25 21:07:22 - mmengine - INFO - Epoch(val) [83][20/20]    coco/bbox_mAP: 0.6180  coco/bbox_mAP_50: 0.9160  coco/bbox_mAP_75: 0.6860  coco/bbox_mAP_s: 0.3950  coco/bbox_mAP_m: 0.4770  coco/bbox_mAP_l: 0.7940  data_time: 0.0120  time: 0.0734
+11/25 21:07:37 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:07:37 - mmengine - INFO - Epoch(train)  [84][29/29]  base_lr: 5.4270e-04 lr: 5.4270e-04  eta: 0:05:34  time: 0.5083  data_time: 0.0148  memory: 20725  loss: 0.2850  loss_cls: 0.0706  loss_bbox: 0.2144
+11/25 21:07:39 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.25s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.95s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.616
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.910
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.683
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.431
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.476
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.784
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.340
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.669
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.677
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.473
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.600
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.823
+11/25 21:07:41 - mmengine - INFO - bbox_mAP_copypaste: 0.616 0.910 0.683 0.431 0.476 0.784
+11/25 21:07:41 - mmengine - INFO - Epoch(val) [84][20/20]    coco/bbox_mAP: 0.6160  coco/bbox_mAP_50: 0.9100  coco/bbox_mAP_75: 0.6830  coco/bbox_mAP_s: 0.4310  coco/bbox_mAP_m: 0.4760  coco/bbox_mAP_l: 0.7840  data_time: 0.0120  time: 0.0736
+11/25 21:07:56 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:07:56 - mmengine - INFO - Epoch(train)  [85][29/29]  base_lr: 4.9327e-04 lr: 4.9327e-04  eta: 0:05:12  time: 0.5045  data_time: 0.0158  memory: 20725  loss: 0.2799  loss_cls: 0.0678  loss_bbox: 0.2121
+11/25 21:07:56 - mmengine - INFO - Saving checkpoint at 85 epochs
+11/25 21:08:00 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.25s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.91s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.623
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.918
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.688
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.430
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.501
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.791
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.344
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.674
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.682
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.470
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.633
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.826
+11/25 21:08:02 - mmengine - INFO - bbox_mAP_copypaste: 0.623 0.918 0.688 0.430 0.501 0.791
+11/25 21:08:02 - mmengine - INFO - Epoch(val) [85][20/20]    coco/bbox_mAP: 0.6230  coco/bbox_mAP_50: 0.9180  coco/bbox_mAP_75: 0.6880  coco/bbox_mAP_s: 0.4300  coco/bbox_mAP_m: 0.5010  coco/bbox_mAP_l: 0.7910  data_time: 0.0134  time: 0.0787
+11/25 21:08:02 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_82.pth is removed
+11/25 21:08:04 - mmengine - INFO - The best checkpoint with 0.6230 coco/bbox_mAP at 85 epoch is saved to best_coco_bbox_mAP_epoch_85.pth.
+11/25 21:08:20 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:08:20 - mmengine - INFO - Epoch(train)  [86][29/29]  base_lr: 4.4603e-04 lr: 4.4603e-04  eta: 0:04:50  time: 0.5062  data_time: 0.0162  memory: 20725  loss: 0.2765  loss_cls: 0.0664  loss_bbox: 0.2100
+11/25 21:08:22 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.23s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.626
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.919
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.701
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.469
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.479
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.792
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.347
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.677
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.684
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.503
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.585
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.829
+11/25 21:08:25 - mmengine - INFO - bbox_mAP_copypaste: 0.626 0.919 0.701 0.469 0.479 0.792
+11/25 21:08:25 - mmengine - INFO - Epoch(val) [86][20/20]    coco/bbox_mAP: 0.6260  coco/bbox_mAP_50: 0.9190  coco/bbox_mAP_75: 0.7010  coco/bbox_mAP_s: 0.4690  coco/bbox_mAP_m: 0.4790  coco/bbox_mAP_l: 0.7920  data_time: 0.0135  time: 0.0780
+11/25 21:08:25 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_85.pth is removed
+11/25 21:08:26 - mmengine - INFO - The best checkpoint with 0.6260 coco/bbox_mAP at 86 epoch is saved to best_coco_bbox_mAP_epoch_86.pth.
+11/25 21:08:43 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:08:43 - mmengine - INFO - Epoch(train)  [87][29/29]  base_lr: 4.0118e-04 lr: 4.0118e-04  eta: 0:04:29  time: 0.5052  data_time: 0.0161  memory: 20725  loss: 0.2724  loss_cls: 0.0654  loss_bbox: 0.2070
+11/25 21:08:45 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.03s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.00s).
+Accumulating evaluation results...
+DONE (t=0.13s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.628
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.921
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.709
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.446
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.460
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.792
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.348
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.680
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.687
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.482
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.603
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.827
+11/25 21:08:48 - mmengine - INFO - bbox_mAP_copypaste: 0.628 0.921 0.709 0.446 0.460 0.792
+11/25 21:08:48 - mmengine - INFO - Epoch(val) [87][20/20]    coco/bbox_mAP: 0.6280  coco/bbox_mAP_50: 0.9210  coco/bbox_mAP_75: 0.7090  coco/bbox_mAP_s: 0.4460  coco/bbox_mAP_m: 0.4600  coco/bbox_mAP_l: 0.7920  data_time: 0.0140  time: 0.0810
+11/25 21:08:48 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_86.pth is removed
+11/25 21:08:49 - mmengine - INFO - The best checkpoint with 0.6280 coco/bbox_mAP at 87 epoch is saved to best_coco_bbox_mAP_epoch_87.pth.
+11/25 21:09:06 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:09:06 - mmengine - INFO - Epoch(train)  [88][29/29]  base_lr: 3.5889e-04 lr: 3.5889e-04  eta: 0:04:07  time: 0.5110  data_time: 0.0149  memory: 20725  loss: 0.2699  loss_cls: 0.0642  loss_bbox: 0.2058
+11/25 21:09:08 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.98s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.632
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.921
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.703
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.474
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.471
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.798
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.349
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.685
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.691
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.517
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.597
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.830
+11/25 21:09:11 - mmengine - INFO - bbox_mAP_copypaste: 0.632 0.921 0.703 0.474 0.471 0.798
+11/25 21:09:11 - mmengine - INFO - Epoch(val) [88][20/20]    coco/bbox_mAP: 0.6320  coco/bbox_mAP_50: 0.9210  coco/bbox_mAP_75: 0.7030  coco/bbox_mAP_s: 0.4740  coco/bbox_mAP_m: 0.4710  coco/bbox_mAP_l: 0.7980  data_time: 0.0124  time: 0.0779
+11/25 21:09:11 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_87.pth is removed
+11/25 21:09:12 - mmengine - INFO - The best checkpoint with 0.6320 coco/bbox_mAP at 88 epoch is saved to best_coco_bbox_mAP_epoch_88.pth.
+11/25 21:09:29 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:09:29 - mmengine - INFO - Epoch(train)  [89][29/29]  base_lr: 3.1933e-04 lr: 3.1933e-04  eta: 0:03:46  time: 0.5100  data_time: 0.0161  memory: 20725  loss: 0.2668  loss_cls: 0.0623  loss_bbox: 0.2045
+11/25 21:09:31 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.95s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.632
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.921
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.713
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.443
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.503
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.793
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.348
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.682
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.689
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.480
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.612
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.828
+11/25 21:09:33 - mmengine - INFO - bbox_mAP_copypaste: 0.632 0.921 0.713 0.443 0.503 0.793
+11/25 21:09:33 - mmengine - INFO - Epoch(val) [89][20/20]    coco/bbox_mAP: 0.6320  coco/bbox_mAP_50: 0.9210  coco/bbox_mAP_75: 0.7130  coco/bbox_mAP_s: 0.4430  coco/bbox_mAP_m: 0.5030  coco/bbox_mAP_l: 0.7930  data_time: 0.0125  time: 0.0768
+11/25 21:09:48 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:09:48 - mmengine - INFO - Epoch(train)  [90][29/29]  base_lr: 2.8265e-04 lr: 2.8265e-04  eta: 0:03:25  time: 0.5029  data_time: 0.0105  memory: 20725  loss: 0.2617  loss_cls: 0.0610  loss_bbox: 0.2007
+11/25 21:09:48 - mmengine - INFO - Saving checkpoint at 90 epochs
+11/25 21:09:52 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.91s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.633
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.917
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.705
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.484
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.489
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.795
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.350
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.685
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.691
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.521
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.579
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.831
+11/25 21:09:55 - mmengine - INFO - bbox_mAP_copypaste: 0.633 0.917 0.705 0.484 0.489 0.795
+11/25 21:09:55 - mmengine - INFO - Epoch(val) [90][20/20]    coco/bbox_mAP: 0.6330  coco/bbox_mAP_50: 0.9170  coco/bbox_mAP_75: 0.7050  coco/bbox_mAP_s: 0.4840  coco/bbox_mAP_m: 0.4890  coco/bbox_mAP_l: 0.7950  data_time: 0.0121  time: 0.0764
+11/25 21:09:55 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_88.pth is removed
+11/25 21:09:56 - mmengine - INFO - The best checkpoint with 0.6330 coco/bbox_mAP at 90 epoch is saved to best_coco_bbox_mAP_epoch_90.pth.
+11/25 21:10:13 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:10:13 - mmengine - INFO - Epoch(train)  [91][29/29]  base_lr: 2.4899e-04 lr: 2.4899e-04  eta: 0:03:04  time: 0.5107  data_time: 0.0132  memory: 20725  loss: 0.2581  loss_cls: 0.0599  loss_bbox: 0.1982
+11/25 21:10:15 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.92s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.629
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.921
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.697
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.443
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.494
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.795
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.348
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.681
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.687
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.481
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.591
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.830
+11/25 21:10:17 - mmengine - INFO - bbox_mAP_copypaste: 0.629 0.921 0.697 0.443 0.494 0.795
+11/25 21:10:17 - mmengine - INFO - Epoch(val) [91][20/20]    coco/bbox_mAP: 0.6290  coco/bbox_mAP_50: 0.9210  coco/bbox_mAP_75: 0.6970  coco/bbox_mAP_s: 0.4430  coco/bbox_mAP_m: 0.4940  coco/bbox_mAP_l: 0.7950  data_time: 0.0131  time: 0.0767
+11/25 21:10:32 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:10:32 - mmengine - INFO - Epoch(train)  [92][29/29]  base_lr: 2.1850e-04 lr: 2.1850e-04  eta: 0:02:43  time: 0.5052  data_time: 0.0135  memory: 20725  loss: 0.2572  loss_cls: 0.0595  loss_bbox: 0.1977
+11/25 21:10:34 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.03s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.93s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.629
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.924
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.695
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.480
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.497
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.798
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.345
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.677
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.683
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.516
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.607
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.830
+11/25 21:10:37 - mmengine - INFO - bbox_mAP_copypaste: 0.629 0.924 0.695 0.480 0.497 0.798
+11/25 21:10:37 - mmengine - INFO - Epoch(val) [92][20/20]    coco/bbox_mAP: 0.6290  coco/bbox_mAP_50: 0.9240  coco/bbox_mAP_75: 0.6950  coco/bbox_mAP_s: 0.4800  coco/bbox_mAP_m: 0.4970  coco/bbox_mAP_l: 0.7980  data_time: 0.0124  time: 0.0744
+11/25 21:10:51 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:10:51 - mmengine - INFO - Epoch(train)  [93][29/29]  base_lr: 1.9129e-04 lr: 1.9129e-04  eta: 0:02:22  time: 0.5017  data_time: 0.0108  memory: 20725  loss: 0.2537  loss_cls: 0.0579  loss_bbox: 0.1958
+11/25 21:10:53 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.26s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.89s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.637
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.921
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.722
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.444
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.507
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.797
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.352
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.686
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.693
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.481
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.609
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.832
+11/25 21:10:56 - mmengine - INFO - bbox_mAP_copypaste: 0.637 0.921 0.722 0.444 0.507 0.797
+11/25 21:10:56 - mmengine - INFO - Epoch(val) [93][20/20]    coco/bbox_mAP: 0.6370  coco/bbox_mAP_50: 0.9210  coco/bbox_mAP_75: 0.7220  coco/bbox_mAP_s: 0.4440  coco/bbox_mAP_m: 0.5070  coco/bbox_mAP_l: 0.7970  data_time: 0.0129  time: 0.0761
+11/25 21:10:56 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_90.pth is removed
+11/25 21:10:57 - mmengine - INFO - The best checkpoint with 0.6370 coco/bbox_mAP at 93 epoch is saved to best_coco_bbox_mAP_epoch_93.pth.
+11/25 21:11:14 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:11:14 - mmengine - INFO - Epoch(train)  [94][29/29]  base_lr: 1.6747e-04 lr: 1.6747e-04  eta: 0:02:01  time: 0.5041  data_time: 0.0144  memory: 20725  loss: 0.2517  loss_cls: 0.0578  loss_bbox: 0.1939
+11/25 21:11:16 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.27s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.88s).
+Accumulating evaluation results...
+DONE (t=0.11s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.639
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.923
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.718
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.483
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.511
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.798
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.353
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.687
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.695
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.523
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.622
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.830
+11/25 21:11:18 - mmengine - INFO - bbox_mAP_copypaste: 0.639 0.923 0.718 0.483 0.511 0.798
+11/25 21:11:18 - mmengine - INFO - Epoch(val) [94][20/20]    coco/bbox_mAP: 0.6390  coco/bbox_mAP_50: 0.9230  coco/bbox_mAP_75: 0.7180  coco/bbox_mAP_s: 0.4830  coco/bbox_mAP_m: 0.5110  coco/bbox_mAP_l: 0.7980  data_time: 0.0123  time: 0.0761
+11/25 21:11:18 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_93.pth is removed
+11/25 21:11:19 - mmengine - INFO - The best checkpoint with 0.6390 coco/bbox_mAP at 94 epoch is saved to best_coco_bbox_mAP_epoch_94.pth.
+11/25 21:11:36 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:11:36 - mmengine - INFO - Epoch(train)  [95][29/29]  base_lr: 1.4713e-04 lr: 1.4713e-04  eta: 0:01:41  time: 0.5066  data_time: 0.0159  memory: 20725  loss: 0.2520  loss_cls: 0.0572  loss_bbox: 0.1949
+11/25 21:11:36 - mmengine - INFO - Saving checkpoint at 95 epochs
+11/25 21:11:40 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.11s).
+Accumulating evaluation results...
+DONE (t=0.11s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.638
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.926
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.718
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.481
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.503
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.801
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.353
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.687
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.694
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.520
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.619
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.833
+11/25 21:11:42 - mmengine - INFO - bbox_mAP_copypaste: 0.638 0.926 0.718 0.481 0.503 0.801
+11/25 21:11:42 - mmengine - INFO - Epoch(val) [95][20/20]    coco/bbox_mAP: 0.6380  coco/bbox_mAP_50: 0.9260  coco/bbox_mAP_75: 0.7180  coco/bbox_mAP_s: 0.4810  coco/bbox_mAP_m: 0.5030  coco/bbox_mAP_l: 0.8010  data_time: 0.0119  time: 0.0758
+11/25 21:11:57 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:11:57 - mmengine - INFO - Epoch(train)  [96][29/29]  base_lr: 1.3036e-04 lr: 1.3036e-04  eta: 0:01:20  time: 0.5021  data_time: 0.0118  memory: 20725  loss: 0.2521  loss_cls: 0.0576  loss_bbox: 0.1945
+11/25 21:11:59 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.92s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.641
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.921
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.720
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.490
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.509
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.798
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.355
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.689
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.696
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.526
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.611
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.829
+11/25 21:12:01 - mmengine - INFO - bbox_mAP_copypaste: 0.641 0.921 0.720 0.490 0.509 0.798
+11/25 21:12:01 - mmengine - INFO - Epoch(val) [96][20/20]    coco/bbox_mAP: 0.6410  coco/bbox_mAP_50: 0.9210  coco/bbox_mAP_75: 0.7200  coco/bbox_mAP_s: 0.4900  coco/bbox_mAP_m: 0.5090  coco/bbox_mAP_l: 0.7980  data_time: 0.0127  time: 0.0781
+11/25 21:12:01 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_94.pth is removed
+11/25 21:12:03 - mmengine - INFO - The best checkpoint with 0.6410 coco/bbox_mAP at 96 epoch is saved to best_coco_bbox_mAP_epoch_96.pth.
+11/25 21:12:19 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:12:19 - mmengine - INFO - Epoch(train)  [97][29/29]  base_lr: 1.1721e-04 lr: 1.1721e-04  eta: 0:01:00  time: 0.5118  data_time: 0.0171  memory: 20725  loss: 0.2494  loss_cls: 0.0569  loss_bbox: 0.1925
+11/25 21:12:21 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.88s).
+Accumulating evaluation results...
+DONE (t=0.11s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.636
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.919
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.708
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.451
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.504
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.801
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.349
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.684
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.692
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.487
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.594
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.832
+11/25 21:12:24 - mmengine - INFO - bbox_mAP_copypaste: 0.636 0.919 0.708 0.451 0.504 0.801
+11/25 21:12:24 - mmengine - INFO - Epoch(val) [97][20/20]    coco/bbox_mAP: 0.6360  coco/bbox_mAP_50: 0.9190  coco/bbox_mAP_75: 0.7080  coco/bbox_mAP_s: 0.4510  coco/bbox_mAP_m: 0.5040  coco/bbox_mAP_l: 0.8010  data_time: 0.0122  time: 0.0775
+11/25 21:12:39 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:12:39 - mmengine - INFO - Epoch(train)  [98][29/29]  base_lr: 1.0775e-04 lr: 1.0775e-04  eta: 0:00:40  time: 0.5051  data_time: 0.0151  memory: 20725  loss: 0.2489  loss_cls: 0.0560  loss_bbox: 0.1929
+11/25 21:12:41 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.91s).
+Accumulating evaluation results...
+DONE (t=0.11s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.641
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.923
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.721
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.487
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.510
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.798
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.354
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.689
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.697
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.524
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.621
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.830
+11/25 21:12:43 - mmengine - INFO - bbox_mAP_copypaste: 0.641 0.923 0.721 0.487 0.510 0.798
+11/25 21:12:43 - mmengine - INFO - Epoch(val) [98][20/20]    coco/bbox_mAP: 0.6410  coco/bbox_mAP_50: 0.9230  coco/bbox_mAP_75: 0.7210  coco/bbox_mAP_s: 0.4870  coco/bbox_mAP_m: 0.5100  coco/bbox_mAP_l: 0.7980  data_time: 0.0128  time: 0.0753
+11/25 21:12:58 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:12:58 - mmengine - INFO - Epoch(train)  [99][29/29]  base_lr: 1.0201e-04 lr: 1.0201e-04  eta: 0:00:20  time: 0.5089  data_time: 0.0179  memory: 20725  loss: 0.2503  loss_cls: 0.0568  loss_bbox: 0.1935
+11/25 21:13:01 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.26s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.93s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.642
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.926
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.720
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.488
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.506
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.803
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.353
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.691
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.698
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.527
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.615
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.834
+11/25 21:13:03 - mmengine - INFO - bbox_mAP_copypaste: 0.642 0.926 0.720 0.488 0.506 0.803
+11/25 21:13:03 - mmengine - INFO - Epoch(val) [99][20/20]    coco/bbox_mAP: 0.6420  coco/bbox_mAP_50: 0.9260  coco/bbox_mAP_75: 0.7200  coco/bbox_mAP_s: 0.4880  coco/bbox_mAP_m: 0.5060  coco/bbox_mAP_l: 0.8030  data_time: 0.0116  time: 0.0746
+11/25 21:13:03 - mmengine - INFO - The previous best checkpoint /workspace/work/rtm_sw_e100_lr4_s800/best_coco_bbox_mAP_epoch_96.pth is removed
+11/25 21:13:04 - mmengine - INFO - The best checkpoint with 0.6420 coco/bbox_mAP at 99 epoch is saved to best_coco_bbox_mAP_epoch_99.pth.
+11/25 21:13:21 - mmengine - INFO - Exp name: rtm_sw_e100_lr4_s800_20261125_203537
+11/25 21:13:21 - mmengine - INFO - Epoch(train) [100][29/29]  base_lr: 1.0000e-04 lr: 1.0000e-04  eta: 0:00:00  time: 0.5059  data_time: 0.0132  memory: 20725  loss: 0.2489  loss_cls: 0.0558  loss_bbox: 0.1931
+11/25 21:13:21 - mmengine - INFO - Saving checkpoint at 100 epochs
+11/25 21:13:25 - mmengine - INFO - Evaluating bbox...
+Loading and preparing results...
+DONE (t=0.28s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=1.92s).
+Accumulating evaluation results...
+DONE (t=0.12s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.642
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.924
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.732
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.488
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.509
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.801
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.355
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.691
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.698
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.524
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.617
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.831
+11/25 21:13:27 - mmengine - INFO - bbox_mAP_copypaste: 0.642 0.924 0.732 0.488 0.509 0.801
+11/25 21:13:27 - mmengine - INFO - Epoch(val) [100][20/20]    coco/bbox_mAP: 0.6420  coco/bbox_mAP_50: 0.9240  coco/bbox_mAP_75: 0.7320  coco/bbox_mAP_s: 0.4880  coco/bbox_mAP_m: 0.5090  coco/bbox_mAP_l: 0.8010  data_time: 0.0120  time: 0.0749

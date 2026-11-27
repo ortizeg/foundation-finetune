@@ -1,0 +1,10 @@
+start 2026-11-25T03:30:03Z gap_noaug60_s2 seed 2 batch 16 opts input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 no_aug_epochs 60
+ckpt start_epoch 143 best_ap 0.6753803803042175
+wrote /workspace/out/gap_noaug60_s2/valid.json 96 images 2233 boxes
+ckpt start_epoch 143 best_ap 0.6753803803042175
+wrote /workspace/out/gap_noaug60_s2/test.json 94 images 2358 boxes
+/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py:9662: UserWarning: Warnings while validating metadata in README.md:
+- empty or missing yaml metadata in repo card
+  warnings.warn(f"Warnings while validating metadata in README.md:\n{message}")
+pushed ortizeg/ffm-yolox-gap_noaug60_s2
+FINISHED gap_noaug60_s2 2026-11-25T04:10:07Z
