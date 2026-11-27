@@ -1,0 +1,6 @@
+2026-11-24 18:54:23.980 | INFO     | write_vlm_metrics:score_vlm_metrics:96 - scored valid.json -> mAP_50_95=0.6765 mAP_50=0.9518
+2026-11-24 18:54:25.445 | INFO     | write_vlm_metrics:score_vlm_metrics:96 - scored test.json -> mAP_50_95=0.6840 mAP_50=0.9445
+{"start_epoch": 175, "best_ap": 0.6808328301090467}
+NVIDIA A100-SXM4-40GB
+{"instance_id": 62412446, "label": "ffm-yolox-gap_giou_s1", "gpu": "A100 SXM4", "gpu_ram_mb": 40960, "dph": 0.5629629629629629, "start": 1795555436.0359476, "end": 1795564465.9755452, "box_hours": 2.508, "cost_usd": 1.412}
+destroyed 62412446

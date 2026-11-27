@@ -1,0 +1,6 @@
+2026-11-24 17:08:32.052 | INFO     | write_vlm_metrics:score_vlm_metrics:96 - scored valid.json -> mAP_50_95=0.6749 mAP_50=0.9488
+2026-11-24 17:08:33.526 | INFO     | write_vlm_metrics:score_vlm_metrics:96 - scored test.json -> mAP_50_95=0.6801 mAP_50=0.9415
+{"start_epoch": 175, "best_ap": 0.6790063175847543}
+NVIDIA A100-PCIE-40GB
+{"instance_id": 62413319, "label": "ffm-yolox-gap_ota_s1", "gpu": "A100 PCIE", "gpu_ram_mb": 40960, "dph": 0.6222222222222222, "start": 1795555856.2517848, "end": 1795558114.141376, "box_hours": 0.627, "cost_usd": 0.39}
+destroyed 62413319

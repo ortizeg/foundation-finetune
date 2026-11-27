@@ -1,0 +1,6 @@
+2026-11-24 17:13:26.159 | INFO     | write_vlm_metrics:score_vlm_metrics:96 - scored valid.json -> mAP_50_95=0.6785 mAP_50=0.9565
+2026-11-24 17:13:27.575 | INFO     | write_vlm_metrics:score_vlm_metrics:96 - scored test.json -> mAP_50_95=0.6833 mAP_50=0.9412
+{"start_epoch": 176, "best_ap": 0.6820740921420988}
+NVIDIA GeForce RTX 4090
+{"instance_id": 62413413, "label": "ffm-yolox-gap_lr8_s1", "gpu": "RTX 4090", "gpu_ram_mb": 49140, "dph": 0.674074074074074, "start": 1795555901.3218732, "end": 1795558408.0275898, "box_hours": 0.696, "cost_usd": 0.469}
+destroyed 62413413

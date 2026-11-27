@@ -1,0 +1,2 @@
+/private/tmp/claude-501/-Users-ortizeg-1Projects-------Next-Play-code-object-detection-eval/777b4ba8-776f-4088-9c18-1a79ecaef6ed/scratchpad/fire.sh: line 11:  6739 Terminated: 15          nohup bash models/yolox/launch_gap.sh "$arm" "$s" $opts > results/yolox/_gap/launch/$arm.log 2>&1
+/private/tmp/claude-501/-Users-ortizeg-1Projects-------Next-Play-code-object-detection-eval/777b4ba8-776f-4088-9c18-1a79ecaef6ed/scratchpad/fire.sh: line 11:  7199 Terminated: 15          nohup bash models/yolox/launch_gap.sh "$arm" "$s" $opts > results/yolox/_gap/launch/$arm.log 2>&1
