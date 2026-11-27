@@ -1,0 +1,121 @@
+{
+  "config": {
+    "resampling_unit": "clip",
+    "method": "exact complete enumeration of all distinct cluster resamples",
+    "n_distinct_resamples": 10,
+    "n_images": 94,
+    "n_clusters": 3,
+    "cluster_sizes": [
+      30,
+      33,
+      31
+    ],
+    "metric": "mAP_50_95",
+    "references": [],
+    "rows": [],
+    "note": "Clip-clustered paired bootstrap, same machinery as bootstrap_clustered_7models.json. Rows are the fine-tuned foundation models in results/finetune/finetune_metrics_merged5.json."
+  },
+  "per_model": {
+    "norot#0": {
+      "point_estimate": 0.6846694350242615,
+      "bootstrap_mean": 0.686084489027659,
+      "bootstrap_std": 0.010722106480874459,
+      "ci_2.5": 0.6667147725820541,
+      "ci_97.5": 0.708629697561264
+    },
+    "norot#1": {
+      "point_estimate": 0.6886899471282959,
+      "bootstrap_mean": 0.6903275803283409,
+      "bootstrap_std": 0.014892203835493995,
+      "ci_2.5": 0.6601717315614224,
+      "ci_97.5": 0.721550815552473
+    },
+    "norot#2": {
+      "point_estimate": 0.68447345495224,
+      "bootstrap_mean": 0.6857845981915791,
+      "bootstrap_std": 0.01590464454327224,
+      "ci_2.5": 0.6535987533628941,
+      "ci_97.5": 0.7068672180175781
+    },
+    "perf#0": {
+      "point_estimate": 0.6856545209884644,
+      "bootstrap_mean": 0.6869641873571607,
+      "bootstrap_std": 0.018097152324353327,
+      "ci_2.5": 0.6507339134812355,
+      "ci_97.5": 0.723669083416462
+    },
+    "perf#1": {
+      "point_estimate": 0.6948171257972717,
+      "bootstrap_mean": 0.6955349599873578,
+      "bootstrap_std": 0.014823420262594774,
+      "ci_2.5": 0.6654213227331638,
+      "ci_97.5": 0.7274296313524247
+    },
+    "perf#2": {
+      "point_estimate": 0.6864968538284302,
+      "bootstrap_mean": 0.6883589757813349,
+      "bootstrap_std": 0.015042972024781455,
+      "ci_2.5": 0.6583553351461887,
+      "ci_97.5": 0.7195707648992539
+    }
+  },
+  "row_minus_reference": {},
+  "per_clip": {
+    "boston-celtics-new-york-knicks-game-1-q1|07_41-07_34": {
+      "norot#0": 0.7092974781990051,
+      "norot#1": 0.7226062417030334,
+      "norot#2": 0.7068564891815186,
+      "perf#0": 0.7247325778007507,
+      "perf#1": 0.7284663915634155,
+      "perf#2": 0.7205272912979126,
+      "norot": 0.712920069694519,
+      "perf": 0.724575420220693
+    },
+    "boston-celtics-new-york-knicks-game-4-q1|05_06-05_01": {
+      "norot#0": 0.6910446882247925,
+      "norot#1": 0.6987446546554565,
+      "norot#2": 0.705609917640686,
+      "perf#0": 0.6938356757164001,
+      "perf#1": 0.7004600167274475,
+      "perf#2": 0.6960667967796326,
+      "norot": 0.698466420173645,
+      "perf": 0.6967874964078268
+    },
+    "boston-celtics-orlando-magic-game-4-q1|11_44-11_36": {
+      "norot#0": 0.6663132905960083,
+      "norot#1": 0.6592880487442017,
+      "norot#2": 0.6523751616477966,
+      "perf#0": 0.6496237516403198,
+      "perf#1": 0.664411187171936,
+      "perf#2": 0.6574431657791138,
+      "norot": 0.6593255003293356,
+      "perf": 0.6571593681971232
+    }
+  },
+  "groups": {
+    "norot": {
+      "point_estimate": 0.6859442790349325,
+      "bootstrap_mean": 0.6873988891825265,
+      "bootstrap_std": 0.013576193843463057,
+      "ci_2.5": 0.6601806844274203,
+      "ci_97.5": 0.71234335526824
+    },
+    "perf": {
+      "point_estimate": 0.688989500204722,
+      "bootstrap_mean": 0.6902860410419511,
+      "bootstrap_std": 0.015980540508145034,
+      "ci_2.5": 0.6581701904535293,
+      "ci_97.5": 0.7235564932227135
+    }
+  },
+  "pairs": {
+    "norot - perf": {
+      "point_diff": -0.003045221169789558,
+      "mean_diff": -0.002887151859424732,
+      "ci_2.5": -0.011280489712953607,
+      "ci_97.5": 0.002080870668093414,
+      "ci_excludes_zero": false,
+      "clips_ahead": "2 of 3"
+    }
+  }
+}

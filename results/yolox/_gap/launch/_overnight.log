@@ -1,0 +1,22 @@
+missing after wait: gap_qfl_s0 05:29:48
+LEFTOVER ffm-yolox-gap_qfl_s0 (62450902): destroying
+SKIP gap_qfl (not all seeds)
+gap_noaug60 valid nms0.45_c0.01_nocap (published)  mAP 0.6703 [0.6684 0.6722 0.6704]  AP50 0.9500 AP75 0.7612 playerAP50 0.9400 player50:95 0.7519 ball50 0.8695
+gap_noaug60 valid soft0.3                          mAP 0.6828 [0.6796 0.6846 0.6843]  AP50 0.9568 AP75 0.7802 playerAP50 0.9773 player50:95 0.7781 ball50 0.8636
+gap_noaug60 test nms0.45_c0.01_nocap (published)  mAP 0.6871 [0.6861 0.6869 0.6882]  AP50 0.9395 AP75 0.8058 playerAP50 0.9467 player50:95 0.7761 ball50 0.8347
+gap_noaug60 test soft0.3                          mAP 0.7012 [0.6992 0.7022 0.7023]  AP50 0.9487 AP75 0.8230 playerAP50 0.9855 player50:95 0.8115 ball50 0.8383
+gap_noaug60 corr player   n=2815 obj +0.252 cls +0.209 prod +0.252
+gap_noaug60 corr ball     n= 230 obj +0.367 cls +0.216 prod +0.375
+gap_noaug60 corr referee  n= 837 obj +0.219 cls +0.117 prod +0.218
+gap_noaug60 corr rim      n= 279 obj +0.471 cls +0.336 prod +0.460
+gap_noaug60 corr number   n=1563 obj +0.248 cls -0.010 prod +0.244
+gap_tal valid nms0.45_c0.01_nocap (published)  mAP 0.6570 [0.6527 0.6614 0.6568]  AP50 0.9398 AP75 0.7490 playerAP50 0.9259 player50:95 0.7452 ball50 0.8567
+gap_tal valid soft0.3                          mAP 0.6666 [0.6630 0.6723 0.6644]  AP50 0.9493 AP75 0.7604 playerAP50 0.9734 player50:95 0.7731 ball50 0.8588
+gap_tal test nms0.45_c0.01_nocap (published)  mAP 0.6746 [0.6665 0.6748 0.6826]  AP50 0.9310 AP75 0.7896 playerAP50 0.9305 player50:95 0.7613 ball50 0.8057
+gap_tal test soft0.3                          mAP 0.6871 [0.6796 0.6872 0.6944]  AP50 0.9449 AP75 0.8029 playerAP50 0.9868 player50:95 0.8020 ball50 0.8147
+gap_tal corr player   n= 257 obj +0.073 cls +0.073 prod +0.072
+gap_tal corr ball     n=   0 obj +nan cls +nan prod +nan
+gap_tal corr referee  n=  68 obj +0.027 cls +0.044 prod +0.033
+gap_tal corr rim      n=   0 obj +nan cls +nan prod +nan
+gap_tal corr number   n=   0 obj +nan cls +nan prod +nan
+OVERNIGHT DONE 05:32:49

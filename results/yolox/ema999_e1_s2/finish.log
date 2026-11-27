@@ -1,0 +1,22 @@
+PASS2 DONE
+PASS3 DONE
+start 2026-11-26T17:47:27Z q95_e1_s2 seed 2 batch 16 opts input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 perf nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map
+ckpt start_epoch 199 best_ap 0.6701475178584286
+wrote /workspace/out/q95_e1_s2/valid.json 96 images 2230 boxes
+ckpt start_epoch 199 best_ap 0.6701475178584286
+wrote /workspace/out/q95_e1_s2/test.json 94 images 2250 boxes
+FINISHED q95_e1_s2 2026-11-26T18:08:10Z
+start 2026-11-26T18:08:14Z ema999_e1_s1 seed 1 batch 16 opts input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 ema_decay 0.999 ema_tau 200 perf nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map
+ckpt start_epoch 194 best_ap 0.6750706565497261
+wrote /workspace/out/ema999_e1_s1/valid.json 96 images 2244 boxes
+ckpt start_epoch 194 best_ap 0.6750706565497261
+wrote /workspace/out/ema999_e1_s1/test.json 94 images 2299 boxes
+FINISHED ema999_e1_s1 2026-11-26T18:30:18Z
+CHAIN DONE
+start 2026-11-26T18:30:27Z ema999_e1_s2 seed 2 batch 16 opts input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 ema_decay 0.999 ema_tau 200 perf nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map
+ckpt start_epoch 199 best_ap 0.6746417680206475
+wrote /workspace/out/ema999_e1_s2/valid.json 96 images 2239 boxes
+ckpt start_epoch 199 best_ap 0.6746417680206475
+wrote /workspace/out/ema999_e1_s2/test.json 94 images 2285 boxes
+FINISHED ema999_e1_s2 2026-11-26T18:51:44Z
+CHAIN2 DONE

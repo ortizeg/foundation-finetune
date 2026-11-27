@@ -1,0 +1,2 @@
+created 62418366 from offer 47635760
+/Users/ortizeg/1Projects/⛹️‍♂️ Next Play/code/foundation-finetune/models/yolox/launch_arm.sh: line 9: 30478 Terminated: 15          env -u HF_KEY "$HERE/vast/launch.sh" "$L" "$Q" pytorch/pytorch:2.5.1-cuda12.4-cudnn9-devel 80

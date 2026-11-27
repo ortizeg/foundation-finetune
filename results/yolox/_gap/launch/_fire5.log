@@ -1,0 +1,13 @@
+LAUNCH gap_qiou_s1 22:16:58
+LAUNCH gap_qfl_s1 22:17:18
+LAUNCH gap_noaug60_s1 22:17:38
+LAUNCH gap_qiou_s2 22:17:58
+LAUNCH gap_qfl_s2 22:18:18
+LAUNCH gap_noaug60_s2 22:18:38
+rc=STARTED gap_noaug60_s2 22:24:09
+rc=STARTED gap_qiou_s2 22:27:49
+rc=STARTED gap_qiou_s1 22:28:49
+rc=STARTED gap_noaug60_s1 22:31:19
+rc=STARTED gap_qfl_s1 22:47:11
+rc=STARTED gap_qfl_s2 23:11:33
+FIRE5 DONE

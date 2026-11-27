@@ -1,0 +1,1 @@
+f8117c81a0dc0c1e6e86e3f0bf0e7e14dbc64faa5b95fde00ee0d9b931a459f6  /workspace/out/greuse_e1_s0/best_ckpt.pth

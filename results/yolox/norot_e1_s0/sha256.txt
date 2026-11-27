@@ -1,0 +1,1 @@
+89ab3d57025cbbc5606c46ca5614080c706274e56df025026b75fe3697ffc8ab  /workspace/out/norot_e1_s0/best_ckpt.pth

@@ -62,7 +62,7 @@ SSH=(ssh -i "$KEY" -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -p "$PO
 
 "${SSH[@]}" "mkdir -p /workspace/data/raw /workspace/ffm && touch ~/.no_auto_tmux"
 tar -C "$DATA" -czf - . | "${SSH[@]}" "tar -C /workspace/data/raw -xzf -"
-tar -C "$REPO" --exclude='./models/*/upstream' --exclude='./results' --exclude='./.git' --exclude='./vast/instances' -czf - . \
+tar -C "$REPO" --exclude='./models/*/upstream' --exclude='./models/*/onnx' --exclude='./.pixi' --exclude='./results' --exclude='./.git' --exclude='./vast/instances' -czf - . \
   | "${SSH[@]}" "tar -C /workspace/ffm -xzf -"
 printf '%s' "$HF_KEY" | "${SSH[@]}" "cat > /root/.hf_token && chmod 600 /root/.hf_token"
 "${SSH[@]}" "pip install -q pycocotools >/dev/null 2>&1; cd /workspace/ffm && python3 common/prepare_data.py --src /workspace/data/raw --out /workspace/data/merged5 >/dev/null && python3 common/make_subsets.py --merged5 /workspace/data/merged5 --out /workspace/data/subsets >/dev/null && nvidia-smi --query-gpu=name,memory.total --format=csv,noheader"

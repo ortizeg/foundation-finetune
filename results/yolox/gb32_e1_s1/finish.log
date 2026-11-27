@@ -1,0 +1,25 @@
+start 2026-11-27T05:21:35Z gref_e1_s1 seed 1 batch 16 opts input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 perf nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map
+ckpt start_epoch 174 best_ap 0.6835949641518242
+wrote /workspace/out/gref_e1_s1/valid.json 96 images 2242 boxes
+ckpt start_epoch 174 best_ap 0.6835949641518242
+wrote /workspace/out/gref_e1_s1/test.json 94 images 2311 boxes
+FINISHED gref_e1_s1 2026-11-27T05:42:20Z
+start 2026-11-27T05:42:25Z gfull_e1_s1 seed 1 batch 16 opts input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 perf nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync
+ckpt start_epoch 177 best_ap 0.6829589466021808
+wrote /workspace/out/gfull_e1_s1/valid.json 96 images 2183 boxes
+ckpt start_epoch 177 best_ap 0.6829589466021808
+wrote /workspace/out/gfull_e1_s1/test.json 94 images 2258 boxes
+FINISHED gfull_e1_s1 2026-11-27T06:01:17Z
+start 2026-11-27T06:01:22Z greuse_e1_s1 seed 1 batch 16 opts input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 perf nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync,decode_reuse
+ckpt start_epoch 177 best_ap 0.6710174965311737
+wrote /workspace/out/greuse_e1_s1/valid.json 96 images 2250 boxes
+ckpt start_epoch 177 best_ap 0.6710174965311737
+wrote /workspace/out/greuse_e1_s1/test.json 94 images 2271 boxes
+FINISHED greuse_e1_s1 2026-11-27T06:20:12Z
+start 2026-11-27T06:20:16Z gb32_e1_s1 seed 1 batch 32 opts input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 perf nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync
+ckpt start_epoch 190 best_ap 0.6677248253912347
+wrote /workspace/out/gb32_e1_s1/valid.json 96 images 2207 boxes
+ckpt start_epoch 190 best_ap 0.6677248253912347
+wrote /workspace/out/gb32_e1_s1/test.json 94 images 2349 boxes
+FINISHED gb32_e1_s1 2026-11-27T06:37:52Z
+CHAIN DONE

@@ -1,0 +1,7 @@
+LAUNCH gap_tal_s0 23:29:25
+LAUNCH gap_tal_s1 23:29:45
+LAUNCH gap_tal_s2 23:30:05
+rc=STARTED gap_tal_s0 23:30:45
+rc=STARTED gap_tal_s2 23:35:46
+rc=STARTED gap_tal_s1 23:36:06
+FIRE6 DONE

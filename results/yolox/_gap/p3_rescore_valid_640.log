@@ -1,0 +1,41 @@
+ WARN Encountered 3 warnings while parsing the manifest:
+  ⚠ The feature 'vlmcuda' is defined but not used in any environment.
+  │ Dependencies of unused features are not resolved or checked, and use
+  │ wildcard (*) version specifiers by default, disregarding any set `pinning-
+  │ strategy`
+     ╭─[/Users/ortizeg/1Projects/⛹️‍♂️ Next Play/code/object-detection-eval_worktrees/foundation-finetune/pixi.toml:183:10]
+ 182 │ #   vlm-qwen3vl-cuda = ["dev", "qwen3vl", "vlmcuda"]
+ 183 │ [feature.vlmcuda]
+     ·          ───────
+ 184 │ platforms = ["linux-64"]
+     ╰────
+  help: Remove the feature from the manifest or add it to an environment
+
+  ⚠ The feature 'llmdetcuda' is defined but not used in any environment.
+  │ Dependencies of unused features are not resolved or checked, and use
+  │ wildcard (*) version specifiers by default, disregarding any set `pinning-
+  │ strategy`
+     ╭─[/Users/ortizeg/1Projects/⛹️‍♂️ Next Play/code/object-detection-eval_worktrees/foundation-finetune/pixi.toml:223:10]
+ 222 │ # before trusting any timing or believing a run used the GPU.
+ 223 │ [feature.llmdetcuda]
+     ·          ──────────
+ 224 │ platforms = ["linux-64"]
+     ╰────
+  help: Remove the feature from the manifest or add it to an environment
+
+  ⚠ The feature 'trt' is defined but not used in any environment. Dependencies
+  │ of unused features are not resolved or checked, and use wildcard (*)
+  │ version specifiers by default, disregarding any set `pinning-strategy`
+     ╭─[/Users/ortizeg/1Projects/⛹️‍♂️ Next Play/code/object-detection-eval_worktrees/foundation-finetune/pixi.toml:232:10]
+ 231 │ 
+ 232 │ [feature.trt]
+     ·          ───
+ 233 │ platforms = ["linux-64"]
+     ╰────
+  help: Remove the feature from the manifest or add it to an environment
+
+soft0.3                          mAP 0.6795 [0.6764 0.6870 0.6752]  AP50 0.9584 AP75 0.7729 playerAP50 0.9730 player50:95 0.7795 ball50 0.8854
+soft0.3_a0.0                     mAP 0.6573 [0.6547 0.6644 0.6527]  AP50 0.9453 AP75 0.7408 playerAP50 0.9652 player50:95 0.7687 ball50 0.8352
+soft0.3_a0.25                    mAP 0.6783 [0.6746 0.6879 0.6723]  AP50 0.9591 AP75 0.7712 playerAP50 0.9749 player50:95 0.7790 ball50 0.8787
+soft0.3_a0.5                     mAP 0.6796 [0.6766 0.6879 0.6743]  AP50 0.9602 AP75 0.7742 playerAP50 0.9760 player50:95 0.7801 ball50 0.8873
+soft0.3_a0.75                    mAP 0.6795 [0.6765 0.6871 0.6750]  AP50 0.9591 AP75 0.7735 playerAP50 0.9741 player50:95 0.7800 ball50 0.8873

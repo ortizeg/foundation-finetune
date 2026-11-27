@@ -1,0 +1,3 @@
+LAUNCH gap_qfl_s0 21:46:37
+rc=TIMEOUT gap_qfl_s0 (launcher left running)
+LAUNCH gap_noaug60_s0 22:16:40

@@ -1,0 +1,2 @@
+{"start_epoch": 179, "best_ap": 0.6801288829753898}
+NVIDIA GeForce RTX 4090
