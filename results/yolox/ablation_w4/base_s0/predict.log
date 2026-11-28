@@ -1,0 +1,2 @@
+ckpt start_epoch 190 best_ap 0.6864192036994761
+wrote /workspace/out/base_s0/valid.json 96 images 2195 boxes

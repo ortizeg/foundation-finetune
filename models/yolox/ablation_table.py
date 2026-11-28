@@ -64,6 +64,46 @@ def tightness(gt, pred) -> dict:
     }
 
 
+def _rank(x: np.ndarray) -> np.ndarray:
+    r = np.empty(len(x))
+    r[np.argsort(x, kind="stable")] = np.arange(len(x))
+    return r
+
+
+def ranking(gt, raw_path: Path) -> dict:
+    """Does the score pick the best-placed box? Over each GT's same-class raw (pre-NMS) candidates with IoU >= 0.5:
+    mean Spearman(IoU, obj*cls) for GTs with >= 5 such candidates, and the mean IoU gap between the tightest
+    candidate and the top-scored one (the box NMS keeps), as in yolox_gap.md."""
+    z = np.load(raw_path)
+    names = list(z["names"])
+    rhos, gaps, top_ious = [], [], []
+    for i, k in enumerate(names):
+        c = z[f"i{i}"]
+        if k not in gt or not len(c):
+            continue
+        gb, gc = gt[k]
+        lab = c[:, 5:].argmax(1)
+        score = c[:, 4] * c[:, 5:].max(1)
+        for j in range(len(gb)):
+            m = lab == gc[j]
+            if not m.any():
+                continue
+            iou = iou_mat(gb[j:j + 1], c[m, :4])[0]
+            sel = iou >= 0.5
+            if not sel.any():
+                continue
+            iv, sv = iou[sel], score[m][sel]
+            gaps.append(iv.max() - iv[np.argmax(sv)])
+            top_ious.append(iv[np.argmax(sv)])
+            if sel.sum() >= 5:
+                a, b = _rank(iv), _rank(sv)
+                if a.std() > 0 and b.std() > 0:
+                    rhos.append(float(np.corrcoef(a, b)[0, 1]))
+    return {"rank_rho": float(np.mean(rhos)) if rhos else float("nan"),
+            "tight_gap": float(np.mean(gaps)) if gaps else float("nan"),
+            "top_iou": float(np.mean(top_ious)) if top_ious else float("nan")}
+
+
 def strict_ap(gt, pred, thr: float) -> float:
     return float(np.nanmean([ap101(*match_class(gt, pred, c, thr)[:3]) for c in range(len(CLASSES))]))
 
@@ -80,6 +120,9 @@ def score_seed(path: Path, split: str, gt) -> dict:
     for name in ("player", "ball", "number"):
         row[f"AP_{name}"] = per_class_ap(gt, pred, CLASSES.index(name))
     row.update(tightness(gt, pred))
+    raw = path.with_name(path.stem + "_raw.npz")
+    row.update(ranking(gt, raw) if raw.exists() else {"rank_rho": float("nan"), "tight_gap": float("nan"),
+                                                     "top_iou": float("nan")})
     return row
 
 
@@ -97,20 +140,21 @@ def main() -> None:
         if m and (d / f"{a.split}.json").exists():
             seeds[m.group(1)][int(m.group(2))] = score_seed(d / f"{a.split}.json", a.split, gt)
     keys = ["mAP", "mAP50", "mAP75", "AP85", "AP95", "AP_player", "AP_ball", "AP_number", "mean_iou", "share_iou75",
-            "share_iou90", "person_edge_lr", "person_edge_tb"]
+            "share_iou90", "person_edge_lr", "person_edge_tb", "rank_rho", "tight_gap", "top_iou"]
     ref = seeds.get(a.ref, {})
     table = {}
     for arm, rows in seeds.items():
         t = {"n": len(rows)}
         for k in keys:
-            v = [r[k] for r in rows.values()]
-            t[k] = (st.mean(v), st.stdev(v) if len(v) > 1 else 0.0)
-            paired = [rows[s][k] - ref[s][k] for s in rows if s in ref]
-            t[f"d_{k}"] = st.mean(paired) if paired and arm != a.ref else None
+            v = np.array([r[k] for r in rows.values()], float)
+            t[k] = (float(np.nanmean(v)) if np.isfinite(v).any() else float("nan"),
+                    float(np.nanstd(v, ddof=1)) if np.isfinite(v).sum() > 1 else 0.0)
+            paired = np.array([rows[s][k] - ref[s][k] for s in rows if s in ref], float)
+            t[f"d_{k}"] = float(np.nanmean(paired)) if np.isfinite(paired).any() and arm != a.ref else None
         table[arm] = t
     order = sorted(table, key=lambda x: (x != a.ref, -table[x]["mAP"][0]))
-    cols = ["mAP", "mAP75", "AP85", "AP_player", "AP_ball", "AP_number", "mean_iou", "share_iou90", "person_edge_lr",
-            "person_edge_tb"]
+    cols = ["mAP", "mAP75", "AP85", "AP_player", "AP_ball", "AP_number", "share_iou90", "rank_rho", "tight_gap",
+            "top_iou"]
     print(f"split={a.split} ref={a.ref}  (mean over seeds; Δ = paired mean difference vs ref, in points)")
     print("arm".ljust(14) + "n  " + "".join(c[:12].rjust(16) for c in cols))
     for arm in order:

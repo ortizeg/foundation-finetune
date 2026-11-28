@@ -1,0 +1,2 @@
+ckpt start_epoch 184 best_ap 0.6644313316003869
+wrote /workspace/out/dual_s2/valid.json 96 images 2228 boxes

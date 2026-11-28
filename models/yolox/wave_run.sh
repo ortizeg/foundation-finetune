@@ -39,8 +39,16 @@ run_train() {  # gpu arm seed init opts...
   if [ $RC -ne 0 ] || [ ! -s $RUN/best_ckpt.pth ] || ! grep -q "Training of experiment is done" $O/train.log; then
     echo "TRAIN FAILED $ARM gpu $G rc $RC" >> /workspace/finish.log; rm -rf $RUN; return 1; fi
   cp $RUN/best_ckpt.pth $O/
+  # the arm's exp options rebuild the same head (dual head: score the o2o branch NMS-free, and the o2m branch with
+  # NMS as valid_o2m.json, from the same checkpoint)
+  local NMS=0.45; [[ " $* " == *" dual_head 1 "* ]] && NMS=1.0
   CUDA_VISIBLE_DEVICES=$G python3 "$HERE/predict.py" --ckpt $O/best_ckpt.pth --split valid --size $SIZE --exp $EXP \
-    --out $O/valid.json > $O/predict.log 2>&1 || echo "PREDICT FAILED $ARM" >> /workspace/finish.log
+    --out $O/valid.json --nms $NMS --raw $O/valid_raw.npz --opts "$@" > $O/predict.log 2>&1 || echo "PREDICT FAILED $ARM" >> /workspace/finish.log
+  if [[ " $* " == *" dual_head 1 "* ]]; then
+    CUDA_VISIBLE_DEVICES=$G python3 "$HERE/predict.py" --ckpt $O/best_ckpt.pth --split valid --size $SIZE --exp $EXP \
+      --out $O/valid_o2m.json --nms 0.45 --opts "$@" infer_o2o 0 > $O/predict_o2m.log 2>&1 \
+      || echo "PREDICT FAILED $ARM o2m" >> /workspace/finish.log
+  fi
   rm -rf $RUN
   echo "FINISHED $ARM gpu $G $(date -u +%FT%TZ)" >> /workspace/finish.log
 }

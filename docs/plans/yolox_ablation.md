@@ -79,3 +79,70 @@ Reading:
   That matches earlier QFL/DINOX results on basketball. It stays on the list only as a stack on A (dual head), which
   is the placement the research map gave it.
 - Wave-to-wave comparisons are not reliable at the ~1 pt level; compare within a wave, against a base run in it.
+
+## Wave 3: A (dual head) + C confirmation (2026-11-27, ~$3)
+
+Utah host (machine 10058), YOLOX `main` at #26. Raw: `results/yolox/ablation_w3/`. New columns, from raw (pre-NMS)
+candidates (`predict.py --raw`): per-GT Spearman of score vs IoU over same-class candidates with IoU ≥ 0.5
+("rank ρ"), and the IoU gap between the tightest candidate and the top-scored one ("tight gap").
+
+| arm (val) | seeds | mAP | Δ vs base (per seed) | AP@0.85 | share IoU ≥ 0.9 | rank ρ | tight gap | top-scored IoU |
+|---|---|---:|---|---:|---:|---:|---:|---:|
+| base | 5 | 68.45 | | 48.65 | 43.29 | +0.20 | 2.60 | 85.34 |
+| ctiny | 5 | 68.30 | −0.15 (+0.19 / −0.58 / +0.20 / −0.37 / −0.18) | 47.47 | 41.85 | +0.21 | 2.62 | 85.23 |
+| dual, o2o NMS-free | 3 | 66.24 | **−2.26** (−2.20 / −2.97 / −1.59) | 41.51 | 40.53 | −0.16 | **0.33** | 84.87 |
+| dual, o2m + NMS | 3 | 65.96 | −2.53 (−2.98 / −3.13 / −1.49) | 40.61 | 39.72 | | | |
+
+- **C is not confirmed.** With 5 seeds it is −0.15 with mixed signs; wave 2's +0.6 was noise. Not adopted.
+- **A loses 2.3 pt on basketball.** It does what it was designed to do: the kept box is almost the tightest candidate
+  (gap 2.60 → 0.33). But the candidates themselves are looser (top-scored IoU 85.3 → 84.9, AP@0.85 −7), and the o2m
+  branch also drops 2.5 pt. Leading explanation: ProgLoss ends at 0.1 weight on o2m, which starves the shared towers
+  of dense supervision on 464 images; YOLO26 / YOLOv10 train the dual head for hundreds of COCO epochs.
+  Wave 4 tests constant 0.5 / 0.5 and an end point of 0.5 / 0.5.
+
+## Incident: COCO NaN from fp16 area overflow (fixed, YOLOX #28)
+
+The first COCO ablation arm (base) was NaN in the IoU loss from iteration 1; every step was skipped by the
+GradScaler, so nothing trained (~$2 lost). Cause: N6's `iou_nosync` (#22) replaced `torch.prod` with `w * h`. Under
+autocast `torch.prod` runs in fp32, but a plain multiply runs in fp16, so boxes over ~256 × 256 px overflow 65504
+(inf − inf = NaN). Basketball boxes stay under ~160 px, so every basketball run (waves 1–3 included) was unaffected.
+Fix: `IOUloss` in fp32, with a regression test on large fp16 boxes. The COCO driver now stops an arm after 5 NaN
+log lines. Lesson: the equivalence tests used fp32 CPU data and small synthetic boxes. Dtype/autocast behaviour
+needs tests with fp16 inputs at real data scales.
+
+## Wave 4: relative objectness target + dual-head weighting (2026-11-27, ~$3)
+
+Raw: `results/yolox/ablation_w4/`. Same Utah host, YOLOX `main` at #27/#28.
+
+| arm (val) | seeds | mAP | Δ vs base (per seed) | mAP75 | AP@0.85 | ball AP | rank ρ | tight gap |
+|---|---|---:|---|---:|---:|---:|---:|---:|
+| base | 5 | 67.76 | | 77.20 | 46.91 | 56.33 | +0.20 | 2.66 |
+| **objrel** (`obj_rel_target 1`) | 5 | **68.17** | **+0.41** (+0.51 / −0.12 / +1.04 / −0.30 / +0.91) | 78.41 | 47.05 | **58.91** | +0.20 | 2.57 |
+| dualend55, o2o (ProgLoss → 0.5 / 0.5) | 3 | 67.60 | −0.24 (−2.04 / +1.34 / −0.02) | 78.06 | 44.90 | 57.68 | +0.08 | 0.35 |
+| dualend55, o2m + NMS | 3 | 67.84 | 0.00 (−1.47 / +1.38 / +0.08) | 78.26 | 45.22 | 57.89 | | |
+| dualconst, o2o (0.5 / 0.5 throughout) | 3 | 67.34 | −0.50 (−0.65 / −0.59 / −0.27) | 76.93 | 44.19 | 59.51 | −0.09 | 0.42 |
+| dualconst, o2m + NMS | 3 | 66.95 | −0.89 | 77.13 | 43.08 | 58.96 | | |
+
+- **objrel: +0.4, ball +2.6, mAP75 +1.2, 3 of 5 seeds positive.** That's within the ±0.5–1 pt run-to-run noise. And
+  the mechanism it targets did not move: rank ρ +0.20 → +0.20, tight gap 2.66 → 2.57. So the gain, if real, is not
+  coming from better ranking. Not adopted on this evidence; candidate for a COCO arm.
+- **Dual head: keeping more o2m weight recovers most of A's loss** (−2.3 with ProgLoss to 0.1 / 0.9 → −0.2 / −0.5
+  with 0.5 / 0.5 at the end). That supports the starved-towers explanation. It still doesn't beat base on basketball.
+  The o2o branch keeps picking nearly the tightest candidate (gap ≈ 0.4), but those candidates are looser (AP@0.85
+  −2 to −3). Ball AP is up in every dual variant (+1.4 to +3.3).
+- **Net after four waves:** on basketball val, nothing beats the E1 + Objects365 → COCO baseline by more than the
+  noise. The Objects365 init (+1.5, wave 1) is the only clear gain. The COCO ablation (running, one box per arm)
+  will say whether these changes help with 118k images.
+
+## COCO ablation switched to YOLOX-S (2026-11-28)
+
+The M COCO arms were stopped. The COCO ablation now runs on YOLOX-S (depth 0.33, width 0.50, ~9 M params). That's
+about 2× faster per run, so even with a fresh S Objects365 pretrain the paper ablation finishes sooner and costs less.
+
+- **S Objects365 pretrain:** 20 epochs, 8× RTX 4090, ~6 h. **Objects365 val5k AP 18.9.** Exp
+  `exps/perf/yolox_s_objects365_pretrain.py` (YOLOX #29). Log: `results/yolox/o365_s_e20/`. The checkpoint is kept
+  locally (not in git).
+- **COCO arms (running, one 8× 4090 box each, ~$28/h total):** base, dual (`dual_head 1`), ctiny
+  (`tiny_px 16 tiny_min_k 2`), eqfl (`qfl_cls 1`), eboth (`soft_cls_cost 1 qfl_cls 1`), objrel (`obj_rel_target 1`).
+  Each is an 80-epoch fine-tune from the S Objects365 checkpoint with `exps/perf/yolox_s_coco_ft_o365.py`, scored on
+  val2017; dual is scored o2o NMS-free and o2m with NMS. Winners get confirmed on M before they go to basketball.

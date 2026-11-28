@@ -1,0 +1,1 @@
+input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 obj_rel_target 1

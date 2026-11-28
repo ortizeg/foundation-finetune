@@ -1,0 +1,1 @@
+train_seconds 930 rc 0

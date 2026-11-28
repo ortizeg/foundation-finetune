@@ -1,0 +1,7 @@
+2.5.1+cu124 8 NVIDIA GeForce RTX 4090
+224
+overlay         900G  425M  900G   1% /
+O365 PREP DONE 2026-11-28T05:43:36Z
+train start 2026-11-28T05:44:13Z run o365_s_e20 gpus 8 bpg 16 resume none
+train exit 0 2026-11-28T11:46:19Z
+O365S DONE  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.189 2026-11-28T11:48:19Z
