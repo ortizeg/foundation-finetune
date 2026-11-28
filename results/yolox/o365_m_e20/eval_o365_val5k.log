@@ -1,0 +1,872 @@
+2026-11-27 17:14:31 | INFO     | __main__:139 - Args: Namespace(experiment_name='yolox_m_objects365_pretrain', name=None, dist_backend='nccl', dist_url=None, batch_size=32, devices=1, num_machines=1, machine_rank=0, exp_file='exps/perf/yolox_m_objects365_pretrain.py', ckpt='/workspace/o365_best.pth', conf=0.001, nms=None, tsize=None, seed=None, fp16=True, fuse=False, trt=False, legacy=False, test=False, speed=False, opts=[])
+2026-11-27 17:14:31 | INFO     | __main__:149 - Model Summary: Params: 25.49M, Gflops: 74.90
+2026-11-27 17:14:31 | INFO     | __main__:150 - Model Structure:
+YOLOX(
+  (backbone): YOLOPAFPN(
+    (backbone): CSPDarknet(
+      (stem): Focus(
+        (conv): BaseConv(
+          (conv): Conv2d(12, 48, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(48, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+      )
+      (dark2): Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(48, 96, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): CSPLayer(
+          (conv1): BaseConv(
+            (conv): Conv2d(96, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(48, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(96, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(48, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv3): BaseConv(
+            (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (m): Sequential(
+            (0): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(48, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(48, 48, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(48, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (1): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(48, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(48, 48, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(48, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+          )
+        )
+      )
+      (dark3): Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(96, 192, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): CSPLayer(
+          (conv1): BaseConv(
+            (conv): Conv2d(192, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(192, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv3): BaseConv(
+            (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (m): Sequential(
+            (0): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (1): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (2): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (3): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (4): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (5): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+          )
+        )
+      )
+      (dark4): Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(192, 384, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): CSPLayer(
+          (conv1): BaseConv(
+            (conv): Conv2d(384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv3): BaseConv(
+            (conv): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (m): Sequential(
+            (0): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (1): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (2): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (3): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (4): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (5): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+          )
+        )
+      )
+      (dark5): Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(384, 768, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(768, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): SPPBottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(768, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (m): ModuleList(
+            (0): MaxPool2d(kernel_size=5, stride=1, padding=2, dilation=1, ceil_mode=False)
+            (1): MaxPool2d(kernel_size=9, stride=1, padding=4, dilation=1, ceil_mode=False)
+            (2): MaxPool2d(kernel_size=13, stride=1, padding=6, dilation=1, ceil_mode=False)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(1536, 768, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(768, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+        (2): CSPLayer(
+          (conv1): BaseConv(
+            (conv): Conv2d(768, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(768, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv3): BaseConv(
+            (conv): Conv2d(768, 768, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(768, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (m): Sequential(
+            (0): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(384, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (1): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(384, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+          )
+        )
+      )
+    )
+    (upsample): Upsample(scale_factor=2.0, mode='nearest')
+    (lateral_conv0): BaseConv(
+      (conv): Conv2d(768, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+      (act): SiLU(inplace=True)
+    )
+    (C3_p4): CSPLayer(
+      (conv1): BaseConv(
+        (conv): Conv2d(768, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv2): BaseConv(
+        (conv): Conv2d(768, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv3): BaseConv(
+        (conv): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (m): Sequential(
+        (0): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+      )
+    )
+    (reduce_conv1): BaseConv(
+      (conv): Conv2d(384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+      (act): SiLU(inplace=True)
+    )
+    (C3_p3): CSPLayer(
+      (conv1): BaseConv(
+        (conv): Conv2d(384, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv2): BaseConv(
+        (conv): Conv2d(384, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv3): BaseConv(
+        (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (m): Sequential(
+        (0): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+      )
+    )
+    (bu_conv2): BaseConv(
+      (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+      (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+      (act): SiLU(inplace=True)
+    )
+    (C3_n3): CSPLayer(
+      (conv1): BaseConv(
+        (conv): Conv2d(384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv2): BaseConv(
+        (conv): Conv2d(384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv3): BaseConv(
+        (conv): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (m): Sequential(
+        (0): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+      )
+    )
+    (bu_conv1): BaseConv(
+      (conv): Conv2d(384, 384, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+      (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+      (act): SiLU(inplace=True)
+    )
+    (C3_n4): CSPLayer(
+      (conv1): BaseConv(
+        (conv): Conv2d(768, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv2): BaseConv(
+        (conv): Conv2d(768, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv3): BaseConv(
+        (conv): Conv2d(768, 768, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(768, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (m): Sequential(
+        (0): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(384, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(384, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+      )
+    )
+  )
+  (head): YOLOXHead(
+    (cls_convs): ModuleList(
+      (0-2): 3 x Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): BaseConv(
+          (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+      )
+    )
+    (reg_convs): ModuleList(
+      (0-2): 3 x Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): BaseConv(
+          (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+      )
+    )
+    (cls_preds): ModuleList(
+      (0-2): 3 x Conv2d(192, 365, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (reg_preds): ModuleList(
+      (0-2): 3 x Conv2d(192, 4, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (obj_preds): ModuleList(
+      (0-2): 3 x Conv2d(192, 1, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (stems): ModuleList(
+      (0): BaseConv(
+        (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (1): BaseConv(
+        (conv): Conv2d(384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (2): BaseConv(
+        (conv): Conv2d(768, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+    )
+    (l1_loss): L1Loss()
+    (bcewithlog_loss): BCEWithLogitsLoss()
+    (iou_loss): IOUloss()
+  )
+)
+2026-11-27 17:14:31 | INFO     | yolox.data.datasets.coco:133 - loading annotations into memory...
+2026-11-27 17:14:32 | INFO     | yolox.data.datasets.coco:133 - Done (t=0.38s)
+2026-11-27 17:14:32 | INFO     | pycocotools.coco:86 - creating index...
+2026-11-27 17:14:32 | INFO     | pycocotools.coco:86 - index created!
+2026-11-27 17:14:34 | INFO     | __main__:165 - loading checkpoint from /workspace/o365_best.pth
+2026-11-27 17:14:34 | INFO     | __main__:169 - loaded checkpoint done.
+  0%|          | 0/157 [00:00<?, ?it/s]  1%|          | 1/157 [00:03<10:12,  3.93s/it]  1%|1         | 2/157 [00:04<04:53,  1.89s/it]  2%|1         | 3/157 [00:04<02:56,  1.15s/it]  3%|2         | 4/157 [00:04<02:03,  1.24it/s]  3%|3         | 5/157 [00:05<01:35,  1.59it/s]  4%|3         | 6/157 [00:05<01:28,  1.71it/s]  4%|4         | 7/157 [00:06<01:14,  2.01it/s]  5%|5         | 8/157 [00:06<01:02,  2.38it/s]  6%|5         | 9/157 [00:06<00:55,  2.67it/s]  6%|6         | 10/157 [00:06<00:53,  2.74it/s]  7%|7         | 11/157 [00:07<00:58,  2.48it/s]  8%|7         | 12/157 [00:07<00:52,  2.75it/s]  8%|8         | 13/157 [00:07<00:48,  2.97it/s]  9%|8         | 14/157 [00:08<00:47,  3.02it/s] 10%|9         | 15/157 [00:08<00:47,  2.98it/s] 10%|#         | 16/157 [00:08<00:45,  3.11it/s] 11%|#         | 17/157 [00:09<00:57,  2.44it/s] 11%|#1        | 18/157 [00:09<00:50,  2.77it/s] 12%|#2        | 19/157 [00:10<00:45,  3.02it/s] 13%|#2        | 20/157 [00:10<00:43,  3.16it/s] 13%|#3        | 21/157 [00:10<00:40,  3.36it/s] 14%|#4        | 22/157 [00:10<00:37,  3.56it/s] 15%|#4        | 23/157 [00:11<00:38,  3.51it/s] 15%|#5        | 24/157 [00:11<00:39,  3.35it/s] 16%|#5        | 25/157 [00:11<00:38,  3.43it/s] 17%|#6        | 26/157 [00:12<00:52,  2.50it/s] 17%|#7        | 27/157 [00:12<00:47,  2.74it/s] 18%|#7        | 28/157 [00:12<00:42,  3.06it/s] 18%|#8        | 29/157 [00:13<00:41,  3.12it/s] 19%|#9        | 30/157 [00:13<00:39,  3.23it/s] 20%|#9        | 31/157 [00:13<00:38,  3.24it/s] 20%|##        | 32/157 [00:14<00:37,  3.30it/s] 21%|##1       | 33/157 [00:14<00:38,  3.22it/s] 22%|##1       | 34/157 [00:14<00:38,  3.20it/s] 22%|##2       | 35/157 [00:15<00:37,  3.30it/s] 23%|##2       | 36/157 [00:15<00:48,  2.48it/s] 24%|##3       | 37/157 [00:15<00:44,  2.69it/s] 24%|##4       | 38/157 [00:16<00:42,  2.78it/s] 25%|##4       | 39/157 [00:16<00:39,  2.99it/s] 25%|##5       | 40/157 [00:16<00:37,  3.12it/s] 26%|##6       | 41/157 [00:17<00:35,  3.31it/s] 27%|##6       | 42/157 [00:17<00:34,  3.36it/s] 27%|##7       | 43/157 [00:17<00:32,  3.53it/s] 28%|##8       | 44/157 [00:17<00:32,  3.48it/s] 29%|##8       | 45/157 [00:18<00:30,  3.62it/s] 29%|##9       | 46/157 [00:18<00:30,  3.68it/s] 30%|##9       | 47/157 [00:18<00:29,  3.77it/s] 31%|###       | 48/157 [00:19<00:40,  2.67it/s] 31%|###1      | 49/157 [00:19<00:38,  2.80it/s] 32%|###1      | 50/157 [00:19<00:35,  3.05it/s] 32%|###2      | 51/157 [00:20<00:33,  3.19it/s] 33%|###3      | 52/157 [00:20<00:37,  2.83it/s] 34%|###3      | 53/157 [00:20<00:34,  3.00it/s] 34%|###4      | 54/157 [00:21<00:35,  2.89it/s] 35%|###5      | 55/157 [00:21<00:34,  2.96it/s] 36%|###5      | 56/157 [00:21<00:32,  3.09it/s] 36%|###6      | 57/157 [00:22<00:30,  3.23it/s] 37%|###6      | 58/157 [00:22<00:28,  3.46it/s] 38%|###7      | 59/157 [00:22<00:27,  3.59it/s] 38%|###8      | 60/157 [00:22<00:26,  3.66it/s] 39%|###8      | 61/157 [00:23<00:26,  3.63it/s] 39%|###9      | 62/157 [00:23<00:25,  3.70it/s] 40%|####      | 63/157 [00:23<00:24,  3.77it/s] 41%|####      | 64/157 [00:24<00:25,  3.72it/s] 41%|####1     | 65/157 [00:24<00:37,  2.42it/s] 42%|####2     | 66/157 [00:25<00:34,  2.68it/s] 43%|####2     | 67/157 [00:25<00:30,  2.90it/s] 43%|####3     | 68/157 [00:25<00:28,  3.09it/s] 44%|####3     | 69/157 [00:25<00:26,  3.27it/s] 45%|####4     | 70/157 [00:26<00:27,  3.20it/s] 45%|####5     | 71/157 [00:26<00:25,  3.33it/s] 46%|####5     | 72/157 [00:26<00:25,  3.34it/s] 46%|####6     | 73/157 [00:27<00:25,  3.36it/s] 47%|####7     | 74/157 [00:27<00:24,  3.38it/s] 48%|####7     | 75/157 [00:27<00:24,  3.32it/s] 48%|####8     | 76/157 [00:27<00:22,  3.53it/s] 49%|####9     | 77/157 [00:28<00:23,  3.43it/s] 50%|####9     | 78/157 [00:28<00:23,  3.32it/s] 50%|#####     | 79/157 [00:28<00:22,  3.45it/s] 51%|#####     | 80/157 [00:29<00:23,  3.34it/s] 52%|#####1    | 81/157 [00:29<00:22,  3.33it/s] 52%|#####2    | 82/157 [00:29<00:22,  3.34it/s] 53%|#####2    | 83/157 [00:30<00:22,  3.29it/s] 54%|#####3    | 84/157 [00:30<00:36,  2.01it/s] 54%|#####4    | 85/157 [00:31<00:31,  2.27it/s] 55%|#####4    | 86/157 [00:31<00:27,  2.56it/s] 55%|#####5    | 87/157 [00:31<00:24,  2.81it/s] 56%|#####6    | 88/157 [00:32<00:25,  2.69it/s] 57%|#####6    | 89/157 [00:32<00:22,  3.01it/s] 57%|#####7    | 90/157 [00:32<00:21,  3.12it/s] 58%|#####7    | 91/157 [00:33<00:21,  3.13it/s] 59%|#####8    | 92/157 [00:33<00:19,  3.32it/s] 59%|#####9    | 93/157 [00:33<00:19,  3.34it/s] 60%|#####9    | 94/157 [00:33<00:18,  3.48it/s] 61%|######    | 95/157 [00:34<00:18,  3.43it/s] 61%|######1   | 96/157 [00:34<00:18,  3.26it/s] 62%|######1   | 97/157 [00:34<00:17,  3.39it/s] 62%|######2   | 98/157 [00:35<00:17,  3.42it/s] 63%|######3   | 99/157 [00:35<00:16,  3.54it/s] 64%|######3   | 100/157 [00:35<00:15,  3.61it/s] 64%|######4   | 101/157 [00:35<00:15,  3.63it/s] 65%|######4   | 102/157 [00:36<00:15,  3.54it/s] 66%|######5   | 103/157 [00:36<00:16,  3.28it/s] 66%|######6   | 104/157 [00:36<00:16,  3.30it/s] 67%|######6   | 105/157 [00:37<00:15,  3.26it/s] 68%|######7   | 106/157 [00:37<00:15,  3.36it/s] 68%|######8   | 107/157 [00:37<00:14,  3.42it/s] 69%|######8   | 108/157 [00:38<00:23,  2.09it/s] 69%|######9   | 109/157 [00:38<00:19,  2.47it/s] 70%|#######   | 110/157 [00:39<00:16,  2.81it/s] 71%|#######   | 111/157 [00:39<00:15,  3.03it/s] 71%|#######1  | 112/157 [00:39<00:14,  3.15it/s] 72%|#######1  | 113/157 [00:39<00:13,  3.31it/s] 73%|#######2  | 114/157 [00:40<00:13,  3.13it/s] 73%|#######3  | 115/157 [00:40<00:13,  3.03it/s] 74%|#######3  | 116/157 [00:40<00:13,  3.11it/s] 75%|#######4  | 117/157 [00:41<00:12,  3.19it/s] 75%|#######5  | 118/157 [00:41<00:11,  3.27it/s] 76%|#######5  | 119/157 [00:41<00:11,  3.36it/s] 76%|#######6  | 120/157 [00:42<00:10,  3.43it/s] 77%|#######7  | 121/157 [00:42<00:10,  3.51it/s] 78%|#######7  | 122/157 [00:42<00:09,  3.62it/s] 78%|#######8  | 123/157 [00:42<00:09,  3.65it/s] 79%|#######8  | 124/157 [00:43<00:09,  3.62it/s] 80%|#######9  | 125/157 [00:43<00:08,  3.62it/s] 80%|########  | 126/157 [00:43<00:09,  3.39it/s] 81%|########  | 127/157 [00:44<00:08,  3.61it/s] 82%|########1 | 128/157 [00:44<00:08,  3.61it/s] 82%|########2 | 129/157 [00:44<00:07,  3.66it/s] 83%|########2 | 130/157 [00:44<00:07,  3.47it/s] 83%|########3 | 131/157 [00:45<00:07,  3.43it/s] 84%|########4 | 132/157 [00:45<00:07,  3.46it/s] 85%|########4 | 133/157 [00:45<00:06,  3.62it/s] 85%|########5 | 134/157 [00:46<00:06,  3.37it/s] 86%|########5 | 135/157 [00:46<00:06,  3.59it/s] 87%|########6 | 136/157 [00:46<00:05,  3.54it/s] 87%|########7 | 137/157 [00:46<00:05,  3.46it/s] 88%|########7 | 138/157 [00:47<00:05,  3.47it/s] 89%|########8 | 139/157 [00:48<00:08,  2.00it/s] 89%|########9 | 140/157 [00:48<00:07,  2.34it/s] 90%|########9 | 141/157 [00:48<00:06,  2.55it/s] 90%|######### | 142/157 [00:49<00:05,  2.66it/s] 91%|#########1| 143/157 [00:49<00:05,  2.72it/s] 92%|#########1| 144/157 [00:49<00:04,  2.87it/s] 92%|#########2| 145/157 [00:49<00:03,  3.11it/s] 93%|#########2| 146/157 [00:50<00:03,  3.26it/s] 94%|#########3| 147/157 [00:50<00:02,  3.39it/s] 94%|#########4| 148/157 [00:50<00:02,  3.41it/s] 95%|#########4| 149/157 [00:51<00:02,  3.02it/s] 96%|#########5| 150/157 [00:51<00:02,  3.14it/s] 96%|#########6| 151/157 [00:51<00:01,  3.37it/s] 97%|#########6| 152/157 [00:52<00:01,  3.43it/s] 97%|#########7| 153/157 [00:52<00:01,  3.41it/s] 98%|#########8| 154/157 [00:52<00:00,  3.44it/s] 99%|#########8| 155/157 [00:52<00:00,  3.59it/s] 99%|#########9| 156/157 [00:53<00:00,  3.67it/s]100%|##########| 157/157 [00:53<00:00,  3.14it/s]100%|##########| 157/157 [00:53<00:00,  2.93it/s]2026-11-27 17:15:28 | INFO     | yolox.evaluators.coco_evaluator:265 - Evaluate in main process...
+2026-11-27 17:15:41 | INFO     | yolox.evaluators.coco_evaluator:298 - Loading and preparing results...
+2026-11-27 17:15:46 | INFO     | yolox.evaluators.coco_evaluator:298 - DONE (t=4.96s)
+2026-11-27 17:15:46 | INFO     | pycocotools.coco:367 - creating index...
+2026-11-27 17:15:47 | INFO     | pycocotools.coco:367 - index created!
+
+/workspace/YOLOX/yolox/evaluators/coco_evaluator.py:195: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:78.)
+  statistics = torch.cuda.FloatTensor([inference_time, nms_time, n_samples])
+Using /root/.cache/torch_extensions/py311_cu124 as PyTorch extensions root...
+Emitting ninja build file /root/.cache/torch_extensions/py311_cu124/fast_cocoeval/build.ninja...
+Building extension module fast_cocoeval...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+2026-11-27 17:15:47 | INFO     | yolox.layers.jit_ops:111 - Load fast_cocoeval op in 0.157s.
+2026-11-27 17:15:47 | INFO     | yolox.layers.fast_coco_eval_api:38 - Running per image evaluation...
+2026-11-27 17:15:47 | INFO     | yolox.layers.fast_coco_eval_api:48 - Evaluate annotation type *bbox*
+2026-11-27 17:16:06 | INFO     | yolox.layers.fast_coco_eval_api:124 - COCOeval_opt.evaluate() finished in 18.70 seconds.
+2026-11-27 17:16:06 | INFO     | yolox.layers.fast_coco_eval_api:132 - Accumulating evaluation results...
+2026-11-27 17:16:09 | INFO     | yolox.layers.fast_coco_eval_api:151 - COCOeval_opt.accumulate() finished in 3.05 seconds.
+2026-11-27 17:16:11 | INFO     | __main__:196 - 
+Average forward time: 1.99 ms, Average NMS time: 0.67 ms, Average inference time: 2.66 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.255
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.355
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.280
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.157
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.278
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.396
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.259
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.393
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.405
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.276
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.439
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.552
+per class AP:
+| class               | AP     | class                           | AP     | class                 | AP     |
+|:--------------------|:-------|:--------------------------------|:-------|:----------------------|:-------|
+| Person              | 63.798 | Sneakers                        | 48.269 | Chair                 | 36.857 |
+| Other Shoes         | 14.110 | Hat                             | 46.122 | Car                   | 47.453 |
+| Lamp                | 33.498 | Glasses                         | 40.269 | Bottle                | 36.013 |
+| Desk                | 38.300 | Cup                             | 40.012 | Street Lights         | 36.238 |
+| Cabinet/shelf       | 34.404 | Handbag/Satchel                 | 25.566 | Bracelet              | 24.120 |
+| Plate               | 35.920 | Picture/Frame                   | 62.734 | Helmet                | 55.072 |
+| Book                | 16.461 | Gloves                          | 36.380 | Storage box           | 19.965 |
+| Boat                | 35.671 | Leather Shoes                   | 29.472 | Flower                | 30.529 |
+| Bench               | 19.263 | Potted Plant                    | 32.219 | Bowl/Basin            | 37.601 |
+| Flag                | 37.217 | Pillow                          | 49.021 | Boots                 | 37.614 |
+| Vase                | 24.802 | Microphone                      | 41.557 | Necklace              | 33.212 |
+| Ring                | 12.611 | SUV                             | 30.725 | Wine Glass            | 47.026 |
+| Belt                | 28.575 | Moniter/TV                      | 51.790 | Backpack              | 24.261 |
+| Umbrella            | 26.431 | Traffic Light                   | 29.952 | Speaker               | 53.239 |
+| Watch               | 39.828 | Tie                             | 42.394 | Trash bin Can         | 30.265 |
+| Slippers            | 35.912 | Bicycle                         | 53.309 | Stool                 | 30.110 |
+| Barrel/bucket       | 30.922 | Van                             | 22.118 | Couch                 | 46.723 |
+| Sandals             | 25.122 | Bakset                          | 20.562 | Drum                  | 53.356 |
+| Pen/Pencil          | 14.667 | Bus                             | 58.204 | Wild Bird             | 30.645 |
+| High Heels          | 32.433 | Motorcycle                      | 53.207 | Guitar                | 65.614 |
+| Carpet              | 45.655 | Cell Phone                      | 18.470 | Bread                 | 13.129 |
+| Camera              | 20.280 | Canned                          | 28.575 | Truck                 | 26.672 |
+| Traffic cone        | 43.063 | Cymbal                          | 47.897 | Lifesaver             | 13.950 |
+| Towel               | 15.429 | Stuffed Toy                     | 46.081 | Candle                | 10.504 |
+| Sailboat            | 52.742 | Laptop                          | 58.655 | Awning                | 25.972 |
+| Bed                 | 60.287 | Faucet                          | 33.917 | Tent                  | 37.810 |
+| Horse               | 54.100 | Mirror                          | 33.114 | Power outlet          | 28.302 |
+| Sink                | 34.595 | Apple                           | 19.510 | Air Conditioner       | 23.464 |
+| Knife               | 12.486 | Hockey Stick                    | 36.235 | Paddle                | 25.631 |
+| Pickup Truck        | 36.727 | Fork                            | 16.645 | Traffic Sign          | 31.058 |
+| Ballon              | 44.484 | Tripod                          | 21.584 | Dog                   | 56.768 |
+| Spoon               | 22.835 | Clock                           | 44.240 | Pot                   | 23.047 |
+| Cow                 | 48.559 | Cake                            | 33.523 | Dinning Table         | 20.653 |
+| Sheep               | 52.722 | Hanger                          | 0.283  | Blackboard/Whiteboard | 38.010 |
+| Napkin              | 8.525  | Other Fish                      | 4.602  | Orange/Tangerine      | 0.495  |
+| Toiletry            | 13.988 | Keyboard                        | 52.713 | Tomato                | 0.625  |
+| Lantern             | 13.721 | Machinery Vehicle               | 26.290 | Fan                   | 30.084 |
+| Green Vegetables    | 0.000  | Banana                          | 7.146  | Baseball Glove        | 54.909 |
+| Airplane            | 44.282 | Mouse                           | 45.136 | Train                 | 55.670 |
+| Pumpkin             | 18.696 | Soccer                          | 71.176 | Skiboard              | 26.527 |
+| Luggage             | 31.263 | Nightstand                      | 63.075 | Tea pot               | 7.802  |
+| Telephone           | 28.590 | Trolley                         | 19.559 | Head Phone            | 38.305 |
+| Sports Car          | 44.783 | Stop Sign                       | 56.366 | Dessert               | 1.665  |
+| Scooter             | 12.946 | Stroller                        | 55.033 | Crane                 | 28.395 |
+| Remote              | 17.401 | Refrigerator                    | 54.539 | Oven                  | 29.144 |
+| Lemon               | 8.259  | Duck                            | 27.360 | Baseball Bat          | 44.561 |
+| Surveillance Camera | 13.284 | Cat                             | 41.138 | Jug                   | 17.157 |
+| Broccoli            | 0.174  | Piano                           | 34.885 | Pizza                 | 60.083 |
+| Elephant            | 76.575 | Skateboard                      | 41.181 | Surfboard             | 36.407 |
+| Gun                 | 9.593  | Skating and Skiing shoes        | 43.396 | Gas stove             | 29.164 |
+| Donut               | 35.818 | Bow Tie                         | 17.142 | Carrot                | 0.000  |
+| Toilet              | 71.886 | Kite                            | 18.531 | Strawberry            | 0.000  |
+| Other Balls         | 26.105 | Shovel                          | 16.571 | Pepper                | 0.000  |
+| Computer Box        | 23.539 | Toilet Paper                    | 3.173  | Cleaning Products     | 0.665  |
+| Chopsticks          | 17.176 | Microwave                       | 50.720 | Pigeon                | 23.638 |
+| Baseball            | 65.180 | Cutting/chopping Board          | 11.837 | Coffee Table          | 32.352 |
+| Side Table          | 8.313  | Scissors                        | 3.661  | Marker                | 20.809 |
+| Pie                 | 0.782  | Ladder                          | 33.164 | Snowboard             | 50.041 |
+| Cookies             | 0.000  | Radiator                        | 43.756 | Fire Hydrant          | 46.756 |
+| Basketball          | 66.431 | Zebra                           | 54.526 | Grape                 | 0.000  |
+| Giraffe             | 69.059 | Potato                          | 2.574  | Sausage               | 0.000  |
+| Tricycle            | 27.790 | Violin                          | 38.049 | Egg                   | 11.584 |
+| Fire Extinguisher   | 33.767 | Candy                           | nan    | Fire Truck            | 71.015 |
+| Billards            | 54.958 | Converter                       | 3.395  | Bathtub               | 63.587 |
+| Wheelchair          | 30.216 | Golf Club                       | 38.629 | Briefcase             | 0.000  |
+| Cucumber            | 15.149 | Cigar/Cigarette                 | 0.000  | Paint Brush           | 18.713 |
+| Pear                | 0.000  | Heavy Truck                     | 20.100 | Hamburger             | 18.761 |
+| Extractor           | 70.229 | Extention Cord                  | 3.542  | Tong                  | 0.373  |
+| Tennis Racket       | 51.409 | Folder                          | 3.960  | American Football     | 24.840 |
+| earphone            | 2.342  | Mask                            | 14.508 | Kettle                | 32.399 |
+| Tennis              | 27.710 | Ship                            | 13.306 | Swing                 | 15.522 |
+| Coffee Machine      | 27.514 | Slide                           | 30.956 | Carriage              | 62.404 |
+| Onion               | nan    | Green beans                     | nan    | Projector             | 45.912 |
+| Frisbee             | 68.069 | Washing Machine/Drying Machine  | 70.099 | Chicken               | 5.891  |
+| Printer             | 45.470 | Watermelon                      | 0.000  | Saxophone             | 43.060 |
+| Tissue              | 5.141  | Toothbrush                      | nan    | Ice cream             | 27.353 |
+| Hotair ballon       | 65.904 | Cello                           | 52.475 | French Fries          | 2.847  |
+| Scale               | 7.940  | Trophy                          | 27.589 | Cabbage               | nan    |
+| Hot dog             | 7.574  | Blender                         | 19.214 | Peach                 | 0.000  |
+| Rice                | 23.564 | Wallet/Purse                    | 5.370  | Volleyball            | 91.254 |
+| Deer                | 6.150  | Goose                           | nan    | Tape                  | 8.821  |
+| Tablet              | 12.475 | Cosmetics                       | 0.000  | Trumpet               | 40.770 |
+| Pineapple           | 0.000  | Golf Ball                       | 17.342 | Ambulance             | 48.218 |
+| Parking meter       | 23.918 | Mango                           | 0.000  | Key                   | 0.000  |
+| Hurdle              | 9.169  | Fishing Rod                     | 12.094 | Medal                 | 23.416 |
+| Flute               | 53.168 | Brush                           | 6.733  | Penguin               | nan    |
+| Megaphone           | 0.000  | Corn                            | nan    | Lettuce               | nan    |
+| Garlic              | nan    | Swan                            | 0.000  | Helicopter            | 53.043 |
+| Green Onion         | 0.000  | Sandwich                        | 36.535 | Nuts                  | nan    |
+| Speed Limit Sign    | 38.951 | Induction Cooker                | 1.040  | Broom                 | 0.000  |
+| Trombone            | 23.317 | Plum                            | nan    | Rickshaw              | 0.000  |
+| Goldfish            | nan    | Kiwi fruit                      | 0.000  | Router/modem          | 0.000  |
+| Poker Card          | 0.000  | Toaster                         | 0.918  | Shrimp                | 0.000  |
+| Sushi               | 0.000  | Cheese                          | nan    | Notepaper             | 4.587  |
+| Cherry              | 0.000  | Pliers                          | 0.000  | CD                    | nan    |
+| Pasta               | 0.000  | Hammer                          | 0.000  | Cue                   | 2.772  |
+| Avocado             | nan    | Hamimelon                       | 0.000  | Flask                 | 1.202  |
+| Mushroon            | nan    | Screwdriver                     | 11.188 | Soap                  | 0.000  |
+| Recorder            | 33.201 | Bear                            | nan    | Eggplant              | 0.000  |
+| Board Eraser        | 32.297 | Coconut                         | 9.822  | Tape Measur/ Ruler    | 0.000  |
+| Pig                 | nan    | Showerhead                      | 0.000  | Globe                 | 64.314 |
+| Chips               | 0.000  | Steak                           | 0.000  | Crosswalk Sign        | 41.865 |
+| Stapler             | 3.743  | Campel                          | 0.000  | Formula 1             | 62.525 |
+| Pomegranate         | nan    | Dishwasher                      | 0.000  | Crab                  | 0.000  |
+| Hoverboard          | 76.733 | Meat ball                       | nan    | Rice Cooker           | 6.733  |
+| Tuba                | 40.396 | Calculator                      | 5.941  | Papaya                | nan    |
+| Antelope            | 0.000  | Parrot                          | 9.406  | Seal                  | 0.000  |
+| Buttefly            | 0.000  | Dumbbell                        | nan    | Donkey                | 0.000  |
+| Lion                | 0.000  | Urinal                          | nan    | Dolphin               | 15.149 |
+| Electric Drill      | 0.000  | Hair Dryer                      | 0.000  | Egg tart              | 0.000  |
+| Jellyfish           | nan    | Treadmill                       | 0.000  | Lighter               | 30.297 |
+| Grapefruit          | nan    | Game board                      | 15.578 | Mop                   | 0.000  |
+| Radish              | nan    | Baozi                           | nan    | Target                | 0.000  |
+| French              | 25.446 | Spring Rolls                    | nan    | Monkey                | nan    |
+| Rabbit              | 0.000  | Pencil Case                     | 9.901  | Yak                   | nan    |
+| Red Cabbage         | nan    | Binoculars                      | nan    | Asparagus             | nan    |
+| Barbell             | 0.000  | Scallop                         | nan    | Noddles               | 0.000  |
+| Comb                | nan    | Dumpling                        | nan    | Oyster                | nan    |
+| Table Teniis paddle | 0.000  | Cosmetics Brush/Eyeliner Pencil | 0.000  | Chainsaw              | 0.000  |
+| Eraser              | 0.000  | Lobster                         | nan    | Durian                | nan    |
+| Okra                | nan    | Lipstick                        | nan    | Cosmetics Mirror      | nan    |
+| Curling             | nan    | Table Tennis                    | nan    |                       |        |
+per class AR:
+| class               | AR     | class                           | AR     | class                 | AR     |
+|:--------------------|:-------|:--------------------------------|:-------|:----------------------|:-------|
+| Person              | 72.497 | Sneakers                        | 62.721 | Chair                 | 57.443 |
+| Other Shoes         | 36.204 | Hat                             | 59.300 | Car                   | 65.946 |
+| Lamp                | 59.124 | Glasses                         | 48.866 | Bottle                | 55.330 |
+| Desk                | 64.749 | Cup                             | 58.489 | Street Lights         | 52.840 |
+| Cabinet/shelf       | 64.757 | Handbag/Satchel                 | 51.180 | Bracelet              | 41.365 |
+| Plate               | 55.470 | Picture/Frame                   | 78.865 | Helmet                | 65.028 |
+| Book                | 55.590 | Gloves                          | 53.505 | Storage box           | 56.944 |
+| Boat                | 53.956 | Leather Shoes                   | 47.354 | Flower                | 55.306 |
+| Bench               | 43.576 | Potted Plant                    | 55.010 | Bowl/Basin            | 60.324 |
+| Flag                | 58.561 | Pillow                          | 69.831 | Boots                 | 53.938 |
+| Vase                | 49.975 | Microphone                      | 57.522 | Necklace              | 50.982 |
+| Ring                | 19.890 | SUV                             | 66.409 | Wine Glass            | 59.564 |
+| Belt                | 44.574 | Moniter/TV                      | 69.088 | Backpack              | 45.831 |
+| Umbrella            | 52.414 | Traffic Light                   | 45.223 | Speaker               | 75.856 |
+| Watch               | 53.802 | Tie                             | 53.499 | Trash bin Can         | 54.035 |
+| Slippers            | 51.071 | Bicycle                         | 64.566 | Stool                 | 57.056 |
+| Barrel/bucket       | 54.037 | Van                             | 45.587 | Couch                 | 70.714 |
+| Sandals             | 46.439 | Bakset                          | 50.764 | Drum                  | 69.259 |
+| Pen/Pencil          | 33.064 | Bus                             | 69.333 | Wild Bird             | 49.323 |
+| High Heels          | 47.394 | Motorcycle                      | 65.109 | Guitar                | 73.558 |
+| Carpet              | 69.264 | Cell Phone                      | 42.374 | Bread                 | 49.259 |
+| Camera              | 37.722 | Canned                          | 48.019 | Truck                 | 57.809 |
+| Traffic cone        | 56.327 | Cymbal                          | 57.065 | Lifesaver             | 29.313 |
+| Towel               | 39.118 | Stuffed Toy                     | 68.354 | Candle                | 26.574 |
+| Sailboat            | 67.703 | Laptop                          | 70.781 | Awning                | 52.564 |
+| Bed                 | 71.655 | Faucet                          | 48.539 | Tent                  | 65.179 |
+| Horse               | 67.405 | Mirror                          | 55.096 | Power outlet          | 55.842 |
+| Sink                | 47.865 | Apple                           | 56.757 | Air Conditioner       | 44.568 |
+| Knife               | 40.641 | Hockey Stick                    | 56.622 | Paddle                | 43.738 |
+| Pickup Truck        | 58.017 | Fork                            | 38.023 | Traffic Sign          | 61.667 |
+| Ballon              | 65.570 | Tripod                          | 46.630 | Dog                   | 70.722 |
+| Spoon               | 44.500 | Clock                           | 65.521 | Pot                   | 52.656 |
+| Cow                 | 69.706 | Cake                            | 52.727 | Dinning Table         | 53.333 |
+| Sheep               | 65.694 | Hanger                          | 2.414  | Blackboard/Whiteboard | 64.630 |
+| Napkin              | 36.182 | Other Fish                      | 22.400 | Orange/Tangerine      | 6.250  |
+| Toiletry            | 55.000 | Keyboard                        | 65.857 | Tomato                | 50.000 |
+| Lantern             | 33.607 | Machinery Vehicle               | 52.273 | Fan                   | 47.895 |
+| Green Vegetables    | 0.000  | Banana                          | 30.000 | Baseball Glove        | 61.233 |
+| Airplane            | 60.000 | Mouse                           | 62.656 | Train                 | 65.806 |
+| Pumpkin             | 83.000 | Soccer                          | 76.923 | Skiboard              | 47.333 |
+| Luggage             | 46.176 | Nightstand                      | 77.347 | Tea pot               | 23.571 |
+| Telephone           | 45.250 | Trolley                         | 45.610 | Head Phone            | 63.158 |
+| Sports Car          | 79.286 | Stop Sign                       | 68.043 | Dessert               | 13.000 |
+| Scooter             | 37.586 | Stroller                        | 65.909 | Crane                 | 60.417 |
+| Remote              | 41.724 | Refrigerator                    | 69.643 | Oven                  | 57.500 |
+| Lemon               | 43.750 | Duck                            | 51.000 | Baseball Bat          | 61.000 |
+| Surveillance Camera | 30.909 | Cat                             | 64.783 | Jug                   | 34.375 |
+| Broccoli            | 7.143  | Piano                           | 58.372 | Pizza                 | 72.609 |
+| Elephant            | 84.545 | Skateboard                      | 52.105 | Surfboard             | 47.308 |
+| Gun                 | 37.333 | Skating and Skiing shoes        | 50.000 | Gas stove             | 48.750 |
+| Donut               | 61.667 | Bow Tie                         | 31.818 | Carrot                | 0.000  |
+| Toilet              | 88.333 | Kite                            | 56.667 | Strawberry            | 0.000  |
+| Other Balls         | 50.256 | Shovel                          | 36.250 | Pepper                | 0.000  |
+| Computer Box        | 58.148 | Toilet Paper                    | 20.455 | Cleaning Products     | 12.222 |
+| Chopsticks          | 30.625 | Microwave                       | 76.522 | Pigeon                | 39.091 |
+| Baseball            | 75.385 | Cutting/chopping Board          | 31.364 | Coffee Table          | 64.286 |
+| Side Table          | 37.333 | Scissors                        | 17.222 | Marker                | 27.931 |
+| Pie                 | 8.889  | Ladder                          | 50.556 | Snowboard             | 62.500 |
+| Cookies             | 0.000  | Radiator                        | 57.826 | Fire Hydrant          | 61.364 |
+| Basketball          | 71.852 | Zebra                           | 66.000 | Grape                 | 0.000  |
+| Giraffe             | 75.000 | Potato                          | 7.500  | Sausage               | 0.000  |
+| Tricycle            | 52.000 | Violin                          | 51.111 | Egg                   | 22.500 |
+| Fire Extinguisher   | 48.214 | Candy                           | nan    | Fire Truck            | 88.333 |
+| Billards            | 58.182 | Converter                       | 21.579 | Bathtub               | 82.667 |
+| Wheelchair          | 43.500 | Golf Club                       | 50.833 | Briefcase             | 0.000  |
+| Cucumber            | 45.000 | Cigar/Cigarette                 | 0.000  | Paint Brush           | 18.571 |
+| Pear                | 0.000  | Heavy Truck                     | 45.625 | Hamburger             | 45.714 |
+| Extractor           | 85.556 | Extention Cord                  | 21.364 | Tong                  | 7.778  |
+| Tennis Racket       | 68.750 | Folder                          | 6.316  | American Football     | 43.810 |
+| earphone            | 11.579 | Mask                            | 23.158 | Kettle                | 40.667 |
+| Tennis              | 30.000 | Ship                            | 65.556 | Swing                 | 38.750 |
+| Coffee Machine      | 48.571 | Slide                           | 48.667 | Carriage              | 67.143 |
+| Onion               | nan    | Green beans                     | nan    | Projector             | 56.923 |
+| Frisbee             | 72.000 | Washing Machine/Drying Machine  | 80.000 | Chicken               | 11.667 |
+| Printer             | 71.000 | Watermelon                      | 0.000  | Saxophone             | 60.769 |
+| Tissue              | 45.000 | Toothbrush                      | nan    | Ice cream             | 72.857 |
+| Hotair ballon       | 71.250 | Cello                           | 76.667 | French Fries          | 30.000 |
+| Scale               | 42.000 | Trophy                          | 61.875 | Cabbage               | nan    |
+| Hot dog             | 45.000 | Blender                         | 52.500 | Peach                 | 0.000  |
+| Rice                | 30.000 | Wallet/Purse                    | 31.429 | Volleyball            | 94.444 |
+| Deer                | 38.333 | Goose                           | nan    | Tape                  | 31.250 |
+| Tablet              | 18.000 | Cosmetics                       | 0.000  | Trumpet               | 58.000 |
+| Pineapple           | 0.000  | Golf Ball                       | 28.000 | Ambulance             | 65.000 |
+| Parking meter       | 35.000 | Mango                           | 0.000  | Key                   | 0.000  |
+| Hurdle              | 35.000 | Fishing Rod                     | 21.250 | Medal                 | 26.000 |
+| Flute               | 53.333 | Brush                           | 13.333 | Penguin               | nan    |
+| Megaphone           | 0.000  | Corn                            | nan    | Lettuce               | nan    |
+| Garlic              | nan    | Swan                            | 0.000  | Helicopter            | 70.000 |
+| Green Onion         | 0.000  | Sandwich                        | 36.000 | Nuts                  | nan    |
+| Speed Limit Sign    | 64.444 | Induction Cooker                | 6.000  | Broom                 | 0.000  |
+| Trombone            | 25.000 | Plum                            | nan    | Rickshaw              | 0.000  |
+| Goldfish            | nan    | Kiwi fruit                      | 0.000  | Router/modem          | 0.000  |
+| Poker Card          | 0.000  | Toaster                         | 10.000 | Shrimp                | 0.000  |
+| Sushi               | 0.000  | Cheese                          | nan    | Notepaper             | 24.286 |
+| Cherry              | 0.000  | Pliers                          | 0.000  | CD                    | nan    |
+| Pasta               | 0.000  | Hammer                          | 0.000  | Cue                   | 7.778  |
+| Avocado             | nan    | Hamimelon                       | 0.000  | Flask                 | 16.667 |
+| Mushroon            | nan    | Screwdriver                     | 10.714 | Soap                  | 0.000  |
+| Recorder            | 53.333 | Bear                            | nan    | Eggplant              | 0.000  |
+| Board Eraser        | 37.500 | Coconut                         | 21.429 | Tape Measur/ Ruler    | 0.000  |
+| Pig                 | nan    | Showerhead                      | 0.000  | Globe                 | 67.500 |
+| Chips               | 0.000  | Steak                           | 0.000  | Crosswalk Sign        | 50.000 |
+| Stapler             | 18.000 | Campel                          | 0.000  | Formula 1             | 95.000 |
+| Pomegranate         | nan    | Dishwasher                      | 0.000  | Crab                  | 0.000  |
+| Hoverboard          | 77.143 | Meat ball                       | nan    | Rice Cooker           | 40.000 |
+| Tuba                | 40.000 | Calculator                      | 11.429 | Papaya                | nan    |
+| Antelope            | 0.000  | Parrot                          | 30.000 | Seal                  | 0.000  |
+| Buttefly            | 0.000  | Dumbbell                        | nan    | Donkey                | 0.000  |
+| Lion                | 0.000  | Urinal                          | nan    | Dolphin               | 45.000 |
+| Electric Drill      | 0.000  | Hair Dryer                      | 0.000  | Egg tart              | 0.000  |
+| Jellyfish           | nan    | Treadmill                       | 0.000  | Lighter               | 30.000 |
+| Grapefruit          | nan    | Game board                      | 50.000 | Mop                   | 0.000  |
+| Radish              | nan    | Baozi                           | nan    | Target                | 0.000  |
+| French              | 30.000 | Spring Rolls                    | nan    | Monkey                | nan    |
+| Rabbit              | 0.000  | Pencil Case                     | 9.091  | Yak                   | nan    |
+| Red Cabbage         | nan    | Binoculars                      | nan    | Asparagus             | nan    |
+| Barbell             | 0.000  | Scallop                         | nan    | Noddles               | 0.000  |
+| Comb                | nan    | Dumpling                        | nan    | Oyster                | nan    |
+| Table Teniis paddle | 0.000  | Cosmetics Brush/Eyeliner Pencil | 0.000  | Chainsaw              | 0.000  |
+| Eraser              | 0.000  | Lobster                         | nan    | Durian                | nan    |
+| Okra                | nan    | Lipstick                        | nan    | Cosmetics Mirror      | nan    |
+| Curling             | nan    | Table Tennis                    | nan    |                       |        |
+
+Loading extension module fast_cocoeval...

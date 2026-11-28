@@ -1,0 +1,2 @@
+ckpt start_epoch 175 best_ap 0.677610604167201
+wrote /workspace/out/hsvoff_s1/valid.json 96 images 2152 boxes

@@ -1,0 +1,2 @@
+ckpt start_epoch 179 best_ap 0.6628768502128837
+wrote /workspace/out/scalewide_s2/valid.json 96 images 2199 boxes

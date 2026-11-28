@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspace/refac
+configfile: pyproject.toml
+plugins: hypothesis-6.115.5
+collected 324 items
+
+tests/perf/test_head_reference.py ........................               [  7%]
+tests/perf/test_no_aug_eval_interval.py ..                               [  8%]
+tests/perf/test_perf_cuda_graphs.py .......                              [ 10%]
+tests/perf/test_perf_cv2_threads.py .......                              [ 12%]
+tests/perf/test_perf_data.py .........                                   [ 15%]
+tests/perf/test_perf_fused_amp.py ..........................             [ 23%]
+tests/perf/test_perf_head_nosync.py ...                                  [ 24%]
+tests/perf/test_perf_host_counts.py ....................                 [ 30%]
+tests/perf/test_perf_io.py ..                                            [ 30%]
+tests/perf/test_perf_lean_ckpt.py ........                               [ 33%]
+tests/perf/test_perf_model.py ......                                     [ 35%]
+tests/perf/test_perf_n6_syncs.py ....                                    [ 36%]
+tests/perf/test_perf_pass3.py ......................                     [ 43%]
+tests/perf/test_perf_pass4.py ........                                   [ 45%]
+tests/perf/test_step_audit.py ..........                                 [ 48%]
+tests/models/test_darknet.py .........................                   [ 56%]
+tests/models/test_dinox_head.py ...................                      [ 62%]
+tests/models/test_losses.py .............                                [ 66%]
+tests/models/test_network_blocks.py .................................... [ 77%]
+..........................                                               [ 85%]
+tests/models/test_yolo_head.py ..............                            [ 89%]
+tests/models/test_yolo_pafpn.py ................                         [ 94%]
+tests/models/test_yolox.py .................                             [100%]
+
+======================= 324 passed in 176.94s (0:02:56) ========================

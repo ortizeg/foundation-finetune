@@ -1,0 +1,12 @@
+{
+ "rank": 0,
+ "iters_done": 60,
+ "mem_cap_gb": null,
+ "oom": false,
+ "error": null,
+ "device": "cuda:0",
+ "device_name": "NVIDIA L40S",
+ "total_gib": 44.39404296875,
+ "max_allocated_gib": 8.879144191741943,
+ "max_reserved_gib": 10.271484375
+}

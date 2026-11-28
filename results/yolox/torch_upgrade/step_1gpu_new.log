@@ -1,0 +1,775 @@
+loading annotations into memory...
+Done (t=0.24s)
+creating index...
+index created!
+2026-11-27 23:18:21.322 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.0.weight in checkpoint is torch.Size([80, 192, 1, 1]), while shape of head.cls_preds.0.weight in model is torch.Size([5, 192, 1, 1]).
+2026-11-27 23:18:21.322 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.0.bias in checkpoint is torch.Size([80]), while shape of head.cls_preds.0.bias in model is torch.Size([5]).
+2026-11-27 23:18:21.322 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.1.weight in checkpoint is torch.Size([80, 192, 1, 1]), while shape of head.cls_preds.1.weight in model is torch.Size([5, 192, 1, 1]).
+2026-11-27 23:18:21.322 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.1.bias in checkpoint is torch.Size([80]), while shape of head.cls_preds.1.bias in model is torch.Size([5]).
+2026-11-27 23:18:21.322 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.2.weight in checkpoint is torch.Size([80, 192, 1, 1]), while shape of head.cls_preds.2.weight in model is torch.Size([5, 192, 1, 1]).
+2026-11-27 23:18:21.323 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.2.bias in checkpoint is torch.Size([80]), while shape of head.cls_preds.2.bias in model is torch.Size([5]).
+/workspace/YOLOX/tools/perf/bench_step.py:97: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  losses.append(float(loss))
+2026-11-27 23:25:55.885 +00:00 | INFO     | __main__:main:171 - baseline                                    259.9 ms/iter  
+2026-11-27 23:25:56.172 +00:00 | INFO     | yolox.utils.fused_optim:rebuild_fused:129 - fused_optim_amp: rebuilt AdamW with fused=True (3 param groups, AMP unscale/inf-check inside the kernel)
+2026-11-27 23:30:40.884 +00:00 | INFO     | __main__:main:171 - nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,ddp_bucket_view,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync,anno_cache,head_nosync,worker_cv2_threads,host_label_counts,lean_ckpt,fused_optim_amp,iou_nosync,dense_loss,log_onesync    105.7 ms/iter  
+2026-11-27 23:30:41.148 +00:00 | INFO     | yolox.utils.fused_optim:rebuild_fused:129 - fused_optim_amp: rebuilt AdamW with fused=True (3 param groups, AMP unscale/inf-check inside the kernel)
+[W1127 23:30:41.909564726 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 178257920 bytes (free: 138149888, total: 25250627584).
+[W1127 23:30:45.152900411 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 41943040 bytes (free: 29097984, total: 25250627584).
+2026-11-27 23:30:45.513 +00:00 | ERROR    | __main__:main:150 - set 'nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,ddp_bucket_view,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync,anno_cache,head_nosync,worker_cv2_threads,host_label_counts,lean_ckpt,fused_optim_amp,iou_nosync,dense_loss,log_onesync,cuda_graphs' failed
+Traceback (most recent call last):
+
+  File "/workspace/YOLOX/tools/perf/bench_step.py", line 181, in <module>
+    main()
+    └ <function main at 0x7f3a0c6789a0>
+
+> File "/workspace/YOLOX/tools/perf/bench_step.py", line 148, in main
+    losses, times, final = run_set(exp, spec, init_sd, batches, a.iters, a.warmup, sizes, a.check)
+    │       │              │       │    │     │        │        │ │      │ │       │      │ └ False
+    │       │              │       │    │     │        │        │ │      │ │       │      └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        │        │ │      │ │       └ [640, 864, 736, 960, 832, 704, 928, 800, 672, 896, 768]
+    │       │              │       │    │     │        │        │ │      │ └ 110
+    │       │              │       │    │     │        │        │ │      └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        │        │ └ 220
+    │       │              │       │    │     │        │        └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        └ [(tensor([[[[ 74.,  71.,  70.,  ...,  32.,  32.,  32.],
+    │       │              │       │    │     │                    [ 69.,  68.,  68.,  ...,  32.,  32.,  32.],
+    │       │              │       │    │     │                    [ 65....
+    │       │              │       │    │     └ OrderedDict([('backbone.backbone.stem.conv.conv.weight', tensor([[[[-3.7029e-04, -8.9043e-03,  3.0733e-02],
+    │       │              │       │    │                 [ 3.660...
+    │       │              │       │    └ 'nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_tr...
+    │       │              │       └ ╒══════════════════════╤═════════════════════════════════════════════════════════════════════════════════════════════════════...
+    │       │              └ <function run_set at 0x7f3ac94149a0>
+    │       └ [0.07576859369874, 0.07419316098093987, 0.07432516664266586, 0.07509971596300602, 0.0740265678614378, 0.07376129366457462, 0....
+    └ [8.367713928222656, 8.655878067016602, 5.784386157989502, 5.247833728790283, 5.285089015960693, 4.93564510345459, 5.100780487...
+
+  File "/workspace/YOLOX/tools/perf/bench_step.py", line 71, in run_set
+    cuda_graphs.capture(model, sorted({(t, t) for t in sizes}), batches[0][0].shape[0], torch.float16, cl,
+    │           │       │                              │        │                       │     │        └ True
+    │           │       │                              │        │                       │     └ torch.float16
+    │           │       │                              │        │                       └ <module 'torch' from '/workspace/venv_new/lib/python3.11/site-packages/torch/__init__.py'>
+    │           │       │                              │        └ [(tensor([[[[ 74.,  71.,  70.,  ...,  32.,  32.,  32.],
+    │           │       │                              │                    [ 69.,  68.,  68.,  ...,  32.,  32.,  32.],
+    │           │       │                              │                    [ 65....
+    │           │       │                              └ [640, 864, 736, 960, 832, 704, 928, 800, 672, 896, 768]
+    │           │       └ YOLOX(
+    │           │           (backbone): YOLOPAFPN(
+    │           │             (backbone): CSPDarknet(
+    │           │               (stem): Focus(
+    │           │                 (conv): BaseConv(
+    │           │                   (conv): ...
+    │           └ <function capture at 0x7f39be8719e0>
+    └ <module 'yolox.utils.cuda_graphs' from '/workspace/YOLOX/yolox/utils/cuda_graphs.py'>
+
+  File "/workspace/YOLOX/yolox/utils/cuda_graphs.py", line 111, in capture
+    trunk = torch.cuda.make_graphed_callables(_Trunk(model), (x,), num_warmup_iters=0, pool=pool)
+            │     │    │                      │      │        │                             └ (0, 1)
+            │     │    │                      │      │        └ tensor([[[[-2.4304e-01,  1.4141e+00, -2.0723e+00,  ...,  4.1602e-01,
+            │     │    │                      │      │                     -1.2988e+00, -2.1533e-01],
+            │     │    │                      │      │                    [ 3.1909...
+            │     │    │                      │      └ YOLOX(
+            │     │    │                      │          (backbone): YOLOPAFPN(
+            │     │    │                      │            (backbone): CSPDarknet(
+            │     │    │                      │              (stem): Focus(
+            │     │    │                      │                (conv): BaseConv(
+            │     │    │                      │                  (conv): ...
+            │     │    │                      └ <class 'yolox.utils.cuda_graphs._Trunk'>
+            │     │    └ <function make_graphed_callables at 0x7f3a0f536ac0>
+            │     └ <module 'torch.cuda' from '/workspace/venv_new/lib/python3.11/site-packages/torch/cuda/__init__.py'>
+            └ <module 'torch' from '/workspace/venv_new/lib/python3.11/site-packages/torch/__init__.py'>
+
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/cuda/graphs.py", line 1433, in make_graphed_callables
+    func_outputs = func(*args)
+                   │     └ (tensor([[[[-2.4304e-01,  1.4141e+00, -2.0723e+00,  ...,  4.1602e-01,
+                   │                  -1.2988e+00, -2.1533e-01],
+                   │                 [ 3.190...
+                   └ _Trunk(
+                       (backbone): YOLOPAFPN(
+                         (backbone): CSPDarknet(
+                           (stem): Focus(
+                             (conv): BaseConv(
+                               (conv):...
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[-2.4304e-01,  1.4141e+00, -2.0723e+00,  ...,  4.1602e-01,
+           │    │                        -1.2988e+00, -2.1533e-01],
+           │    │                       [ 3.190...
+           │    └ <function Module._call_impl at 0x7f3a0e90aac0>
+           └ _Trunk(
+               (backbone): YOLOPAFPN(
+                 (backbone): CSPDarknet(
+                   (stem): Focus(
+                     (conv): BaseConv(
+                       (conv):...
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[-2.4304e-01,  1.4141e+00, -2.0723e+00,  ...,  4.1602e-01,
+           │                          -1.2988e+00, -2.1533e-01],
+           │                         [ 3.190...
+           └ <bound method _Trunk.forward of _Trunk(
+               (backbone): YOLOPAFPN(
+                 (backbone): CSPDarknet(
+                   (stem): Focus(
+                     (co...
+
+  File "/workspace/YOLOX/yolox/utils/cuda_graphs.py", line 42, in forward
+    return tuple(self.head.raw_outputs(self.backbone(x)))
+                 │                     │             └ tensor([[[[-2.4304e-01,  1.4141e+00, -2.0723e+00,  ...,  4.1602e-01,
+                 │                     │                          -1.2988e+00, -2.1533e-01],
+                 │                     │                         [ 3.1909...
+                 │                     └ _Trunk(
+                 │                         (backbone): YOLOPAFPN(
+                 │                           (backbone): CSPDarknet(
+                 │                             (stem): Focus(
+                 │                               (conv): BaseConv(
+                 │                                 (conv):...
+                 └ _Trunk(
+                     (backbone): YOLOPAFPN(
+                       (backbone): CSPDarknet(
+                         (stem): Focus(
+                           (conv): BaseConv(
+                             (conv):...
+
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[-2.4304e-01,  1.4141e+00, -2.0723e+00,  ...,  4.1602e-01,
+           │    │                        -1.2988e+00, -2.1533e-01],
+           │    │                       [ 3.190...
+           │    └ <function Module._call_impl at 0x7f3a0e90aac0>
+           └ YOLOPAFPN(
+               (backbone): CSPDarknet(
+                 (stem): Focus(
+                   (conv): BaseConv(
+                     (conv): Conv2d(12, 48, kernel_size=(3...
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[-2.4304e-01,  1.4141e+00, -2.0723e+00,  ...,  4.1602e-01,
+           │                          -1.2988e+00, -2.1533e-01],
+           │                         [ 3.190...
+           └ <bound method YOLOPAFPN.forward of YOLOPAFPN(
+               (backbone): CSPDarknet(
+                 (stem): Focus(
+                   (conv): BaseConv(
+                     (c...
+
+  File "/workspace/YOLOX/yolox/models/yolo_pafpn.py", line 105, in forward
+    pan_out2 = self.C3_p3(f_out1)  # 512->256/8
+               │          └ tensor([[[[0., 0., 0.,  ..., 0., 0., 0.],
+               │                      [0., 0., 0.,  ..., 0., 0., 0.],
+               │                      [0., 0., 0.,  ..., 0., 0., 0.],...
+               └ YOLOPAFPN(
+                   (backbone): CSPDarknet(
+                     (stem): Focus(
+                       (conv): BaseConv(
+                         (conv): Conv2d(12, 48, kernel_size=(3...
+
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[0., 0., 0.,  ..., 0., 0., 0.],
+           │    │                       [0., 0., 0.,  ..., 0., 0., 0.],
+           │    │                       [0., 0., 0.,  ..., 0., 0., 0.]...
+           │    └ <function Module._call_impl at 0x7f3a0e90aac0>
+           └ CSPLayer(
+               (conv1): BaseConv(
+                 (conv): Conv2d(384, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                 (bn): BatchNorm...
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[0., 0., 0.,  ..., 0., 0., 0.],
+           │                         [0., 0., 0.,  ..., 0., 0., 0.],
+           │                         [0., 0., 0.,  ..., 0., 0., 0.]...
+           └ <bound method CSPLayer.forward of CSPLayer(
+               (conv1): BaseConv(
+                 (conv): Conv2d(384, 96, kernel_size=(1, 1), stride=(1, 1...
+
+  File "/workspace/YOLOX/yolox/models/network_blocks.py", line 191, in forward
+    x_1 = self.m(x_1)
+          │      └ tensor([[[[0., 0., 0.,  ..., 0., 0., 0.],
+          │                  [0., 0., 0.,  ..., 0., 0., 0.],
+          │                  [0., 0., 0.,  ..., 0., 0., 0.],...
+          └ CSPLayer(
+              (conv1): BaseConv(
+                (conv): Conv2d(384, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm...
+
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[0., 0., 0.,  ..., 0., 0., 0.],
+           │    │                       [0., 0., 0.,  ..., 0., 0., 0.],
+           │    │                       [0., 0., 0.,  ..., 0., 0., 0.]...
+           │    └ <function Module._call_impl at 0x7f3a0e90aac0>
+           └ Sequential(
+               (0): Bottleneck(
+                 (conv1): BaseConv(
+                   (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=Fa...
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[0., 0., 0.,  ..., 0., 0., 0.],
+           │                         [0., 0., 0.,  ..., 0., 0., 0.],
+           │                         [0., 0., 0.,  ..., 0., 0., 0.]...
+           └ <bound method Sequential.forward of Sequential(
+               (0): Bottleneck(
+                 (conv1): BaseConv(
+                   (conv): Conv2d(96, 96, kernel...
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+            │      └ tensor([[[[0., 0., 0.,  ..., 0., 0., 0.],
+            │                  [0., 0., 0.,  ..., 0., 0., 0.],
+            │                  [0., 0., 0.,  ..., 0., 0., 0.],...
+            └ Bottleneck(
+                (conv1): BaseConv(
+                  (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                  (bn): BatchNor...
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[0., 0., 0.,  ..., 0., 0., 0.],
+           │    │                       [0., 0., 0.,  ..., 0., 0., 0.],
+           │    │                       [0., 0., 0.,  ..., 0., 0., 0.]...
+           │    └ <function Module._call_impl at 0x7f3a0e90aac0>
+           └ Bottleneck(
+               (conv1): BaseConv(
+                 (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                 (bn): BatchNor...
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[0., 0., 0.,  ..., 0., 0., 0.],
+           │                         [0., 0., 0.,  ..., 0., 0., 0.],
+           │                         [0., 0., 0.,  ..., 0., 0., 0.]...
+           └ <bound method Bottleneck.forward of Bottleneck(
+               (conv1): BaseConv(
+                 (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1...
+
+  File "/workspace/YOLOX/yolox/models/network_blocks.py", line 100, in forward
+    y = self.conv2(self.conv1(x))
+        │          │          └ tensor([[[[0., 0., 0.,  ..., 0., 0., 0.],
+        │          │                      [0., 0., 0.,  ..., 0., 0., 0.],
+        │          │                      [0., 0., 0.,  ..., 0., 0., 0.],...
+        │          └ Bottleneck(
+        │              (conv1): BaseConv(
+        │                (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        │                (bn): BatchNor...
+        └ Bottleneck(
+            (conv1): BaseConv(
+              (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (bn): BatchNor...
+
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[0., 0., 0.,  ..., 0., 0., 0.],
+           │    │                       [0., 0., 0.,  ..., 0., 0., 0.],
+           │    │                       [0., 0., 0.,  ..., 0., 0., 0.]...
+           │    └ <function Module._call_impl at 0x7f3a0e90aac0>
+           └ BaseConv(
+               (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+               (bn): BatchNorm2d(96, eps=0.001, momentum...
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[0., 0., 0.,  ..., 0., 0., 0.],
+           │                         [0., 0., 0.,  ..., 0., 0., 0.],
+           │                         [0., 0., 0.,  ..., 0., 0., 0.]...
+           └ <bound method BaseConv.forward of BaseConv(
+               (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+               (bn): B...
+
+  File "/workspace/YOLOX/yolox/models/network_blocks.py", line 53, in forward
+    return self.act(self.bn(self.conv(x)))
+           │        │       │         └ tensor([[[[0., 0., 0.,  ..., 0., 0., 0.],
+           │        │       │                     [0., 0., 0.,  ..., 0., 0., 0.],
+           │        │       │                     [0., 0., 0.,  ..., 0., 0., 0.],...
+           │        │       └ BaseConv(
+           │        │           (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+           │        │           (bn): BatchNorm2d(96, eps=0.001, momentum...
+           │        └ BaseConv(
+           │            (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+           │            (bn): BatchNorm2d(96, eps=0.001, momentum...
+           └ BaseConv(
+               (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+               (bn): BatchNorm2d(96, eps=0.001, momentum...
+
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[0., 0., 0.,  ..., 0., 0., 0.],
+           │    │                       [0., 0., 0.,  ..., 0., 0., 0.],
+           │    │                       [0., 0., 0.,  ..., 0., 0., 0.]...
+           │    └ <function Module._call_impl at 0x7f3a0e90aac0>
+           └ Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[0., 0., 0.,  ..., 0., 0., 0.],
+           │                         [0., 0., 0.,  ..., 0., 0., 0.],
+           │                         [0., 0., 0.,  ..., 0., 0., 0.]...
+           └ <bound method Conv2d.forward of Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)>
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+           │    │             │      │            └ Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+           │    │             │      └ Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+           │    │             └ tensor([[[[0., 0., 0.,  ..., 0., 0., 0.],
+           │    │                         [0., 0., 0.,  ..., 0., 0., 0.],
+           │    │                         [0., 0., 0.,  ..., 0., 0., 0.],...
+           │    └ <function Conv2d._conv_forward at 0x7f3a0e518680>
+           └ Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/nn/modules/conv.py", line 560, in _conv_forward
+    return F.conv2d(
+           │ └ <built-in method conv2d of type object at 0x7f3a419f3460>
+           └ <module 'torch.nn.functional' from '/workspace/venv_new/lib/python3.11/site-packages/torch/nn/functional.py'>
+
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 40.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 27.75 MiB is free. Including non-PyTorch memory, this process has 23.48 GiB memory in use. Of the allocated memory 22.82 GiB is allocated by PyTorch, with 12.90 GiB allocated in private pools (e.g., CUDA Graphs), and 161.77 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-27 23:30:48.726 +00:00 | INFO     | yolox.utils.fused_optim:rebuild_fused:129 - fused_optim_amp: rebuilt AdamW with fused=True (3 param groups, AMP unscale/inf-check inside the kernel)
+[W1127 23:30:48.446192224 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1835008, total: 25250627584).
+[W1127 23:30:48.446309230 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1835008, total: 25250627584).
+2026-11-27 23:30:48.761 +00:00 | ERROR    | __main__:main:150 - set 'nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,ddp_bucket_view,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync,anno_cache,head_nosync,worker_cv2_threads,host_label_counts,lean_ckpt,fused_optim_amp,iou_nosync,dense_loss,log_onesync' failed
+Traceback (most recent call last):
+
+  File "/workspace/YOLOX/tools/perf/bench_step.py", line 181, in <module>
+    main()
+    └ <function main at 0x7f3a0c6789a0>
+
+> File "/workspace/YOLOX/tools/perf/bench_step.py", line 148, in main
+    losses, times, final = run_set(exp, spec, init_sd, batches, a.iters, a.warmup, sizes, a.check)
+    │       │              │       │    │     │        │        │ │      │ │       │      │ └ False
+    │       │              │       │    │     │        │        │ │      │ │       │      └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        │        │ │      │ │       └ [640, 864, 736, 960, 832, 704, 928, 800, 672, 896, 768]
+    │       │              │       │    │     │        │        │ │      │ └ 110
+    │       │              │       │    │     │        │        │ │      └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        │        │ └ 220
+    │       │              │       │    │     │        │        └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        └ [(tensor([[[[ 74.,  71.,  70.,  ...,  32.,  32.,  32.],
+    │       │              │       │    │     │                    [ 69.,  68.,  68.,  ...,  32.,  32.,  32.],
+    │       │              │       │    │     │                    [ 65....
+    │       │              │       │    │     └ OrderedDict([('backbone.backbone.stem.conv.conv.weight', tensor([[[[-3.7029e-04, -8.9043e-03,  3.0733e-02],
+    │       │              │       │    │                 [ 3.660...
+    │       │              │       │    └ 'nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_tr...
+    │       │              │       └ ╒══════════════════════╤═════════════════════════════════════════════════════════════════════════════════════════════════════...
+    │       │              └ <function run_set at 0x7f3ac94149a0>
+    │       └ [0.07576859369874, 0.07419316098093987, 0.07432516664266586, 0.07509971596300602, 0.0740265678614378, 0.07376129366457462, 0....
+    └ [8.367713928222656, 8.655878067016602, 5.784386157989502, 5.247833728790283, 5.285089015960693, 4.93564510345459, 5.100780487...
+
+  File "/workspace/YOLOX/tools/perf/bench_step.py", line 64, in run_set
+    ema = ModelEMA(model, 0.9998)
+          │        └ YOLOX(
+          │            (backbone): YOLOPAFPN(
+          │              (backbone): CSPDarknet(
+          │                (stem): Focus(
+          │                  (conv): BaseConv(
+          │                    (conv): ...
+          └ <class 'yolox.utils.ema.ModelEMA'>
+
+  File "/workspace/YOLOX/yolox/utils/ema.py", line 43, in __init__
+    self.ema = deepcopy(model.module if is_parallel(model) else model).eval()
+    │          │        │               │           │           └ YOLOX(
+    │          │        │               │           │               (backbone): YOLOPAFPN(
+    │          │        │               │           │                 (backbone): CSPDarknet(
+    │          │        │               │           │                   (stem): Focus(
+    │          │        │               │           │                     (conv): BaseConv(
+    │          │        │               │           │                       (conv): ...
+    │          │        │               │           └ YOLOX(
+    │          │        │               │               (backbone): YOLOPAFPN(
+    │          │        │               │                 (backbone): CSPDarknet(
+    │          │        │               │                   (stem): Focus(
+    │          │        │               │                     (conv): BaseConv(
+    │          │        │               │                       (conv): ...
+    │          │        │               └ <function is_parallel at 0x7f39fb56b240>
+    │          │        └ YOLOX(
+    │          │            (backbone): YOLOPAFPN(
+    │          │              (backbone): CSPDarknet(
+    │          │                (stem): Focus(
+    │          │                  (conv): BaseConv(
+    │          │                    (conv): ...
+    │          └ <function deepcopy at 0x7f3ace5211c0>
+    └ <yolox.utils.ema.ModelEMA object at 0x7f39be6bee50>
+
+  File "/opt/conda/lib/python3.11/copy.py", line 172, in deepcopy
+    y = _reconstruct(x, memo, *rv)
+        │            │  │      └ (<function __newobj__ at 0x7f3ace6fc9a0>, (<class 'yolox.models.yolox.YOLOX'>,), {'training': True, '_parameters': {}, '_buff...
+        │            │  └ <unprintable dict object>
+        │            └ YOLOX(
+        │                (backbone): YOLOPAFPN(
+        │                  (backbone): CSPDarknet(
+        │                    (stem): Focus(
+        │                      (conv): BaseConv(
+        │                        (conv): ...
+        └ <function _reconstruct at 0x7f3ace5356c0>
+  File "/opt/conda/lib/python3.11/copy.py", line 271, in _reconstruct
+    state = deepcopy(state, memo)
+            │        │      └ <unprintable dict object>
+            │        └ {'training': True, '_parameters': {}, '_buffers': {}, '_non_persistent_buffers_set': set(), '_backward_pre_hooks': OrderedDic...
+            └ <function deepcopy at 0x7f3ace5211c0>
+  File "/opt/conda/lib/python3.11/copy.py", line 146, in deepcopy
+    y = copier(x, memo)
+        │      │  └ <unprintable dict object>
+        │      └ {'training': True, '_parameters': {}, '_buffers': {}, '_non_persistent_buffers_set': set(), '_backward_pre_hooks': OrderedDic...
+        └ <function _deepcopy_dict at 0x7f3ace5354e0>
+  File "/opt/conda/lib/python3.11/copy.py", line 231, in _deepcopy_dict
+    y[deepcopy(key, memo)] = deepcopy(value, memo)
+    │ │        │    │        │        │      └ <unprintable dict object>
+    │ │        │    │        │        └ {'backbone': YOLOPAFPN(
+    │ │        │    │        │            (backbone): CSPDarknet(
+    │ │        │    │        │              (stem): Focus(
+    │ │        │    │        │                (conv): BaseConv(
+    │ │        │    │        │                  (conv): Conv2d(12, 48, k...
+    │ │        │    │        └ <function deepcopy at 0x7f3ace5211c0>
+    │ │        │    └ <unprintable dict object>
+    │ │        └ '_modules'
+    │ └ <function deepcopy at 0x7f3ace5211c0>
+    └ {'training': True, '_parameters': {}, '_buffers': {}, '_non_persistent_buffers_set': set(), '_backward_pre_hooks': OrderedDic...
+  File "/opt/conda/lib/python3.11/copy.py", line 146, in deepcopy
+    y = copier(x, memo)
+        │      │  └ <unprintable dict object>
+        │      └ {'backbone': YOLOPAFPN(
+        │          (backbone): CSPDarknet(
+        │            (stem): Focus(
+        │              (conv): BaseConv(
+        │                (conv): Conv2d(12, 48, k...
+        └ <function _deepcopy_dict at 0x7f3ace5354e0>
+  File "/opt/conda/lib/python3.11/copy.py", line 231, in _deepcopy_dict
+    y[deepcopy(key, memo)] = deepcopy(value, memo)
+    │ │        │    │        │        │      └ <unprintable dict object>
+    │ │        │    │        │        └ YOLOPAFPN(
+    │ │        │    │        │            (backbone): CSPDarknet(
+    │ │        │    │        │              (stem): Focus(
+    │ │        │    │        │                (conv): BaseConv(
+    │ │        │    │        │                  (conv): Conv2d(12, 48, kernel_size=(3...
+    │ │        │    │        └ <function deepcopy at 0x7f3ace5211c0>
+    │ │        │    └ <unprintable dict object>
+    │ │        └ 'backbone'
+    │ └ <function deepcopy at 0x7f3ace5211c0>
+    └ {}
+  File "/opt/conda/lib/python3.11/copy.py", line 172, in deepcopy
+    y = _reconstruct(x, memo, *rv)
+        │            │  │      └ (<function __newobj__ at 0x7f3ace6fc9a0>, (<class 'yolox.models.yolo_pafpn.YOLOPAFPN'>,), {'training': True, '_parameters': {...
+        │            │  └ <unprintable dict object>
+        │            └ YOLOPAFPN(
+        │                (backbone): CSPDarknet(
+        │                  (stem): Focus(
+        │                    (conv): BaseConv(
+        │                      (conv): Conv2d(12, 48, kernel_size=(3...
+        └ <function _reconstruct at 0x7f3ace5356c0>
+  File "/opt/conda/lib/python3.11/copy.py", line 271, in _reconstruct
+    state = deepcopy(state, memo)
+            │        │      └ <unprintable dict object>
+            │        └ {'training': True, '_parameters': {}, '_buffers': {}, '_non_persistent_buffers_set': set(), '_backward_pre_hooks': OrderedDic...
+            └ <function deepcopy at 0x7f3ace5211c0>
+  File "/opt/conda/lib/python3.11/copy.py", line 146, in deepcopy
+    y = copier(x, memo)
+        │      │  └ <unprintable dict object>
+        │      └ {'training': True, '_parameters': {}, '_buffers': {}, '_non_persistent_buffers_set': set(), '_backward_pre_hooks': OrderedDic...
+        └ <function _deepcopy_dict at 0x7f3ace5354e0>
+  File "/opt/conda/lib/python3.11/copy.py", line 231, in _deepcopy_dict
+    y[deepcopy(key, memo)] = deepcopy(value, memo)
+    │ │        │    │        │        │      └ <unprintable dict object>
+    │ │        │    │        │        └ {'backbone': CSPDarknet(
+    │ │        │    │        │            (stem): Focus(
+    │ │        │    │        │              (conv): BaseConv(
+    │ │        │    │        │                (conv): Conv2d(12, 48, kernel_size=(3, 3), stride=(1, 1...
+    │ │        │    │        └ <function deepcopy at 0x7f3ace5211c0>
+    │ │        │    └ <unprintable dict object>
+    │ │        └ '_modules'
+    │ └ <function deepcopy at 0x7f3ace5211c0>
+    └ {'training': True, '_parameters': {}, '_buffers': {}, '_non_persistent_buffers_set': set(), '_backward_pre_hooks': OrderedDic...
+  File "/opt/conda/lib/python3.11/copy.py", line 146, in deepcopy
+    y = copier(x, memo)
+        │      │  └ <unprintable dict object>
+        │      └ {'backbone': CSPDarknet(
+        │          (stem): Focus(
+        │            (conv): BaseConv(
+        │              (conv): Conv2d(12, 48, kernel_size=(3, 3), stride=(1, 1...
+        └ <function _deepcopy_dict at 0x7f3ace5354e0>
+  File "/opt/conda/lib/python3.11/copy.py", line 231, in _deepcopy_dict
+    y[deepcopy(key, memo)] = deepcopy(value, memo)
+    │ │        │    │        │        │      └ <unprintable dict object>
+    │ │        │    │        │        └ CSPLayer(
+    │ │        │    │        │            (conv1): BaseConv(
+    │ │        │    │        │              (conv): Conv2d(384, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    │ │        │    │        │              (bn): BatchNorm...
+    │ │        │    │        └ <function deepcopy at 0x7f3ace5211c0>
+    │ │        │    └ <unprintable dict object>
+    │ │        └ 'C3_p3'
+    │ └ <function deepcopy at 0x7f3ace5211c0>
+    └ {'backbone': CSPDarknet(
+        (stem): Focus(
+          (conv): BaseConv(
+            (conv): Conv2d(12, 48, kernel_size=(3, 3), stride=(1, 1...
+  File "/opt/conda/lib/python3.11/copy.py", line 172, in deepcopy
+    y = _reconstruct(x, memo, *rv)
+        │            │  │      └ (<function __newobj__ at 0x7f3ace6fc9a0>, (<class 'yolox.models.network_blocks.CSPLayer'>,), {'training': True, '_parameters'...
+        │            │  └ <unprintable dict object>
+        │            └ CSPLayer(
+        │                (conv1): BaseConv(
+        │                  (conv): Conv2d(384, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        │                  (bn): BatchNorm...
+        └ <function _reconstruct at 0x7f3ace5356c0>
+  File "/opt/conda/lib/python3.11/copy.py", line 271, in _reconstruct
+    state = deepcopy(state, memo)
+            │        │      └ <unprintable dict object>
+            │        └ {'training': True, '_parameters': {}, '_buffers': {}, '_non_persistent_buffers_set': set(), '_backward_pre_hooks': OrderedDic...
+            └ <function deepcopy at 0x7f3ace5211c0>
+  File "/opt/conda/lib/python3.11/copy.py", line 146, in deepcopy
+    y = copier(x, memo)
+        │      │  └ <unprintable dict object>
+        │      └ {'training': True, '_parameters': {}, '_buffers': {}, '_non_persistent_buffers_set': set(), '_backward_pre_hooks': OrderedDic...
+        └ <function _deepcopy_dict at 0x7f3ace5354e0>
+  File "/opt/conda/lib/python3.11/copy.py", line 231, in _deepcopy_dict
+    y[deepcopy(key, memo)] = deepcopy(value, memo)
+    │ │        │    │        │        │      └ <unprintable dict object>
+    │ │        │    │        │        └ {'conv1': BaseConv(
+    │ │        │    │        │            (conv): Conv2d(384, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    │ │        │    │        │            (bn): BatchNorm2d(96, eps=0.00...
+    │ │        │    │        └ <function deepcopy at 0x7f3ace5211c0>
+    │ │        │    └ <unprintable dict object>
+    │ │        └ '_modules'
+    │ └ <function deepcopy at 0x7f3ace5211c0>
+    └ {'training': True, '_parameters': {}, '_buffers': {}, '_non_persistent_buffers_set': set(), '_backward_pre_hooks': OrderedDic...
+  File "/opt/conda/lib/python3.11/copy.py", line 146, in deepcopy
+    y = copier(x, memo)
+        │      │  └ <unprintable dict object>
+        │      └ {'conv1': BaseConv(
+        │          (conv): Conv2d(384, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        │          (bn): BatchNorm2d(96, eps=0.00...
+        └ <function _deepcopy_dict at 0x7f3ace5354e0>
+  File "/opt/conda/lib/python3.11/copy.py", line 231, in _deepcopy_dict
+    y[deepcopy(key, memo)] = deepcopy(value, memo)
+    │ │        │    │        │        │      └ <unprintable dict object>
+    │ │        │    │        │        └ BaseConv(
+    │ │        │    │        │            (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    │ │        │    │        │            (bn): BatchNorm2d(192, eps=0.001, momen...
+    │ │        │    │        └ <function deepcopy at 0x7f3ace5211c0>
+    │ │        │    └ <unprintable dict object>
+    │ │        └ 'conv3'
+    │ └ <function deepcopy at 0x7f3ace5211c0>
+    └ {'conv1': BaseConv(
+        (conv): Conv2d(384, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(96, eps=0.00...
+  File "/opt/conda/lib/python3.11/copy.py", line 172, in deepcopy
+    y = _reconstruct(x, memo, *rv)
+        │            │  │      └ (<function __newobj__ at 0x7f3ace6fc9a0>, (<class 'yolox.models.network_blocks.BaseConv'>,), {'training': True, '_parameters'...
+        │            │  └ <unprintable dict object>
+        │            └ BaseConv(
+        │                (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        │                (bn): BatchNorm2d(192, eps=0.001, momen...
+        └ <function _reconstruct at 0x7f3ace5356c0>
+  File "/opt/conda/lib/python3.11/copy.py", line 271, in _reconstruct
+    state = deepcopy(state, memo)
+            │        │      └ <unprintable dict object>
+            │        └ {'training': True, '_parameters': {}, '_buffers': {}, '_non_persistent_buffers_set': set(), '_backward_pre_hooks': OrderedDic...
+            └ <function deepcopy at 0x7f3ace5211c0>
+  File "/opt/conda/lib/python3.11/copy.py", line 146, in deepcopy
+    y = copier(x, memo)
+        │      │  └ <unprintable dict object>
+        │      └ {'training': True, '_parameters': {}, '_buffers': {}, '_non_persistent_buffers_set': set(), '_backward_pre_hooks': OrderedDic...
+        └ <function _deepcopy_dict at 0x7f3ace5354e0>
+  File "/opt/conda/lib/python3.11/copy.py", line 231, in _deepcopy_dict
+    y[deepcopy(key, memo)] = deepcopy(value, memo)
+    │ │        │    │        │        │      └ <unprintable dict object>
+    │ │        │    │        │        └ {'conv': Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False), 'bn': BatchNorm2d(192, eps=0.001, momentum=0.03, af...
+    │ │        │    │        └ <function deepcopy at 0x7f3ace5211c0>
+    │ │        │    └ <unprintable dict object>
+    │ │        └ '_modules'
+    │ └ <function deepcopy at 0x7f3ace5211c0>
+    └ {'training': True, '_parameters': {}, '_buffers': {}, '_non_persistent_buffers_set': set(), '_backward_pre_hooks': OrderedDic...
+  File "/opt/conda/lib/python3.11/copy.py", line 146, in deepcopy
+    y = copier(x, memo)
+        │      │  └ <unprintable dict object>
+        │      └ {'conv': Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False), 'bn': BatchNorm2d(192, eps=0.001, momentum=0.03, af...
+        └ <function _deepcopy_dict at 0x7f3ace5354e0>
+  File "/opt/conda/lib/python3.11/copy.py", line 231, in _deepcopy_dict
+    y[deepcopy(key, memo)] = deepcopy(value, memo)
+    │ │        │    │        │        │      └ <unprintable dict object>
+    │ │        │    │        │        └ Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+    │ │        │    │        └ <function deepcopy at 0x7f3ace5211c0>
+    │ │        │    └ <unprintable dict object>
+    │ │        └ 'conv'
+    │ └ <function deepcopy at 0x7f3ace5211c0>
+    └ {}
+  File "/opt/conda/lib/python3.11/copy.py", line 172, in deepcopy
+    y = _reconstruct(x, memo, *rv)
+        │            │  │      └ (<function __newobj__ at 0x7f3ace6fc9a0>, (<class 'torch.nn.modules.conv.Conv2d'>,), {'training': True, '_parameters': {'weig...
+        │            │  └ <unprintable dict object>
+        │            └ Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        └ <function _reconstruct at 0x7f3ace5356c0>
+  File "/opt/conda/lib/python3.11/copy.py", line 271, in _reconstruct
+    state = deepcopy(state, memo)
+            │        │      └ <unprintable dict object>
+            │        └ {'training': True, '_parameters': {'weight': Parameter containing:
+            │          tensor([[[[-0.0010]],
+            │          
+            │                   [[ 0.0085]],
+            │          
+            │                   [[ ...
+            └ <function deepcopy at 0x7f3ace5211c0>
+  File "/opt/conda/lib/python3.11/copy.py", line 146, in deepcopy
+    y = copier(x, memo)
+        │      │  └ <unprintable dict object>
+        │      └ {'training': True, '_parameters': {'weight': Parameter containing:
+        │        tensor([[[[-0.0010]],
+        │        
+        │                 [[ 0.0085]],
+        │        
+        │                 [[ ...
+        └ <function _deepcopy_dict at 0x7f3ace5354e0>
+  File "/opt/conda/lib/python3.11/copy.py", line 231, in _deepcopy_dict
+    y[deepcopy(key, memo)] = deepcopy(value, memo)
+    │ │        │    │        │        │      └ <unprintable dict object>
+    │ │        │    │        │        └ {'weight': Parameter containing:
+    │ │        │    │        │          tensor([[[[-0.0010]],
+    │ │        │    │        │          
+    │ │        │    │        │                   [[ 0.0085]],
+    │ │        │    │        │          
+    │ │        │    │        │                   [[ 0.0001]],
+    │ │        │    │        │          
+    │ │        │    │        │                   ...,
+    │ │        │    │        │          
+    │ │        │    │        │                  ...
+    │ │        │    │        └ <function deepcopy at 0x7f3ace5211c0>
+    │ │        │    └ <unprintable dict object>
+    │ │        └ '_parameters'
+    │ └ <function deepcopy at 0x7f3ace5211c0>
+    └ {'training': True}
+  File "/opt/conda/lib/python3.11/copy.py", line 146, in deepcopy
+    y = copier(x, memo)
+        │      │  └ <unprintable dict object>
+        │      └ {'weight': Parameter containing:
+        │        tensor([[[[-0.0010]],
+        │        
+        │                 [[ 0.0085]],
+        │        
+        │                 [[ 0.0001]],
+        │        
+        │                 ...,
+        │        
+        │                ...
+        └ <function _deepcopy_dict at 0x7f3ace5354e0>
+  File "/opt/conda/lib/python3.11/copy.py", line 231, in _deepcopy_dict
+    y[deepcopy(key, memo)] = deepcopy(value, memo)
+    │ │        │    │        │        │      └ <unprintable dict object>
+    │ │        │    │        │        └ Parameter containing:
+    │ │        │    │        │          tensor([[[[-0.0010]],
+    │ │        │    │        │          
+    │ │        │    │        │                   [[ 0.0085]],
+    │ │        │    │        │          
+    │ │        │    │        │                   [[ 0.0001]],
+    │ │        │    │        │          
+    │ │        │    │        │                   ...,
+    │ │        │    │        │          
+    │ │        │    │        │                   [[-0.0048]...
+    │ │        │    │        └ <function deepcopy at 0x7f3ace5211c0>
+    │ │        │    └ <unprintable dict object>
+    │ │        └ 'weight'
+    │ └ <function deepcopy at 0x7f3ace5211c0>
+    └ {}
+  File "/opt/conda/lib/python3.11/copy.py", line 153, in deepcopy
+    y = copier(memo)
+        │      └ <unprintable dict object>
+        └ <bound method Parameter.__deepcopy__ of Parameter containing:
+          tensor([[[[-0.0010]],
+          
+                   [[ 0.0085]],
+          
+                   [[ 0.000...
+  File "/workspace/venv_new/lib/python3.11/site-packages/torch/nn/parameter.py", line 79, in __deepcopy__
+    self.data.clone(memory_format=torch.preserve_format), self.requires_grad
+    │    │                        │     │                 │    └ <attribute 'requires_grad' of 'torch._C.TensorBase' objects>
+    │    │                        │     │                 └ Parameter containing:
+    │    │                        │     │                   tensor([[[[-0.0010]],
+    │    │                        │     │                   
+    │    │                        │     │                            [[ 0.0085]],
+    │    │                        │     │                   
+    │    │                        │     │                            [[ 0.0001]],
+    │    │                        │     │                   
+    │    │                        │     │                            ...,
+    │    │                        │     │                   
+    │    │                        │     │                            [[-0.0048]...
+    │    │                        │     └ torch.preserve_format
+    │    │                        └ <module 'torch' from '/workspace/venv_new/lib/python3.11/site-packages/torch/__init__.py'>
+    │    └ <attribute 'data' of 'torch._C.TensorBase' objects>
+    └ Parameter containing:
+      tensor([[[[-0.0010]],
+      
+               [[ 0.0085]],
+      
+               [[ 0.0001]],
+      
+               ...,
+      
+               [[-0.0048]...
+
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 1.75 MiB is free. Including non-PyTorch memory, this process has 23.50 GiB memory in use. Of the allocated memory 22.97 GiB is allocated by PyTorch, with 12.90 GiB allocated in private pools (e.g., CUDA Graphs), and 33.13 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-11-27 23:30:51.001 +00:00 | INFO     | yolox.utils.fused_optim:rebuild_fused:129 - fused_optim_amp: rebuilt AdamW with fused=True (3 param groups, AMP unscale/inf-check inside the kernel)
+[W1127 23:30:51.760099314 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 178257920 bytes (free: 8126464, total: 25250627584).
+[W1127 23:30:51.760254189 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 178257920 bytes (free: 8126464, total: 25250627584).
+2026-11-27 23:30:51.075 +00:00 | ERROR    | __main__:main:150 - set 'nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,ddp_bucket_view,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync,anno_cache,head_nosync,worker_cv2_threads,host_label_counts,lean_ckpt,fused_optim_amp,iou_nosync,dense_loss,log_onesync,cuda_graphs' failed
+Traceback (most recent call last):
+
+  File "/workspace/YOLOX/tools/perf/bench_step.py", line 181, in <module>
+    main()
+    └ <function main at 0x7f3a0c6789a0>
+
+> File "/workspace/YOLOX/tools/perf/bench_step.py", line 148, in main
+    losses, times, final = run_set(exp, spec, init_sd, batches, a.iters, a.warmup, sizes, a.check)
+    │       │              │       │    │     │        │        │ │      │ │       │      │ └ False
+    │       │              │       │    │     │        │        │ │      │ │       │      └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        │        │ │      │ │       └ [640, 864, 736, 960, 832, 704, 928, 800, 672, 896, 768]
+    │       │              │       │    │     │        │        │ │      │ └ 110
+    │       │              │       │    │     │        │        │ │      └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        │        │ └ 220
+    │       │              │       │    │     │        │        └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        └ [(tensor([[[[ 74.,  71.,  70.,  ...,  32.,  32.,  32.],
+    │       │              │       │    │     │                    [ 69.,  68.,  68.,  ...,  32.,  32.,  32.],
+    │       │              │       │    │     │                    [ 65....
+    │       │              │       │    │     └ OrderedDict([('backbone.backbone.stem.conv.conv.weight', tensor([[[[-3.7029e-04, -8.9043e-03,  3.0733e-02],
+    │       │              │       │    │                 [ 3.660...
+    │       │              │       │    └ 'nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_tr...
+    │       │              │       └ ╒══════════════════════╤═════════════════════════════════════════════════════════════════════════════════════════════════════...
+    │       │              └ <function run_set at 0x7f3ac94149a0>
+    │       └ [0.07576859369874, 0.07419316098093987, 0.07432516664266586, 0.07509971596300602, 0.0740265678614378, 0.07376129366457462, 0....
+    └ [8.367713928222656, 8.655878067016602, 5.784386157989502, 5.247833728790283, 5.285089015960693, 4.93564510345459, 5.100780487...
+
+  File "/workspace/YOLOX/tools/perf/bench_step.py", line 71, in run_set
+    cuda_graphs.capture(model, sorted({(t, t) for t in sizes}), batches[0][0].shape[0], torch.float16, cl,
+    │           │       │                              │        │                       │     │        └ True
+    │           │       │                              │        │                       │     └ torch.float16
+    │           │       │                              │        │                       └ <module 'torch' from '/workspace/venv_new/lib/python3.11/site-packages/torch/__init__.py'>
+    │           │       │                              │        └ [(tensor([[[[ 74.,  71.,  70.,  ...,  32.,  32.,  32.],
+    │           │       │                              │                    [ 69.,  68.,  68.,  ...,  32.,  32.,  32.],
+    │           │       │                              │                    [ 65....
+    │           │       │                              └ [640, 864, 736, 960, 832, 704, 928, 800, 672, 896, 768]
+    │           │       └ YOLOX(
+    │           │           (backbone): YOLOPAFPN(
+    │           │             (backbone): CSPDarknet(
+    │           │               (stem): Focus(
+    │           │                 (conv): BaseConv(
+    │           │                   (conv): ...
+    │           └ <function capture at 0x7f39be8719e0>
+    └ <module 'yolox.utils.cuda_graphs' from '/workspace/YOLOX/yolox/utils/cuda_graphs.py'>
+
+  File "/workspace/YOLOX/yolox/utils/cuda_graphs.py", line 97, in capture
+    x = sample(h, w)
+        │      │  └ 960
+        │      └ 960
+        └ <function capture.<locals>.sample at 0x7f39be8711c0>
+
+  File "/workspace/YOLOX/yolox/utils/cuda_graphs.py", line 85, in sample
+    x = torch.randn(batch, 3, h, w, device=dev).to(dtype)
+        │     │     │         │  │         │       └ torch.float16
+        │     │     │         │  │         └ device(type='cuda', index=0)
+        │     │     │         │  └ 960
+        │     │     │         └ 960
+        │     │     └ 16
+        │     └ <built-in method randn of type object at 0x7f3a419f3460>
+        └ <module 'torch' from '/workspace/venv_new/lib/python3.11/site-packages/torch/__init__.py'>
+
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 170.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 7.75 MiB is free. Including non-PyTorch memory, this process has 23.50 GiB memory in use. Of the allocated memory 22.99 GiB is allocated by PyTorch, with 21.44 GiB allocated in private pools (e.g., CUDA Graphs), and 13.67 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

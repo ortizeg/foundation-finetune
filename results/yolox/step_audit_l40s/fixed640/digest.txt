@@ -1,0 +1,22 @@
+step 173.8 ms, GPU busy 49.9% (excl NCCL 45.8%), 2036 kernels/step, host sync 6.9 ms/step
+  backbone_neck            cpu   42.33 ms  cuda   18.54 ms
+  backward                 cpu   83.94 ms  cuda   58.36 ms
+  data_fetch               cpu    1.86 ms  cuda    0.76 ms
+  ema                      cpu   11.82 ms  cuda    1.09 ms
+  forward                  cpu   68.17 ms  cuda   34.46 ms
+  head                     cpu   25.34 ms  cuda   15.92 ms
+  head_loss                cpu    2.16 ms  cuda    0.12 ms
+  head_targets             cpu   12.66 ms  cuda   11.18 ms
+  log                      cpu    0.59 ms  cuda    0.00 ms
+  lr_update                cpu    0.07 ms  cuda    0.00 ms
+  meters                   cpu    0.33 ms  cuda    0.00 ms
+  multiscale               cpu    0.10 ms  cuda    0.00 ms
+  optimizer_step           cpu    5.50 ms  cuda    1.77 ms
+  preprocess               cpu    0.44 ms  cuda    0.12 ms
+  head_convs (derived)     cpu   10.52 ms  cuda    4.63 ms
+{
+"cudaStreamSynchronize": {
+"calls_per_step": 3.8,
+"ms_per_step": 6.8626825
+}
+}

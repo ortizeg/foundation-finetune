@@ -1,0 +1,26 @@
+2.5.1+cu124 8 NVIDIA L40S
+192
+overlay         600G  528M  600G   1% /
+O365 PREP DONE 2026-11-27T13:47:54Z
+SUPERVISOR STARTED 2026-11-27T13:47:54Z
+SUPERVISOR resume o365 (exit none) try 1 2026-11-27T13:48:24Z
+train start 2026-11-27T13:48:24Z run o365_m_e20 gpus 8 bpg 16 resume --resume -c YOLOX_outputs/o365_m_e20/latest_ckpt.pth
+COCO UNZIP DONE 2026-11-27T14:01:23Z train 118287 val 5000
+train exit 1 2026-11-27T15:24:45Z
+SUPERVISOR resume o365 (exit 1) try 2 2026-11-27T15:25:56Z
+train start 2026-11-27T15:25:56Z run o365_m_e20 gpus 8 bpg 16 resume --resume -c YOLOX_outputs/o365_m_e20/latest_ckpt.pth
+train exit 143 2026-11-27T15:40:25Z
+SUPERVISOR resume o365 (exit 143) try 3 2026-11-27T15:41:26Z
+train start 2026-11-27T15:41:26Z run o365_m_e20 gpus 8 bpg 16 resume --resume -c YOLOX_outputs/o365_m_e20/latest_ckpt.pth
+train exit 1 2026-11-27T16:11:42Z
+SUPERVISOR resume o365 (exit 1) try 4 2026-11-27T16:12:56Z
+train start 2026-11-27T16:12:56Z run o365_m_e20 gpus 8 bpg 16 resume --resume -c YOLOX_outputs/o365_m_e20/latest_ckpt.pth
+train exit 0 2026-11-27T17:13:04Z
+SUPERVISOR o365 complete 2026-11-27T17:14:27Z
+SUPERVISOR eval o365_val5k done:  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.255 2026-11-27T17:16:13Z
+SUPERVISOR start/resume coco try 0 2026-11-27T17:16:13Z
+train start 2026-11-27T17:16:13Z run coco_ft_o365_e80 gpus 8 bpg 16 resume -c /workspace/o365_best.pth
+train exit 0 2026-11-27T19:57:34Z
+SUPERVISOR coco complete 2026-11-27T19:58:45Z
+SUPERVISOR eval coco_val2017 done:  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.470 2026-11-27T19:59:48Z
+SUPERVISOR ALL DONE 2026-11-27T19:59:48Z

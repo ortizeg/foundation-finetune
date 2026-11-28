@@ -1,0 +1,57 @@
+mem_mem rank 0: oom=False iters=80 peak alloc 9.28 GiB reserved 10.60 GiB cap 24.0 
+mem_mem rank 1: oom=False iters=80 peak alloc 9.05 GiB reserved 10.33 GiB cap 24.0 
+mem_mem rank 2: oom=False iters=80 peak alloc 9.19 GiB reserved 10.79 GiB cap 24.0 
+mem_mem rank 3: oom=False iters=80 peak alloc 8.98 GiB reserved 10.43 GiB cap 24.0 
+mem_mem rank 4: oom=False iters=80 peak alloc 9.07 GiB reserved 10.54 GiB cap 24.0 
+mem_mem rank 5: oom=False iters=80 peak alloc 8.99 GiB reserved 10.42 GiB cap 24.0 
+mem_mem rank 6: oom=False iters=80 peak alloc 9.06 GiB reserved 10.45 GiB cap 24.0 
+mem_mem rank 7: oom=False iters=80 peak alloc 8.99 GiB reserved 10.43 GiB cap 24.0 
+mem_mem800 rank 0: oom=False iters=40 peak alloc 10.71 GiB reserved 11.44 GiB cap 24.0 
+mem_mem800 rank 1: oom=False iters=40 peak alloc 11.72 GiB reserved 13.17 GiB cap 24.0 
+mem_mem800 rank 2: oom=False iters=40 peak alloc 10.76 GiB reserved 11.59 GiB cap 24.0 
+mem_mem800 rank 3: oom=False iters=40 peak alloc 10.64 GiB reserved 11.90 GiB cap 24.0 
+mem_mem800 rank 4: oom=False iters=40 peak alloc 10.95 GiB reserved 12.16 GiB cap 24.0 
+mem_mem800 rank 5: oom=False iters=40 peak alloc 11.02 GiB reserved 12.36 GiB cap 24.0 
+mem_mem800 rank 6: oom=False iters=40 peak alloc 10.69 GiB reserved 11.46 GiB cap 24.0 
+mem_mem800 rank 7: oom=False iters=40 peak alloc 10.64 GiB reserved 11.81 GiB cap 24.0 
+mem_profile rank 0: oom=False iters=60 peak alloc 8.88 GiB reserved 10.27 GiB cap None 
+mem_profile rank 1: oom=False iters=60 peak alloc 8.90 GiB reserved 10.30 GiB cap None 
+mem_profile rank 2: oom=False iters=60 peak alloc 9.05 GiB reserved 10.53 GiB cap None 
+mem_profile rank 3: oom=False iters=60 peak alloc 9.07 GiB reserved 10.53 GiB cap None 
+mem_profile rank 4: oom=False iters=60 peak alloc 9.01 GiB reserved 10.42 GiB cap None 
+mem_profile rank 5: oom=False iters=60 peak alloc 8.97 GiB reserved 10.25 GiB cap None 
+mem_profile rank 6: oom=False iters=60 peak alloc 9.23 GiB reserved 10.81 GiB cap None 
+mem_profile rank 7: oom=False iters=60 peak alloc 8.98 GiB reserved 10.38 GiB cap None 
+mem_sync rank 0: oom=False iters=80 peak alloc 10.63 GiB reserved 12.31 GiB cap None 
+mem_sync rank 1: oom=False iters=80 peak alloc 10.72 GiB reserved 12.59 GiB cap None 
+mem_sync rank 2: oom=False iters=80 peak alloc 10.47 GiB reserved 12.30 GiB cap None 
+mem_sync rank 3: oom=False iters=80 peak alloc 10.51 GiB reserved 12.23 GiB cap None 
+mem_sync rank 4: oom=False iters=80 peak alloc 10.68 GiB reserved 12.74 GiB cap None 
+mem_sync rank 5: oom=False iters=80 peak alloc 10.62 GiB reserved 12.30 GiB cap None 
+mem_sync rank 6: oom=False iters=80 peak alloc 10.63 GiB reserved 12.26 GiB cap None 
+mem_sync rank 7: oom=False iters=80 peak alloc 10.54 GiB reserved 12.29 GiB cap None 
+
+syncs/iter 3.50 over 20 iters
+    2.00/iter  [backward]  yolox/core/trainer.py:169 train_one_iter -> _engine_run_backward
+    1.00/iter  [forward/head/head_targets]  yolox/models/yolo_head.py:629 get_targets_batched
+    0.20/iter  [log]  yolox/core/trainer.py:371 <listcomp> -> __format__
+    0.20/iter  [log]  yolox/core/trainer.py:397 _log_iter -> _prepare_pytorch
+    0.05/iter  [None]  yolox/core/trainer.py:136 train_in_iter -> set_sync_debug_mode
+    0.05/iter  [None]  yolox/core/trainer.py:140 train_in_iter -> set_sync_debug_mode
+
+step 678.4 ms, GPU busy 19.6% (excl NCCL 18.5%), 2403 kernels/step, host sync 47.1 ms/step
+  backbone_neck            cpu  328.51 ms  cuda   33.53 ms
+  backward                 cpu  271.98 ms  cuda   88.64 ms
+  data_fetch               cpu    2.65 ms  cuda    0.80 ms
+  ema                      cpu   11.54 ms  cuda    1.09 ms
+  forward                  cpu  383.98 ms  cuda   51.81 ms
+  head                     cpu   54.80 ms  cuda   18.28 ms
+  head_loss                cpu    2.57 ms  cuda    0.12 ms
+  head_targets             cpu   14.92 ms  cuda   10.56 ms
+  log                      cpu    0.06 ms  cuda    0.00 ms
+  lr_update                cpu    0.09 ms  cuda    0.00 ms
+  meters                   cpu    0.35 ms  cuda    0.00 ms
+  multiscale               cpu    0.15 ms  cuda    0.00 ms
+  optimizer_step           cpu    5.70 ms  cuda    1.78 ms
+  preprocess               cpu    0.91 ms  cuda    0.21 ms
+  head_convs (derived)     cpu   37.32 ms  cuda    7.60 ms

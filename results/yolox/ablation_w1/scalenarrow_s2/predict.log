@@ -1,0 +1,2 @@
+ckpt start_epoch 179 best_ap 0.6645153939104285
+wrote /workspace/out/scalenarrow_s2/valid.json 96 images 2173 boxes

@@ -1,0 +1,86 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                    audit/backbone_neck         0.00%       0.000us         0.00%       0.000us       0.000us        3.399s       235.52%        3.399s     242.816ms            14  
+                                             audit/head         0.00%       0.000us         0.00%       0.000us       0.000us     544.993ms        37.76%     544.993ms      54.499ms            10  
+                             aten::convolution_backward         6.08%     570.264ms        21.45%        2.011s       1.879ms     485.165ms        33.61%     493.538ms     461.251us          1070  
+                                aten::cudnn_convolution         4.95%     463.806ms        21.22%        1.989s       1.859ms     261.566ms        18.12%     261.586ms     244.473us          1070  
+                                     audit/head_targets         0.00%       0.000us         0.00%       0.000us       0.000us     145.256ms        10.06%     145.256ms      14.526ms            10  
+                                            aten::copy_         0.76%      71.472ms         1.59%     148.760ms      30.341us     125.769ms         8.71%     125.769ms      25.652us          4903  
+                                     record_param_comms         0.06%       6.023ms         0.09%       8.029ms     160.575us     108.591ms         7.52%     108.591ms       2.172ms            50  
+ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevComm*...         0.00%       0.000us         0.00%       0.000us       0.000us     108.591ms         7.52%     108.591ms       2.172ms            50  
+                                        nccl:all_reduce         0.00%       0.000us         0.00%       0.000us       0.000us     108.591ms         7.52%     108.591ms       2.172ms            50  
+                                              audit/ema         0.00%       0.000us         0.00%       0.000us       0.000us      87.045ms         6.03%      87.045ms       8.704ms            10  
+                        aten::cudnn_batch_norm_backward         0.38%      35.421ms         1.04%      97.737ms      99.732us      85.956ms         5.96%      85.956ms      87.710us           980  
+void cudnn::batchnorm_bwtr_nhwc_semiPersist<__half, ...         0.00%       0.000us         0.00%       0.000us       0.000us      63.017ms         4.37%      63.017ms     170.317us           370  
+                                    aten::silu_backward         0.20%      18.714ms         0.31%      29.039ms      29.631us      60.453ms         4.19%      60.453ms      61.687us           980  
+                         Memcpy DtoD (Device -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us      57.165ms         3.96%      57.165ms      44.660us          1280  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      48.888ms         3.39%      48.888ms      61.110us           800  
+                                             aten::add_         0.28%      26.624ms         0.48%      45.416ms      29.113us      47.232ms         3.27%      47.232ms      30.277us          1560  
+                                 aten::cudnn_batch_norm         0.74%      69.444ms         5.60%     524.400ms     535.102us      46.039ms         3.19%      46.039ms      46.979us           980  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      40.717ms         2.82%      40.717ms      74.031us           550  
+void cutlass__5x_cudnn::Kernel<cutlass_tensorop_f16_...         0.00%       0.000us         0.00%       0.000us       0.000us      39.520ms         2.74%      39.520ms     148.572us           266  
+sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f32_...         0.00%       0.000us         0.00%       0.000us       0.000us      31.802ms         2.20%      31.802ms     128.236us           248  
+void nhwcAddPaddingKernel<__half, __half, float, tru...         0.00%       0.000us         0.00%       0.000us       0.000us      29.490ms         2.04%      29.490ms     100.308us           294  
+                                              aten::cat         0.12%      11.115ms         0.91%      85.593ms     401.846us      29.105ms         2.02%      29.105ms     136.645us           213  
+void cudnn::batchnorm_fwtr_nhwc_semiPersist<__half, ...         0.00%       0.000us         0.00%       0.000us       0.000us      27.937ms         1.94%      27.937ms     121.467us           230  
+void cutlass__5x_cudnn::Kernel<cutlass_tensorop_f16_...         0.00%       0.000us         0.00%       0.000us       0.000us      25.842ms         1.79%      25.842ms     109.502us           236  
+void cutlass__5x_cudnn::Kernel<cutlass_tensorop_f16_...         0.00%       0.000us         0.00%       0.000us       0.000us      25.652ms         1.78%      25.652ms     172.158us           149  
+                                        audit/head_loss         0.00%       0.000us         0.00%       0.000us       0.000us      23.951ms         1.66%      23.951ms       2.395ms            10  
+                                   audit/optimizer_step         0.00%       0.000us         0.00%       0.000us       0.000us      23.676ms         1.64%      23.676ms       2.368ms            10  
+void cudnn::batchnorm_bwtr_nhwc_semiPersist<__half, ...         0.00%       0.000us         0.00%       0.000us       0.000us      21.949ms         1.52%      21.949ms      35.982us           610  
+_ZN17cutlass__5x_cudnn6KernelINS_4conv6kernel23Impli...         0.00%       0.000us         0.00%       0.000us       0.000us      21.427ms         1.48%      21.427ms     202.138us           106  
+                                            aten::silu_         0.31%      29.124ms         5.81%     544.313ms     555.421us      20.749ms         1.44%      50.079ms      51.101us           980  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      20.749ms         1.44%      20.749ms      21.173us           980  
+                                            aten::fill_         0.06%       5.846ms         0.14%      13.219ms      19.641us      20.682ms         1.43%      20.682ms      30.731us           673  
+sm86_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwc...         0.00%       0.000us         0.00%       0.000us       0.000us      19.924ms         1.38%      19.924ms      99.619us           200  
+void at::native::(anonymous namespace)::CatArrayBatc...         0.00%       0.000us         0.00%       0.000us       0.000us      19.813ms         1.37%      19.813ms     132.083us           150  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      19.595ms         1.36%      19.595ms      46.324us           423  
+sm80_xmma_dgrad_implicit_gemm_f16f16_f16f32_f32_nhwc...         0.00%       0.000us         0.00%       0.000us       0.000us      19.245ms         1.33%      19.245ms     186.846us           103  
+sm80_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_...         0.00%       0.000us         0.00%       0.000us       0.000us      18.195ms         1.26%      18.195ms     166.923us           109  
+void cutlass__5x_cudnn::Kernel<cutlass_tensorop_f16_...         0.00%       0.000us         0.00%       0.000us       0.000us      17.992ms         1.25%      17.992ms     162.087us           111  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us      17.703ms         1.23%      17.703ms      13.281us          1333  
+void cudnn::batchnorm_fwtr_nhwc_semiPersist<__half, ...         0.00%       0.000us         0.00%       0.000us       0.000us      17.650ms         1.22%      17.650ms      23.534us           750  
+                                              aten::mul         0.47%      44.283ms         0.90%      83.955ms      23.649us      17.364ms         1.20%      17.364ms       4.891us          3550  
+                                Optimizer.step#SGD.step         0.00%       0.000us         0.00%       0.000us       0.000us      16.776ms         1.16%      16.776ms       1.678ms            10  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      15.708ms         1.09%      15.708ms      65.449us           240  
+void cutlass__5x_cudnn::Kernel<cutlass_tensorop_f16_...         0.00%       0.000us         0.00%       0.000us       0.000us      15.499ms         1.07%      15.499ms     309.986us            50  
+                                      aten::_fused_sgd_         0.03%       3.184ms         0.05%       4.312ms     143.741us      15.282ms         1.06%      15.282ms     509.406us            30  
+void at::native::(anonymous namespace)::multi_tensor...         0.00%       0.000us         0.00%       0.000us       0.000us      15.282ms         1.06%      15.282ms     169.802us            90  
+sm80_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_...         0.00%       0.000us         0.00%       0.000us       0.000us      14.911ms         1.03%      14.911ms     130.799us           114  
+void cutlass__5x_cudnn::Kernel<cutlass_tensorop_f16_...         0.00%       0.000us         0.00%       0.000us       0.000us      14.846ms         1.03%      14.846ms     157.939us            94  
+ampere_fp16_s16816gemm_fp16_64x64_ldg8_f2f_stages_64...         0.00%       0.000us         0.00%       0.000us       0.000us      14.571ms         1.01%      14.571ms      57.821us           252  
+                                              aten::add         0.13%      12.506ms         1.34%     125.266ms     284.696us      14.487ms         1.00%      14.487ms      32.926us           440  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      14.450ms         1.00%      14.450ms      26.274us           550  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us      14.075ms         0.98%      14.075ms      10.996us          1280  
+sm86_xmma_fprop_implicit_gemm_f16f16_f16f32_f32_nhwc...         0.00%       0.000us         0.00%       0.000us       0.000us      13.541ms         0.94%      13.541ms      94.037us           144  
+void cudnn::cnn::conv2d_grouped_direct_kernel<false,...         0.00%       0.000us         0.00%       0.000us       0.000us      13.096ms         0.91%      13.096ms       6.548ms             2  
+                                            aten::clamp         0.01%     896.129us         0.05%       4.634ms     115.854us      12.678ms         0.88%      12.678ms     316.943us            40  
+void cutlass__5x_cudnn::Kernel<cutlass_tensorop_f16_...         0.00%       0.000us         0.00%       0.000us       0.000us      12.652ms         0.88%      12.652ms      48.475us           261  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      12.651ms         0.88%      12.651ms     632.559us            20  
+ampere_fp16_s16816gemm_fp16_128x64_ldg8_f2f_stages_6...         0.00%       0.000us         0.00%       0.000us       0.000us      12.238ms         0.85%      12.238ms      97.129us           126  
+sm86_xmma_fprop_implicit_gemm_indexed_f16f16_f16f32_...         0.00%       0.000us         0.00%       0.000us       0.000us      12.056ms         0.84%      12.056ms     207.869us            58  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      11.565ms         0.80%      11.565ms      64.253us           180  
+                                        Memset (Device)         0.00%       0.000us         0.00%       0.000us       0.000us      10.726ms         0.74%      10.726ms       2.741us          3913  
+void cutlass__5x_cudnn::Kernel<cutlass_tensorop_f16_...         0.00%       0.000us         0.00%       0.000us       0.000us      10.288ms         0.71%      10.288ms     180.499us            57  
+sm80_xmma_wgrad_implicit_gemm_indexed_wo_smem_f16f16...         0.00%       0.000us         0.00%       0.000us       0.000us      10.213ms         0.71%      10.213ms     567.407us            18  
+sm80_xmma_dgrad_implicit_gemm_f16f16_f16f32_f32_nhwc...         0.00%       0.000us         0.00%       0.000us       0.000us      10.206ms         0.71%      10.206ms      93.632us           109  
+void cutlass__5x_cudnn::Kernel<cutlass_tensorop_f16_...         0.00%       0.000us         0.00%       0.000us       0.000us      10.086ms         0.70%      10.086ms     252.160us            40  
+sm80_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_...         0.00%       0.000us         0.00%       0.000us       0.000us       9.915ms         0.69%       9.915ms     300.444us            33  
+_ZN17cutlass__5x_cudnn6KernelINS_4conv6kernel23Impli...         0.00%       0.000us         0.00%       0.000us       0.000us       9.872ms         0.68%       9.872ms     133.408us            74  
+void cutlass__5x_cudnn::Kernel<cutlass_tensorop_f16_...         0.00%       0.000us         0.00%       0.000us       0.000us       9.209ms         0.64%       9.209ms     242.332us            38  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       8.994ms         0.62%       8.994ms      99.929us            90  
+sm80_xmma_dgrad_implicit_gemm_f16f16_f16f32_f32_nhwc...         0.00%       0.000us         0.00%       0.000us       0.000us       8.659ms         0.60%       8.659ms      97.287us            89  
+void cutlass__5x_cudnn::Kernel<cutlass_tensorop_f16_...         0.00%       0.000us         0.00%       0.000us       0.000us       8.571ms         0.59%       8.571ms     225.548us            38  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       8.344ms         0.58%       8.344ms      23.178us           360  
+sm80_xmma_wgrad_implicit_gemm_indexed_f16f16_f16f32_...         0.00%       0.000us         0.00%       0.000us       0.000us       8.237ms         0.57%       8.237ms     147.095us            56  
+                                       audit/data_fetch         0.00%       0.000us         0.00%       0.000us       0.000us       8.009ms         0.55%       8.009ms     800.890us            10  
+                         Memcpy HtoD (Pinned -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us       7.993ms         0.55%       7.993ms     399.667us            20  
+                                              aten::sum         0.11%       9.859ms         0.17%      15.738ms      65.577us       7.928ms         0.55%       8.799ms      36.663us           240  
+sm80_xmma_dgrad_implicit_gemm_f16f16_f16f32_f32_nhwc...         0.00%       0.000us         0.00%       0.000us       0.000us       7.623ms         0.53%       7.623ms     158.806us            48  
+void precomputed_convolve_sgemm<__half, 128, 6, 7, 3...         0.00%       0.000us         0.00%       0.000us       0.000us       7.566ms         0.52%       7.566ms       1.891ms             4  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       7.340ms         0.51%       7.340ms       2.760us          2660  
+void foldedNhwcToNhwcKernel<__half, __half, float, t...         0.00%       0.000us         0.00%       0.000us       0.000us       7.228ms         0.50%       7.228ms     516.258us            14  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 9.372s
+Self CUDA time total: 1.443s

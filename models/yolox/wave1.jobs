@@ -1,0 +1,25 @@
+# Ablation wave 1 (2026-11-27): augmentation arms + Objects365->COCO init + COCO test-size check.
+# E1 recipe = train 800 +-5x32, select/score at 640, lr x4, mixup 0.5, 200 epochs (exp defaults + the opts below).
+# Init: the official COCO yolox_m.pth unless the arm says otherwise. 3 seeds each; val only (test stays sealed).
+cocoeval coco_tsize /workspace/coco_ft_o365.pth 640 704 768 800 896
+train e1_s0 0 /workspace/yolox_m.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5
+train o365init_s0 0 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5
+train mos0_s0 0 /workspace/yolox_m.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 mosaic_prob 0.0
+train mos50_s0 0 /workspace/yolox_m.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 mosaic_prob 0.5
+train scalenarrow_s0 0 /workspace/yolox_m.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 mosaic_scale 0.75,1.25
+train scalewide_s0 0 /workspace/yolox_m.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 mosaic_scale 0.1,2.0
+train hsvoff_s0 0 /workspace/yolox_m.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 hsv_prob 0.0
+train e1_s1 1 /workspace/yolox_m.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5
+train o365init_s1 1 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5
+train mos0_s1 1 /workspace/yolox_m.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 mosaic_prob 0.0
+train mos50_s1 1 /workspace/yolox_m.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 mosaic_prob 0.5
+train scalenarrow_s1 1 /workspace/yolox_m.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 mosaic_scale 0.75,1.25
+train scalewide_s1 1 /workspace/yolox_m.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 mosaic_scale 0.1,2.0
+train hsvoff_s1 1 /workspace/yolox_m.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 hsv_prob 0.0
+train e1_s2 2 /workspace/yolox_m.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5
+train o365init_s2 2 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5
+train mos0_s2 2 /workspace/yolox_m.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 mosaic_prob 0.0
+train mos50_s2 2 /workspace/yolox_m.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 mosaic_prob 0.5
+train scalenarrow_s2 2 /workspace/yolox_m.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 mosaic_scale 0.75,1.25
+train scalewide_s2 2 /workspace/yolox_m.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 mosaic_scale 0.1,2.0
+train hsvoff_s2 2 /workspace/yolox_m.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 hsv_prob 0.0

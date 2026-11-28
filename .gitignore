@@ -18,3 +18,4 @@ results/yolox/_gap/dl/
 results/yolox/_gap/*.tgz
 results/rtmdet/_raw/
 results/rtmdet/_post_dumps/
+results/**/trace_rank0.json

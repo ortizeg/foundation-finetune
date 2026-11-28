@@ -1,0 +1,179 @@
+{
+ "steps": 10,
+ "step_wall_ms": 173.8392728,
+ "window_ms": 1738.991712890625,
+ "gpu_busy_ms_per_step": 86.73940693359376,
+ "gpu_busy_fraction": 0.4987913760061103,
+ "gpu_busy_fraction_incl_memcpy": 0.5338963482764495,
+ "gpu_busy_fraction_excl_nccl": 0.4583153770487538,
+ "per_step_busy_fraction": [
+  0.5022174396216923,
+  0.4790958042567403,
+  0.520686367847819,
+  0.5547016524385255,
+  0.47501763914705936,
+  0.5026439555650533,
+  0.4831247280760104,
+  0.4750850897605323,
+  0.532960900935714,
+  0.4768223235500927
+ ],
+ "kernels_per_step": 2036.4,
+ "mean_kernel_us": 44.32161171675398,
+ "nccl_kernel_ms_per_step": 10.555864599999998,
+ "host_sync": {
+  "cudaStreamSynchronize": {
+   "calls_per_step": 3.8,
+   "ms_per_step": 6.8626825
+  }
+ },
+ "device_ms_outside_stages_per_step": 0.0,
+ "stages": {
+  "backbone_neck": {
+   "cpu_ms": 42.326054000000006,
+   "cuda_ms": 18.53510859999996,
+   "calls_per_step": 1.0
+  },
+  "backward": {
+   "cpu_ms": 83.937592,
+   "cuda_ms": 58.36238509999645,
+   "calls_per_step": 1.0
+  },
+  "data_fetch": {
+   "cpu_ms": 1.8560621,
+   "cuda_ms": 0.757692700000006,
+   "calls_per_step": 1.0
+  },
+  "ema": {
+   "cpu_ms": 11.8238324,
+   "cuda_ms": 1.0900384999999544,
+   "calls_per_step": 1.0
+  },
+  "forward": {
+   "cpu_ms": 68.17390119999999,
+   "cuda_ms": 34.45957889999996,
+   "calls_per_step": 1.0
+  },
+  "head": {
+   "cpu_ms": 25.336170900000006,
+   "cuda_ms": 15.924470300000005,
+   "calls_per_step": 1.0
+  },
+  "head_loss": {
+   "cpu_ms": 2.1561618000000005,
+   "cuda_ms": 0.11807790000017193,
+   "calls_per_step": 1.0
+  },
+  "head_targets": {
+   "cpu_ms": 12.655704799999999,
+   "cuda_ms": 11.178895799999838,
+   "calls_per_step": 1.0
+  },
+  "log": {
+   "cpu_ms": 0.5850436000000001,
+   "cuda_ms": 0.0009856000000087078,
+   "calls_per_step": 1.0
+  },
+  "lr_update": {
+   "cpu_ms": 0.06665890000000002,
+   "cuda_ms": 0.0,
+   "calls_per_step": 1.0
+  },
+  "meters": {
+   "cpu_ms": 0.3334062,
+   "cuda_ms": 0.004489399999968009,
+   "calls_per_step": 1.0
+  },
+  "multiscale": {
+   "cpu_ms": 0.1047012,
+   "cuda_ms": 0.0,
+   "calls_per_step": 0.1
+  },
+  "optimizer_step": {
+   "cpu_ms": 5.4955547000000005,
+   "cuda_ms": 1.7744094999998938,
+   "calls_per_step": 1.0
+  },
+  "preprocess": {
+   "cpu_ms": 0.442233,
+   "cuda_ms": 0.12178359999997247,
+   "calls_per_step": 1.0
+  },
+  "head_convs (derived)": {
+   "cpu_ms": 10.524304300000008,
+   "cuda_ms": 4.627496599999995
+  }
+ },
+ "meta": {
+  "profile_schedule": {
+   "wait": 30,
+   "warmup": 5,
+   "active": 10
+  },
+  "rank": 0,
+  "torch": "2.5.1+cu124",
+  "perf": [
+   "anno_cache",
+   "async_ckpt",
+   "channels_last",
+   "class_map",
+   "cls_cost_algebra",
+   "cv_flip",
+   "ddp_bucket_view",
+   "decode_reuse",
+   "ema_foreach",
+   "eval_amp",
+   "eval_persistent",
+   "fast_anno",
+   "focus_conv",
+   "fused_optim",
+   "fused_optim_amp",
+   "head_nosync",
+   "host_label_counts",
+   "hsv_lut",
+   "hwc_transport",
+   "int_indices",
+   "int_mixup",
+   "lean_ckpt",
+   "no_empty_cache",
+   "nondeterministic",
+   "preproc_nopad",
+   "resize_nosync",
+   "simota_batch",
+   "simota_nosync",
+   "skip_noop_resize",
+   "sppf",
+   "uint8_transport",
+   "worker_cv2_threads"
+  ],
+  "world_size": 1,
+  "argv": [
+   "/workspace/YOLOX/tools/train.py",
+   "-f",
+   "exps/perf/yolox_m_objects365_pretrain.py",
+   "-expn",
+   "a640_profile",
+   "-d",
+   "8",
+   "-b",
+   "128",
+   "--fp16",
+   "-c",
+   "/workspace/o365_best.pth",
+   "--logger",
+   "tensorboard",
+   "data_num_workers",
+   "8",
+   "eval_interval",
+   "1000",
+   "input_size",
+   "640,640",
+   "multiscale_range",
+   "0",
+   "print_interval",
+   "10",
+   "perf",
+   "nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,ddp_bucket_view,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync,anno_cache,decode_reuse,head_nosync,worker_cv2_threads,host_label_counts,lean_ckpt,fused_optim_amp"
+  ]
+ }
+}

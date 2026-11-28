@@ -1,0 +1,50 @@
+train_e1_G_r1.txt: mean iter_time 188.1 ms over 10 log lines
+train_e1_G_r2.txt: mean iter_time 276.4 ms over 10 log lines
+train_e1_V_r1.txt: mean iter_time 184.1 ms over 10 log lines
+train_e1_V_r2.txt: mean iter_time 188.8 ms over 10 log lines
+train_light_G_r1.txt: mean iter_time 130.7 ms over 18 log lines
+train_light_G_r2.txt: mean iter_time 79.8 ms over 18 log lines
+train_light_V_r1.txt: mean iter_time 99.2 ms over 18 log lines
+train_light_V_r2.txt: mean iter_time 98.0 ms over 18 log lines
+acc_G_s0.log captured 11 trunk graphs (batch 16, sizes [960, 928, 896, 864, 832, 800, 768, 736, 704, 672, 640]) in 25.9 s, +13.65 GiB reserved
+acc_G_s1.log captured 11 trunk graphs (batch 16, sizes [960, 928, 896, 864, 832, 800, 768, 736, 704, 672, 640]) in 24.4 s, +13.65 GiB reserved
+acc_G_s2.log captured 11 trunk graphs (batch 16, sizes [960, 928, 896, 864, 832, 800, 768, 736, 704, 672, 640]) in 25.5 s, +13.65 GiB reserved
+check.log captured 11 trunk graphs (batch 16, sizes [960, 928, 896, 864, 832, 800, 768, 736, 704, 672, 640]) in 10.5 s, +5.77 GiB reserved
+e1_G_r1.log captured 11 trunk graphs (batch 16, sizes [960, 928, 896, 864, 832, 800, 768, 736, 704, 672, 640]) in 25.7 s, +13.65 GiB reserved
+e1_G_r2.log captured 11 trunk graphs (batch 16, sizes [960, 928, 896, 864, 832, 800, 768, 736, 704, 672, 640]) in 25.8 s, +13.65 GiB reserved
+light_G_r1.log captured 1 trunk graphs (batch 8, sizes [640]) in 2.6 s, +2.77 GiB reserved
+light_G_r2.log captured 1 trunk graphs (batch 8, sizes [640]) in 2.3 s, +2.77 GiB reserved
+prof_G.log captured 1 trunk graphs (batch 16, sizes [800]) in 3.0 s, +8.97 GiB reserved
+step_1gpu.log captured 11 trunk graphs (batch 16, sizes [960, 928, 896, 864, 832, 800, 768, 736, 704, 672, 640]) in 8.2 s, +-4.10 GiB reserved
+prof V: step 283.3 ms, GPU busy 88.1%, 2026 kernels, host sync 0.0 ms
+   backbone_neck    cpu   38.99  cuda   32.61
+   backward         cpu  187.60  cuda  358.62
+   data_fetch       cpu   15.14  cuda    7.16
+   ema              cpu    8.84  cuda    0.82
+   forward          cpu   61.40  cuda   48.18
+   head             cpu   21.85  cuda   15.57
+   head_loss        cpu    2.67  cuda    0.13
+   head_targets     cpu    7.30  cuda    8.08
+   log              cpu    1.90  cuda    0.00
+   lr_update        cpu    0.06  cuda    0.00
+   meters           cpu    0.37  cuda    0.01
+   multiscale       cpu    0.14  cuda    0.00
+   optimizer_step   cpu    6.10  cuda    1.78
+   preprocess       cpu    0.37  cuda    0.30
+   head_convs (derived) cpu   11.88  cuda    7.37
+prof G: step 206.6 ms, GPU busy 73.0%, 2196 kernels, host sync 0.0 ms
+   backward         cpu   61.48  cuda  122.10
+   data_fetch       cpu    4.79  cuda    3.45
+   ema              cpu    8.62  cuda    1.95
+   forward          cpu  111.38  cuda   49.54
+   head             cpu   15.25  cuda   10.26
+   head_loss        cpu    2.51  cuda    0.33
+   head_targets     cpu   10.38  cuda    9.60
+   log              cpu   14.00  cuda    0.00
+   lr_update        cpu    0.05  cuda    0.00
+   meters           cpu    0.28  cuda    0.02
+   multiscale       cpu    0.15  cuda    0.00
+   optimizer_step   cpu    5.01  cuda    2.66
+   preprocess       cpu    0.30  cuda    0.62
+   trunk_graph      cpu   95.65  cuda   39.26
+   head_convs (derived) cpu    2.35  cuda    0.33

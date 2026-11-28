@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspace/YOLOX
+configfile: pyproject.toml
+collected 51 items
+
+tests/perf/test_perf_n6_syncs.py ..................                      [ 35%]
+tests/perf/test_perf_cuda_graphs.py .......                              [ 49%]
+tests/perf/test_perf_fused_amp.py ..........................             [100%]
+
+============================= 51 passed in 13.21s ==============================

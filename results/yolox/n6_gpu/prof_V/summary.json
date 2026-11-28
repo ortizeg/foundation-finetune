@@ -1,0 +1,196 @@
+{
+ "steps": 10,
+ "step_wall_ms": 232.5873146,
+ "window_ms": 2326.4515263671874,
+ "gpu_busy_ms_per_step": 208.06648671875,
+ "gpu_busy_fraction": 0.8943512656962643,
+ "gpu_busy_fraction_incl_memcpy": 0.9162520735967459,
+ "gpu_busy_fraction_excl_nccl": 0.8291427893297311,
+ "per_step_busy_fraction": [
+  0.8885604356104868,
+  0.8969753119463467,
+  0.8805429279182952,
+  0.9320434588686038,
+  0.8997860523465092,
+  0.7602883606365818,
+  0.8537133005676227,
+  0.8756472688077936,
+  0.940793078860919,
+  0.9069438114027791
+ ],
+ "kernels_per_step": 2067.2,
+ "mean_kernel_us": 145.8140712558043,
+ "nccl_kernel_ms_per_step": 107.24913699999999,
+ "host_sync": {
+  "cudaStreamSynchronize": {
+   "calls_per_step": 3.8,
+   "ms_per_step": 53.6696116
+  }
+ },
+ "device_ms_outside_stages_per_step": 0.0,
+ "stages": {
+  "backbone_neck": {
+   "cpu_ms": 44.41983319999999,
+   "cuda_ms": 35.458174699996924,
+   "calls_per_step": 1.0
+  },
+  "backward": {
+   "cpu_ms": 94.9114475,
+   "cuda_ms": 254.3125071000002,
+   "calls_per_step": 1.0
+  },
+  "data_fetch": {
+   "cpu_ms": 1.4310616,
+   "cuda_ms": 16.295409500000027,
+   "calls_per_step": 1.0
+  },
+  "ema": {
+   "cpu_ms": 6.644363599999999,
+   "cuda_ms": 0.8484342000003205,
+   "calls_per_step": 1.0
+  },
+  "forward": {
+   "cpu_ms": 115.89539710000001,
+   "cuda_ms": 53.44820439999678,
+   "calls_per_step": 1.0
+  },
+  "head": {
+   "cpu_ms": 70.87566059999999,
+   "cuda_ms": 17.98110779999986,
+   "calls_per_step": 1.0
+  },
+  "head_loss": {
+   "cpu_ms": 2.3503229999999995,
+   "cuda_ms": 0.09383119999976479,
+   "calls_per_step": 1.0
+  },
+  "head_targets": {
+   "cpu_ms": 58.4109172,
+   "cuda_ms": 10.235188000000562,
+   "calls_per_step": 1.0
+  },
+  "log": {
+   "cpu_ms": 6.309693300000001,
+   "cuda_ms": 0.0009345000000437722,
+   "calls_per_step": 1.0
+  },
+  "lr_update": {
+   "cpu_ms": 0.06964499999999998,
+   "cuda_ms": 0.0,
+   "calls_per_step": 1.0
+  },
+  "meters": {
+   "cpu_ms": 0.23660699999999998,
+   "cuda_ms": 0.004777800000039861,
+   "calls_per_step": 1.0
+  },
+  "multiscale": {
+   "cpu_ms": 0.08621799999999999,
+   "cuda_ms": 0.0,
+   "calls_per_step": 0.1
+  },
+  "optimizer_step": {
+   "cpu_ms": 5.739252100000001,
+   "cuda_ms": 1.9471540999999037,
+   "calls_per_step": 1.0
+  },
+  "preprocess": {
+   "cpu_ms": 0.34925619999999996,
+   "cuda_ms": 0.32449770000008976,
+   "calls_per_step": 1.0
+  },
+  "head_convs (derived)": {
+   "cpu_ms": 10.11442039999999,
+   "cuda_ms": 7.6520885999995345
+  }
+ },
+ "meta": {
+  "profile_schedule": {
+   "wait": 30,
+   "warmup": 5,
+   "active": 10
+  },
+  "rank": 0,
+  "torch": "2.5.1+cu124",
+  "perf": [
+   "anno_cache",
+   "async_ckpt",
+   "channels_last",
+   "class_map",
+   "cls_cost_algebra",
+   "cv_flip",
+   "ddp_bucket_view",
+   "ema_foreach",
+   "eval_amp",
+   "eval_persistent",
+   "fast_anno",
+   "focus_conv",
+   "fused_optim",
+   "fused_optim_amp",
+   "head_nosync",
+   "host_label_counts",
+   "hsv_lut",
+   "hwc_transport",
+   "int_indices",
+   "int_mixup",
+   "lean_ckpt",
+   "no_empty_cache",
+   "nondeterministic",
+   "preproc_nopad",
+   "resize_nosync",
+   "simota_batch",
+   "simota_nosync",
+   "skip_noop_resize",
+   "sppf",
+   "uint8_transport",
+   "worker_cv2_threads"
+  ],
+  "world_size": 1,
+  "argv": [
+   "/workspace/YOLOX/tools/train.py",
+   "-f",
+   "exps/default/yolox_m_basketball_merged5_adamw.py",
+   "-expn",
+   "n6_prof_V",
+   "-d",
+   "2",
+   "-b",
+   "32",
+   "--fp16",
+   "-c",
+   "/workspace/yolox_m.pth",
+   "--logger",
+   "tensorboard",
+   "seed",
+   "0",
+   "input_size",
+   "800,800",
+   "test_size",
+   "640,640",
+   "multiscale_range",
+   "5",
+   "basic_lr_per_img",
+   "2.5e-05",
+   "mixup_prob",
+   "0.5",
+   "max_epoch",
+   "200",
+   "no_aug_epochs",
+   "0",
+   "warmup_epochs",
+   "1",
+   "eval_interval",
+   "1000",
+   "data_num_workers",
+   "8",
+   "print_interval",
+   "10",
+   "input_size",
+   "800,800",
+   "multiscale_range",
+   "0",
+   "perf",
+   "nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,ddp_bucket_view,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync,anno_cache,head_nosync,worker_cv2_threads,host_label_counts,lean_ckpt,fused_optim_amp"
+  ]
+ }
+}
