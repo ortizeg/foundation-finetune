@@ -1,0 +1,13 @@
+COCO PREP DONE 2026-11-28T14:12:00Z
+COCO ARM START ctiny opts 'tiny_px 16 tiny_min_k 2' 2026-11-28T14:12:01Z
+train start 2026-11-28T14:12:01Z run coco_ctiny gpus 8 bpg 16 resume -c /workspace/o365.pth
+train exit 0 2026-11-28T15:14:02Z
+COCO EVAL ctiny eval:  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.402 2026-11-28T15:16:12Z
+COCO ARM DONE ctiny 2026-11-28T15:16:12Z
+COCO ABLATION DONE 2026-11-28T15:16:12Z
+COCO ARM START objrel2 opts 'obj_rel_target 1' 2026-11-28T15:16:18Z
+train start 2026-11-28T15:16:18Z run coco_objrel2 gpus 8 bpg 16 resume -c /workspace/o365.pth
+train exit 0 2026-11-28T16:17:47Z
+COCO EVAL objrel2 eval:  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.402 2026-11-28T16:19:20Z
+COCO ARM DONE objrel2 2026-11-28T16:19:20Z
+COCO ABLATION DONE 2026-11-28T16:19:20Z

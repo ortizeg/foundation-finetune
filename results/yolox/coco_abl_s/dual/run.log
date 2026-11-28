@@ -1,0 +1,34 @@
++ cd /workspace/YOLOX
++ export PYTHONPATH=/workspace/YOLOX
++ PYTHONPATH=/workspace/YOLOX
++ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ RUN=coco_dual
++ BPG=16
++ WORKERS=16
++ SYNC=none
++ GR=gs://YOUR_BUCKET/data/objects365/runs/coco_dual
++ EXP=exps/perf/yolox_s_coco_ft_o365.py
+++ nvidia-smi -L
+++ wc -l
++ NG=8
++ OUT=YOLOX_outputs/coco_dual
++ mkdir -p YOLOX_outputs/coco_dual
++ '[' -s YOLOX_outputs/coco_dual/latest_ckpt.pth ']'
++ '[' none = gcs ']'
++ RESUME=()
++ '[' -n /workspace/o365.pth ']'
++ RESUME=(-c "$INIT")
++ '[' -s YOLOX_outputs/coco_dual/latest_ckpt.pth ']'
++ '[' none = gcs ']'
+++ date -u +%FT%TZ
++ echo 'train start 2026-11-28T14:05:30Z run coco_dual gpus 8 bpg 16 resume -c /workspace/o365.pth'
++ python3 -m yolox.tools.train -f exps/perf/yolox_s_coco_ft_o365.py -expn coco_dual -d 8 -b 128 --fp16 -c /workspace/o365.pth --logger tensorboard data_num_workers 16 eval_interval 1000 no_aug_eval_interval 1000 dual_head 1 perf nondeterministic,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,ddp_bucket_view,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,resize_nosync,anno_cache,worker_cv2_threads,host_label_counts,lean_ckpt,fused_optim_amp,log_onesync,cuda_graphs
+++ date +%s
++ RC=0
++ '[' -n '' ']'
++ '[' none = gcs ']'
+++ date -u +%FT%TZ
++ echo 'train exit 0 2026-11-28T15:15:48Z'

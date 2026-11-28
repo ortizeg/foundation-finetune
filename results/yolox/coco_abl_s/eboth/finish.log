@@ -1,0 +1,7 @@
+COCO PREP DONE 2026-11-28T13:39:50Z
+COCO ARM START eboth opts 'soft_cls_cost 1 qfl_cls 1' 2026-11-28T13:39:50Z
+train start 2026-11-28T13:39:50Z run coco_eboth gpus 8 bpg 16 resume -c /workspace/o365.pth
+train exit 0 2026-11-28T15:41:42Z
+COCO EVAL eboth eval:  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.387 2026-11-28T15:43:24Z
+COCO ARM DONE eboth 2026-11-28T15:43:24Z
+COCO ABLATION DONE 2026-11-28T15:43:24Z

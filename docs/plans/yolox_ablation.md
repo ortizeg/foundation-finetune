@@ -146,3 +146,34 @@ about 2× faster per run, so even with a fresh S Objects365 pretrain the paper a
   (`tiny_px 16 tiny_min_k 2`), eqfl (`qfl_cls 1`), eboth (`soft_cls_cost 1 qfl_cls 1`), objrel (`obj_rel_target 1`).
   Each is an 80-epoch fine-tune from the S Objects365 checkpoint with `exps/perf/yolox_s_coco_ft_o365.py`, scored on
   val2017; dual is scored o2o NMS-free and o2m with NMS. Winners get confirmed on M before they go to basketball.
+
+### COCO-S results (2026-11-28, val2017, 1 seed each, ~$60 incl. two bad hosts)
+
+Raw: `results/yolox/coco_abl_s/` (checkpoints kept locally, not in git). YOLOX `main` at #29. About 45 min per arm on
+a good 8× 4090 host.
+
+| arm | AP | Δ | AP50 | AP75 | APs | APm | APl | AR100 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **base** | **40.2** | | 58.8 | 43.7 | 23.8 | 44.2 | 51.9 | 58.1 |
+| ctiny (`tiny_px 16 tiny_min_k 2`) | 40.2 | ±0.0 | 58.8 | 43.4 | 23.4 | 44.4 | 52.0 | 58.2 |
+| objrel (`obj_rel_target 1`) | 40.2 | ±0.0 | 58.7 | 43.7 | 23.6 | 44.2 | 52.2 | 58.0 |
+| eboth (`soft_cls_cost 1 qfl_cls 1`) | 38.7 | −1.5 | 55.9 | 42.1 | 22.4 | 42.8 | 49.2 | 56.9 |
+| dual, o2m + NMS | 38.1 | −2.1 | 57.1 | 40.9 | 23.4 | 42.0 | 48.3 | 56.6 |
+| dual, o2o NMS-free | 37.4 | −2.8 | 55.7 | 40.3 | 22.6 | 41.4 | 46.9 | 57.9 |
+| eqfl (`qfl_cls 1`) | 33.6 | −6.6 | 50.8 | 36.9 | 20.0 | 37.0 | 41.6 | 54.8 |
+
+- **Nothing beats base.** ctiny and objrel tie exactly, so their basketball deltas were noise. COCO noise is about
+  ±0.2 AP, so the losses of 1.5 or more are real.
+- **ctiny:** SimOTA already gives tiny GTs candidates, because it accepts points within 2.5 strides of the centre. The
+  STAL-style fix targets TAL's centre-inside-box rule, which YOLOX doesn't have.
+- **eqfl:** no NaNs, but conf_loss sits about 1 to 1.3 above base for the whole run. YOLOX scores a box as obj × cls,
+  with obj still trained to 1. An IoU-quality class target then fights objectness and lowers loose boxes' scores
+  twice.
+- **dual:** it loses even with 118k images, mostly APl (−4 to −5). It needs a from-scratch or long schedule, not an
+  80-epoch fine-tune from an o2m checkpoint.
+- **Hosts:** 45551 hung in D-state I/O wait at startup (now in `bad_machines.txt`). 10058 and 9488 ran 2–3× slower,
+  so the objrel arm was restarted on a finished fast box.
+
+**Next (agreed 2026-11-28):** a clean-room TAL assigner (TOOD paper) as a COCO-S ladder: tal; tal with no
+objectness (quality folded into cls); then +STAL and +dual on top. If that doesn't help: pretrain the full combined
+pipeline on Objects365, fine-tune on COCO, and if it beats base, ablate by adding one change at a time.

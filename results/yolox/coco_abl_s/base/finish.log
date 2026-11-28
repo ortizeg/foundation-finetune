@@ -1,0 +1,9 @@
+COCO PREP DONE 2026-11-28T14:12:52Z
+COCO ARM START base opts '' 2026-11-28T14:12:53Z
+train start 2026-11-28T14:12:53Z run coco_base gpus 8 bpg 16 resume -c /workspace/o365.pth
+train exit 0 2026-11-28T15:14:21Z
+COCO EVAL base eval:  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.402 2026-11-28T15:16:04Z
+COCO ARM DONE base 2026-11-28T15:16:04Z
+COCO ABLATION DONE 2026-11-28T15:16:04Z
+COCO ARM START eqfl opts 'qfl_cls 1' 2026-11-28T15:16:18Z
+train start 2026-11-28T15:16:18Z run coco_eqfl gpus 8 bpg 16 resume -c /workspace/o365.pth
