@@ -35,7 +35,9 @@ run_train() {  # gpu arm seed init opts...
   echo "train_seconds $(( $(date +%s) - T0 )) rc $RC" > $O/train_time.txt
   local RUN=YOLOX_outputs/$ARM
   cp $RUN/train_log.txt $O/ 2>/dev/null
-  if [ ! -s $RUN/best_ckpt.pth ]; then echo "TRAIN FAILED $ARM gpu $G rc $RC" >> /workspace/finish.log; return; fi
+  # a crash after the first evaluation still leaves a best_ckpt.pth: only a clean exit counts as finished
+  if [ $RC -ne 0 ] || [ ! -s $RUN/best_ckpt.pth ] || ! grep -q "Training of experiment is done" $O/train.log; then
+    echo "TRAIN FAILED $ARM gpu $G rc $RC" >> /workspace/finish.log; rm -rf $RUN; return 1; fi
   cp $RUN/best_ckpt.pth $O/
   CUDA_VISIBLE_DEVICES=$G python3 "$HERE/predict.py" --ckpt $O/best_ckpt.pth --split valid --size $SIZE --exp $EXP \
     --out $O/valid.json > $O/predict.log 2>&1 || echo "PREDICT FAILED $ARM" >> /workspace/finish.log
@@ -59,7 +61,10 @@ worker() {
   while f=$(take $G); [ -n "$f" ]; do
     read -r -a J < "$f"
     case "${J[0]}" in
-      train) run_train $G "${J[@]:1}" ;;
+      train) if ! run_train $G "${J[@]:1}" && [ ! -e "${f%.run.*}.retried" ]; then
+               touch "${f%.run.*}.retried"; cp "$f" "${f%.run.*}.job"  # one retry, possibly on another GPU
+               echo "RETRY ${J[1]}" >> /workspace/finish.log
+             fi ;;
       cocoeval) run_cocoeval $G "${J[@]:1}" ;;
       *) echo "BAD JOB ${J[*]}" >> /workspace/finish.log ;;
     esac

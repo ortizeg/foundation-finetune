@@ -1,0 +1,2 @@
+ckpt start_epoch 171 best_ap 0.6812691046898491
+wrote /workspace/out/eboth_s0/valid.json 96 images 2213 boxes

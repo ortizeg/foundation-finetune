@@ -1,0 +1,2 @@
+ckpt start_epoch 173 best_ap 0.6776700490275062
+wrote /workspace/out/ecost_s0/valid.json 96 images 2267 boxes
