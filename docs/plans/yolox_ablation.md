@@ -204,3 +204,27 @@ noise at about ±0.2, and the base used below is the mean, 40.3.
   score (B 16, 640 px, 40 gts per image). Most of tonight's hosts ran 2–3× slower than the morning's, which explains
   the long runs.
 - **Next:** talw (weighted joint score), talstal2 (plain TAL + STAL) and talwstal (both fixes together).
+
+### Loss-balance fixes (2026-11-29, ~$20)
+
+| arm | AP | Δ | AP50 | AP75 | APs | APm | APl | AR100 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| base (mean of 2) | 40.3 | | 58.9 | 43.7 | 23.6 | 44.4 | 51.9 | 58.0 |
+| **talw** (`tal 1 tal_joint 1 tal_weighted 1`) | **41.1** | **+0.8** | 59.7 | 44.6 | 24.0 | 45.5 | 54.3 | 58.2 |
+| **talwstal** (talw + `tiny_px 16`) | **41.2** | **+0.9** | 59.9 | 44.6 | 23.9 | 45.3 | 54.5 | 58.3 |
+| talstal2 (`tal 1 tiny_px 16`) | 39.5 | −0.8 | 58.1 | 42.7 | 21.3 | 43.9 | 52.9 | 55.8 |
+| eqfl2 (`qfl_cls 1 qfl_norm 1`, value-matched) | 35.1 | −5.2 | 54.3 | 38.3 | 20.5 | 39.1 | 44.4 | 54.8 |
+
+- **First win: TAL + joint score + TOOD-style weighting = +0.8 to +0.9**, from two runs on different hosts (4× the
+  noise). The gain shows on every metric and most on APl (+2.5). Weighting alone took taljoint from 37.0 to 41.1, so
+  the unweighted joint loss was the problem, not TAL.
+- **STAL-style `tiny_px 16` does nothing**, on plain TAL or on talw. TAL's small-object loss on plain TAL (−2.0 APs)
+  is not about gts under 16 px. With the weighted joint score APs is back at base level anyway.
+- **eqfl's −6.6 is mostly structural.** Value-matched scaling recovers only +1.5, and objectness loss stays above
+  base all run. Training cls toward IoU while obj targets 1 makes them fight. The same quality target on the joint
+  score obj × cls works (talw).
+- **Lesson (protocol):** a changed loss form must keep the replaced loss's scale (published normalisation, or
+  value-matched), and the starting loss magnitude must be checked at real data scale before launch. The first
+  qfl_norm (#32) inflated the loss ~30×. It was caught at epoch 2 and fixed in #33.
+- **Ops:** killing `yolox.tools.train` leaves the DDP ranks (`multiprocessing.spawn`) running on the GPUs, so kill
+  those too. They slowed eqfl2 about 2.5× until removed.
