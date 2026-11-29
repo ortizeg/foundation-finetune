@@ -177,3 +177,30 @@ a good 8× 4090 host.
 **Next (agreed 2026-11-28):** a clean-room TAL assigner (TOOD paper) as a COCO-S ladder: tal; tal with no
 objectness (quality folded into cls); then +STAL and +dual on top. If that doesn't help: pretrain the full combined
 pipeline on Objects365, fine-tune on COCO, and if it beats base, ablate by adding one change at a time.
+
+### TAL ladder on COCO-S (2026-11-28, ~$45 incl. slow hosts)
+
+YOLOX #30: a clean-room TAL assigner from the TOOD paper, plus the joint score. Same protocol: 80 epochs from the S
+Objects365 checkpoint, val2017, 1 seed. **base2** (a base rerun) scored 40.4, against 40.2 before. That puts COCO
+noise at about ±0.2, and the base used below is the mean, 40.3.
+
+| arm | AP | Δ | AP50 | AP75 | APs | APm | APl | AR100 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| base (mean of 2) | 40.3 | | 58.9 | 43.7 | 23.6 | 44.4 | 51.9 | 58.0 |
+| tal (`tal 1`, YOLOX losses kept) | 39.5 | −0.8 | 58.0 | 42.8 | 21.6 | 44.0 | 53.8 | 55.5 |
+| taljoint (`tal 1 tal_joint 1`) | 37.0 | −3.3 | 54.5 | 39.5 | 20.1 | 40.4 | 48.6 | 53.0 |
+| talstal (+ `tiny_px 16`) | 37.0 | −3.3 | 54.9 | 39.4 | 19.9 | 40.5 | 47.7 | 53.0 |
+| taldual, o2m + NMS | 35.9 | −4.4 | 54.6 | 38.3 | 19.9 | 39.7 | 46.3 | 52.0 |
+| taldual, o2o NMS-free | 35.8 | −4.5 | 53.5 | 38.5 | 20.2 | 39.2 | 45.9 | 51.7 |
+
+- **TAL assignment itself nearly ties SimOTA (−0.8) and shows TAL's usual trade-off:** APl +1.9, APs −2.0. Only
+  anchor centres inside the box are candidates, so small boxes get few, which is what STAL fixes.
+- **The joint score cost another −2.5, and that loss is my design, not the paper's.** It was normalised by the
+  number of positives, so the score loss came out about 4× weaker than base's obj + cls (0.7 vs 2.5 at the end). The
+  box loss also treated all 13 positives per gt equally (IoU loss 2.8 vs 2.1 early). Fix: `tal_weighted` (YOLOX #31)
+  weights each positive's box loss by t̂ and normalises by Σt̂.
+- The eval already keeps boxes down to 0.001 confidence, so the recall drop is real, not a threshold cut.
+- **Cost:** TAL is free. On one 4090 a head step takes 16.6 ms with SimOTA, 16.7 ms with TAL and 17.0 ms with the joint
+  score (B 16, 640 px, 40 gts per image). Most of tonight's hosts ran 2–3× slower than the morning's, which explains
+  the long runs.
+- **Next:** talw (weighted joint score), talstal2 (plain TAL + STAL) and talwstal (both fixes together).

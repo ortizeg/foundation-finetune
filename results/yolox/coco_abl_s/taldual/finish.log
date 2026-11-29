@@ -1,0 +1,8 @@
+COCO PREP DONE 2026-11-28T23:43:51Z
+COCO ARM START taldual opts 'tal 1 tal_joint 1 dual_head 1' 2026-11-28T23:43:55Z
+train start 2026-11-28T23:43:55Z run coco_taldual gpus 8 bpg 16 resume -c /workspace/o365.pth
+train exit 0 2026-11-29T01:45:03Z
+COCO EVAL taldual eval_o2o:  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.358 2026-11-29T01:47:19Z
+COCO EVAL taldual eval_o2m:  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.359 2026-11-29T01:48:22Z
+COCO ARM DONE taldual 2026-11-29T01:48:22Z
+COCO ABLATION DONE 2026-11-29T01:48:22Z
