@@ -16,6 +16,7 @@ import torch
 from PIL import Image
 
 MODEL_ID = "openmmlab-community/mm_grounding_dino_base_all"
+MODEL_REVISION = "b32293f50a56f7218d9f73ff940ffb9eba84d63c"  # the weights every run here started from
 # Same phrasing as object-detection-eval's zero-shot Grounding-DINO row, in merged5 id order.
 PHRASES = ["basketball player", "basketball", "referee", "basketball hoop", "jersey number"]
 TEXT = ". ".join(PHRASES) + "."
