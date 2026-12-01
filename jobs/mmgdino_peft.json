@@ -1,0 +1,15 @@
+{
+  "slug": "mmgdino",
+  "arm": "peft",
+  "train_args": ["--epochs", "40", "--bs", "4", "--accum", "1"],
+  "deps": ["transformers==4.57.3", "scipy==1.17.1", "pycocotools==2.0.11"],
+  "image": "pytorch/pytorch:2.5.1-cuda12.4-cudnn9-devel",
+  "disk_gb": 80,
+  "offer_query": "gpu_name=RTX_A6000 num_gpus=1 rentable=true verified=true reliability>0.97 inet_down>200 cuda_max_good>=12.4 disk_space>=80",
+  "max_usd_per_hour": 0.8,
+  "download_gb": 10,
+  "upload_gb": 1,
+  "heartbeat_seconds": 300,
+  "full": {"ttl_minutes": 240, "reserve_minutes": 20, "expected_minutes": [100, 150]},
+  "smoke": {"ttl_minutes": 60, "reserve_minutes": 10, "expected_minutes": [20, 35], "train_args": ["--epochs", "2"]}
+}

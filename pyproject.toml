@@ -1,0 +1,22 @@
+# Tooling for the code that runs on this machine: jobs/ and its tests. The model
+# adapters under models/ run on GPU boxes against each upstream's own pins.
+[project]
+name = "foundation-finetune"
+version = "0.0.0"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 110
+include = ["jobs/**/*.py", "tests/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+files = ["jobs"]
+strict = true
+mypy_path = "jobs"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["jobs"]

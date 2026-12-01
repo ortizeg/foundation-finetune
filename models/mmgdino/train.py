@@ -29,7 +29,16 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).parent))
-from mmgd import MODEL_ID, CocoDet, coco_map, collate, patch_hf_loss, predict_split, text_inputs  # noqa: E402
+from mmgd import (  # noqa: E402
+    MODEL_ID,
+    MODEL_REVISION,
+    CocoDet,
+    coco_map,
+    collate,
+    patch_hf_loss,
+    predict_split,
+    text_inputs,
+)
 
 
 def log(f, **kw) -> None:
@@ -77,8 +86,8 @@ def main() -> None:
     from transformers import AutoTokenizer, MMGroundingDinoForObjectDetection
 
     patch_hf_loss()
-    tok = AutoTokenizer.from_pretrained(MODEL_ID)
-    model = MMGroundingDinoForObjectDetection.from_pretrained(MODEL_ID)
+    tok = AutoTokenizer.from_pretrained(MODEL_ID, revision=MODEL_REVISION)
+    model = MMGroundingDinoForObjectDetection.from_pretrained(MODEL_ID, revision=MODEL_REVISION)
     model.config.auxiliary_loss = True
     model.to(dev)
 
