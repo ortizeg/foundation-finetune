@@ -61,6 +61,11 @@ if args[:2] == ["search", "offers"]:
         {{"id": 1, "gpu_name": "RTX A6000", "dph_total": 0.45, "inet_down_cost": 0.01, "geolocation": "US"}},
         {{"id": 3, "gpu_name": "RTX A6000", "dph_total": 9.00, "geolocation": "US"}},
     ]))
+elif args[:2] == ["set", "api-key"]:
+    (root / "key").write_text(args[2])
+elif args[:2] == ["show", "user"]:
+    ok = (root / "key").read_text() == "good"
+    print(json.dumps({{"credit": 12.5}} if ok else {{"error": True, "msg": "Invalid user key"}}))
 elif args[:2] == ["show", "instances"]:
     rented = root / "rented.json"
     if (root / "blind").exists():
@@ -249,6 +254,21 @@ def first_run(world: World, step: str, answer: str) -> subprocess.CompletedProce
     env = dict(os.environ, FFM_CONFIG=str(config), FFM_PYTHON=sys.executable)
     cmd = ["bash", str(world.repo / "jobs/first_run.sh"), step]
     return subprocess.run(cmd, env=env, input=answer, capture_output=True, text=True, timeout=90, check=False)
+
+
+@pytest.mark.skipif(not shutil.which("uv"), reason="needs uv")
+@pytest.mark.parametrize(
+    ("key", "code", "says"), [("good", 0, "credit: $12.50"), ("bad", 1, "rejected the key")]
+)
+def test_first_run_key_step_through_uv(world: World, key: str, code: int, says: str) -> None:
+    # No FFM_PYTHON: the script has to drive the real uv, as it does on the mini.
+    env = {k: v for k, v in os.environ.items() if k != "FFM_PYTHON"}
+    done = subprocess.run(
+        ["bash", str(world.repo / "jobs/first_run.sh"), "key"],
+        env=env, input=key + "\n", capture_output=True, text=True, timeout=90, check=False,
+    )  # fmt: skip
+    assert done.returncode == code, done.stdout + done.stderr
+    assert says in done.stdout + done.stderr
 
 
 def test_first_run_rents_nothing_without_the_typed_word(world: World) -> None:

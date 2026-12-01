@@ -2,6 +2,7 @@
 # Every step of the first run, one subcommand each, in this order:
 #
 #   mini    jobs/first_run.sh tools                    install gcloud, sign in, store the vast.ai key
+#   mini    jobs/first_run.sh key                      only replace the vast.ai key
 #   mini    jobs/first_run.sh gcs PROJECT BUCKET       create the bucket and signing account
 #   laptop  jobs/first_run.sh data BUCKET [DATASET]    upload the data, test labels removed
 #   mini    jobs/first_run.sh check                    dry runs: rents nothing
@@ -26,7 +27,7 @@ py() {
   if [ -n "${FFM_PYTHON:-}" ]; then
     "$FFM_PYTHON" "$@"
   elif command -v uv >/dev/null; then
-    uv run --no-project --python 3.12 "$@"
+    uv run --no-project --python 3.12 python "$@"
   else
     python3 "$@"
   fi
@@ -49,12 +50,23 @@ tools() {
   need brew "install Homebrew first"
   need uv "brew install uv"
   command -v gcloud >/dev/null || brew install --cask gcloud-cli
-  gcloud auth login
+  [ -n "$(gcloud config get-value account 2>/dev/null)" ] || gcloud auth login
+  key
+}
+
+key() {
+  local value reply
   printf 'vast.ai API key (https://cloud.vast.ai/manage-keys/, input hidden): '
-  read -rs KEY && echo
-  [ -n "$KEY" ] || die "no key entered"
-  vast set api-key "$KEY" >/dev/null
-  vast show user --raw | py -c 'import json, sys; print("vast credit: $%.2f" % json.load(sys.stdin)["credit"])'
+  read -rs value && echo
+  [ -n "$value" ] || die "no key entered"
+  vast set api-key "$value" >/dev/null
+  reply=$(vast show user --raw 2>&1) || true
+  printf '%s' "$reply" | py -c 'import json, sys
+try:
+    print("vast.ai accepted the key; credit: $%.2f" % json.load(sys.stdin)["credit"])
+except (ValueError, KeyError, TypeError):
+    sys.exit(1)' || die "vast.ai rejected the key: ${reply:0:200}
+Create a new API key on that page, copy it when it is shown, and run: jobs/first_run.sh key"
   echo "Now check on https://cloud.vast.ai/billing/ that auto top-up (auto-billing) is OFF."
 }
 
@@ -171,6 +183,7 @@ status() {
 
 case ${1:-} in
   tools) tools ;;
+  key) key ;;
   gcs) shift && gcs "$@" ;;
   data) shift && data "$@" ;;
   check) check ;;
@@ -178,5 +191,5 @@ case ${1:-} in
   full) launch full ;;
   status) status ;;
   _go) shift && load && py jobs/launch.py --seed "$SEED" "$@" --go ;;
-  *) sed -n '2,14p' jobs/first_run.sh && exit 2 ;;
+  *) sed -n '2,13p' jobs/first_run.sh && exit 2 ;;
 esac
