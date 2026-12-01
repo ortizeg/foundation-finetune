@@ -1,0 +1,278 @@
+loading annotations into memory...
+Done (t=0.25s)
+creating index...
+index created!
+2026-11-27 23:05:27.803 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.0.weight in checkpoint is torch.Size([80, 192, 1, 1]), while shape of head.cls_preds.0.weight in model is torch.Size([5, 192, 1, 1]).
+2026-11-27 23:05:27.803 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.0.bias in checkpoint is torch.Size([80]), while shape of head.cls_preds.0.bias in model is torch.Size([5]).
+2026-11-27 23:05:27.803 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.1.weight in checkpoint is torch.Size([80, 192, 1, 1]), while shape of head.cls_preds.1.weight in model is torch.Size([5, 192, 1, 1]).
+2026-11-27 23:05:27.803 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.1.bias in checkpoint is torch.Size([80]), while shape of head.cls_preds.1.bias in model is torch.Size([5]).
+2026-11-27 23:05:27.803 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.2.weight in checkpoint is torch.Size([80, 192, 1, 1]), while shape of head.cls_preds.2.weight in model is torch.Size([5, 192, 1, 1]).
+2026-11-27 23:05:27.803 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.2.bias in checkpoint is torch.Size([80]), while shape of head.cls_preds.2.bias in model is torch.Size([5]).
+/workspace/YOLOX/tools/perf/bench_step.py:97: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  losses.append(float(loss))
+2026-11-27 23:13:08.617 +00:00 | INFO     | __main__:main:171 - baseline                                    269.6 ms/iter  
+2026-11-27 23:13:08.911 +00:00 | ERROR    | __main__:main:150 - set 'nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,ddp_bucket_view,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync,anno_cache,head_nosync,worker_cv2_threads,host_label_counts,lean_ckpt,fused_optim_amp,iou_nosync,dense_loss,log_onesync' failed
+Traceback (most recent call last):
+
+  File "/workspace/YOLOX/tools/perf/bench_step.py", line 181, in <module>
+    main()
+    └ <function main at 0x7f10013749a0>
+
+> File "/workspace/YOLOX/tools/perf/bench_step.py", line 148, in main
+    losses, times, final = run_set(exp, spec, init_sd, batches, a.iters, a.warmup, sizes, a.check)
+    │       │              │       │    │     │        │        │ │      │ │       │      │ └ False
+    │       │              │       │    │     │        │        │ │      │ │       │      └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        │        │ │      │ │       └ [640, 864, 736, 960, 832, 704, 928, 800, 672, 896, 768]
+    │       │              │       │    │     │        │        │ │      │ └ 110
+    │       │              │       │    │     │        │        │ │      └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        │        │ └ 220
+    │       │              │       │    │     │        │        └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        └ [(tensor([[[[114., 114., 114.,  ..., 114., 114., 114.],
+    │       │              │       │    │     │                    [114., 114., 114.,  ..., 114., 114., 114.],
+    │       │              │       │    │     │                    [114....
+    │       │              │       │    │     └ OrderedDict([('backbone.backbone.stem.conv.conv.weight', tensor([[[[-3.7029e-04, -8.9043e-03,  3.0733e-02],
+    │       │              │       │    │                 [ 3.660...
+    │       │              │       │    └ 'nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_tr...
+    │       │              │       └ ╒══════════════════════╤═════════════════════════════════════════════════════════════════════════════════════════════════════...
+    │       │              └ <function run_set at 0x7f10be1149a0>
+    │       └ [0.21688703447580338, 0.21440348587930202, 0.22465399652719498, 0.20590108260512352, 0.22176017984747887, 0.22186130844056606...
+    └ [8.841950416564941, 8.822216033935547, 5.597650527954102, 5.17012882232666, 5.479617118835449, 4.803893089294434, 4.754511356...
+
+  File "/workspace/YOLOX/tools/perf/bench_step.py", line 61, in run_set
+    opt = apply_flag(opt, exp)
+          │          │    └ ╒══════════════════════╤═════════════════════════════════════════════════════════════════════════════════════════════════════...
+          │          └ AdamW (
+          │            Parameter Group 0
+          │                amsgrad: False
+          │                betas: (0.9, 0.999)
+          │                capturable: False
+          │                decoupled_weight_decay: True
+          │             ...
+          └ <function apply_flag at 0x7f0fd410e5c0>
+
+  File "/workspace/YOLOX/yolox/utils/fused_optim.py", line 134, in apply_flag
+    new = rebuild_fused(optimizer, require_cuda)
+          │             │          └ True
+          │             └ AdamW (
+          │               Parameter Group 0
+          │                   amsgrad: False
+          │                   betas: (0.9, 0.999)
+          │                   capturable: False
+          │                   decoupled_weight_decay: True
+          │                ...
+          └ <function rebuild_fused at 0x7f0fd410e480>
+
+  File "/workspace/YOLOX/yolox/utils/fused_optim.py", line 115, in rebuild_fused
+    new = type(optimizer)(groups, **defaults)
+               │          │         └ {'lr': 0, 'betas': (0.9, 0.999), 'eps': 1e-08, 'weight_decay': 0.0, 'amsgrad': False, 'maximize': False, 'foreach': False, 'c...
+               │          └ [{'params': [Parameter containing:
+               │            tensor([1.0370, 1.7359, 0.9704, 1.4169, 1.8048, 1.6885, 1.4775, 2.0027, 1.8297,
+               │                    1....
+               └ AdamW (
+                 Parameter Group 0
+                     amsgrad: False
+                     betas: (0.9, 0.999)
+                     capturable: False
+                     decoupled_weight_decay: True
+                  ...
+
+TypeError: AdamW.__init__() got an unexpected keyword argument 'decoupled_weight_decay'
+2026-11-27 23:13:13.838 +00:00 | ERROR    | __main__:main:150 - set 'nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,ddp_bucket_view,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync,anno_cache,head_nosync,worker_cv2_threads,host_label_counts,lean_ckpt,fused_optim_amp,iou_nosync,dense_loss,log_onesync,cuda_graphs' failed
+Traceback (most recent call last):
+
+  File "/workspace/YOLOX/tools/perf/bench_step.py", line 181, in <module>
+    main()
+    └ <function main at 0x7f10013749a0>
+
+> File "/workspace/YOLOX/tools/perf/bench_step.py", line 148, in main
+    losses, times, final = run_set(exp, spec, init_sd, batches, a.iters, a.warmup, sizes, a.check)
+    │       │              │       │    │     │        │        │ │      │ │       │      │ └ False
+    │       │              │       │    │     │        │        │ │      │ │       │      └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        │        │ │      │ │       └ [640, 864, 736, 960, 832, 704, 928, 800, 672, 896, 768]
+    │       │              │       │    │     │        │        │ │      │ └ 110
+    │       │              │       │    │     │        │        │ │      └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        │        │ └ 220
+    │       │              │       │    │     │        │        └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        └ [(tensor([[[[114., 114., 114.,  ..., 114., 114., 114.],
+    │       │              │       │    │     │                    [114., 114., 114.,  ..., 114., 114., 114.],
+    │       │              │       │    │     │                    [114....
+    │       │              │       │    │     └ OrderedDict([('backbone.backbone.stem.conv.conv.weight', tensor([[[[-3.7029e-04, -8.9043e-03,  3.0733e-02],
+    │       │              │       │    │                 [ 3.660...
+    │       │              │       │    └ 'nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_tr...
+    │       │              │       └ ╒══════════════════════╤═════════════════════════════════════════════════════════════════════════════════════════════════════...
+    │       │              └ <function run_set at 0x7f10be1149a0>
+    │       └ [0.21688703447580338, 0.21440348587930202, 0.22465399652719498, 0.20590108260512352, 0.22176017984747887, 0.22186130844056606...
+    └ [8.841950416564941, 8.822216033935547, 5.597650527954102, 5.17012882232666, 5.479617118835449, 4.803893089294434, 4.754511356...
+
+  File "/workspace/YOLOX/tools/perf/bench_step.py", line 61, in run_set
+    opt = apply_flag(opt, exp)
+          │          │    └ ╒══════════════════════╤═════════════════════════════════════════════════════════════════════════════════════════════════════...
+          │          └ AdamW (
+          │            Parameter Group 0
+          │                amsgrad: False
+          │                betas: (0.9, 0.999)
+          │                capturable: False
+          │                decoupled_weight_decay: True
+          │             ...
+          └ <function apply_flag at 0x7f0fd410e5c0>
+
+  File "/workspace/YOLOX/yolox/utils/fused_optim.py", line 134, in apply_flag
+    new = rebuild_fused(optimizer, require_cuda)
+          │             │          └ True
+          │             └ AdamW (
+          │               Parameter Group 0
+          │                   amsgrad: False
+          │                   betas: (0.9, 0.999)
+          │                   capturable: False
+          │                   decoupled_weight_decay: True
+          │                ...
+          └ <function rebuild_fused at 0x7f0fd410e480>
+
+  File "/workspace/YOLOX/yolox/utils/fused_optim.py", line 115, in rebuild_fused
+    new = type(optimizer)(groups, **defaults)
+               │          │         └ {'lr': 0, 'betas': (0.9, 0.999), 'eps': 1e-08, 'weight_decay': 0.0, 'amsgrad': False, 'maximize': False, 'foreach': False, 'c...
+               │          └ [{'params': [Parameter containing:
+               │            tensor([1.0370, 1.7359, 0.9704, 1.4169, 1.8048, 1.6885, 1.4775, 2.0027, 1.8297,
+               │                    1....
+               └ AdamW (
+                 Parameter Group 0
+                     amsgrad: False
+                     betas: (0.9, 0.999)
+                     capturable: False
+                     decoupled_weight_decay: True
+                  ...
+
+TypeError: AdamW.__init__() got an unexpected keyword argument 'decoupled_weight_decay'
+2026-11-27 23:13:18.293 +00:00 | ERROR    | __main__:main:150 - set 'nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,ddp_bucket_view,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync,anno_cache,head_nosync,worker_cv2_threads,host_label_counts,lean_ckpt,fused_optim_amp,iou_nosync,dense_loss,log_onesync' failed
+Traceback (most recent call last):
+
+  File "/workspace/YOLOX/tools/perf/bench_step.py", line 181, in <module>
+    main()
+    └ <function main at 0x7f10013749a0>
+
+> File "/workspace/YOLOX/tools/perf/bench_step.py", line 148, in main
+    losses, times, final = run_set(exp, spec, init_sd, batches, a.iters, a.warmup, sizes, a.check)
+    │       │              │       │    │     │        │        │ │      │ │       │      │ └ False
+    │       │              │       │    │     │        │        │ │      │ │       │      └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        │        │ │      │ │       └ [640, 864, 736, 960, 832, 704, 928, 800, 672, 896, 768]
+    │       │              │       │    │     │        │        │ │      │ └ 110
+    │       │              │       │    │     │        │        │ │      └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        │        │ └ 220
+    │       │              │       │    │     │        │        └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        └ [(tensor([[[[114., 114., 114.,  ..., 114., 114., 114.],
+    │       │              │       │    │     │                    [114., 114., 114.,  ..., 114., 114., 114.],
+    │       │              │       │    │     │                    [114....
+    │       │              │       │    │     └ OrderedDict([('backbone.backbone.stem.conv.conv.weight', tensor([[[[-3.7029e-04, -8.9043e-03,  3.0733e-02],
+    │       │              │       │    │                 [ 3.660...
+    │       │              │       │    └ 'nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_tr...
+    │       │              │       └ ╒══════════════════════╤═════════════════════════════════════════════════════════════════════════════════════════════════════...
+    │       │              └ <function run_set at 0x7f10be1149a0>
+    │       └ [0.21688703447580338, 0.21440348587930202, 0.22465399652719498, 0.20590108260512352, 0.22176017984747887, 0.22186130844056606...
+    └ [8.841950416564941, 8.822216033935547, 5.597650527954102, 5.17012882232666, 5.479617118835449, 4.803893089294434, 4.754511356...
+
+  File "/workspace/YOLOX/tools/perf/bench_step.py", line 61, in run_set
+    opt = apply_flag(opt, exp)
+          │          │    └ ╒══════════════════════╤═════════════════════════════════════════════════════════════════════════════════════════════════════...
+          │          └ AdamW (
+          │            Parameter Group 0
+          │                amsgrad: False
+          │                betas: (0.9, 0.999)
+          │                capturable: False
+          │                decoupled_weight_decay: True
+          │             ...
+          └ <function apply_flag at 0x7f0fd410e5c0>
+
+  File "/workspace/YOLOX/yolox/utils/fused_optim.py", line 134, in apply_flag
+    new = rebuild_fused(optimizer, require_cuda)
+          │             │          └ True
+          │             └ AdamW (
+          │               Parameter Group 0
+          │                   amsgrad: False
+          │                   betas: (0.9, 0.999)
+          │                   capturable: False
+          │                   decoupled_weight_decay: True
+          │                ...
+          └ <function rebuild_fused at 0x7f0fd410e480>
+
+  File "/workspace/YOLOX/yolox/utils/fused_optim.py", line 115, in rebuild_fused
+    new = type(optimizer)(groups, **defaults)
+               │          │         └ {'lr': 0, 'betas': (0.9, 0.999), 'eps': 1e-08, 'weight_decay': 0.0, 'amsgrad': False, 'maximize': False, 'foreach': False, 'c...
+               │          └ [{'params': [Parameter containing:
+               │            tensor([1.0370, 1.7359, 0.9704, 1.4169, 1.8048, 1.6885, 1.4775, 2.0027, 1.8297,
+               │                    1....
+               └ AdamW (
+                 Parameter Group 0
+                     amsgrad: False
+                     betas: (0.9, 0.999)
+                     capturable: False
+                     decoupled_weight_decay: True
+                  ...
+
+TypeError: AdamW.__init__() got an unexpected keyword argument 'decoupled_weight_decay'
+2026-11-27 23:13:22.761 +00:00 | ERROR    | __main__:main:150 - set 'nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,ddp_bucket_view,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync,anno_cache,head_nosync,worker_cv2_threads,host_label_counts,lean_ckpt,fused_optim_amp,iou_nosync,dense_loss,log_onesync,cuda_graphs' failed
+Traceback (most recent call last):
+
+  File "/workspace/YOLOX/tools/perf/bench_step.py", line 181, in <module>
+    main()
+    └ <function main at 0x7f10013749a0>
+
+> File "/workspace/YOLOX/tools/perf/bench_step.py", line 148, in main
+    losses, times, final = run_set(exp, spec, init_sd, batches, a.iters, a.warmup, sizes, a.check)
+    │       │              │       │    │     │        │        │ │      │ │       │      │ └ False
+    │       │              │       │    │     │        │        │ │      │ │       │      └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        │        │ │      │ │       └ [640, 864, 736, 960, 832, 704, 928, 800, 672, 896, 768]
+    │       │              │       │    │     │        │        │ │      │ └ 110
+    │       │              │       │    │     │        │        │ │      └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        │        │ └ 220
+    │       │              │       │    │     │        │        └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        └ [(tensor([[[[114., 114., 114.,  ..., 114., 114., 114.],
+    │       │              │       │    │     │                    [114., 114., 114.,  ..., 114., 114., 114.],
+    │       │              │       │    │     │                    [114....
+    │       │              │       │    │     └ OrderedDict([('backbone.backbone.stem.conv.conv.weight', tensor([[[[-3.7029e-04, -8.9043e-03,  3.0733e-02],
+    │       │              │       │    │                 [ 3.660...
+    │       │              │       │    └ 'nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_tr...
+    │       │              │       └ ╒══════════════════════╤═════════════════════════════════════════════════════════════════════════════════════════════════════...
+    │       │              └ <function run_set at 0x7f10be1149a0>
+    │       └ [0.21688703447580338, 0.21440348587930202, 0.22465399652719498, 0.20590108260512352, 0.22176017984747887, 0.22186130844056606...
+    └ [8.841950416564941, 8.822216033935547, 5.597650527954102, 5.17012882232666, 5.479617118835449, 4.803893089294434, 4.754511356...
+
+  File "/workspace/YOLOX/tools/perf/bench_step.py", line 61, in run_set
+    opt = apply_flag(opt, exp)
+          │          │    └ ╒══════════════════════╤═════════════════════════════════════════════════════════════════════════════════════════════════════...
+          │          └ AdamW (
+          │            Parameter Group 0
+          │                amsgrad: False
+          │                betas: (0.9, 0.999)
+          │                capturable: False
+          │                decoupled_weight_decay: True
+          │             ...
+          └ <function apply_flag at 0x7f0fd410e5c0>
+
+  File "/workspace/YOLOX/yolox/utils/fused_optim.py", line 134, in apply_flag
+    new = rebuild_fused(optimizer, require_cuda)
+          │             │          └ True
+          │             └ AdamW (
+          │               Parameter Group 0
+          │                   amsgrad: False
+          │                   betas: (0.9, 0.999)
+          │                   capturable: False
+          │                   decoupled_weight_decay: True
+          │                ...
+          └ <function rebuild_fused at 0x7f0fd410e480>
+
+  File "/workspace/YOLOX/yolox/utils/fused_optim.py", line 115, in rebuild_fused
+    new = type(optimizer)(groups, **defaults)
+               │          │         └ {'lr': 0, 'betas': (0.9, 0.999), 'eps': 1e-08, 'weight_decay': 0.0, 'amsgrad': False, 'maximize': False, 'foreach': False, 'c...
+               │          └ [{'params': [Parameter containing:
+               │            tensor([1.0370, 1.7359, 0.9704, 1.4169, 1.8048, 1.6885, 1.4775, 2.0027, 1.8297,
+               │                    1....
+               └ AdamW (
+                 Parameter Group 0
+                     amsgrad: False
+                     betas: (0.9, 0.999)
+                     capturable: False
+                     decoupled_weight_decay: True
+                  ...
+
+TypeError: AdamW.__init__() got an unexpected keyword argument 'decoupled_weight_decay'

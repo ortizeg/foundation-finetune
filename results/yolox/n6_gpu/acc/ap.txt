@@ -1,0 +1,12 @@
+N6 s0 last  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.620
+N6 s0 2026-11-27 21:52:15.634 +00:00 | INFO     | yolox.core.trainer:after_train:311 - Training of experiment is done and the best AP is 61.98
+V s0 last  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.621
+V s0 2026-11-27 21:52:23.843 +00:00 | INFO     | yolox.core.trainer:after_train:311 - Training of experiment is done and the best AP is 62.07
+N6 s1 last  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.611
+N6 s1 2026-11-27 21:54:27.923 +00:00 | INFO     | yolox.core.trainer:after_train:311 - Training of experiment is done and the best AP is 61.56
+V s1 last  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.608
+V s1 2026-11-27 21:54:38.407 +00:00 | INFO     | yolox.core.trainer:after_train:311 - Training of experiment is done and the best AP is 61.65
+N6 s2 last  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.614
+N6 s2 2026-11-27 21:56:36.578 +00:00 | INFO     | yolox.core.trainer:after_train:311 - Training of experiment is done and the best AP is 61.41
+V s2 last  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.602
+V s2 2026-11-27 21:56:50.545 +00:00 | INFO     | yolox.core.trainer:after_train:311 - Training of experiment is done and the best AP is 61.28

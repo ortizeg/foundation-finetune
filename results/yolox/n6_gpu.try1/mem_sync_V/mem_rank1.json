@@ -1,0 +1,12 @@
+{
+ "rank": 1,
+ "iters_done": 15,
+ "mem_cap_gb": null,
+ "oom": false,
+ "error": null,
+ "device": "cuda:1",
+ "device_name": "NVIDIA GeForce RTX 4090",
+ "total_gib": 23.59674072265625,
+ "max_allocated_gib": 9.590842723846436,
+ "max_reserved_gib": 10.43359375
+}

@@ -1,0 +1,224 @@
+{
+ "meta": {
+  "warmup": 30,
+  "planned_iters": 20,
+  "complete": true,
+  "rank": 0,
+  "torch": "2.5.1+cu124",
+  "perf": [
+   "anno_cache",
+   "async_ckpt",
+   "channels_last",
+   "class_map",
+   "cls_cost_algebra",
+   "cv_flip",
+   "ddp_bucket_view",
+   "decode_reuse",
+   "ema_foreach",
+   "eval_amp",
+   "eval_persistent",
+   "fast_anno",
+   "focus_conv",
+   "fused_optim",
+   "fused_optim_amp",
+   "head_nosync",
+   "host_label_counts",
+   "hsv_lut",
+   "hwc_transport",
+   "int_indices",
+   "int_mixup",
+   "lean_ckpt",
+   "no_empty_cache",
+   "nondeterministic",
+   "preproc_nopad",
+   "resize_nosync",
+   "simota_batch",
+   "simota_nosync",
+   "skip_noop_resize",
+   "sppf",
+   "uint8_transport",
+   "worker_cv2_threads"
+  ],
+  "world_size": 1,
+  "argv": [
+   "/workspace/YOLOX/tools/train.py",
+   "-f",
+   "exps/perf/yolox_m_objects365_pretrain.py",
+   "-expn",
+   "audit_sync",
+   "-d",
+   "8",
+   "-b",
+   "128",
+   "--fp16",
+   "-c",
+   "/workspace/o365_best.pth",
+   "--logger",
+   "tensorboard",
+   "data_num_workers",
+   "8",
+   "eval_interval",
+   "1000",
+   "perf",
+   "nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,ddp_bucket_view,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync,anno_cache,decode_reuse,head_nosync,worker_cv2_threads,host_label_counts,lean_ckpt,fused_optim_amp"
+  ],
+  "iters_audited": 20
+ },
+ "total_syncs_per_iter": 3.5,
+ "sites": {
+  "yolox/core/trainer.py:169 train_one_iter -> _engine_run_backward": {
+   "count": 40,
+   "iters_seen": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "stage": "backward",
+   "message": "called a synchronizing CUDA operation (Triggered internally at ../c10/cuda/CUDAFunctions.cpp:150.)",
+   "leaf": "/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py:825 _engine_run_backward: return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass",
+   "stack": [
+    "yolox/core/trainer.py:169 train_one_iter: self.scaler.scale(loss).backward()",
+    "yolox/core/trainer.py:138 train_in_iter: self.train_one_iter()",
+    "yolox/core/trainer.py:126 train_in_epoch: self.train_in_iter()",
+    "yolox/core/trainer.py:115 train: self.train_in_epoch()",
+    "tools/train.py:136 main: trainer.train()",
+    "yolox/core/launch.py:151 _distributed_worker: main_func(*args)",
+    "<string>:1 <module>: "
+   ],
+   "count_per_iter": 2.0
+  },
+  "yolox/models/yolo_head.py:629 get_targets_batched": {
+   "count": 20,
+   "iters_seen": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "stage": "forward/head/head_targets",
+   "message": "called a synchronizing CUDA operation (Triggered internally at ../c10/cuda/CUDAFunctions.cpp:150.)",
+   "leaf": "yolox/models/yolo_head.py:629 get_targets_batched: fg_idx = fg_flat.nonzero().squeeze(1)",
+   "stack": [
+    "yolox/models/yolo_head.py:629 get_targets_batched: fg_idx = fg_flat.nonzero().squeeze(1)",
+    "yolox/models/yolo_head.py:344 get_losses: num_gts) = self.get_targets_batched(",
+    "yolox/models/yolo_head.py:203 forward: return self.get_losses(",
+    "yolox/models/yolox.py:38 forward: loss, iou_loss, conf_loss, cls_loss, l1_loss, num_fg = self.head(",
+    "yolox/core/trainer.py:163 train_one_iter: outputs = self.model(inps, targets)",
+    "yolox/core/trainer.py:138 train_in_iter: self.train_one_iter()",
+    "yolox/core/trainer.py:126 train_in_epoch: self.train_in_iter()",
+    "yolox/core/trainer.py:115 train: self.train_in_epoch()"
+   ],
+   "count_per_iter": 1.0
+  },
+  "yolox/core/trainer.py:371 <listcomp> -> __format__": {
+   "count": 4,
+   "iters_seen": [
+    19
+   ],
+   "stage": "log",
+   "message": "called a synchronizing CUDA operation (Triggered internally at ../c10/cuda/CUDAFunctions.cpp:150.)",
+   "leaf": "/opt/conda/lib/python3.11/site-packages/torch/_tensor.py:1052 __format__: return self.item().__format__(format_spec)",
+   "stack": [
+    "yolox/core/trainer.py:371 <listcomp>: [\"{}: {:.1f}\".format(k, v.latest) for k, v in loss_meter.items()]",
+    "yolox/core/trainer.py:371 _log_iter: [\"{}: {:.1f}\".format(k, v.latest) for k, v in loss_meter.items()]",
+    "yolox/core/trainer.py:349 after_iter: self._log_iter()",
+    "yolox/core/trainer.py:139 train_in_iter: self.after_iter()",
+    "yolox/core/trainer.py:126 train_in_epoch: self.train_in_iter()",
+    "yolox/core/trainer.py:115 train: self.train_in_epoch()",
+    "tools/train.py:136 main: trainer.train()",
+    "yolox/core/launch.py:151 _distributed_worker: main_func(*args)"
+   ],
+   "count_per_iter": 0.2
+  },
+  "yolox/core/trainer.py:397 _log_iter -> _prepare_pytorch": {
+   "count": 4,
+   "iters_seen": [
+    19
+   ],
+   "stage": "log",
+   "message": "called a synchronizing CUDA operation (Triggered internally at ../c10/cuda/CUDAFunctions.cpp:150.)",
+   "leaf": "/opt/conda/lib/python3.11/site-packages/torch/utils/tensorboard/_convert_np.py:33 _prepare_pytorch: x = x.detach().cpu().numpy()",
+   "stack": [
+    "yolox/core/trainer.py:397 _log_iter: self.tblogger.add_scalar(",
+    "yolox/core/trainer.py:349 after_iter: self._log_iter()",
+    "yolox/core/trainer.py:139 train_in_iter: self.after_iter()",
+    "yolox/core/trainer.py:126 train_in_epoch: self.train_in_iter()",
+    "yolox/core/trainer.py:115 train: self.train_in_epoch()",
+    "tools/train.py:136 main: trainer.train()",
+    "yolox/core/launch.py:151 _distributed_worker: main_func(*args)",
+    "<string>:1 <module>: "
+   ],
+   "count_per_iter": 0.2
+  },
+  "yolox/core/trainer.py:136 train_in_iter -> set_sync_debug_mode": {
+   "count": 1,
+   "iters_seen": [
+    -1
+   ],
+   "stage": null,
+   "message": "Synchronization debug mode is a prototype feature and does not yet detect all synchronizing operations (Triggered internally at ../torch/csrc/cuda/Module.cpp:886.)",
+   "leaf": "/opt/conda/lib/python3.11/site-packages/torch/cuda/__init__.py:1036 set_sync_debug_mode: torch._C._cuda_set_sync_debug_mode(debug_mode)",
+   "stack": [
+    "yolox/core/trainer.py:136 train_in_iter: audit.iter_start()",
+    "yolox/core/trainer.py:126 train_in_epoch: self.train_in_iter()",
+    "yolox/core/trainer.py:115 train: self.train_in_epoch()",
+    "tools/train.py:136 main: trainer.train()",
+    "yolox/core/launch.py:151 _distributed_worker: main_func(*args)",
+    "<string>:1 <module>: "
+   ],
+   "count_per_iter": 0.05
+  },
+  "yolox/core/trainer.py:140 train_in_iter -> set_sync_debug_mode": {
+   "count": 1,
+   "iters_seen": [
+    19
+   ],
+   "stage": null,
+   "message": "Synchronization debug mode is a prototype feature and does not yet detect all synchronizing operations (Triggered internally at ../torch/csrc/cuda/Module.cpp:886.)",
+   "leaf": "/opt/conda/lib/python3.11/site-packages/torch/cuda/__init__.py:1036 set_sync_debug_mode: torch._C._cuda_set_sync_debug_mode(debug_mode)",
+   "stack": [
+    "yolox/core/trainer.py:140 train_in_iter: if audit is not None and audit.iter_end(self.iter + 1 == self.max_iter):",
+    "yolox/core/trainer.py:126 train_in_epoch: self.train_in_iter()",
+    "yolox/core/trainer.py:115 train: self.train_in_epoch()",
+    "tools/train.py:136 main: trainer.train()",
+    "yolox/core/launch.py:151 _distributed_worker: main_func(*args)",
+    "<string>:1 <module>: "
+   ],
+   "count_per_iter": 0.05
+  }
+ },
+ "other_warnings": {}
+}

@@ -64,12 +64,19 @@ def main() -> None:
     p.add_argument("--exp", default=str(HERE / "yolox_m_basketball_merged5_adamw.py"))
     p.add_argument("--conf", type=float, default=0.01)
     p.add_argument("--nms", type=float, default=0.45)
+    p.add_argument("--opts", nargs="*", default=[], help="exp options of the arm, e.g. dual_head 1 infer_o2o 1 "
+                   "(head options must match the checkpoint; score the NMS-free o2o branch with --nms 1.0)")
+    p.add_argument("--raw", help="also save every pre-NMS candidate (score > 1e-3) as <raw>.npz: per image an array of "
+                   "x1 y1 x2 y2 obj p_0..p_C-1 in original pixels (the ranking metrics in ablation_table.py)")
     a = p.parse_args()
 
     from yolox.exp import get_exp
 
     exp = get_exp(a.exp, None)
+    exp.merge(a.opts)
     model = exp.get_model()
+    if hasattr(exp, "configure_head"):
+        exp.configure_head(model.head)
     sd = torch.load(a.ckpt, map_location="cpu", weights_only=False)
     print("ckpt start_epoch", sd.get("start_epoch"), "best_ap", sd.get("best_ap"), flush=True)  # noqa: T201
     model.load_state_dict(sd["model"])
@@ -78,7 +85,7 @@ def main() -> None:
     model.head.decode_in_inference = True
 
     coco = json.loads((Path(a.data) / a.split / "_annotations.coco.json").read_text())
-    dump = {}
+    dump, raw = {}, {}
     with torch.no_grad():
         for im in coco["images"]:
             img = cv2.imread(str(Path(a.data) / a.split / im["file_name"]))
@@ -88,6 +95,12 @@ def main() -> None:
             obj, clsp = pred[:, 4], pred[:, 5:]
             cid = clsp.argmax(1)
             sc = obj * clsp[np.arange(len(clsp)), cid]
+            if a.raw:
+                keep_r = sc > 1e-3
+                pr = pred[keep_r]
+                bx = np.stack([pr[:, 0] - pr[:, 2] / 2, pr[:, 1] - pr[:, 3] / 2,
+                               pr[:, 0] + pr[:, 2] / 2, pr[:, 1] + pr[:, 3] / 2], 1) / r
+                raw[im["file_name"]] = np.concatenate([bx, pr[:, 4:]], 1).astype(np.float32)
             m = sc > a.conf
             pred, sc, cid = pred[m], sc[m], cid[m]
             cx, cy, bw, bh = pred[:, 0], pred[:, 1], pred[:, 2], pred[:, 3]
@@ -102,6 +115,9 @@ def main() -> None:
                              "class_id": int(cid[i]), "confidence": float(sc[i])})
             dump[im["file_name"]] = dets
     Path(a.out).write_text(json.dumps(dump))
+    if a.raw:
+        names = sorted(raw)
+        np.savez_compressed(a.raw, names=np.array(names), **{f"i{i}": raw[n] for i, n in enumerate(names)})
     print("wrote", a.out, len(dump), "images", sum(map(len, dump.values())), "boxes", flush=True)  # noqa: T201
 
 

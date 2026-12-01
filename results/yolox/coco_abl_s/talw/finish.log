@@ -1,0 +1,15 @@
+COCO PREP DONE 2026-11-29T04:35:20Z
+COCO ARM START talw opts 'tal 1 tal_joint 1 tal_weighted 1' 2026-11-29T04:35:21Z
+train start 2026-11-29T04:35:21Z run coco_talw gpus 8 bpg 16 resume -c /workspace/o365.pth
+train exit 0 2026-11-29T05:38:20Z
+COCO EVAL talw eval:  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.411 2026-11-29T05:39:27Z
+COCO ARM DONE talw 2026-11-29T05:39:27Z
+COCO ABLATION DONE 2026-11-29T05:39:27Z
+COCO ARM START eqfl2 opts 'qfl_cls 1 qfl_norm 1' 2026-11-29T05:45:44Z
+train start 2026-11-29T05:45:45Z run coco_eqfl2 gpus 8 bpg 16 resume -c /workspace/o365.pth
+COCO ARM START eqfl2 opts 'qfl_cls 1 qfl_norm 1' 2026-11-29T05:52:35Z
+train start 2026-11-29T05:52:35Z run coco_eqfl2 gpus 8 bpg 16 resume -c /workspace/o365.pth
+train exit 0 2026-11-29T07:00:24Z
+COCO EVAL eqfl2 eval:  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.351 2026-11-29T07:01:47Z
+COCO ARM DONE eqfl2 2026-11-29T07:01:47Z
+COCO ABLATION DONE 2026-11-29T07:01:47Z

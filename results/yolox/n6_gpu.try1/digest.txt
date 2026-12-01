@@ -1,0 +1,4 @@
+train_time_N6_r1.txt: mean iter_time 0.0 ms over 0 log lines
+train_time_N6_r2.txt: mean iter_time 0.0 ms over 0 log lines
+train_time_V_r1.txt: mean iter_time 0.0 ms over 0 log lines
+train_time_V_r2.txt: mean iter_time 0.0 ms over 0 log lines

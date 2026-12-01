@@ -1,0 +1,34 @@
++ cd /workspace/YOLOX
++ export PYTHONPATH=/workspace/YOLOX
++ PYTHONPATH=/workspace/YOLOX
++ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ RUN=coco_ft_o365_e80
++ BPG=16
++ WORKERS=8
++ SYNC=none
++ GR=gs://YOUR_BUCKET/data/objects365/runs/coco_ft_o365_e80
++ EXP=exps/perf/yolox_m_coco_ft_o365.py
+++ nvidia-smi -L
+++ wc -l
++ NG=8
++ OUT=YOLOX_outputs/coco_ft_o365_e80
++ mkdir -p YOLOX_outputs/coco_ft_o365_e80
++ '[' -s YOLOX_outputs/coco_ft_o365_e80/latest_ckpt.pth ']'
++ '[' none = gcs ']'
++ RESUME=()
++ '[' -n /workspace/o365_best.pth ']'
++ RESUME=(-c "$INIT")
++ '[' -s YOLOX_outputs/coco_ft_o365_e80/latest_ckpt.pth ']'
++ '[' none = gcs ']'
+++ date -u +%FT%TZ
++ echo 'train start 2026-11-27T17:16:13Z run coco_ft_o365_e80 gpus 8 bpg 16 resume -c /workspace/o365_best.pth'
++ python3 -m yolox.tools.train -f exps/perf/yolox_m_coco_ft_o365.py -expn coco_ft_o365_e80 -d 8 -b 128 --fp16 -o -c /workspace/o365_best.pth --logger tensorboard data_num_workers 8 eval_interval 1000 perf nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,ddp_bucket_view,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync,anno_cache,decode_reuse
+++ date +%s
++ RC=0
++ '[' -n '' ']'
++ '[' none = gcs ']'
+++ date -u +%FT%TZ
++ echo 'train exit 0 2026-11-27T19:57:34Z'

@@ -1,0 +1,2 @@
+ckpt start_epoch 181 best_ap 0.6850828793113681
+wrote /workspace/out/ctiny_s3/valid.json 96 images 2201 boxes

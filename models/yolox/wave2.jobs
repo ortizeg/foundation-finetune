@@ -1,0 +1,16 @@
+# Ablation wave 2 (2026-11-27): arms C and E on the Objects365->COCO init (new baseline). 3 seeds, val only.
+train base_s0 0 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 
+train ctiny_s0 0 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 tiny_px 16 tiny_min_k 2
+train ecost_s0 0 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 soft_cls_cost 1
+train eqfl_s0 0 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 qfl_cls 1
+train eboth_s0 0 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 soft_cls_cost 1 qfl_cls 1
+train base_s1 1 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 
+train ctiny_s1 1 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 tiny_px 16 tiny_min_k 2
+train ecost_s1 1 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 soft_cls_cost 1
+train eqfl_s1 1 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 qfl_cls 1
+train eboth_s1 1 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 soft_cls_cost 1 qfl_cls 1
+train base_s2 2 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 
+train ctiny_s2 2 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 tiny_px 16 tiny_min_k 2
+train ecost_s2 2 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 soft_cls_cost 1
+train eqfl_s2 2 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 qfl_cls 1
+train eboth_s2 2 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 soft_cls_cost 1 qfl_cls 1

@@ -1,0 +1,7 @@
+COCO PREP DONE 2026-11-29T00:05:05Z
+COCO ARM START taljoint opts 'tal 1 tal_joint 1' 2026-11-29T00:05:16Z
+train start 2026-11-29T00:05:16Z run coco_taljoint gpus 8 bpg 16 resume -c /workspace/o365.pth
+train exit 0 2026-11-29T01:55:11Z
+COCO EVAL taljoint eval:  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.370 2026-11-29T01:56:39Z
+COCO ARM DONE taljoint 2026-11-29T01:56:39Z
+COCO ABLATION DONE 2026-11-29T01:56:39Z

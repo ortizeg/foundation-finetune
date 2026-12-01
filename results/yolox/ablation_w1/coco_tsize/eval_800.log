@@ -1,0 +1,682 @@
+2026-11-27 23:57:52 | INFO     | __main__:139 - Args: Namespace(experiment_name='yolox_m', name=None, dist_backend='nccl', dist_url=None, batch_size=32, devices=1, num_machines=1, machine_rank=0, exp_file='exps/default/yolox_m.py', ckpt='/workspace/coco_ft_o365.pth', conf=0.001, nms=None, tsize=800, seed=None, fp16=True, fuse=False, trt=False, legacy=False, test=False, speed=False, opts=[])
+2026-11-27 23:57:53 | INFO     | __main__:149 - Model Summary: Params: 25.33M, Gflops: 115.59
+2026-11-27 23:57:53 | INFO     | __main__:150 - Model Structure:
+YOLOX(
+  (backbone): YOLOPAFPN(
+    (backbone): CSPDarknet(
+      (stem): Focus(
+        (conv): BaseConv(
+          (conv): Conv2d(12, 48, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(48, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+      )
+      (dark2): Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(48, 96, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): CSPLayer(
+          (conv1): BaseConv(
+            (conv): Conv2d(96, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(48, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(96, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(48, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv3): BaseConv(
+            (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (m): Sequential(
+            (0): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(48, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(48, 48, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(48, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (1): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(48, 48, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(48, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(48, 48, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(48, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+          )
+        )
+      )
+      (dark3): Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(96, 192, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): CSPLayer(
+          (conv1): BaseConv(
+            (conv): Conv2d(192, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(192, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv3): BaseConv(
+            (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (m): Sequential(
+            (0): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (1): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (2): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (3): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (4): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (5): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+          )
+        )
+      )
+      (dark4): Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(192, 384, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): CSPLayer(
+          (conv1): BaseConv(
+            (conv): Conv2d(384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv3): BaseConv(
+            (conv): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (m): Sequential(
+            (0): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (1): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (2): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (3): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (4): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (5): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+          )
+        )
+      )
+      (dark5): Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(384, 768, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(768, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): SPPBottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(768, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (m): ModuleList(
+            (0): MaxPool2d(kernel_size=5, stride=1, padding=2, dilation=1, ceil_mode=False)
+            (1): MaxPool2d(kernel_size=9, stride=1, padding=4, dilation=1, ceil_mode=False)
+            (2): MaxPool2d(kernel_size=13, stride=1, padding=6, dilation=1, ceil_mode=False)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(1536, 768, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(768, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+        (2): CSPLayer(
+          (conv1): BaseConv(
+            (conv): Conv2d(768, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(768, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv3): BaseConv(
+            (conv): Conv2d(768, 768, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(768, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (m): Sequential(
+            (0): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(384, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (1): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(384, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+          )
+        )
+      )
+    )
+    (upsample): Upsample(scale_factor=2.0, mode='nearest')
+    (lateral_conv0): BaseConv(
+      (conv): Conv2d(768, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+      (act): SiLU(inplace=True)
+    )
+    (C3_p4): CSPLayer(
+      (conv1): BaseConv(
+        (conv): Conv2d(768, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv2): BaseConv(
+        (conv): Conv2d(768, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv3): BaseConv(
+        (conv): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (m): Sequential(
+        (0): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+      )
+    )
+    (reduce_conv1): BaseConv(
+      (conv): Conv2d(384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+      (act): SiLU(inplace=True)
+    )
+    (C3_p3): CSPLayer(
+      (conv1): BaseConv(
+        (conv): Conv2d(384, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv2): BaseConv(
+        (conv): Conv2d(384, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv3): BaseConv(
+        (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (m): Sequential(
+        (0): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(96, 96, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(96, 96, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(96, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+      )
+    )
+    (bu_conv2): BaseConv(
+      (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+      (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+      (act): SiLU(inplace=True)
+    )
+    (C3_n3): CSPLayer(
+      (conv1): BaseConv(
+        (conv): Conv2d(384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv2): BaseConv(
+        (conv): Conv2d(384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv3): BaseConv(
+        (conv): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (m): Sequential(
+        (0): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+      )
+    )
+    (bu_conv1): BaseConv(
+      (conv): Conv2d(384, 384, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+      (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+      (act): SiLU(inplace=True)
+    )
+    (C3_n4): CSPLayer(
+      (conv1): BaseConv(
+        (conv): Conv2d(768, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv2): BaseConv(
+        (conv): Conv2d(768, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv3): BaseConv(
+        (conv): Conv2d(768, 768, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(768, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (m): Sequential(
+        (0): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(384, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+        (1): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(384, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(384, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+      )
+    )
+  )
+  (head): YOLOXHead(
+    (cls_convs): ModuleList(
+      (0-2): 3 x Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): BaseConv(
+          (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+      )
+    )
+    (reg_convs): ModuleList(
+      (0-2): 3 x Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): BaseConv(
+          (conv): Conv2d(192, 192, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+      )
+    )
+    (cls_preds): ModuleList(
+      (0-2): 3 x Conv2d(192, 80, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (reg_preds): ModuleList(
+      (0-2): 3 x Conv2d(192, 4, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (obj_preds): ModuleList(
+      (0-2): 3 x Conv2d(192, 1, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (stems): ModuleList(
+      (0): BaseConv(
+        (conv): Conv2d(192, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (1): BaseConv(
+        (conv): Conv2d(384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (2): BaseConv(
+        (conv): Conv2d(768, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(192, eps=0.001, momentum=0.03, affine=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+    )
+    (l1_loss): L1Loss()
+    (bcewithlog_loss): BCEWithLogitsLoss()
+    (iou_loss): IOUloss()
+  )
+)
+2026-11-27 23:57:53 | INFO     | yolox.data.datasets.coco:133 - loading annotations into memory...
+2026-11-27 23:57:53 | INFO     | yolox.data.datasets.coco:133 - Done (t=0.49s)
+2026-11-27 23:57:53 | INFO     | pycocotools.coco:86 - creating index...
+2026-11-27 23:57:54 | INFO     | pycocotools.coco:86 - index created!
+2026-11-27 23:57:55 | INFO     | __main__:165 - loading checkpoint from /workspace/coco_ft_o365.pth
+2026-11-27 23:57:55 | INFO     | __main__:169 - loaded checkpoint done.
+  0%|          | 0/157 [00:00<?, ?it/s]  1%|          | 1/157 [00:05<14:35,  5.61s/it]  1%|1         | 2/157 [00:05<06:21,  2.46s/it]  2%|1         | 3/157 [00:06<03:48,  1.49s/it]  3%|2         | 4/157 [00:06<03:01,  1.19s/it]  3%|3         | 5/157 [00:07<02:16,  1.11it/s]  4%|3         | 6/157 [00:07<01:44,  1.44it/s]  4%|4         | 7/157 [00:07<01:25,  1.76it/s]  5%|5         | 8/157 [00:08<01:20,  1.85it/s]  6%|5         | 9/157 [00:08<01:11,  2.07it/s]  6%|6         | 10/157 [00:09<01:04,  2.28it/s]  7%|7         | 11/157 [00:09<01:01,  2.39it/s]  8%|7         | 12/157 [00:10<01:09,  2.07it/s]  8%|8         | 13/157 [00:10<00:59,  2.40it/s]  9%|8         | 14/157 [00:10<00:54,  2.61it/s] 10%|9         | 15/157 [00:11<00:52,  2.69it/s] 10%|#         | 16/157 [00:11<00:51,  2.74it/s] 11%|#         | 17/157 [00:11<00:49,  2.82it/s] 11%|#1        | 18/157 [00:12<00:48,  2.87it/s] 12%|#2        | 19/157 [00:12<00:48,  2.83it/s] 13%|#2        | 20/157 [00:12<00:47,  2.91it/s] 13%|#3        | 21/157 [00:13<00:57,  2.38it/s] 14%|#4        | 22/157 [00:13<00:53,  2.54it/s] 15%|#4        | 23/157 [00:13<00:49,  2.69it/s] 15%|#5        | 24/157 [00:14<00:49,  2.71it/s] 16%|#5        | 25/157 [00:14<00:45,  2.87it/s] 17%|#6        | 26/157 [00:14<00:44,  2.95it/s] 17%|#7        | 27/157 [00:15<00:43,  3.01it/s] 18%|#7        | 28/157 [00:15<00:44,  2.93it/s] 18%|#8        | 29/157 [00:15<00:42,  2.98it/s] 19%|#9        | 30/157 [00:16<00:43,  2.94it/s] 20%|#9        | 31/157 [00:16<00:42,  2.94it/s] 20%|##        | 32/157 [00:17<00:56,  2.20it/s] 21%|##1       | 33/157 [00:17<00:50,  2.47it/s] 22%|##1       | 34/157 [00:17<00:46,  2.62it/s] 22%|##2       | 35/157 [00:18<00:47,  2.55it/s] 23%|##2       | 36/157 [00:18<00:46,  2.59it/s] 24%|##3       | 37/157 [00:19<00:44,  2.72it/s] 24%|##4       | 38/157 [00:19<00:41,  2.88it/s] 25%|##4       | 39/157 [00:19<00:40,  2.88it/s] 25%|##5       | 40/157 [00:20<00:40,  2.91it/s] 26%|##6       | 41/157 [00:20<00:37,  3.07it/s] 27%|##6       | 42/157 [00:20<00:36,  3.16it/s] 27%|##7       | 43/157 [00:21<00:38,  3.00it/s] 28%|##8       | 44/157 [00:21<00:36,  3.09it/s] 29%|##8       | 45/157 [00:21<00:38,  2.89it/s] 29%|##9       | 46/157 [00:22<00:40,  2.74it/s] 30%|##9       | 47/157 [00:22<00:52,  2.10it/s] 31%|###       | 48/157 [00:23<00:46,  2.32it/s] 31%|###1      | 49/157 [00:23<00:43,  2.48it/s] 32%|###1      | 50/157 [00:23<00:40,  2.64it/s] 32%|###2      | 51/157 [00:24<00:38,  2.79it/s] 33%|###3      | 52/157 [00:24<00:37,  2.80it/s] 34%|###3      | 53/157 [00:24<00:35,  2.95it/s] 34%|###4      | 54/157 [00:25<00:35,  2.94it/s] 35%|###5      | 55/157 [00:25<00:35,  2.86it/s] 36%|###5      | 56/157 [00:25<00:34,  2.91it/s] 36%|###6      | 57/157 [00:26<00:33,  3.02it/s] 37%|###6      | 58/157 [00:26<00:32,  3.08it/s] 38%|###7      | 59/157 [00:26<00:32,  3.04it/s] 38%|###8      | 60/157 [00:27<00:31,  3.07it/s] 39%|###8      | 61/157 [00:27<00:30,  3.11it/s] 39%|###9      | 62/157 [00:27<00:29,  3.20it/s] 40%|####      | 63/157 [00:28<00:29,  3.20it/s] 41%|####      | 64/157 [00:28<00:30,  3.09it/s] 41%|####1     | 65/157 [00:28<00:28,  3.22it/s] 42%|####2     | 66/157 [00:28<00:28,  3.21it/s] 43%|####2     | 67/157 [00:29<00:39,  2.30it/s] 43%|####3     | 68/157 [00:30<00:35,  2.53it/s] 44%|####3     | 69/157 [00:30<00:33,  2.65it/s] 45%|####4     | 70/157 [00:30<00:31,  2.80it/s] 45%|####5     | 71/157 [00:31<00:30,  2.78it/s] 46%|####5     | 72/157 [00:31<00:30,  2.83it/s] 46%|####6     | 73/157 [00:31<00:29,  2.85it/s] 47%|####7     | 74/157 [00:31<00:27,  3.02it/s] 48%|####7     | 75/157 [00:32<00:29,  2.75it/s] 48%|####8     | 76/157 [00:32<00:31,  2.61it/s] 49%|####9     | 77/157 [00:33<00:29,  2.75it/s] 50%|####9     | 78/157 [00:33<00:27,  2.87it/s] 50%|#####     | 79/157 [00:33<00:28,  2.71it/s] 51%|#####     | 80/157 [00:34<00:32,  2.36it/s] 52%|#####1    | 81/157 [00:34<00:32,  2.36it/s] 52%|#####2    | 82/157 [00:35<00:30,  2.50it/s] 53%|#####2    | 83/157 [00:35<00:30,  2.45it/s] 54%|#####3    | 84/157 [00:36<00:29,  2.45it/s] 54%|#####4    | 85/157 [00:36<00:30,  2.33it/s] 55%|#####4    | 86/157 [00:36<00:29,  2.42it/s] 55%|#####5    | 87/157 [00:37<00:28,  2.42it/s] 56%|#####6    | 88/157 [00:37<00:32,  2.12it/s] 57%|#####6    | 89/157 [00:38<00:29,  2.30it/s] 57%|#####7    | 90/157 [00:39<00:36,  1.84it/s] 58%|#####7    | 91/157 [00:39<00:31,  2.08it/s] 59%|#####8    | 92/157 [00:39<00:29,  2.19it/s] 59%|#####9    | 93/157 [00:40<00:27,  2.36it/s] 60%|#####9    | 94/157 [00:40<00:24,  2.57it/s] 61%|######    | 95/157 [00:40<00:24,  2.52it/s] 61%|######1   | 96/157 [00:41<00:26,  2.33it/s] 62%|######1   | 97/157 [00:41<00:24,  2.47it/s] 62%|######2   | 98/157 [00:42<00:21,  2.76it/s] 63%|######3   | 99/157 [00:42<00:20,  2.90it/s] 64%|######3   | 100/157 [00:42<00:18,  3.03it/s] 64%|######4   | 101/157 [00:42<00:18,  3.04it/s] 65%|######4   | 102/157 [00:43<00:17,  3.11it/s] 66%|######5   | 103/157 [00:43<00:19,  2.75it/s] 66%|######6   | 104/157 [00:44<00:21,  2.42it/s] 67%|######6   | 105/157 [00:44<00:21,  2.46it/s] 68%|######7   | 106/157 [00:44<00:19,  2.64it/s] 68%|######8   | 107/157 [00:45<00:18,  2.75it/s] 69%|######8   | 108/157 [00:45<00:17,  2.75it/s] 69%|######9   | 109/157 [00:46<00:18,  2.65it/s] 70%|#######   | 110/157 [00:46<00:16,  2.84it/s] 71%|#######   | 111/157 [00:46<00:16,  2.79it/s] 71%|#######1  | 112/157 [00:47<00:16,  2.74it/s] 72%|#######1  | 113/157 [00:47<00:15,  2.84it/s] 73%|#######2  | 114/157 [00:47<00:14,  3.04it/s] 73%|#######3  | 115/157 [00:48<00:14,  2.99it/s] 74%|#######3  | 116/157 [00:48<00:13,  2.98it/s] 75%|#######4  | 117/157 [00:48<00:12,  3.09it/s] 75%|#######5  | 118/157 [00:48<00:12,  3.16it/s] 76%|#######5  | 119/157 [00:49<00:17,  2.11it/s] 76%|#######6  | 120/157 [00:50<00:15,  2.35it/s] 77%|#######7  | 121/157 [00:50<00:13,  2.60it/s] 78%|#######7  | 122/157 [00:50<00:12,  2.72it/s] 78%|#######8  | 123/157 [00:51<00:11,  2.84it/s] 79%|#######8  | 124/157 [00:51<00:11,  2.88it/s] 80%|#######9  | 125/157 [00:51<00:10,  2.92it/s] 80%|########  | 126/157 [00:52<00:10,  2.94it/s] 81%|########  | 127/157 [00:52<00:10,  2.92it/s] 82%|########1 | 128/157 [00:52<00:09,  3.08it/s] 82%|########2 | 129/157 [00:52<00:08,  3.13it/s] 83%|########2 | 130/157 [00:53<00:08,  3.08it/s] 83%|########3 | 131/157 [00:53<00:08,  2.98it/s] 84%|########4 | 132/157 [00:54<00:08,  2.98it/s] 85%|########4 | 133/157 [00:54<00:07,  3.06it/s] 85%|########5 | 134/157 [00:54<00:07,  3.06it/s] 86%|########5 | 135/157 [00:54<00:07,  3.10it/s] 87%|########6 | 136/157 [00:55<00:06,  3.16it/s] 87%|########7 | 137/157 [00:55<00:06,  3.19it/s] 88%|########7 | 138/157 [00:55<00:06,  3.12it/s] 89%|########8 | 139/157 [00:56<00:05,  3.13it/s] 89%|########9 | 140/157 [00:56<00:05,  3.15it/s] 90%|########9 | 141/157 [00:56<00:05,  3.03it/s] 90%|######### | 142/157 [00:57<00:04,  3.05it/s] 91%|#########1| 143/157 [00:57<00:04,  3.11it/s] 92%|#########1| 144/157 [00:57<00:04,  3.05it/s] 92%|#########2| 145/157 [00:58<00:04,  2.92it/s] 93%|#########2| 146/157 [00:58<00:03,  2.92it/s] 94%|#########3| 147/157 [00:58<00:03,  3.02it/s] 94%|#########4| 148/157 [00:59<00:02,  3.04it/s] 95%|#########4| 149/157 [00:59<00:02,  2.98it/s] 96%|#########5| 150/157 [00:59<00:02,  3.05it/s] 96%|#########6| 151/157 [01:00<00:01,  3.17it/s] 97%|#########6| 152/157 [01:00<00:01,  3.37it/s] 97%|#########7| 153/157 [01:01<00:01,  2.16it/s] 98%|#########8| 154/157 [01:01<00:01,  2.40it/s] 99%|#########8| 155/157 [01:01<00:00,  2.66it/s] 99%|#########9| 156/157 [01:02<00:00,  2.84it/s]100%|##########| 157/157 [01:02<00:00,  2.71it/s]100%|##########| 157/157 [01:02<00:00,  2.51it/s]2026-11-27 23:58:58 | INFO     | yolox.evaluators.coco_evaluator:265 - Evaluate in main process...
+2026-11-27 23:59:03 | INFO     | yolox.evaluators.coco_evaluator:298 - Loading and preparing results...
+2026-11-27 23:59:07 | INFO     | yolox.evaluators.coco_evaluator:298 - DONE (t=3.41s)
+2026-11-27 23:59:07 | INFO     | pycocotools.coco:367 - creating index...
+2026-11-27 23:59:07 | INFO     | pycocotools.coco:367 - index created!
+
+/workspace/YOLOX/yolox/evaluators/coco_evaluator.py:195: UserWarning: The torch.cuda.*DtypeTensor constructors are no longer recommended. It's best to use methods such as torch.tensor(data, dtype=*, device='cuda') to create tensors. (Triggered internally at ../torch/csrc/tensor/python_tensor.cpp:78.)
+  statistics = torch.cuda.FloatTensor([inference_time, nms_time, n_samples])
+Using /root/.cache/torch_extensions/py311_cu124 as PyTorch extensions root...
+Emitting ninja build file /root/.cache/torch_extensions/py311_cu124/fast_cocoeval/build.ninja...
+Building extension module fast_cocoeval...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+2026-11-27 23:59:07 | INFO     | yolox.layers.jit_ops:111 - Load fast_cocoeval op in 0.073s.
+2026-11-27 23:59:07 | INFO     | yolox.layers.fast_coco_eval_api:38 - Running per image evaluation...
+2026-11-27 23:59:07 | INFO     | yolox.layers.fast_coco_eval_api:48 - Evaluate annotation type *bbox*
+2026-11-27 23:59:18 | INFO     | yolox.layers.fast_coco_eval_api:124 - COCOeval_opt.evaluate() finished in 10.21 seconds.
+2026-11-27 23:59:18 | INFO     | yolox.layers.fast_coco_eval_api:132 - Accumulating evaluation results...
+2026-11-27 23:59:20 | INFO     | yolox.layers.fast_coco_eval_api:151 - COCOeval_opt.accumulate() finished in 1.70 seconds.
+2026-11-27 23:59:21 | INFO     | __main__:196 - 
+Average forward time: 2.77 ms, Average NMS time: 0.73 ms, Average inference time: 3.50 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.473
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.661
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.516
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.324
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.520
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.576
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.360
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.599
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.647
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.496
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.695
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.763
+per class AP:
+| class         | AP     | class        | AP     | class          | AP     |
+|:--------------|:-------|:-------------|:-------|:---------------|:-------|
+| person        | 61.954 | bicycle      | 37.662 | car            | 51.363 |
+| motorcycle    | 50.408 | airplane     | 72.849 | bus            | 71.827 |
+| train         | 69.032 | truck        | 42.537 | boat           | 33.547 |
+| traffic light | 31.897 | fire hydrant | 71.716 | stop sign      | 73.961 |
+| parking meter | 50.796 | bench        | 29.257 | bird           | 42.147 |
+| cat           | 67.816 | dog          | 62.845 | horse          | 66.828 |
+| sheep         | 58.089 | cow          | 64.351 | elephant       | 70.342 |
+| bear          | 76.785 | zebra        | 72.423 | giraffe        | 73.749 |
+| backpack      | 20.159 | umbrella     | 49.528 | handbag        | 20.299 |
+| tie           | 37.773 | suitcase     | 48.438 | frisbee        | 71.067 |
+| skis          | 31.006 | snowboard    | 41.955 | sports ball    | 51.415 |
+| kite          | 51.234 | baseball bat | 36.993 | baseball glove | 42.767 |
+| skateboard    | 58.364 | surfboard    | 43.703 | tennis racket  | 56.227 |
+| bottle        | 46.188 | wine glass   | 41.739 | cup            | 48.490 |
+| fork          | 42.141 | knife        | 24.839 | spoon          | 24.940 |
+| bowl          | 47.271 | banana       | 29.758 | apple          | 20.198 |
+| sandwich      | 38.091 | orange       | 32.413 | broccoli       | 23.571 |
+| carrot        | 26.592 | hot dog      | 40.964 | pizza          | 55.260 |
+| donut         | 56.218 | cake         | 41.626 | chair          | 36.819 |
+| couch         | 50.043 | potted plant | 34.659 | bed            | 48.446 |
+| dining table  | 31.734 | toilet       | 67.338 | tv             | 60.765 |
+| laptop        | 66.181 | mouse        | 64.507 | remote         | 38.381 |
+| keyboard      | 55.412 | cell phone   | 39.237 | microwave      | 64.712 |
+| oven          | 40.338 | toaster      | 51.450 | sink           | 42.865 |
+| refrigerator  | 61.316 | book         | 19.228 | clock          | 52.585 |
+| vase          | 43.007 | scissors     | 35.562 | teddy bear     | 51.486 |
+| hair drier    | 3.931  | toothbrush   | 22.396 |                |        |
+per class AR:
+| class         | AR     | class        | AR     | class          | AR     |
+|:--------------|:-------|:-------------|:-------|:---------------|:-------|
+| person        | 70.950 | bicycle      | 55.924 | car            | 64.479 |
+| motorcycle    | 63.379 | airplane     | 81.189 | bus            | 78.410 |
+| train         | 77.526 | truck        | 70.676 | boat           | 53.396 |
+| traffic light | 50.473 | fire hydrant | 75.149 | stop sign      | 83.067 |
+| parking meter | 68.167 | bench        | 50.949 | bird           | 53.747 |
+| cat           | 80.297 | dog          | 74.862 | horse          | 74.301 |
+| sheep         | 71.045 | cow          | 73.253 | elephant       | 81.111 |
+| bear          | 84.085 | zebra        | 79.887 | giraffe        | 81.853 |
+| backpack      | 46.739 | umbrella     | 65.184 | handbag        | 50.333 |
+| tie           | 51.905 | suitcase     | 66.555 | frisbee        | 77.913 |
+| skis          | 50.871 | snowboard    | 55.942 | sports ball    | 58.769 |
+| kite          | 65.902 | baseball bat | 55.034 | baseball glove | 58.581 |
+| skateboard    | 65.922 | surfboard    | 58.352 | tennis racket  | 69.422 |
+| bottle        | 64.886 | wine glass   | 56.862 | cup            | 67.575 |
+| fork          | 57.953 | knife        | 48.769 | spoon          | 51.462 |
+| bowl          | 69.856 | banana       | 57.162 | apple          | 58.432 |
+| sandwich      | 65.367 | orange       | 60.877 | broccoli       | 58.686 |
+| carrot        | 55.781 | hot dog      | 55.840 | pizza          | 72.113 |
+| donut         | 74.329 | cake         | 64.226 | chair          | 60.632 |
+| couch         | 74.330 | potted plant | 58.099 | bed            | 70.061 |
+| dining table  | 62.978 | toilet       | 80.615 | tv             | 74.792 |
+| laptop        | 76.104 | mouse        | 74.811 | remote         | 61.873 |
+| keyboard      | 71.830 | cell phone   | 59.084 | microwave      | 77.636 |
+| oven          | 65.524 | toaster      | 63.333 | sink           | 64.178 |
+| refrigerator  | 74.841 | book         | 46.838 | clock          | 66.629 |
+| vase          | 62.299 | scissors     | 52.778 | teddy bear     | 69.579 |
+| hair drier    | 20.909 | toothbrush   | 49.649 |                |        |
+
+Loading extension module fast_cocoeval...

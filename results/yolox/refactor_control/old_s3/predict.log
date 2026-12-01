@@ -1,0 +1,2 @@
+ckpt start_epoch 200 best_ap 0.6879790653095319
+wrote /workspace/control/old_s3/valid.json 96 images 2139 boxes

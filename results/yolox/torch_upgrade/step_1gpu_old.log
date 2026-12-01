@@ -1,0 +1,189 @@
+loading annotations into memory...
+Done (t=0.14s)
+creating index...
+index created!
+2026-11-27 23:01:43.776 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.0.weight in checkpoint is torch.Size([80, 192, 1, 1]), while shape of head.cls_preds.0.weight in model is torch.Size([5, 192, 1, 1]).
+2026-11-27 23:01:43.777 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.0.bias in checkpoint is torch.Size([80]), while shape of head.cls_preds.0.bias in model is torch.Size([5]).
+2026-11-27 23:01:43.777 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.1.weight in checkpoint is torch.Size([80, 192, 1, 1]), while shape of head.cls_preds.1.weight in model is torch.Size([5, 192, 1, 1]).
+2026-11-27 23:01:43.777 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.1.bias in checkpoint is torch.Size([80]), while shape of head.cls_preds.1.bias in model is torch.Size([5]).
+2026-11-27 23:01:43.777 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.2.weight in checkpoint is torch.Size([80, 192, 1, 1]), while shape of head.cls_preds.2.weight in model is torch.Size([5, 192, 1, 1]).
+2026-11-27 23:01:43.777 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.2.bias in checkpoint is torch.Size([80]), while shape of head.cls_preds.2.bias in model is torch.Size([5]).
+2026-11-27 23:03:32.635 +00:00 | INFO     | __main__:main:171 - baseline                                    274.8 ms/iter  
+2026-11-27 23:03:32.948 +00:00 | INFO     | yolox.utils.fused_optim:rebuild_fused:122 - fused_optim_amp: rebuilt AdamW with fused=True (3 param groups, AMP unscale/inf-check inside the kernel)
+2026-11-27 23:04:26.615 +00:00 | INFO     | __main__:main:171 - nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,ddp_bucket_view,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync,anno_cache,head_nosync,worker_cv2_threads,host_label_counts,lean_ckpt,fused_optim_amp,iou_nosync,dense_loss,log_onesync    106.7 ms/iter  
+2026-11-27 23:04:26.904 +00:00 | INFO     | yolox.utils.fused_optim:rebuild_fused:122 - fused_optim_amp: rebuilt AdamW with fused=True (3 param groups, AMP unscale/inf-check inside the kernel)
+2026-11-27 23:04:35.844 +00:00 | INFO     | yolox.utils.cuda_graphs:capture:119 - perf cuda_graphs: captured 11 trunk graphs (batch 16, sizes [960, 928, 896, 864, 832, 800, 768, 736, 704, 672, 640]) in 8.9 s, +-4.07 GiB reserved
+2026-11-27 23:05:12.187 +00:00 | INFO     | __main__:main:171 - nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,ddp_bucket_view,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync,anno_cache,head_nosync,worker_cv2_threads,host_label_counts,lean_ckpt,fused_optim_amp,iou_nosync,dense_loss,log_onesync,cuda_graphs    106.5 ms/iter  
+2026-11-27 23:05:12.468 +00:00 | INFO     | yolox.utils.fused_optim:rebuild_fused:122 - fused_optim_amp: rebuilt AdamW with fused=True (3 param groups, AMP unscale/inf-check inside the kernel)
+2026-11-27 23:05:13.402 +00:00 | ERROR    | __main__:main:150 - set 'nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,ddp_bucket_view,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync,anno_cache,head_nosync,worker_cv2_threads,host_label_counts,lean_ckpt,fused_optim_amp,iou_nosync,dense_loss,log_onesync' failed
+Traceback (most recent call last):
+
+  File "/workspace/YOLOX/tools/perf/bench_step.py", line 181, in <module>
+    main()
+    └ <function main at 0x7f1a4dae4680>
+
+> File "/workspace/YOLOX/tools/perf/bench_step.py", line 148, in main
+    losses, times, final = run_set(exp, spec, init_sd, batches, a.iters, a.warmup, sizes, a.check)
+    │       │              │       │    │     │        │        │ │      │ │       │      │ └ False
+    │       │              │       │    │     │        │        │ │      │ │       │      └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        │        │ │      │ │       └ [640, 864, 736, 960, 832, 704, 928, 800, 672, 896, 768]
+    │       │              │       │    │     │        │        │ │      │ └ 110
+    │       │              │       │    │     │        │        │ │      └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        │        │ └ 220
+    │       │              │       │    │     │        │        └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        └ [(tensor([[[[114., 114., 114.,  ..., 114., 114., 114.],
+    │       │              │       │    │     │                    [114., 114., 114.,  ..., 114., 114., 114.],
+    │       │              │       │    │     │                    [114....
+    │       │              │       │    │     └ OrderedDict([('backbone.backbone.stem.conv.conv.weight', tensor([[[[-3.7029e-04, -8.9043e-03,  3.0733e-02],
+    │       │              │       │    │                 [ 3.660...
+    │       │              │       │    └ 'nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_tr...
+    │       │              │       └ ╒══════════════════════╤═════════════════════════════════════════════════════════════════════════════════════════════════════...
+    │       │              └ <function run_set at 0x7f1b0f590fe0>
+    │       └ [0.06781386770308018, 0.06897352263331413, 0.06682406738400459, 0.0679752342402935, 0.06723158620297909, 0.0666638221591711, ...
+    └ [8.459309577941895, 8.549176216125488, 5.581744194030762, 5.553220748901367, 4.9036173820495605, 4.891173362731934, 4.7267961...
+
+  File "/workspace/YOLOX/tools/perf/bench_step.py", line 87, in run_set
+    out = model(inps, targets)
+          │     │     └ tensor([[[  1.0000, 243.6250, 296.5000,  15.3906,  13.4375],
+          │     │                [  3.0000, 241.8750, 302.2500,  22.5312,   9.8672],
+          │     │          ...
+          │     └ tensor([[[[117.0000, 117.0000, 117.0000,  ..., 117.0000, 117.0000, 117.0000],
+          │                 [117.0000, 117.0000, 117.0000,  ..., ...
+          └ YOLOX(
+              (backbone): YOLOPAFPN(
+                (backbone): CSPDarknet(
+                  (stem): Focus(
+                    (conv): BaseConv(
+                      (conv): ...
+
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[117.0000, 117.0000, 117.0000,  ..., 117.0000, 117.0000, 117.0000],
+           │    │                       [117.0000, 117.0000, 117.0000,  ...,...
+           │    └ <function Module._call_impl at 0x7f1a4fa94040>
+           └ YOLOX(
+               (backbone): YOLOPAFPN(
+                 (backbone): CSPDarknet(
+                   (stem): Focus(
+                     (conv): BaseConv(
+                       (conv): ...
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[117.0000, 117.0000, 117.0000,  ..., 117.0000, 117.0000, 117.0000],
+           │                         [117.0000, 117.0000, 117.0000,  ...,...
+           └ <bound method YOLOX.forward of YOLOX(
+               (backbone): YOLOPAFPN(
+                 (backbone): CSPDarknet(
+                   (stem): Focus(
+                     (conv...
+
+  File "/workspace/YOLOX/yolox/models/yolox.py", line 45, in forward
+    fpn_outs = self.backbone(x)
+               │             └ tensor([[[[117.0000, 117.0000, 117.0000,  ..., 117.0000, 117.0000, 117.0000],
+               │                         [117.0000, 117.0000, 117.0000,  ..., ...
+               └ YOLOX(
+                   (backbone): YOLOPAFPN(
+                     (backbone): CSPDarknet(
+                       (stem): Focus(
+                         (conv): BaseConv(
+                           (conv): ...
+
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[[117.0000, 117.0000, 117.0000,  ..., 117.0000, 117.0000, 117.0000],
+           │    │                       [117.0000, 117.0000, 117.0000,  ...,...
+           │    └ <function Module._call_impl at 0x7f1a4fa94040>
+           └ YOLOPAFPN(
+               (backbone): CSPDarknet(
+                 (stem): Focus(
+                   (conv): BaseConv(
+                     (conv): Conv2d(12, 48, kernel_size=(3...
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[[117.0000, 117.0000, 117.0000,  ..., 117.0000, 117.0000, 117.0000],
+           │                         [117.0000, 117.0000, 117.0000,  ...,...
+           └ <bound method YOLOPAFPN.forward of YOLOPAFPN(
+               (backbone): CSPDarknet(
+                 (stem): Focus(
+                   (conv): BaseConv(
+                     (c...
+
+  File "/workspace/YOLOX/yolox/models/yolo_pafpn.py", line 104, in forward
+    f_out1 = torch.cat([f_out1, x2], 1)  # 256->512/8
+             │     │    │       └ tensor([[[[ 1.8193e+00, -1.2061e-01,  1.0522e-01,  ..., -5.4779e-03,
+             │     │    │                    -7.2693e-02,  1.2139e+00],
+             │     │    │                   [ 1.8486...
+             │     │    └ tensor([[[[ 2.9346e-01,  2.9346e-01,  7.1045e-01,  ...,  4.2651e-01,
+             │     │                  3.8550e-01,  3.8550e-01],
+             │     │                [ 2.9346...
+             │     └ <built-in method cat of type object at 0x7f1b0e85f240>
+             └ <module 'torch' from '/opt/conda/lib/python3.11/site-packages/torch/__init__.py'>
+
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 274.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 185.69 MiB is free. Including non-PyTorch memory, this process has 23.32 GiB memory in use. Of the allocated memory 22.10 GiB is allocated by PyTorch, with 11.90 GiB allocated in private pools (e.g., CUDA Graphs), and 625.31 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+2026-11-27 23:05:15.817 +00:00 | INFO     | yolox.utils.fused_optim:rebuild_fused:122 - fused_optim_amp: rebuilt AdamW with fused=True (3 param groups, AMP unscale/inf-check inside the kernel)
+2026-11-27 23:05:15.883 +00:00 | ERROR    | __main__:main:150 - set 'nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_transport,skip_noop_resize,hsv_lut,int_mixup,class_map,ddp_bucket_view,async_ckpt,eval_persistent,eval_amp,cv_flip,preproc_nopad,hwc_transport,int_indices,fast_anno,simota_nosync,resize_nosync,anno_cache,head_nosync,worker_cv2_threads,host_label_counts,lean_ckpt,fused_optim_amp,iou_nosync,dense_loss,log_onesync,cuda_graphs' failed
+Traceback (most recent call last):
+
+  File "/workspace/YOLOX/tools/perf/bench_step.py", line 181, in <module>
+    main()
+    └ <function main at 0x7f1a4dae4680>
+
+> File "/workspace/YOLOX/tools/perf/bench_step.py", line 148, in main
+    losses, times, final = run_set(exp, spec, init_sd, batches, a.iters, a.warmup, sizes, a.check)
+    │       │              │       │    │     │        │        │ │      │ │       │      │ └ False
+    │       │              │       │    │     │        │        │ │      │ │       │      └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        │        │ │      │ │       └ [640, 864, 736, 960, 832, 704, 928, 800, 672, 896, 768]
+    │       │              │       │    │     │        │        │ │      │ └ 110
+    │       │              │       │    │     │        │        │ │      └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        │        │ └ 220
+    │       │              │       │    │     │        │        └ Namespace(exp='exps/default/yolox_m_basketball_merged5_adamw.py', ckpt='/workspace/yolox_m.pth', sets=['nondeterministic,no_e...
+    │       │              │       │    │     │        └ [(tensor([[[[114., 114., 114.,  ..., 114., 114., 114.],
+    │       │              │       │    │     │                    [114., 114., 114.,  ..., 114., 114., 114.],
+    │       │              │       │    │     │                    [114....
+    │       │              │       │    │     └ OrderedDict([('backbone.backbone.stem.conv.conv.weight', tensor([[[[-3.7029e-04, -8.9043e-03,  3.0733e-02],
+    │       │              │       │    │                 [ 3.660...
+    │       │              │       │    └ 'nondeterministic,no_empty_cache,simota_batch,cls_cost_algebra,ema_foreach,fused_optim,sppf,focus_conv,channels_last,uint8_tr...
+    │       │              │       └ ╒══════════════════════╤═════════════════════════════════════════════════════════════════════════════════════════════════════...
+    │       │              └ <function run_set at 0x7f1b0f590fe0>
+    │       └ [0.06781386770308018, 0.06897352263331413, 0.06682406738400459, 0.0679752342402935, 0.06723158620297909, 0.0666638221591711, ...
+    └ [8.459309577941895, 8.549176216125488, 5.581744194030762, 5.553220748901367, 4.9036173820495605, 4.891173362731934, 4.7267961...
+
+  File "/workspace/YOLOX/tools/perf/bench_step.py", line 71, in run_set
+    cuda_graphs.capture(model, sorted({(t, t) for t in sizes}), batches[0][0].shape[0], torch.float16, cl,
+    │           │       │                              │        │                       │     │        └ True
+    │           │       │                              │        │                       │     └ torch.float16
+    │           │       │                              │        │                       └ <module 'torch' from '/opt/conda/lib/python3.11/site-packages/torch/__init__.py'>
+    │           │       │                              │        └ [(tensor([[[[114., 114., 114.,  ..., 114., 114., 114.],
+    │           │       │                              │                    [114., 114., 114.,  ..., 114., 114., 114.],
+    │           │       │                              │                    [114....
+    │           │       │                              └ [640, 864, 736, 960, 832, 704, 928, 800, 672, 896, 768]
+    │           │       └ YOLOX(
+    │           │           (backbone): YOLOPAFPN(
+    │           │             (backbone): CSPDarknet(
+    │           │               (stem): Focus(
+    │           │                 (conv): BaseConv(
+    │           │                   (conv): ...
+    │           └ <function capture at 0x7f1a34159c60>
+    └ <module 'yolox.utils.cuda_graphs' from '/workspace/YOLOX/yolox/utils/cuda_graphs.py'>
+
+  File "/workspace/YOLOX/yolox/utils/cuda_graphs.py", line 97, in capture
+    x = sample(h, w)
+        │      │  └ 960
+        │      └ 960
+        └ <function capture.<locals>.sample at 0x7f1a3441b380>
+
+  File "/workspace/YOLOX/yolox/utils/cuda_graphs.py", line 85, in sample
+    x = torch.randn(batch, 3, h, w, device=dev).to(dtype)
+        │     │     │         │  │         │       └ torch.float16
+        │     │     │         │  │         └ device(type='cuda', index=0)
+        │     │     │         │  └ 960
+        │     │     │         └ 960
+        │     │     └ 16
+        │     └ <built-in method randn of type object at 0x7f1b0e85f240>
+        └ <module 'torch' from '/opt/conda/lib/python3.11/site-packages/torch/__init__.py'>
+
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 170.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 159.69 MiB is free. Including non-PyTorch memory, this process has 23.35 GiB memory in use. Of the allocated memory 22.31 GiB is allocated by PyTorch, with 11.90 GiB allocated in private pools (e.g., CUDA Graphs), and 434.75 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

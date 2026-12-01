@@ -1,0 +1,2 @@
+ckpt start_epoch 175 best_ap 0.6942216703081963
+wrote /workspace/out/o365init_s1/valid.json 96 images 2181 boxes

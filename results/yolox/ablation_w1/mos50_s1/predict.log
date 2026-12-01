@@ -1,0 +1,2 @@
+ckpt start_epoch 165 best_ap 0.6710647670392642
+wrote /workspace/out/mos50_s1/valid.json 96 images 2208 boxes

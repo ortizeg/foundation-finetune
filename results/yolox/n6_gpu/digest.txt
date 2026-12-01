@@ -1,0 +1,25 @@
+sync V: 3.50/iter over 20 iters
+    2.00  [backward]  yolox/core/trainer.py:191 train_one_iter -> _engine_run_backward
+    1.00  [forward/head/head_targets]  yolox/models/yolo_head.py:684 get_targets_batched
+    0.20  [log]  yolox/core/trainer.py:397 <listcomp> -> __format__
+    0.20  [log]  yolox/core/trainer.py:423 _log_iter -> _prepare_pytorch
+    0.05  [None]  yolox/core/trainer.py:158 train_in_iter -> set_sync_debug_mode
+    0.05  [None]  yolox/core/trainer.py:162 train_in_iter -> set_sync_debug_mode
+sync N6: 0.15/iter over 20 iters
+    0.05  [None]  yolox/core/trainer.py:158 train_in_iter -> set_sync_debug_mode
+    0.05  [log]  yolox/core/trainer.py:80 latest_on_host
+    0.05  [None]  yolox/core/trainer.py:162 train_in_iter -> set_sync_debug_mode
+train_time_N6_r1.txt: mean iter_time 254.0 ms over 10 log lines
+train_time_N6_r2.txt: mean iter_time 250.7 ms over 10 log lines
+train_time_V_r1.txt: mean iter_time 262.8 ms over 10 log lines
+train_time_V_r2.txt: mean iter_time 257.7 ms over 10 log lines
+prof V: step 232.6 ms, GPU busy 89.4%, 2067 kernels, host sync 53.7 ms
+   forward        cpu  115.90  cuda   53.45
+   backward       cpu   94.91  cuda  254.31
+   head_targets   cpu   58.41  cuda   10.24
+   head_loss      cpu    2.35  cuda    0.09
+prof N6: step 223.8 ms, GPU busy 72.6%, 2038 kernels, host sync 0.0 ms
+   forward        cpu   69.58  cuda   55.10
+   backward       cpu   71.87  cuda  168.34
+   head_targets   cpu    9.50  cuda    9.89
+   head_loss      cpu    6.66  cuda    0.42

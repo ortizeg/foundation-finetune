@@ -1,0 +1,2 @@
+ckpt start_epoch 125 best_ap 0.6633259522271657
+wrote /workspace/out/eqfl_s1/valid.json 96 images 2408 boxes

@@ -1,0 +1,7 @@
+COCO PREP DONE 2026-11-29T04:23:52Z
+COCO ARM START talstal2 opts 'tal 1 tiny_px 16' 2026-11-29T04:23:59Z
+train start 2026-11-29T04:23:59Z run coco_talstal2 gpus 8 bpg 16 resume -c /workspace/o365.pth
+train exit 0 2026-11-29T06:52:01Z
+COCO EVAL talstal2 eval:  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.395 2026-11-29T06:53:30Z
+COCO ARM DONE talstal2 2026-11-29T06:53:30Z
+COCO ABLATION DONE 2026-11-29T06:53:30Z

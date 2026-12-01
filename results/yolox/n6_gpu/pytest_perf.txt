@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspace/YOLOX
+configfile: pyproject.toml
+plugins: hypothesis-6.115.5
+collected 182 items
+
+tests/perf/test_no_aug_eval_interval.py ..                               [  1%]
+tests/perf/test_perf_cv2_threads.py .......                              [  4%]
+tests/perf/test_perf_data.py .........                                   [  9%]
+tests/perf/test_perf_fused_amp.py ..........................             [ 24%]
+tests/perf/test_perf_head_nosync.py ..............                       [ 31%]
+tests/perf/test_perf_host_counts.py ..................................   [ 50%]
+tests/perf/test_perf_io.py ..                                            [ 51%]
+tests/perf/test_perf_lean_ckpt.py ........                               [ 56%]
+tests/perf/test_perf_model.py ................                           [ 64%]
+tests/perf/test_perf_n6_syncs.py ..................                      [ 74%]
+tests/perf/test_perf_pass3.py .............................              [ 90%]
+tests/perf/test_perf_pass4.py ........                                   [ 95%]
+tests/perf/test_step_audit.py .........                                  [100%]
+
+======================= 182 passed in 126.95s (0:02:06) ========================

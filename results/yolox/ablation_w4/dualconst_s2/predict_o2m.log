@@ -1,0 +1,2 @@
+ckpt start_epoch 179 best_ap 0.6709907481803592
+wrote /workspace/out/dualconst_s2/valid_o2m.json 96 images 2293 boxes

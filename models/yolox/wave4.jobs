@@ -1,0 +1,17 @@
+# Ablation wave 4 (2026-11-27): relative objectness target (ranking idea #2) and dual-head weighting variants. Val only.
+train dualconst_s0 0 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 dual_head 1 nmsthre 1.0 progloss 0.5,0.5,0.5,0.5
+train dualend55_s0 0 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 dual_head 1 nmsthre 1.0 progloss 0.8,0.2,0.5,0.5
+train dualconst_s1 1 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 dual_head 1 nmsthre 1.0 progloss 0.5,0.5,0.5,0.5
+train dualend55_s1 1 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 dual_head 1 nmsthre 1.0 progloss 0.8,0.2,0.5,0.5
+train dualconst_s2 2 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 dual_head 1 nmsthre 1.0 progloss 0.5,0.5,0.5,0.5
+train dualend55_s2 2 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 dual_head 1 nmsthre 1.0 progloss 0.8,0.2,0.5,0.5
+train base_s0 0 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5
+train objrel_s0 0 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 obj_rel_target 1
+train base_s1 1 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5
+train objrel_s1 1 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 obj_rel_target 1
+train base_s2 2 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5
+train objrel_s2 2 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 obj_rel_target 1
+train base_s3 3 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5
+train objrel_s3 3 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 obj_rel_target 1
+train base_s4 4 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5
+train objrel_s4 4 /workspace/coco_ft_o365.pth input_size 800,800 test_size 640,640 multiscale_range 5 basic_lr_per_img 2.5e-05 mixup_prob 0.5 obj_rel_target 1

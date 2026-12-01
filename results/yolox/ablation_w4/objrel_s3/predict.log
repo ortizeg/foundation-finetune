@@ -1,0 +1,2 @@
+ckpt start_epoch 174 best_ap 0.6809816959376669
+wrote /workspace/out/objrel_s3/valid.json 96 images 2239 boxes

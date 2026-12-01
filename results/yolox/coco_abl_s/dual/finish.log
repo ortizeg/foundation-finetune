@@ -1,0 +1,8 @@
+COCO PREP DONE 2026-11-28T14:05:30Z
+COCO ARM START dual opts 'dual_head 1' 2026-11-28T14:05:30Z
+train start 2026-11-28T14:05:30Z run coco_dual gpus 8 bpg 16 resume -c /workspace/o365.pth
+train exit 0 2026-11-28T15:15:48Z
+COCO EVAL dual eval_o2o:  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.374 2026-11-28T15:17:39Z
+COCO EVAL dual eval_o2m:  Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.381 2026-11-28T15:18:35Z
+COCO ARM DONE dual 2026-11-28T15:18:35Z
+COCO ABLATION DONE 2026-11-28T15:18:35Z

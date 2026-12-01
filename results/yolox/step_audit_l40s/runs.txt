@@ -1,0 +1,4 @@
+mem rc=0 wall_s=136 oom_lines=0 iters=80 extra=''
+mem800 rc=0 wall_s=275 oom_lines=0 iters=40 extra='input_size 800,800 multiscale_range 0'
+sync rc=0 wall_s=146 oom_lines=0 iters=80 extra=''
+profile rc=0 wall_s=165 oom_lines=0 iters=60 extra=''

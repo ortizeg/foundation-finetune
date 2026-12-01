@@ -1,0 +1,2 @@
+ckpt start_epoch 177 best_ap 0.6630775588093213
+wrote /workspace/out/dualend55_s0/valid_o2m.json 96 images 2310 boxes
