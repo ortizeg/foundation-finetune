@@ -51,6 +51,9 @@ balance with auto top-up off is the outer limit.
 
 ## Launch
 
+`jobs/first_run.sh` walks through setup and both runs, one subcommand per step; run it with no
+arguments for the order. The commands underneath:
+
 ```sh
 python3 jobs/launch.py --seed 3                 # dry run: offer, cost, commands. Rents nothing.
 python3 jobs/launch.py --seed 3 --smoke --go    # SPENDS: 2 epochs, every step, proves the loop

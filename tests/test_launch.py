@@ -63,8 +63,23 @@ if args[:2] == ["search", "offers"]:
     ]))
 elif args[:2] == ["show", "instances"]:
     rented = root / "rented.json"
-    print(rented.read_text() if rented.exists() else os.environ.get("FAKE_INSTANCES", "[]"))
+    if (root / "blind").exists():
+        sys.exit("api error")
+    gone = os.environ.get("FAKE_BOOT") == "yes" and list(root.glob("gcs/bkt/runs/*/DONE"))
+    listed = rented.exists() and not gone
+    print(rented.read_text() if listed else os.environ.get("FAKE_INSTANCES", "[]"))
 elif args[:2] == ["create", "instance"]:
+    if os.environ.get("FAKE_BOOT") == "yes":
+        label = args[args.index("--label") + 1]
+        (root / "rented.json").write_text(json.dumps([{{"id": 777, "label": label}}]))
+    if os.environ.get("FAKE_BOOT") in ("stuck", "blind"):
+        label = args[args.index("--label") + 1]
+        spec = next((root / "gcs/bkt/runs").iterdir())
+        (spec / "heartbeat.json").write_text("{{}}")
+        (spec / "DONE").write_text(json.dumps({{"status": "DONE"}}))
+        if os.environ["FAKE_BOOT"] == "blind":
+            (root / "blind").write_text("")
+        (root / "rented.json").write_text(json.dumps([{{"id": 777, "label": label}}]))
     if os.environ.get("FAKE_BOOT") == "garbled":
         label = args[args.index("--label") + 1]
         (root / "rented.json").write_text(json.dumps([{{"id": 778, "label": label}}]))
@@ -226,6 +241,45 @@ def test_dress_rehearsal_launch_to_done_to_destroy(
     assert verbs["data.tar.gz"] == verbs["job.json"] == verbs["code.tar.gz"] == "--http-verb=GET"
     assert verbs["DONE"] == "--http-verb=PUT"
     assert all("--duration=18000s" in c for c in signed)  # TTL + 1 h
+
+
+def first_run(world: World, step: str, answer: str) -> subprocess.CompletedProcess[str]:
+    config = world.root / "ffm.env"
+    config.write_text("FFM_GCS=gs://bkt\nFFM_SIGNER=sa@p.iam.gserviceaccount.com\nFFM_GCS_REGION=r\n")
+    env = dict(os.environ, FFM_CONFIG=str(config), FFM_PYTHON=sys.executable)
+    cmd = ["bash", str(world.repo / "jobs/first_run.sh"), step]
+    return subprocess.run(cmd, env=env, input=answer, capture_output=True, text=True, timeout=90, check=False)
+
+
+def test_first_run_rents_nothing_without_the_typed_word(world: World) -> None:
+    world.git("push", "-q", "origin", "HEAD:main")
+    done = first_run(world, "smoke", "yes\n")
+    assert done.returncode == 1 and "nothing rented" in done.stderr
+    assert "vastai create instance" not in world.verbs()
+
+
+def test_first_run_smoke_goes_to_done(world: World, api: Api, monkeypatch: pytest.MonkeyPatch) -> None:
+    world.git("push", "-q", "origin", "HEAD:main")
+    monkeypatch.setenv("FAKE_BOOT", "yes")
+    monkeypatch.setenv("FFM_VAST_API", api.url)
+    done = first_run(world, "smoke", "smoke\n")
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert "no ffm-job instance left" in done.stdout and "smoke run: DONE" in done.stdout
+
+
+def test_first_run_never_gives_a_false_all_clear(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    world.git("push", "-q", "origin", "HEAD:main")
+    monkeypatch.setenv("FAKE_BOOT", "blind")
+    done = first_run(world, "full", "full\n")
+    assert done.returncode == 1 and "cannot list" in done.stdout
+    assert "no ffm-job instance left" not in done.stdout
+
+
+def test_first_run_shouts_when_a_box_is_left(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    world.git("push", "-q", "origin", "HEAD:main")
+    monkeypatch.setenv("FAKE_BOOT", "stuck")
+    done = first_run(world, "full", "full\n")
+    assert done.returncode == 1 and "STILL BILLING" in done.stderr
 
 
 def test_onstart_fits_vast_and_decodes_to_valid_scripts(tmp_path: Path) -> None:

@@ -17,9 +17,13 @@ run() {
 }
 
 run gcloud services enable iamcredentials.googleapis.com --project "$PROJECT"
-run gcloud storage buckets create "gs://$BUCKET" --project "$PROJECT" --location "$REGION" \
-  --uniform-bucket-level-access --public-access-prevention
-run gcloud iam service-accounts create ffm-signer --project "$PROJECT" --display-name "ffm job URL signer"
+# create only what is missing, so a re-run after a partial failure works
+exists() { [ "$APPLY" = --apply ] && "$@" >/dev/null 2>&1; }
+exists gcloud storage buckets describe "gs://$BUCKET" ||
+  run gcloud storage buckets create "gs://$BUCKET" --project "$PROJECT" --location "$REGION" \
+    --uniform-bucket-level-access --public-access-prevention
+exists gcloud iam service-accounts describe "$SA" --project "$PROJECT" ||
+  run gcloud iam service-accounts create ffm-signer --project "$PROJECT" --display-name "ffm job URL signer"
 run gcloud storage buckets add-iam-policy-binding "gs://$BUCKET" \
   --member "serviceAccount:$SA" --role roles/storage.objectUser
 run gcloud iam service-accounts add-iam-policy-binding "$SA" --project "$PROJECT" \
