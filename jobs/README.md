@@ -64,6 +64,37 @@ python3 jobs/launch.py --seed 3 --go            # SPENDS: the full run
 The commit (default `HEAD`) must be pushed. Code, job file, `bootstrap.sh` and `destroy.py`
 are all read from that commit.
 
+## Account monitor
+
+`monitor.py` runs on the Mac that launches, every 10 minutes, and sends a phone alert
+through [ntfy](https://ntfy.sh). It only reads. It is the alerting half of the step 7
+watchdog: destroying is still yours.
+
+```sh
+python3 jobs/monitor.py install     # launchd agent, from a copy in ~/.config/ffm
+cat ~/.config/ffm/ntfy_topic        # subscribe to this topic in the ntfy app
+python3 jobs/monitor.py test        # your phone should buzz
+python3 jobs/monitor.py status      # the account and any findings, sends nothing
+```
+
+| Alert | What to check |
+|---|---|
+| name starts with neither `ffm-` nor `yxl-` | is it yours? |
+| named like our job, but we did not launch it | is it yours? (also: launched from another machine) |
+| past its time limit and still exists | the box failed to remove itself; destroy it |
+| more than 24 h old | a long run you meant, or a forgotten box (repeats hourly) |
+| credit fell faster than the listed machines explain | billing page; a machine may have come and gone |
+| monitor cannot read vast.ai | the key, 2FA or the network |
+| new machine, no record of it here (sent once) | is it yours? |
+
+**An intruder:** destroy the machines, delete every API key and unknown SSH key, change
+the password, turn 2FA on. A password change alone may leave API keys working.
+
+**Limits:** it is blind while this Mac is asleep, off or offline, and tells nobody then.
+Anyone holding a full API key can rent between two passes; the credit rule is what
+catches that. Install again after changing `monitor.py`, and `uninstall` removes it.
+For a read-only key of its own, save one as `~/.config/ffm/monitor_key`.
+
 ## A run folder
 
 `$FFM_GCS/runs/<run_id>/`: `job.json`, `code.tar.gz`, `heartbeat.json` (every 5 min: stage,

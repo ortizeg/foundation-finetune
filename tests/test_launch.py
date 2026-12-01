@@ -18,6 +18,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import launch
+import monitor
 import pytest
 import stage_data
 from conftest import FAKE_PREDICT, FAKE_TRAIN, Api, kill_guard
@@ -147,6 +148,7 @@ def world(tmp_path: Path, raw: Path, monkeypatch: pytest.MonkeyPatch) -> Iterato
         (bin_dir / name).chmod(0o755)
     monkeypatch.setenv("PATH", f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
     monkeypatch.setenv("FAKE_ROOT", str(tmp_path))
+    monkeypatch.setenv("FFM_HOME", str(tmp_path / "ffm-home"))  # never the real record
     monkeypatch.setenv("FFM_POLL_SECONDS", "0.1")
     monkeypatch.setenv("FFM_RETRY_SECONDS", "0.1")
     for key in ("FFM_GCS", "FFM_SIGNER"):
@@ -242,6 +244,7 @@ def test_dress_rehearsal_launch_to_done_to_destroy(
     assert {p.name for p in run_dir.iterdir()} >= {"best.tar", "run.tar.gz", "heartbeat.json", "job.json"}
     assert api.requests[0][:2] == ("DELETE", "/instances/777/")
     assert "vastai destroy instance" not in world.verbs(), "the box removes itself"
+    assert monitor.recorded()[777]["ttl_seconds"] == 14400  # the monitor will know this box
 
     signed = [c for c in world.calls("gcloud") if c[2] == "sign-url"]
     verbs = {c[3].rsplit("/", 1)[1]: c[4] for c in signed}

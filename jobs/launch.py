@@ -34,6 +34,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import box  # noqa: E402
+import monitor  # noqa: E402
 from stage_data import DEFAULT_NAME  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
@@ -370,6 +371,10 @@ def launch(a: argparse.Namespace) -> None:
         return
 
     instance = rent(command, label)
+    try:
+        monitor.record(instance, ttl)
+    except OSError as e:  # never abandon a rented box over a log line
+        print(f"could not record instance {instance} for the monitor ({e}): expect an alert about it")
     print(f"rented instance {instance} ({label}); waiting for its first heartbeat")
     wait_for_boot(instance, run_url, a.boot_wait_min)
     print(
