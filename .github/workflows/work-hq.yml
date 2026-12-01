@@ -1,0 +1,33 @@
+# work-hq: the one caller. A PR or card event starts its job in ortizeg/work-hq at
+# once. The logic lives there; this file only routes each event, and passes each
+# job just the permissions and secrets it needs. Don't edit this copy: change
+# templates/work-hq.yml there and run `onboard.py foundation-finetune --callers`.
+name: work-hq
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  issues:
+    types: [opened, labeled]
+
+permissions: {}
+
+jobs:
+  review:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    uses: ortizeg/work-hq/.github/workflows/review.yml@main
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+
+  triage:
+    if: github.event_name == 'issues'
+    permissions:
+      contents: read
+      issues: write
+    uses: ortizeg/work-hq/.github/workflows/triage.yml@main
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
