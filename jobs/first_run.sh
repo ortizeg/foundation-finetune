@@ -12,6 +12,8 @@
 #
 # SEED (default 3) picks the seed. Settings are kept in ~/.ffm-jobs.env.
 set -euo pipefail
+# Our output is piped through tee: without this Python holds it back until it exits.
+export PYTHONUNBUFFERED=1
 cd "$(dirname "$0")/.."
 CONFIG=${FFM_CONFIG:-$HOME/.ffm-jobs.env}
 LAST=$CONFIG.last-run

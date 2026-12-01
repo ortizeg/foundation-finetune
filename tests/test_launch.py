@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import json
 import os
+import select
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -269,6 +271,32 @@ def test_first_run_key_step_through_uv(world: World, key: str, code: int, says: 
     )  # fmt: skip
     assert done.returncode == code, done.stdout + done.stderr
     assert says in done.stdout + done.stderr
+
+
+def test_first_run_shows_the_rental_while_it_waits(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    world.git("push", "-q", "origin", "HEAD:main")
+    monkeypatch.setenv("FAKE_BOOT", "stuck")
+    monkeypatch.delenv("PYTHONUNBUFFERED", raising=False)
+    config = world.root / "ffm.env"
+    config.write_text("FFM_GCS=gs://bkt\nFFM_SIGNER=sa@p.iam.gserviceaccount.com\nFFM_GCS_REGION=r\n")
+    env = dict(os.environ, FFM_CONFIG=str(config), FFM_PYTHON=sys.executable)
+    cmd = ["bash", str(world.repo / "jobs/first_run.sh"), "smoke"]
+    run = subprocess.Popen(
+        cmd, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, start_new_session=True
+    )
+    try:
+        assert run.stdin and run.stdout
+        run.stdin.write(b"smoke\n")
+        run.stdin.close()
+        seen = b""
+        end = time.time() + 30
+        while b"waiting for its first heartbeat" not in seen and time.time() < end:
+            if select.select([run.stdout], [], [], 1)[0]:
+                seen += os.read(run.stdout.fileno(), 4096)
+        assert b"rented instance 777" in seen and run.poll() is None
+    finally:
+        os.killpg(run.pid, signal.SIGKILL)
+        run.wait()
 
 
 def test_first_run_rents_nothing_without_the_typed_word(world: World) -> None:
