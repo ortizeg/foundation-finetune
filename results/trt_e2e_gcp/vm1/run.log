@@ -1,0 +1,40 @@
+2026-12-07 18:44:07.667 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yolo26m_640_pub.onnx
+2026-12-07 18:44:07.891 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-12-07 18:44:15.372 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yolo26m_640_pub.onnx
+built /workspace/out/yolo26m_640_pub.plan (0.04 GB) in 314s
+2026-12-07 18:49:31.924 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+yolo26m_640_pub {'images': 20, 'ort_boxes': 433, 'trt_boxes': 429, 'ort_boxes_matched_iou90': 433}
+yolo26m_640_pub 16.288582500010307 True
+2026-12-07 18:49:43.542 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/deimm_1280_s0.onnx
+2026-12-07 18:49:43.989 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-12-07 18:50:07.912 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/deimm_1280_s0.onnx
+[12/07/2026-18:50:09] [TRT] [W] ModelImporter.cpp:420: Make sure input orig_target_sizes has Int64 binding.
+[12/07/2026-18:50:09] [TRT] [W] ModelImporter.cpp:797: Make sure output labels has Int64 binding.
+[12/07/2026-18:50:09] [TRT] [W] Detected layernorm nodes in FP16.
+[12/07/2026-18:50:09] [TRT] [W] Running layernorm after self-attention with FP16 Reduce or Pow may cause overflow. Forcing Reduce or Pow Layers in FP32 precision, or exporting the model to use INormalizationLayer (available with ONNX opset >= 17) can help preserving accuracy.
+built /workspace/out/deimm_1280_s0.plan (0.04 GB) in 530s
+2026-12-07 18:58:59.772 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+deimm_1280_s0 {'images': 20, 'ort_boxes': 428, 'trt_boxes': 431, 'ort_boxes_matched_iou90': 415}
+deimm_1280_s0 97.09807800027193 True
+2026-12-07 18:59:58.908 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/rtdetrv2m_640_pub.onnx
+2026-12-07 18:59:59.554 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-12-07 19:00:15.014 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/rtdetrv2m_640_pub.onnx
+[12/07/2026-19:00:16] [TRT] [W] ModelImporter.cpp:420: Make sure input orig_target_sizes has Int64 binding.
+[12/07/2026-19:00:16] [TRT] [W] ModelImporter.cpp:797: Make sure output labels has Int64 binding.
+[12/07/2026-19:00:16] [TRT] [W] Detected layernorm nodes in FP16.
+[12/07/2026-19:00:16] [TRT] [W] Running layernorm after self-attention with FP16 Reduce or Pow may cause overflow. Forcing Reduce or Pow Layers in FP32 precision, or exporting the model to use INormalizationLayer (available with ONNX opset >= 17) can help preserving accuracy.
+built /workspace/out/rtdetrv2m_640_pub.plan (0.07 GB) in 214s
+2026-12-07 19:03:51.478 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+rtdetrv2m_640_pub {'images': 20, 'ort_boxes': 657, 'trt_boxes': 652, 'ort_boxes_matched_iou90': 627}
+rtdetrv2m_640_pub 47.230973500063556 True
+2026-12-07 19:04:21.180 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/deimm_640_pub.onnx
+2026-12-07 19:04:21.814 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-12-07 19:04:29.059 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/deimm_640_pub.onnx
+[12/07/2026-19:04:30] [TRT] [W] ModelImporter.cpp:420: Make sure input orig_target_sizes has Int64 binding.
+[12/07/2026-19:04:30] [TRT] [W] ModelImporter.cpp:797: Make sure output labels has Int64 binding.
+[12/07/2026-19:04:30] [TRT] [W] Detected layernorm nodes in FP16.
+[12/07/2026-19:04:30] [TRT] [W] Running layernorm after self-attention with FP16 Reduce or Pow may cause overflow. Forcing Reduce or Pow Layers in FP32 precision, or exporting the model to use INormalizationLayer (available with ONNX opset >= 17) can help preserving accuracy.
+built /workspace/out/deimm_640_pub.plan (0.05 GB) in 488s
+2026-12-07 19:12:38.747 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+deimm_640_pub_cv2pre {'images': 20, 'ort_boxes': 452, 'trt_boxes': 463, 'ort_boxes_matched_iou90': 372}
+deimm_640_pub_cv2pre 19.391930000210778 True

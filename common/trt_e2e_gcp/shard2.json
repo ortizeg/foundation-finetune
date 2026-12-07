@@ -1,0 +1,33 @@
+[
+ {
+  "name": "yolo26m_640_pub",
+  "detector": "yolo26",
+  "onnx": "/workspace/det/onnx/yolo26m_640_pub.onnx",
+  "labels": "/workspace/det/labels/merged5.json",
+  "size": 640
+ },
+ {
+  "name": "yoloxm_1280_e1_s0_nms",
+  "detector": "yolox",
+  "onnx": "/workspace/det/onnx/yoloxm_1280_e1_s0_nms.onnx",
+  "labels": "/workspace/det/labels/merged5.json",
+  "size": 1280,
+  "ref_onnx": "/workspace/det/onnx/yoloxm_1280_e1_s0.onnx",
+  "nms_graft": true
+ },
+ {
+  "name": "yoloxm_640_pub",
+  "detector": "yolox",
+  "onnx": "/workspace/det/onnx/yoloxm_640_pub.onnx",
+  "labels": "/workspace/det/labels/merged5.json",
+  "size": 640
+ },
+ {
+  "name": "rtdetrv2m_640_pub_cv2pre",
+  "detector": "rtdetrv2",
+  "onnx": "/workspace/det/onnx/rtdetrv2m_640_pub.onnx",
+  "labels": "/workspace/det/labels/merged5.json",
+  "size": 640,
+  "pre": "cv2"
+ }
+]

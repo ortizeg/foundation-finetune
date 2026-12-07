@@ -86,3 +86,36 @@ vast.ai T4, label `ffm-trtvlm-*`, all destroyed. Host A: $0.203/h for about
 not counting failed rentals.
 
 Box-side runner scripts: `common/trt_e2e_box/` (as run, including reruns).
+
+## Addendum 2026-12-07: stage breakdown on Google T4s
+
+Closed-set detectors only. `common/det_e2e.py` now splits each image's time into
+pre-processing, engine (host-to-device copy, execution, copy back), post-processing and
+other (RGB to BGR, Python). Raw files: `results/trt_e2e_gcp/vm*/`; summary and figure:
+`results/trt_e2e_gcp/summary.json`, `stages.png` (`python3 common/collect_gcp_stages.py`,
+then `common/plot_gcp_stages.py`).
+
+- **Machines:** six dedicated on-demand GCP VMs, n1-standard-8 + 1 T4, 8 vCPU, no cgroup
+  throttling, one detector shard each (`common/trt_e2e_gcp/`). us-east1 was out of T4s, so
+  the zones are us-central1 (a, b, c, f), us-west1-b and us-west4-a. CPU clock differs:
+  2.3 GHz on four VMs, 2.2 GHz (vm3) and 2.0 GHz (vm4).
+- **Noise floor:** YOLO26m @640 ran on every VM first: 14.6 to 16.3 ms, a 12% spread
+  (mean 15.5). Rows on different VMs that differ by less than that are not resolved.
+- **New rows:** YOLOX-M, DAMO-YOLO-M and RTMDet-M with EfficientNMS_TRT grafted by
+  `scripts/graft_efficientnms.py` (NMS on the GPU); DEIM-M and RT-DETRv2-M with
+  `cv2.resize` in place of PIL's antialiased resize. RTMDet-M is timed for the first time
+  (23.9 ms; the graft removes its oversized TopK).
+- **Checks:** every engine was compared with ONNX Runtime on 20 val images. Stock and
+  grafted engines match (612/618 to 435/435 boxes at IoU 0.9; plugin NMS keeps a few more
+  boxes than numpy NMS). The cv2-resize rows change the input on purpose and match worse
+  (DEIM-M 372/452, RT-DETRv2-M 480/657); their accuracy was not scored.
+- **Not done:** the foundation detectors (YOLOE, YOLO-World, MM-Grounding-DINO, LLMDet,
+  OWLv2, SAM 3, DEIMv2) and the VLMs have no stage split yet; their ONNX files and
+  per-model environments are gone with the vast boxes and would need re-exporting.
+  Absolute times on GCP are higher than the vast numbers (YOLO26m 15.5 ms against 12.2 ms),
+  so the two tables must not be mixed row by row.
+- **Bug found and fixed on the way:** the first grafted DAMO-YOLO run decoded boxes with the
+  wrong scale (0 of 618 matched); fixed in `NmsOutputs` and re-run before use.
+- **Cost:** six VMs at about $0.73/h for roughly 1.5 h of wall time each, about $6 in all
+  (failed first attempts, venv and install fixes included); VMs deleted, the scratch bundle
+  in the bucket removed.

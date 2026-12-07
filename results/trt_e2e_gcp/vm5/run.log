@@ -1,0 +1,22 @@
+2026-12-07 18:44:11.886 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yolo26m_640_pub.onnx
+2026-12-07 18:44:12.098 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-12-07 18:44:19.327 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yolo26m_640_pub.onnx
+built /workspace/out/yolo26m_640_pub.plan (0.04 GB) in 311s
+2026-12-07 18:49:34.776 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+yolo26m_640_pub {'images': 20, 'ort_boxes': 433, 'trt_boxes': 431, 'ort_boxes_matched_iou90': 433}
+yolo26m_640_pub 16.13479150000785 True
+2026-12-07 18:49:46.239 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/rfdetrm_640_pub.onnx
+2026-12-07 18:49:46.713 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=input, providers=['CPUExecutionProvider'])
+2026-12-07 18:49:57.233 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/rfdetrm_640_pub.onnx
+built /workspace/out/rfdetrm_640_pub.plan (0.07 GB) in 85s
+2026-12-07 18:51:24.410 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=input, providers=['TensorRT 10.3.0 fp16'])
+rfdetrm_640_pub {'images': 20, 'ort_boxes': 446, 'trt_boxes': 444, 'ort_boxes_matched_iou90': 440}
+rfdetrm_640_pub 27.60646750016349 True
+2026-12-07 18:51:42.537 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/damom_640_pub.onnx
+2026-12-07 18:51:42.797 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-12-07 18:51:48.191 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/damom_640_pub_nms.onnx
+[12/07/2026-18:51:49] [TRT] [W] onnxOpImporters.cpp:6119: Attribute class_agnostic not found in plugin node! Ensure that the plugin creator has a default value defined or the engine may fail to build.
+built /workspace/out/damom_640_pub_nms.plan (0.06 GB) in 190s
+2026-12-07 18:54:59.504 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+damom_640_pub_nms {'images': 20, 'ort_boxes': 618, 'trt_boxes': 632, 'ort_boxes_matched_iou90': 0}
+damom_640_pub_nms 15.457463500069935 True
