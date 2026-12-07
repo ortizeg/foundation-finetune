@@ -6,9 +6,9 @@
       "vm0": 14.822978999973202,
       "vm1": 16.288582500010307,
       "vm2": 14.55034650007292,
-      "vm3": 15.953147000118406,
-      "vm4": 15.52740049987733,
-      "vm5": 16.13479150000785
+      "vm5": 16.13479150000785,
+      "vm6": 15.41011450001406,
+      "vm7": 16.191649999996116
     },
     "spread_pct": 11.946354679104559
   },
@@ -16,9 +16,9 @@
     "vm0": "Intel(R) Xeon(R) CPU @ 2.30GHz",
     "vm1": "Intel(R) Xeon(R) CPU @ 2.30GHz",
     "vm2": "Intel(R) Xeon(R) CPU @ 2.30GHz",
-    "vm3": "Intel(R) Xeon(R) CPU @ 2.20GHz",
-    "vm4": "Intel(R) Xeon(R) CPU @ 2.00GHz",
-    "vm5": "Intel(R) Xeon(R) CPU @ 2.30GHz"
+    "vm5": "Intel(R) Xeon(R) CPU @ 2.30GHz",
+    "vm6": "Intel(R) Xeon(R) CPU @ 2.30GHz",
+    "vm7": "Intel(R) Xeon(R) CPU @ 2.30GHz"
   },
   "rows": [
     {
@@ -265,114 +265,6 @@
       "source": "trt_e2e_gcp/vm2/yoloxm_640_pub.json"
     },
     {
-      "key": "deimm_1280_s0_cv2pre",
-      "label": "DEIM-M, cv2 resize",
-      "input": "1280",
-      "vm": "vm3",
-      "median_ms": 56.61210000016581,
-      "p90_ms": 58.422509000138234,
-      "mean_ms": 56.71567279431598,
-      "pre_ms": 20.763824343980527,
-      "engine_ms": 29.639693099278514,
-      "post_ms": 0.6450378226766569,
-      "other_ms": 5.667117528380281,
-      "runs_ms": [
-        55.587308999974994,
-        56.61210000016581
-      ],
-      "stable_within_10pct": true,
-      "check": {
-        "images": 20,
-        "ort_boxes": 428,
-        "trt_boxes": 430,
-        "ort_boxes_matched_iou90": 411
-      },
-      "graft": false,
-      "cv2_resize": true,
-      "source": "trt_e2e_gcp/vm3/deimm_1280_s0_cv2pre.json"
-    },
-    {
-      "key": "deimm_640_e1_lr2",
-      "label": "DEIM-M (e1_lr2)",
-      "input": "640",
-      "vm": "vm3",
-      "median_ms": 43.16812199999731,
-      "p90_ms": 43.97526699995069,
-      "mean_ms": 43.19098137234537,
-      "pre_ms": 22.49709546809425,
-      "engine_ms": 14.990442159556705,
-      "post_ms": 0.6494118900567022,
-      "other_ms": 5.0540318546377065,
-      "runs_ms": [
-        43.28180749985222,
-        43.16812199999731
-      ],
-      "stable_within_10pct": true,
-      "check": {
-        "images": 20,
-        "ort_boxes": 455,
-        "trt_boxes": 457,
-        "ort_boxes_matched_iou90": 442
-      },
-      "graft": false,
-      "cv2_resize": false,
-      "source": "trt_e2e_gcp/vm3/deimm_640_e1_lr2.json"
-    },
-    {
-      "key": "deimm_640_pub",
-      "label": "DEIM-M",
-      "input": "640",
-      "vm": "vm4",
-      "median_ms": 39.961541999900874,
-      "p90_ms": 41.35144800011403,
-      "mean_ms": 40.13340910637937,
-      "pre_ms": 20.50600727304609,
-      "engine_ms": 14.78733675884838,
-      "post_ms": 0.6229180921893062,
-      "other_ms": 4.2171469822955885,
-      "runs_ms": [
-        40.84205149979425,
-        39.961541999900874
-      ],
-      "stable_within_10pct": true,
-      "check": {
-        "images": 20,
-        "ort_boxes": 452,
-        "trt_boxes": 452,
-        "ort_boxes_matched_iou90": 437
-      },
-      "graft": false,
-      "cv2_resize": false,
-      "source": "trt_e2e_gcp/vm4/deimm_640_pub.json"
-    },
-    {
-      "key": "yoloxm_640_pub_nms",
-      "label": "YOLOX-M, GPU NMS",
-      "input": "640",
-      "vm": "vm4",
-      "median_ms": 15.07387100014057,
-      "p90_ms": 15.766249000080279,
-      "mean_ms": 15.104991897173255,
-      "pre_ms": 2.3136091063774304,
-      "engine_ms": 8.137061333342144,
-      "post_ms": 0.6104706844151688,
-      "other_ms": 4.0438507730385105,
-      "runs_ms": [
-        15.351785499888138,
-        15.07387100014057
-      ],
-      "stable_within_10pct": true,
-      "check": {
-        "images": 20,
-        "ort_boxes": 435,
-        "trt_boxes": 435,
-        "ort_boxes_matched_iou90": 435
-      },
-      "graft": true,
-      "cv2_resize": false,
-      "source": "trt_e2e_gcp/vm4/yoloxm_640_pub_nms.json"
-    },
-    {
       "key": "damom_640_pub_nms",
       "label": "DAMO-YOLO-M, GPU NMS",
       "input": "640",
@@ -427,17 +319,125 @@
       "source": "trt_e2e_gcp/vm5/rfdetrm_640_pub.json"
     },
     {
+      "key": "deimm_1280_s0_cv2pre",
+      "label": "DEIM-M, cv2 resize",
+      "input": "1280",
+      "vm": "vm6",
+      "median_ms": 51.63872900016031,
+      "p90_ms": 52.58911500004615,
+      "mean_ms": 51.67099474113647,
+      "pre_ms": 18.249670429077174,
+      "engine_ms": 28.084760645397374,
+      "post_ms": 0.59205091488914,
+      "other_ms": 4.744512751772774,
+      "runs_ms": [
+        52.821458000039456,
+        51.63872900016031
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 428,
+        "trt_boxes": 432,
+        "ort_boxes_matched_iou90": 411
+      },
+      "graft": false,
+      "cv2_resize": true,
+      "source": "trt_e2e_gcp/vm6/deimm_1280_s0_cv2pre.json"
+    },
+    {
+      "key": "deimm_640_e1_lr2",
+      "label": "DEIM-M (e1_lr2)",
+      "input": "640",
+      "vm": "vm6",
+      "median_ms": 41.20764449999115,
+      "p90_ms": 42.19732599995041,
+      "mean_ms": 41.219699202115535,
+      "pre_ms": 21.228279659582626,
+      "engine_ms": 14.961759446813508,
+      "post_ms": 0.6114617340341632,
+      "other_ms": 4.418198361685235,
+      "runs_ms": [
+        41.005291499914165,
+        41.20764449999115
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 455,
+        "trt_boxes": 457,
+        "ort_boxes_matched_iou90": 444
+      },
+      "graft": false,
+      "cv2_resize": false,
+      "source": "trt_e2e_gcp/vm6/deimm_640_e1_lr2.json"
+    },
+    {
+      "key": "deimm_640_pub",
+      "label": "DEIM-M",
+      "input": "640",
+      "vm": "vm7",
+      "median_ms": 40.66953099993498,
+      "p90_ms": 41.827841000213084,
+      "mean_ms": 40.79987297871844,
+      "pre_ms": 21.502268361701578,
+      "engine_ms": 14.826100166650647,
+      "post_ms": 0.6148024609938599,
+      "other_ms": 3.856701989372354,
+      "runs_ms": [
+        41.88588049998998,
+        40.66953099993498
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 452,
+        "trt_boxes": 452,
+        "ort_boxes_matched_iou90": 438
+      },
+      "graft": false,
+      "cv2_resize": false,
+      "source": "trt_e2e_gcp/vm7/deimm_640_pub.json"
+    },
+    {
+      "key": "yoloxm_640_pub_nms",
+      "label": "YOLOX-M, GPU NMS",
+      "input": "640",
+      "vm": "vm7",
+      "median_ms": 15.928482500044083,
+      "p90_ms": 16.391204999990805,
+      "mean_ms": 15.924353212767528,
+      "pre_ms": 2.5893804609959843,
+      "engine_ms": 8.448249216315917,
+      "post_ms": 0.6086178723380533,
+      "other_ms": 4.278105663117573,
+      "runs_ms": [
+        16.15286800006288,
+        15.928482500044083
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 435,
+        "trt_boxes": 435,
+        "ort_boxes_matched_iou90": 435
+      },
+      "graft": true,
+      "cv2_resize": false,
+      "source": "trt_e2e_gcp/vm7/yoloxm_640_pub_nms.json"
+    },
+    {
       "key": "yolo26m_640_pub",
       "label": "YOLO26m",
       "input": "640",
       "vm": "mean of 6 VMs",
-      "median_ms": 15.546207833343336,
-      "p90_ms": 16.067623833350808,
-      "mean_ms": 15.582700489356275,
-      "pre_ms": 3.3922014988176854,
-      "engine_ms": 8.175593075053897,
-      "post_ms": 0.586740386528076,
-      "other_ms": 3.428165528956619,
+      "median_ms": 15.566410666679076,
+      "p90_ms": 16.09570483335195,
+      "mean_ms": 15.60479501654837,
+      "pre_ms": 3.373636088060941,
+      "engine_ms": 8.22770356560022,
+      "post_ms": 0.5791696063841598,
+      "other_ms": 3.4242857565030476,
       "runs_ms": [],
       "stable_within_10pct": true,
       "check": {

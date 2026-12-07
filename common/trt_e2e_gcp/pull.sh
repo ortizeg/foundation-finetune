@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Pull each VM's result JSONs (not the plans) into results/trt_e2e_gcp/vm<i>/
 FF="$(cd "$(dirname "$0")/../.." && pwd)"
-for i in 0 1 2 3 4 5; do
+for i in ${IDS:-0 1 2 3 4 5}; do
   source "$FF/vast/instances/ffm-e2egcp-$i.env"
   D="$FF/results/trt_e2e_gcp/vm$i"; mkdir -p "$D"
   ssh -i "$SSH_KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -p $SSH_PORT root@localhost \

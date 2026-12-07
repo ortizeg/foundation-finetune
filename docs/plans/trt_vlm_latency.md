@@ -119,3 +119,13 @@ then `common/plot_gcp_stages.py`).
 - **Cost:** six VMs at about $0.73/h for roughly 1.5 h of wall time each, about $6 in all
   (failed first attempts, venv and install fixes included); VMs deleted, the scratch bundle
   in the bucket removed.
+
+### Same-environment rerun (2026-12-07)
+
+The first six-VM run landed two shards on slower CPUs (vm3 us-west1-b 2.2 GHz, vm4
+us-west4-a 2.0 GHz; us-east1 had no T4s). Their four rows (DEIM-M @1280 cv2 resize, DEIM-M
+e1_lr2, DEIM-M @640, YOLOX-M @640 GPU NMS) were re-timed on two more n1-standard-8 + T4 VMs
+in us-central1-a/b (2.3 GHz). The old files are kept in
+`results/trt_e2e_gcp/excluded_other_cpu/` and are not in the summary. Every row in
+`summary.json` now comes from a 2.3 GHz us-central1 VM (vm0, 1, 2, 5, 6, 7); the anchor
+(YOLO26m @640) ran on all six. Extra cost about $1.

@@ -1,0 +1,25 @@
+[
+ {
+  "name": "yolo26m_640_pub",
+  "detector": "yolo26",
+  "onnx": "/workspace/det/onnx/yolo26m_640_pub.onnx",
+  "labels": "/workspace/det/labels/merged5.json",
+  "size": 640
+ },
+ {
+  "name": "deimm_640_pub",
+  "detector": "deim",
+  "onnx": "/workspace/det/onnx/deimm_640_pub.onnx",
+  "labels": "/workspace/det/labels/merged5.json",
+  "size": 640
+ },
+ {
+  "name": "yoloxm_640_pub_nms",
+  "detector": "yolox",
+  "onnx": "/workspace/det/onnx/yoloxm_640_pub_nms.onnx",
+  "labels": "/workspace/det/labels/merged5.json",
+  "size": 640,
+  "ref_onnx": "/workspace/det/onnx/yoloxm_640_pub.onnx",
+  "nms_graft": true
+ }
+]

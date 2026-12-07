@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Re-push box_run.sh to every VM and start it again.
 FF="$(cd "$(dirname "$0")/../.." && pwd)"; HERE="$FF/common/trt_e2e_gcp"
-for i in 0 1 2 3 4 5; do
+for i in ${IDS:-0 1 2 3 4 5}; do
  (
   source "$FF/vast/instances/ffm-e2egcp-$i.env"
   SSH=(ssh -i "$SSH_KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -p $SSH_PORT root@localhost)
