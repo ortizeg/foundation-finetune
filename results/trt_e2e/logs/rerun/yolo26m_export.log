@@ -1,0 +1,27 @@
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+[notice] To update, run: pip install --upgrade pip
+WARNING ⚠️ Ultralytics settings reset to default values. This may be due to a possible problem with your settings or a recent ultralytics package update. 
+View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
+8.4.21
+Ultralytics 8.4.21 🚀 Python-3.11.10 torch-2.5.1+cu124 CPU (Intel Xeon Gold 6134 CPU @ 3.20GHz)
+💡 ProTip: Export to OpenVINO format for best performance on Intel hardware. Learn more at https://docs.ultralytics.com/integrations/openvino/
+YOLO26m summary (fused): 132 layers, 20,353,307 parameters, 0 gradients, 67.9 GFLOPs
+
+[34m[1mPyTorch:[0m starting from 'best.pt' with input shape (1, 3, 1280, 1280) BCHW and output shape(s) (1, 300, 6) (42.1 MB)
+
+[34m[1mONNX:[0m starting export with onnx 1.16.2 opset 17...
+/opt/conda/lib/python3.11/site-packages/torch/onnx/symbolic_opset9.py:5385: UserWarning: Exporting aten::index operator of advanced indexing in opset 17 is achieved by combination of multiple ONNX operators, including Reshape, Transpose, Concat, and Gather. If indices include negative values, the exported graph will produce incorrect results.
+  warnings.warn(
+[34m[1mONNX:[0m slimming with onnxslim 0.1.98...
+[34m[1mONNX:[0m export success ✅ 4.1s, saved as 'best.onnx' (78.4 MB)
+
+Export complete (6.3s)
+Results saved to [1m/workspace/ckpt_y26[0m
+Predict:         yolo predict task=detect model=best.onnx imgsz=1280 
+Validate:        yolo val task=detect model=best.onnx imgsz=1280 data=/workspace/data/merged5/yolo/data.yaml  
+Visualize:       https://netron.app
+output [1, 300, 6]
+{"onnx": "yolo26m_1280_s0.onnx", "trt_version": "10.3.0", "precision": "fp16", "gpu": "Tesla T4", "input": "images:1x3x1280x1280", "gpu_compute_random_input": {"scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent; common/trt_time.time_engine, warmup 200, 1000 iters)", "runs": [{"median_ms": 17.43052864074707, "p99_ms": 17.83443260192871, "iters": 1000}, {"median_ms": 17.46297550201416, "p99_ms": 18.074527740478516, "iters": 1000}], "reported_median_ms": 17.46297550201416, "reported_p99_ms": 18.074527740478516}, "gpu_compute_real_input": {"image": "boston-celtics-new-york-knicks-game-1-q1-07_41-07_34-0000_png.rf.2c5dcc6a770680bd7aca5744e5d30884.jpg", "runs": [{"median_ms": 18.797200202941895, "p99_ms": 19.277856826782227, "iters": 1000}, {"median_ms": 18.810287475585938, "p99_ms": 19.359424591064453, "iters": 1000}], "reported_median_ms": 18.810287475585938}, "valid_dump": "yolo26m_1280_s0_trt_valid.json (96 images, conf 0.001)"}
+e2e 27.926427545025945 [{'median_ms': 27.668495546095073, 'p90_ms': 37.60725003667176, 'mean_ms': 29.328130784193515, 'n': 282}, {'median_ms': 27.926427545025945, 'p90_ms': 38.31620397977531, 'mean_ms': 29.932017497559812, 'n': 282}]

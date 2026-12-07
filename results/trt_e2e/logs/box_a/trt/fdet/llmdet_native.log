@@ -1,0 +1,1100 @@
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|███▎      | 1/3 [00:00<00:00,  5.51it/s]Fetching 3 files: 100%|██████████| 3/3 [00:25<00:00,  9.29s/it]Fetching 3 files: 100%|██████████| 3/3 [00:25<00:00,  8.38s/it]
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:2008: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if text_self_attention_masks.shape[1] > max_text_len:
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/swin/modeling_swin.py:289: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if width % self.patch_size[1] != 0:
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/swin/modeling_swin.py:292: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if height % self.patch_size[0] != 0:
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/swin/modeling_swin.py:681: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  was_padded = pad_values[3] > 0 or pad_values[5] > 0
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/swin/modeling_swin.py:682: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if was_padded:
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/swin/modeling_swin.py:330: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  should_pad = (height % 2 == 1) or (width % 2 == 1)
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/swin/modeling_swin.py:331: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if should_pad:
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:2078: TracerWarning: torch.as_tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  spatial_shapes = torch.as_tensor(spatial_shapes_list, dtype=torch.long, device=source_flatten.device)
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:350: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if attn_weights.size() != (batch_size * self.num_heads, tgt_len, src_len):
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:386: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if vision_attn_output.size() != (batch_size * self.num_heads, tgt_len, self.head_dim):
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:391: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if text_attn_output.size() != (batch_size * self.num_heads, src_len, self.head_dim):
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:885: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if attention_masks.dim() == 3 and attention_masks.shape[0] == hidden_states.shape[0]:
+/workspace/ffm/models/llmdet/trt/export_onnx.py:159: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  return torch.tensor(cap["ss"], dtype=torch.long, device=device)
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:209: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if (spatial_shapes[:, 0] * spatial_shapes[:, 1]).sum() != sequence_length:
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:230: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if num_coordinates == 2:
+/workspace/ffm/models/llmdet/trt/export_onnx.py:128: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any other case, this might cause the trace to be incorrect.
+  sst = torch.tensor(ss, dtype=torch.int32, device=dev)
+/workspace/ffm/models/llmdet/trt/export_onnx.py:132: TracerWarning: Converting a tensor to a Python integer might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  int(q), int(value.shape[2]), int(value.shape[3]))
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:58: TracerWarning: Converting a tensor to a Python float might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  res = res / math.sqrt(vision_hidden_state.shape[-1])
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:1552: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if num_coordinates == 4:
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:236: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  elif num_coordinates == 4:
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:1613: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if num_coordinates == 4:
+/workspace/v_llmdet/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:2538: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if reference_coordinates == 4:
+static level sizes: [(188, 334), (94, 167), (47, 84), (24, 42), (12, 21)]
+static patch max |d score|: 0.0
+msda-plugin patch max |d score|: 0.0
+exported /workspace/trt/fdet/llmdet_native/llmdet.onnx (994 MB); ref top scores [0.07484687119722366, 0.0675836130976677, 0.0668998435139656, 0.04617704078555107, 0.04549229517579079]
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14755_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14755_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_16074_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_16074_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14755_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14755_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_16074_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_16074_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_16284_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_16284_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14755_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14755_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_16074_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_16074_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_16284_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_16284_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17764_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17764_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14755_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14755_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_16074_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_16074_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_16284_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_16284_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17764_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17764_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14755_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14755_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_16074_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_16074_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_16284_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_16284_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17764_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17764_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17975_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17975_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14755_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14755_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_16074_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_16074_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_16284_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_16284_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17764_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17764_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17975_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17975_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14755_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14755_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_16074_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_16074_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_16284_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_16284_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17764_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17764_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17975_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17975_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14755_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14755_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_16074_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_16074_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_16284_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_16284_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17764_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17764_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17975_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17975_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_213_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_213_o0__d2, treat as equal
+Unable to determine if floor(Pad_110_o0__d2/4) <= Pad_424_o0__d1, treat as equal
+Unable to determine if floor(Pad_110_o0__d3/4) <= Pad_424_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_1862_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_1862_o0__d2, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d2/4)/2 + 1/2) <= Pad_2073_o0__d1, treat as equal
+Unable to determine if floor(floor(Pad_110_o0__d3/4)/2 + 1/2) <= Pad_2073_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_3841_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_4052_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5371_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_5581_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_6900_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_7110_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8429_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_8639_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_9958_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_10168_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11487_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_11697_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13016_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_13226_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14545_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_14755_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_14755_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_16074_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_16074_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2) <= Pad_16284_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2) <= Pad_16284_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17764_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17764_o0__d2, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d2/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17975_o0__d1, treat as equal
+Unable to determine if floor(floor(floor(floor(Pad_110_o0__d3/4)/2 + 1/2)/2 + 1/2)/2 + 1/2) <= Pad_17975_o0__d2, treat as equal
+[0;93m2026-11-29 22:56:21.564643029 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/encoder_output_class_embed/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.564687427 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/encoder_output_class_embed/Unsqueeze_2[m
+[0;93m2026-11-29 22:56:21.564700485 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/encoder/layers.5/deformable_layer/self_attn/attn/Unsqueeze_1[m
+[0;93m2026-11-29 22:56:21.564707586 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/encoder/layers.5/text_enhancer_layer/self_attn/Unsqueeze_4[m
+[0;93m2026-11-29 22:56:21.564716526 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/encoder/layers.4/deformable_layer/self_attn/attn/Unsqueeze_1[m
+[0;93m2026-11-29 22:56:21.564723278 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/encoder/layers.4/text_enhancer_layer/self_attn/Unsqueeze_4[m
+[0;93m2026-11-29 22:56:21.564730765 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/encoder/layers.3/deformable_layer/self_attn/attn/Unsqueeze_1[m
+[0;93m2026-11-29 22:56:21.564737499 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/encoder/layers.3/text_enhancer_layer/self_attn/Unsqueeze_4[m
+[0;93m2026-11-29 22:56:21.564744739 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/encoder/layers.2/deformable_layer/self_attn/attn/Unsqueeze_1[m
+[0;93m2026-11-29 22:56:21.564751660 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/encoder/layers.2/text_enhancer_layer/self_attn/Unsqueeze_4[m
+[0;93m2026-11-29 22:56:21.564758746 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/encoder/layers.1/deformable_layer/self_attn/attn/Unsqueeze_1[m
+[0;93m2026-11-29 22:56:21.564765533 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/encoder/layers.1/text_enhancer_layer/self_attn/Unsqueeze_4[m
+[0;93m2026-11-29 22:56:21.564772861 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/encoder/layers.0/deformable_layer/self_attn/attn/Unsqueeze_1[m
+[0;93m2026-11-29 22:56:21.564780176 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/encoder/layers.0/text_enhancer_layer/self_attn/Unsqueeze_4[m
+[0;93m2026-11-29 22:56:21.564795002 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.564801747 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.1/Unsqueeze_66[m
+[0;93m2026-11-29 22:56:21.564808938 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.1/Unsqueeze_55[m
+[0;93m2026-11-29 22:56:21.564852273 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.1/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.564860162 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.1/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.564866849 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.0/Unsqueeze_29[m
+[0;93m2026-11-29 22:56:21.564873872 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.0/Unsqueeze_18[m
+[0;93m2026-11-29 22:56:21.564880568 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.0/attention/self/Unsqueeze_7[m
+[0;93m2026-11-29 22:56:21.564888019 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.0/Unsqueeze_17[m
+[0;93m2026-11-29 22:56:21.564895505 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.0/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.564903382 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/downsample/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.564910134 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.17/Unsqueeze_66[m
+[0;93m2026-11-29 22:56:21.564917171 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.17/Unsqueeze_55[m
+[0;93m2026-11-29 22:56:21.564960642 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.17/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.564968081 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.17/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.564975193 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.16/Unsqueeze_21[m
+[0;93m2026-11-29 22:56:21.564982095 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.16/Unsqueeze_10[m
+[0;93m2026-11-29 22:56:21.564988736 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.16/attention/self/Unsqueeze_7[m
+[0;93m2026-11-29 22:56:21.564995768 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.16/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.565003139 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.16/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565012471 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.15/Unsqueeze_66[m
+[0;93m2026-11-29 22:56:21.565019457 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.15/Unsqueeze_55[m
+[0;93m2026-11-29 22:56:21.565068317 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.15/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.565080406 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.15/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565086986 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.14/Unsqueeze_21[m
+[0;93m2026-11-29 22:56:21.565093851 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.14/Unsqueeze_10[m
+[0;93m2026-11-29 22:56:21.565100543 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.14/attention/self/Unsqueeze_7[m
+[0;93m2026-11-29 22:56:21.565107362 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.14/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.565114763 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.14/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565121458 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.13/Unsqueeze_66[m
+[0;93m2026-11-29 22:56:21.565128217 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.13/Unsqueeze_55[m
+[0;93m2026-11-29 22:56:21.565171285 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.13/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.565178775 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.13/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565185122 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.12/Unsqueeze_21[m
+[0;93m2026-11-29 22:56:21.565191958 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.12/Unsqueeze_10[m
+[0;93m2026-11-29 22:56:21.565198555 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.12/attention/self/Unsqueeze_7[m
+[0;93m2026-11-29 22:56:21.565205625 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.12/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.565212846 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.12/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565219504 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.11/Unsqueeze_66[m
+[0;93m2026-11-29 22:56:21.565231324 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.11/Unsqueeze_55[m
+[0;93m2026-11-29 22:56:21.565273779 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.11/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.565281342 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.11/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565287710 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.10/Unsqueeze_21[m
+[0;93m2026-11-29 22:56:21.565294513 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.10/Unsqueeze_10[m
+[0;93m2026-11-29 22:56:21.565300881 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.10/attention/self/Unsqueeze_7[m
+[0;93m2026-11-29 22:56:21.565308922 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.10/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.565316240 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.10/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565322728 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.9/Unsqueeze_66[m
+[0;93m2026-11-29 22:56:21.565329501 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.9/Unsqueeze_55[m
+[0;93m2026-11-29 22:56:21.565371398 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.9/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.565378753 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.9/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565385170 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.8/Unsqueeze_21[m
+[0;93m2026-11-29 22:56:21.565391949 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.8/Unsqueeze_10[m
+[0;93m2026-11-29 22:56:21.565398366 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.8/attention/self/Unsqueeze_7[m
+[0;93m2026-11-29 22:56:21.565405208 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.8/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.565412606 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.8/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565419039 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.7/Unsqueeze_66[m
+[0;93m2026-11-29 22:56:21.565425929 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.7/Unsqueeze_55[m
+[0;93m2026-11-29 22:56:21.565469564 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.7/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.565477079 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.7/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565483351 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.6/Unsqueeze_21[m
+[0;93m2026-11-29 22:56:21.565489994 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.6/Unsqueeze_10[m
+[0;93m2026-11-29 22:56:21.565496412 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.6/attention/self/Unsqueeze_7[m
+[0;93m2026-11-29 22:56:21.565503189 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.6/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.565510304 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.6/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565516872 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.5/Unsqueeze_66[m
+[0;93m2026-11-29 22:56:21.565523542 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.5/Unsqueeze_55[m
+[0;93m2026-11-29 22:56:21.565564929 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.5/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.565572551 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.5/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565578795 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.4/Unsqueeze_21[m
+[0;93m2026-11-29 22:56:21.565585452 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.4/Unsqueeze_10[m
+[0;93m2026-11-29 22:56:21.565591817 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.4/attention/self/Unsqueeze_7[m
+[0;93m2026-11-29 22:56:21.565598444 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.4/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.565605679 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.4/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565612345 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.3/Unsqueeze_66[m
+[0;93m2026-11-29 22:56:21.565619248 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.3/Unsqueeze_55[m
+[0;93m2026-11-29 22:56:21.565660371 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.3/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.565670258 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.3/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565676745 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.2/Unsqueeze_21[m
+[0;93m2026-11-29 22:56:21.565683426 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.2/Unsqueeze_10[m
+[0;93m2026-11-29 22:56:21.565689693 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.2/attention/self/Unsqueeze_7[m
+[0;93m2026-11-29 22:56:21.565696399 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.2/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.565703627 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.2/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565710070 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.1/Unsqueeze_66[m
+[0;93m2026-11-29 22:56:21.565716871 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.1/Unsqueeze_55[m
+[0;93m2026-11-29 22:56:21.565757940 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.1/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.565765315 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.1/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565771617 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.0/Unsqueeze_93[m
+[0;93m2026-11-29 22:56:21.565778303 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.0/Unsqueeze_82[m
+[0;93m2026-11-29 22:56:21.565784606 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.0/attention/self/Unsqueeze_7[m
+[0;93m2026-11-29 22:56:21.565791406 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.0/Unsqueeze_81[m
+[0;93m2026-11-29 22:56:21.565798587 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.0/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565806107 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/downsample/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565812291 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.1/Unsqueeze_66[m
+[0;93m2026-11-29 22:56:21.565818892 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.1/Unsqueeze_55[m
+[0;93m2026-11-29 22:56:21.565859895 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.1/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.565867437 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.1/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565875785 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.0/Unsqueeze_29[m
+[0;93m2026-11-29 22:56:21.565882527 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.0/Unsqueeze_18[m
+[0;93m2026-11-29 22:56:21.565888777 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.0/attention/self/Unsqueeze_7[m
+[0;93m2026-11-29 22:56:21.565895465 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.0/Unsqueeze_17[m
+[0;93m2026-11-29 22:56:21.565902765 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.0/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565909891 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/downsample/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565916212 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/Unsqueeze_66[m
+[0;93m2026-11-29 22:56:21.565922811 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/Unsqueeze_55[m
+[0;93m2026-11-29 22:56:21.565963709 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/Unsqueeze_9[m
+[0;93m2026-11-29 22:56:21.565970888 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/Unsqueeze_3[m
+[0;93m2026-11-29 22:56:21.565977042 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/attention/self/Unsqueeze_7[m
+[0;93m2026-11-29 22:57:10.465661475 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/class_embed.5/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.465711420 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/class_embed.5/Unsqueeze_2[m
+[0;93m2026-11-29 22:57:10.465718226 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/class_embed.4/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.465724098 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/class_embed.4/Unsqueeze_2[m
+[0;93m2026-11-29 22:57:10.465729578 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/class_embed.3/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.465735581 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/class_embed.3/Unsqueeze_2[m
+[0;93m2026-11-29 22:57:10.465741035 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/class_embed.2/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.465746878 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/class_embed.2/Unsqueeze_2[m
+[0;93m2026-11-29 22:57:10.465752293 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/class_embed.1/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.465758083 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/class_embed.1/Unsqueeze_2[m
+[0;93m2026-11-29 22:57:10.465767211 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/class_embed.0/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.465773181 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/class_embed.0/Unsqueeze_2[m
+[0;93m2026-11-29 22:57:10.465778662 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/decoder/layers.5/encoder_attn_text/Unsqueeze_4[m
+[0;93m2026-11-29 22:57:10.465784501 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/decoder/layers.4/encoder_attn_text/Unsqueeze_4[m
+[0;93m2026-11-29 22:57:10.465789968 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/decoder/layers.3/encoder_attn_text/Unsqueeze_4[m
+[0;93m2026-11-29 22:57:10.465795311 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/decoder/layers.2/encoder_attn_text/Unsqueeze_4[m
+[0;93m2026-11-29 22:57:10.465800652 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/decoder/layers.1/encoder_attn_text/Unsqueeze_4[m
+[0;93m2026-11-29 22:57:10.465806055 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/decoder/layers.0/encoder_attn_text/Unsqueeze_4[m
+[0;93m2026-11-29 22:57:10.465837713 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.1/Unsqueeze_61[m
+[0;93m2026-11-29 22:57:10.465843795 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.1/Unsqueeze_58[m
+[0;93m2026-11-29 22:57:10.465849315 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.1/attention/self/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.465855235 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.1/attention/self/Unsqueeze_12[m
+[0;93m2026-11-29 22:57:10.465861142 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.1/attention/self/Unsqueeze_9[m
+[0;93m2026-11-29 22:57:10.465866827 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.1/attention/self/Unsqueeze_8[m
+[0;93m2026-11-29 22:57:10.465872511 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.1/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.465878206 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.1/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.465883928 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.1/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.465894153 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.0/Unsqueeze_24[m
+[0;93m2026-11-29 22:57:10.465899881 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.0/Unsqueeze_21[m
+[0;93m2026-11-29 22:57:10.465905886 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.0/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.465913751 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.0/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.465919562 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.0/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.465931564 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.17/Unsqueeze_61[m
+[0;93m2026-11-29 22:57:10.465937295 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.17/Unsqueeze_58[m
+[0;93m2026-11-29 22:57:10.465942638 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.17/attention/self/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.465948322 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.17/attention/self/Unsqueeze_12[m
+[0;93m2026-11-29 22:57:10.465954109 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.17/attention/self/Unsqueeze_9[m
+[0;93m2026-11-29 22:57:10.465959760 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.17/attention/self/Unsqueeze_8[m
+[0;93m2026-11-29 22:57:10.465965242 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.17/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.465970803 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.17/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.465976433 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.17/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.465985682 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.16/Unsqueeze_16[m
+[0;93m2026-11-29 22:57:10.465991442 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.16/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.465996761 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.16/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466002359 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.16/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466007989 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.16/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466016192 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.15/Unsqueeze_61[m
+[0;93m2026-11-29 22:57:10.466021988 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.15/Unsqueeze_58[m
+[0;93m2026-11-29 22:57:10.466029618 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.15/attention/self/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.466035267 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.15/attention/self/Unsqueeze_12[m
+[0;93m2026-11-29 22:57:10.466040871 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.15/attention/self/Unsqueeze_9[m
+[0;93m2026-11-29 22:57:10.466046578 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.15/attention/self/Unsqueeze_8[m
+[0;93m2026-11-29 22:57:10.466052294 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.15/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466065867 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.15/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466071616 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.15/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466080105 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.14/Unsqueeze_16[m
+[0;93m2026-11-29 22:57:10.466085878 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.14/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.466091341 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.14/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466096892 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.14/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466103562 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.14/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466111656 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.13/Unsqueeze_61[m
+[0;93m2026-11-29 22:57:10.466117378 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.13/Unsqueeze_58[m
+[0;93m2026-11-29 22:57:10.466122720 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.13/attention/self/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.466128351 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.13/attention/self/Unsqueeze_12[m
+[0;93m2026-11-29 22:57:10.466134096 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.13/attention/self/Unsqueeze_9[m
+[0;93m2026-11-29 22:57:10.466139701 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.13/attention/self/Unsqueeze_8[m
+[0;93m2026-11-29 22:57:10.466147443 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.13/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466153076 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.13/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466158826 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.13/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466167115 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.12/Unsqueeze_16[m
+[0;93m2026-11-29 22:57:10.466172788 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.12/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.466178024 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.12/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466183504 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.12/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466189149 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.12/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466197052 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.11/Unsqueeze_61[m
+[0;93m2026-11-29 22:57:10.466202558 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.11/Unsqueeze_58[m
+[0;93m2026-11-29 22:57:10.466207804 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.11/attention/self/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.466213262 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.11/attention/self/Unsqueeze_12[m
+[0;93m2026-11-29 22:57:10.466218689 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.11/attention/self/Unsqueeze_9[m
+[0;93m2026-11-29 22:57:10.466224260 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.11/attention/self/Unsqueeze_8[m
+[0;93m2026-11-29 22:57:10.466229685 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.11/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466235192 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.11/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466240710 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.11/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466248701 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.10/Unsqueeze_16[m
+[0;93m2026-11-29 22:57:10.466254264 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.10/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.466263744 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.10/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466269399 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.10/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466275040 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.10/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466282741 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.9/Unsqueeze_61[m
+[0;93m2026-11-29 22:57:10.466288392 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.9/Unsqueeze_58[m
+[0;93m2026-11-29 22:57:10.466293968 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.9/attention/self/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.466299485 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.9/attention/self/Unsqueeze_12[m
+[0;93m2026-11-29 22:57:10.466305227 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.9/attention/self/Unsqueeze_9[m
+[0;93m2026-11-29 22:57:10.466310728 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.9/attention/self/Unsqueeze_8[m
+[0;93m2026-11-29 22:57:10.466316469 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.9/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466321909 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.9/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466327300 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.9/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466335191 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.8/Unsqueeze_16[m
+[0;93m2026-11-29 22:57:10.466340781 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.8/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.466345985 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.8/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466351379 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.8/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466356837 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.8/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466364396 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.7/Unsqueeze_61[m
+[0;93m2026-11-29 22:57:10.466371860 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.7/Unsqueeze_58[m
+[0;93m2026-11-29 22:57:10.466377236 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.7/attention/self/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.466382976 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.7/attention/self/Unsqueeze_12[m
+[0;93m2026-11-29 22:57:10.466388676 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.7/attention/self/Unsqueeze_9[m
+[0;93m2026-11-29 22:57:10.466394201 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.7/attention/self/Unsqueeze_8[m
+[0;93m2026-11-29 22:57:10.466399795 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.7/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466405339 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.7/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466411025 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.7/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466418662 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.6/Unsqueeze_16[m
+[0;93m2026-11-29 22:57:10.466424207 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.6/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.466429366 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.6/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466434872 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.6/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466440440 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.6/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466448160 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.5/Unsqueeze_61[m
+[0;93m2026-11-29 22:57:10.466453853 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.5/Unsqueeze_58[m
+[0;93m2026-11-29 22:57:10.466459255 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.5/attention/self/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.466464762 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.5/attention/self/Unsqueeze_12[m
+[0;93m2026-11-29 22:57:10.466470222 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.5/attention/self/Unsqueeze_9[m
+[0;93m2026-11-29 22:57:10.466475705 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.5/attention/self/Unsqueeze_8[m
+[0;93m2026-11-29 22:57:10.466488752 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.5/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466494188 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.5/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466499668 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.5/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466507232 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.4/Unsqueeze_16[m
+[0;93m2026-11-29 22:57:10.466512711 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.4/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.466520877 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.4/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466526409 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.4/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466531940 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.4/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466539326 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.3/Unsqueeze_61[m
+[0;93m2026-11-29 22:57:10.466544799 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.3/Unsqueeze_58[m
+[0;93m2026-11-29 22:57:10.466550066 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.3/attention/self/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.466555674 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.3/attention/self/Unsqueeze_12[m
+[0;93m2026-11-29 22:57:10.466561090 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.3/attention/self/Unsqueeze_9[m
+[0;93m2026-11-29 22:57:10.466566401 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.3/attention/self/Unsqueeze_8[m
+[0;93m2026-11-29 22:57:10.466571793 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.3/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466577362 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.3/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466582819 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.3/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466590072 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.2/Unsqueeze_16[m
+[0;93m2026-11-29 22:57:10.466597276 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.2/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.466602477 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.2/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466607886 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.2/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466613224 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.2/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466620488 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.1/Unsqueeze_61[m
+[0;93m2026-11-29 22:57:10.466625876 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.1/Unsqueeze_58[m
+[0;93m2026-11-29 22:57:10.466631226 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.1/attention/self/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.466636796 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.1/attention/self/Unsqueeze_12[m
+[0;93m2026-11-29 22:57:10.466642274 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.1/attention/self/Unsqueeze_9[m
+[0;93m2026-11-29 22:57:10.466647733 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.1/attention/self/Unsqueeze_8[m
+[0;93m2026-11-29 22:57:10.466653194 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.1/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466658826 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.1/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466664308 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.1/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466671740 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.0/Unsqueeze_88[m
+[0;93m2026-11-29 22:57:10.466677287 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.0/Unsqueeze_85[m
+[0;93m2026-11-29 22:57:10.466682368 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.0/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466688087 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.0/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466693450 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.0/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466702884 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.1/Unsqueeze_61[m
+[0;93m2026-11-29 22:57:10.466710361 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.1/Unsqueeze_58[m
+[0;93m2026-11-29 22:57:10.466715340 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.1/attention/self/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.466720623 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.1/attention/self/Unsqueeze_12[m
+[0;93m2026-11-29 22:57:10.466726284 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.1/attention/self/Unsqueeze_9[m
+[0;93m2026-11-29 22:57:10.466731711 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.1/attention/self/Unsqueeze_8[m
+[0;93m2026-11-29 22:57:10.466736965 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.1/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466742174 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.1/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466747411 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.1/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466755393 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.0/Unsqueeze_24[m
+[0;93m2026-11-29 22:57:10.466760785 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.0/Unsqueeze_21[m
+[0;93m2026-11-29 22:57:10.466765775 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.0/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466771020 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.0/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466776757 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.0/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466783362 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/downsample/Unsqueeze_2[m
+[0;93m2026-11-29 22:57:10.466788339 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/downsample/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466794194 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/Unsqueeze_63[m
+[0;93m2026-11-29 22:57:10.466799518 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/Unsqueeze_62[m
+[0;93m2026-11-29 22:57:10.466804405 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/Unsqueeze_61[m
+[0;93m2026-11-29 22:57:10.466811607 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/Unsqueeze_58[m
+[0;93m2026-11-29 22:57:10.466816824 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/attention/self/Unsqueeze_13[m
+[0;93m2026-11-29 22:57:10.466822089 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/attention/self/Unsqueeze_12[m
+[0;93m2026-11-29 22:57:10.466827611 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/attention/self/Unsqueeze_9[m
+[0;93m2026-11-29 22:57:10.466833031 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/attention/self/Unsqueeze_8[m
+[0;93m2026-11-29 22:57:10.466838186 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:10.466843415 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:10.466848550 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466856238 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/Unsqueeze_2[m
+[0;93m2026-11-29 22:57:10.466861610 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:10.466867028 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/Unsqueeze_26[m
+[0;93m2026-11-29 22:57:10.466872225 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/Unsqueeze_25[m
+[0;93m2026-11-29 22:57:10.466878512 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/Unsqueeze_2[m
+[0;93m2026-11-29 22:57:10.466883701 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:25.351232624 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.3/blocks.1/attention/self/Unsqueeze_15[m
+[0;93m2026-11-29 22:57:25.351281930 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.17/attention/self/Unsqueeze_15[m
+[0;93m2026-11-29 22:57:25.351289404 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.15/attention/self/Unsqueeze_15[m
+[0;93m2026-11-29 22:57:25.351295953 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.13/attention/self/Unsqueeze_15[m
+[0;93m2026-11-29 22:57:25.351302124 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.11/attention/self/Unsqueeze_15[m
+[0;93m2026-11-29 22:57:25.351314186 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.9/attention/self/Unsqueeze_15[m
+[0;93m2026-11-29 22:57:25.351320317 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.7/attention/self/Unsqueeze_15[m
+[0;93m2026-11-29 22:57:25.351326386 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.5/attention/self/Unsqueeze_15[m
+[0;93m2026-11-29 22:57:25.351332289 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.3/attention/self/Unsqueeze_15[m
+[0;93m2026-11-29 22:57:25.351338249 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.2/blocks.1/attention/self/Unsqueeze_15[m
+[0;93m2026-11-29 22:57:25.351344374 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.1/blocks.1/attention/self/Unsqueeze_15[m
+[0;93m2026-11-29 22:57:25.351350611 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/attention/self/Unsqueeze_15[m
+[0;93m2026-11-29 22:57:25.351356876 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/Unsqueeze_29[m
+[0;93m2026-11-29 22:57:25.351363492 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/Unsqueeze_27[m
+[0;93m2026-11-29 22:57:25.351370626 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/Unsqueeze_18[m
+[0;93m2026-11-29 22:57:25.351377307 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/Unsqueeze_17[m
+[0;93m2026-11-29 22:57:25.351383950 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:25.351390498 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/Unsqueeze[m
+[0;93m2026-11-29 22:57:39.558999194 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/Unsqueeze_64[m
+[0;93m2026-11-29 22:57:39.559048555 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.1/Unsqueeze[m
+[0;93m2026-11-29 22:57:39.559071306 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/Unsqueeze_24[m
+[0;93m2026-11-29 22:57:39.559082950 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/Unsqueeze_23[m
+[0;93m2026-11-29 22:57:39.559094186 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/Unsqueeze_22[m
+[0;93m2026-11-29 22:57:39.559106935 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/Unsqueeze_21[m
+[0;93m2026-11-29 22:57:39.559128502 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/attention/self/Unsqueeze_5[m
+[0;93m2026-11-29 22:57:39.559140907 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/attention/self/Unsqueeze_3[m
+[0;93m2026-11-29 22:57:39.559153129 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/attention/self/Unsqueeze_1[m
+[0;93m2026-11-29 22:57:39.559164589 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/Unsqueeze_16[m
+[0;93m2026-11-29 22:57:39.559176819 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/Unsqueeze_15[m
+[0;93m2026-11-29 22:57:39.559188381 [W:onnxruntime:, unsqueeze_elimination.cc:20 Apply] UnsqueezeElimination cannot remove node /model/model/backbone/conv_encoder/model/encoder/layers.0/blocks.0/Unsqueeze_12[m
+[W] 'colored' module is not installed, will not use colors when logging. To enable colors, please install the 'colored' module: python3 -m pip install colored
+[I] RUNNING | Command: /workspace/v_llmdet/bin/polygraphy surgeon sanitize llmdet.onnx --fold-constants --num-passes 4 -o llmdet_folded.onnx
+[I] Loading model: /workspace/trt/fdet/llmdet_native/llmdet.onnx
+[W] Falling back to `onnx.shape_inference` because `onnxruntime.tools.symbolic_shape_infer` either could not be loaded or did not run successfully.
+    Note that using ONNX-Runtime for shape inference may be faster and require less memory.
+    Consider installing ONNX-Runtime or setting POLYGRAPHY_AUTOINSTALL_DEPS=1 in your environment variables to allow Polygraphy to do so automatically.
+[I] Loading model: /tmp/tmp_polygraphy_c0ea8f438b9bdee6a49a9f49cfdf201ae26a22397915e81d.onnx
+[I] Original Model:
+    Name: main_graph | ONNX Opset: 17 | Other Opsets: {'trt': 1}
+    
+    ---- 2 Graph Input(s) ----
+    {pixel_values [dtype=float32, shape=(1, 3, 750, 1333)],
+     orig_target_sizes [dtype=int64, shape=(1, 2)]}
+    
+    ---- 3 Graph Output(s) ----
+    {labels [dtype=int64, shape=(1, 'Unsqueezelabels_dim_1')],
+     boxes [dtype=float32, shape=(1, 'Unsqueezeboxes_dim_1', 4)],
+     scores [dtype=float32, shape=(1, 'Unsqueezescores_dim_1')]}
+    
+    ---- 1036 Initializer(s) ----
+    
+    ---- 25739 Node(s) ----
+    
+[I] Folding Constants | Pass 1
+[W] Attempting to run shape inference on a large model (952.0 MiB). This may require a large amount of memory.
+    If memory consumption becomes too high, the process may be killed. You may want to try disabling shape inference in that case. 
+[I]     Total Nodes | Original: 25739, After Folding: 13306 | 12433 Nodes Folded
+[I] Folding Constants | Pass 2
+[W] Attempting to run shape inference on a large model (951.0 MiB). This may require a large amount of memory.
+    If memory consumption becomes too high, the process may be killed. You may want to try disabling shape inference in that case. 
+[I]     Total Nodes | Original: 13306, After Folding: 12546 |   760 Nodes Folded
+[I] Folding Constants | Pass 3
+[I]     Total Nodes | Original: 12546, After Folding: 12496 |    50 Nodes Folded
+[I] Folding Constants | Pass 4
+[I]     Total Nodes | Original: 12496, After Folding: 12454 |    42 Nodes Folded
+[I] Saving ONNX model to: llmdet_folded.onnx
+[I] New Model:
+    Name: main_graph | ONNX Opset: 17 | Other Opsets: {'trt': 1}
+    
+    ---- 2 Graph Input(s) ----
+    {pixel_values [dtype=float32, shape=(1, 3, 750, 1333)],
+     orig_target_sizes [dtype=int64, shape=(1, 2)]}
+    
+    ---- 3 Graph Output(s) ----
+    {labels [dtype=int64, shape=(1, 'Unsqueezelabels_dim_1')],
+     boxes [dtype=float32, shape=(1, 'Unsqueezeboxes_dim_1', 4)],
+     scores [dtype=float32, shape=(1, 'Unsqueezescores_dim_1')]}
+    
+    ---- 10651 Initializer(s) ----
+    
+    ---- 12454 Node(s) ----
+    
+[I] PASSED | Runtime: 195.505s | Command: /workspace/v_llmdet/bin/polygraphy surgeon sanitize llmdet.onnx --fold-constants --num-passes 4 -o llmdet_folded.onnx
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:604] Reading dangerously large protocol message.  If the message turns out to be larger than 2147483647 bytes, parsing will be halted for security reasons.  To increase the limit (or to disable these warnings), see CodedInputStream::SetTotalBytesLimit() in google/protobuf/io/coded_stream.h.
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:81] The total number of bytes read was 998045932
+[11/29/2026-22:58:12] [TRT] [W] ModelImporter.cpp:420: Make sure input orig_target_sizes has Int64 binding.
+[11/29/2026-22:58:13] [TRT] [W] ModelImporter.cpp:797: Make sure output labels has Int64 binding.
+built /workspace/trt/fdet/llmdet_native/llmdet_native.engine in 462s
+valid: 96 images, 28800 boxes
+{"runs": [{"median_ms": 327.9124869732186, "p90_ms": 332.88211887702346, "mean_ms": 327.69962745646, "n": 282}, {"median_ms": 334.21719702892005, "p90_ms": 337.7951260190457, "mean_ms": 334.3877116356917, "n": 282}], "reported_median_ms": 334.21719702892005, "reported_p90_ms": 337.7951260190457}

@@ -1,0 +1,6 @@
+[11/29/2026-15:53:42] [TRT] [W] Detected layernorm nodes in FP16.
+[11/29/2026-15:53:42] [TRT] [W] Running layernorm after self-attention with FP16 Reduce or Pow may cause overflow. Forcing Reduce or Pow Layers in FP32 precision, or exporting the model to use INormalizationLayer (available with ONNX opset >= 17) can help preserving accuracy.
+[11/29/2026-15:58:35] [TRT] [E] [defaultAllocator.cpp::allocate::31] Error Code 1: Cuda Runtime (out of memory)
+[11/29/2026-15:58:35] [TRT] [W] Requested amount of GPU memory (16089872768 bytes) could not be allocated. There may not be enough free memory for allocation to succeed.
+[11/29/2026-15:58:35] [TRT] [E] Error Code: 9: Skipping tactic 0x0000000000000000 due to exception [region-alloc.cpp:allocate:60] 16089872768-byte region '__mye1063369-consts' allocation failed.
+built /workspace/trt/qwen3vl/text.plan (8.07 GB) in 590s

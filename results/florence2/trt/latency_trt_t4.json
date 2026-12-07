@@ -1,0 +1,46 @@
+{
+  "model": "Florence-2-large full, TensorRT",
+  "protocol": {
+    "batch": 1,
+    "conf": 0.25,
+    "warmup_images": 10,
+    "passes": 3,
+    "images": 94,
+    "path": "PIL RGB in -> merged5 boxes out",
+    "runtime": "TensorRT 10.3 fp16 (Python greedy loop)"
+  },
+  "runs": [
+    {
+      "median_ms": 652.2916519315913,
+      "p90_ms": 721.1965930182487,
+      "mean_ms": 653.8125606714451,
+      "n": 282
+    },
+    {
+      "median_ms": 654.8163300612941,
+      "p90_ms": 721.30430303514,
+      "mean_ms": 656.2308136444764,
+      "n": 282
+    }
+  ],
+  "stable_within_10pct": true,
+  "reported_median_ms": 654.8163300612941,
+  "reported_p90_ms": 721.30430303514,
+  "environment": {
+    "python": "3.11.10",
+    "dtype": "fp16",
+    "torch": "2.5.1+cu124",
+    "cuda": "12.4",
+    "gpu": "Tesla T4",
+    "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+  },
+  "measured_at": "2026-11-29T15:37:52.669916+00:00",
+  "notes": "TensorRT encoder + decoder-step engines, greedy loop in Python, static 401-token self-attention cache",
+  "stage_median_ms": {
+    "preprocess_ms": 42.809223057702184,
+    "encoder_ms": 102.93098399415612,
+    "decode_ms": 504.97172796167433,
+    "postprocess_ms": 1.2604269431903958
+  },
+  "output_tokens_mean": 117.11702127659575
+}

@@ -1,0 +1,72 @@
+[
+ {
+  "name": "yolo26m_640_pub",
+  "detector": "yolo26",
+  "onnx": "/workspace/det/onnx/yolo26m_640_pub.onnx",
+  "labels": "/workspace/det/labels/yolo26m_640_pub.json",
+  "size": 640
+ },
+ {
+  "name": "deimm_640_pub",
+  "detector": "deim",
+  "onnx": "/workspace/det/onnx/deimm_640_pub.onnx",
+  "labels": "/workspace/det/labels/deimm_640_pub.json",
+  "size": 640
+ },
+ {
+  "name": "rfdetrm_640_pub",
+  "detector": "rfdetr",
+  "onnx": "/workspace/det/onnx/rfdetrm_640_pub.onnx",
+  "labels": "/workspace/det/labels/rfdetrm_640_pub.json",
+  "size": 640
+ },
+ {
+  "name": "rtmdetm_640_pub",
+  "detector": "rtmdet",
+  "onnx": "/workspace/det/onnx/rtmdetm_640_pub.onnx",
+  "labels": "/workspace/det/labels/rtmdetm_640_pub.json",
+  "size": 640
+ },
+ {
+  "name": "damom_640_pub",
+  "detector": "damo",
+  "onnx": "/workspace/det/onnx/damom_640_pub.onnx",
+  "labels": "/workspace/det/labels/damom_640_pub.json",
+  "size": 640
+ },
+ {
+  "name": "rtdetrv2m_640_pub",
+  "detector": "rtdetrv2",
+  "onnx": "/workspace/det/onnx/rtdetrv2m_640_pub.onnx",
+  "labels": "/workspace/det/labels/rtdetrv2m_640_pub.json",
+  "size": 640
+ },
+ {
+  "name": "yoloxm_640_pub",
+  "detector": "yolox",
+  "onnx": "/workspace/det/onnx/yoloxm_640_pub.onnx",
+  "labels": "/workspace/det/labels/yoloxm_640_pub.json",
+  "size": 640
+ },
+ {
+  "name": "yoloxm_1280_e1_s0",
+  "detector": "yolox",
+  "onnx": "/workspace/det/onnx/yoloxm_1280_e1_s0.onnx",
+  "labels": "/workspace/det/labels/merged5.json",
+  "size": 1280
+ },
+ {
+  "name": "deimm_640_e1_lr2",
+  "detector": "deim",
+  "onnx": "/workspace/det/onnx/deimm_640_e1_lr2.onnx",
+  "labels": "/workspace/det/labels/merged5.json",
+  "size": 640
+ },
+ {
+  "name": "deimm_1280_s0",
+  "detector": "deim",
+  "onnx": "/workspace/det/onnx/deimm_1280_s0.onnx",
+  "labels": "/workspace/det/labels/merged5.json",
+  "size": 1280
+ }
+]

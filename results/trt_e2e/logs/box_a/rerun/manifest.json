@@ -1,0 +1,1 @@
+[{"name": "deimm_640_e1_lr2", "detector": "deim", "onnx": "/workspace/det/onnx/deimm_640_e1_lr2.onnx", "labels": "/workspace/det/labels/merged5.json", "size": 640}]

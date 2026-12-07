@@ -1,0 +1,39 @@
+{
+  "model": "MM-Grounding-DINO-B mmgd_native, TensorRT fp16",
+  "protocol": {
+    "batch": 1,
+    "conf": 0.25,
+    "warmup_images": 10,
+    "passes": 3,
+    "images": 94,
+    "path": "PIL RGB in -> merged5 boxes out",
+    "runtime": "TensorRT 10.3.0"
+  },
+  "runs": [
+    {
+      "median_ms": 144.36084707267582,
+      "p90_ms": 149.78019217960536,
+      "mean_ms": 145.07290951788744,
+      "n": 282
+    },
+    {
+      "median_ms": 145.46525559853762,
+      "p90_ms": 150.24921018630266,
+      "mean_ms": 146.10102427347252,
+      "n": 282
+    }
+  ],
+  "stable_within_10pct": true,
+  "reported_median_ms": 145.46525559853762,
+  "reported_p90_ms": 150.24921018630266,
+  "environment": {
+    "python": "3.11.10",
+    "dtype": "fp16",
+    "torch": "2.5.1+cu124",
+    "cuda": "12.4",
+    "gpu": "Tesla T4",
+    "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+  },
+  "measured_at": "2026-11-29T23:28:16.623076+00:00",
+  "notes": "TensorRT 10.3 engine (pip tensorrt-cu12), static 1x3x800x1422; PIL resize + normalise on CPU, H2D copy, engine (backbone..decode, top-300), x(W,H) + conf filter on GPU, D2H."
+}

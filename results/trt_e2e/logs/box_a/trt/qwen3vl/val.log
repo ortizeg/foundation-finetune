@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/workspace/ffm/models/qwen3vl/trt/run_trt.py", line 210, in <module>
+    main()
+  File "/workspace/ffm/models/qwen3vl/trt/run_trt.py", line 182, in main
+    pipe = Pipeline(a.ckpt, a.engines)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/ffm/models/qwen3vl/trt/run_trt.py", line 46, in __init__
+    self.text = Engine(engines / "text.plan")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/ffm/common/trt_gen.py", line 93, in __init__
+    self.engine = trt.Runtime(self.logger).deserialize_cuda_engine(Path(plan_path).read_bytes())
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/pathlib.py", line 1050, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/trt/qwen3vl/text.plan'

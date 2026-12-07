@@ -1,0 +1,20 @@
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+decode check: max |score diff| 0.0 max |box diff| 0.004996032714842613
+/workspace/v_owl/lib/python3.11/site-packages/transformers/models/owlv2/modeling_owlv2.py:434: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if attn_weights.size() != (bsz * self.num_heads, tgt_len, src_len):
+/workspace/v_owl/lib/python3.11/site-packages/transformers/models/owlv2/modeling_owlv2.py:477: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if attn_output.size() != (bsz * self.num_heads, tgt_len, self.head_dim):
+exported /workspace/t4/owlv2.onnx 1245 MB nodes 1312 ops ['Add', 'And', 'Cast', 'Concat', 'Constant', 'ConstantOfShape', 'Conv', 'Div', 'Einsum', 'Elu', 'Equal', 'Erf', 'Expand', 'Gather', 'GatherElements', 'LayerNormalization', 'Less', 'MatMul', 'Max', 'Min', 'Mod', 'Mul', 'Not', 'ReduceL2', 'ReduceMax', 'Reshape', 'Shape', 'Sigmoid', 'Slice', 'Softmax', 'Split', 'Squeeze', 'Sub', 'TopK', 'Transpose', 'Unsqueeze', 'Where', 'Xor']
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:604] Reading dangerously large protocol message.  If the message turns out to be larger than 2147483647 bytes, parsing will be halted for security reasons.  To increase the limit (or to disable these warnings), see CodedInputStream::SetTotalBytesLimit() in google/protobuf/io/coded_stream.h.
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:81] The total number of bytes read was 1244919034
+[11/29/2026-23:43:17] [TRT] [W] ModelImporter.cpp:420: Make sure input orig_target_sizes has Int64 binding.
+engine ready in 132s (627 MB)
+{"onnx": "owlv2.onnx", "trt_version": "10.3.0", "precision": "fp16", "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent)", "gpu": "Tesla T4", "runs": [{"median_ms": 349.48399353027344, "p99_ms": 354.2879943847656, "iters": 1000}, {"median_ms": 351.1581115722656, "p99_ms": 355.21331787109375, "iters": 1000}], "reported_median_ms": 351.1581115722656}
+ref check: max|score diff| 0.0143, top-50 box max diff 1856.77 px, label agree top-50 0.56
+valid_fp16_cv2pre.json: monitor mAP 0.6170
+valid_fp16_hfpre.json: monitor mAP 0.6186
+val pixel_values max |cv2 - HF| = 1.43e-06
+{"pre_cv2": 52.59310745168477, "pre_hf": 418.85212098713964, "engine_incl_h2d_d2h": 314.09387988969684, "decode_filter": 0.17055647913366556}
+RUNDONE
+T4DONE

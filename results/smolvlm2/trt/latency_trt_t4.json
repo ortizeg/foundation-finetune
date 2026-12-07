@@ -1,0 +1,52 @@
+{
+  "model": "SmolVLM2-2.2B-Instruct, TensorRT",
+  "protocol": {
+    "batch": 1,
+    "conf": 0.25,
+    "warmup_images": 3,
+    "passes": 1,
+    "images": 94,
+    "path": "PIL RGB in -> merged5 boxes out",
+    "runtime": "TensorRT 10.3 fp16 (Python greedy loop)"
+  },
+  "runs": [
+    {
+      "median_ms": 15927.858643233776,
+      "p90_ms": 17160.060472786427,
+      "mean_ms": 16120.542102750946,
+      "n": 94
+    },
+    {
+      "median_ms": 15925.495125353336,
+      "p90_ms": 17178.89190465212,
+      "mean_ms": 16129.073186599193,
+      "n": 94
+    }
+  ],
+  "stable_within_10pct": true,
+  "reported_median_ms": 15925.495125353336,
+  "reported_p90_ms": 17178.89190465212,
+  "environment": {
+    "python": "3.11.10",
+    "dtype": "fp16",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "gpu": "Tesla T4",
+    "nvidia_smi": "Tesla T4, 560.35.03, 15360 MiB, 1590 MHz"
+  },
+  "measured_at": "2026-11-29T21:34:41.794424+00:00",
+  "notes": "TensorRT vision engine + one text engine (dynamic query and cache length), greedy loop in Python",
+  "output_tokens_per_call": {
+    "mean": 679.1958762886597,
+    "max": 781,
+    "n_calls": 194,
+    "hit_limit": 0
+  },
+  "stage_median_ms": {
+    "preprocess_ms": 263.9382295310497,
+    "vision_ms": 473.9423654973507,
+    "prefill_ms": 449.40758123993874,
+    "decode_ms": 14646.705843508244,
+    "postprocess_ms": 71.18476554751396
+  }
+}

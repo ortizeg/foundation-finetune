@@ -1,0 +1,54 @@
+2026-11-30 01:19:47.893 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yolo26m_640_pub.onnx
+2026-11-30 01:19:48.183 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-11-30 01:19:54.275 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yolo26m_640_pub.onnx
+2026-11-30 01:19:54.693 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+yolo26m_640_pub {'images': 20, 'ort_boxes': 433, 'trt_boxes': 433, 'ort_boxes_matched_iou90': 433}
+yolo26m_640_pub 12.198392883874476 True
+2026-11-30 01:20:03.875 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/deimm_640_pub.onnx
+2026-11-30 01:20:04.300 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-11-30 01:20:11.645 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/deimm_640_pub.onnx
+2026-11-30 01:20:11.770 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+deimm_640_pub {'images': 20, 'ort_boxes': 452, 'trt_boxes': 453, 'ort_boxes_matched_iou90': 437}
+deimm_640_pub 31.190030509606004 True
+2026-11-30 01:20:31.914 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/rfdetrm_640_pub.onnx
+2026-11-30 01:20:32.434 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=input, providers=['CPUExecutionProvider'])
+2026-11-30 01:20:40.351 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/rfdetrm_640_pub.onnx
+2026-11-30 01:20:40.513 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=input, providers=['TensorRT 10.3.0 fp16'])
+rfdetrm_640_pub {'images': 20, 'ort_boxes': 446, 'trt_boxes': 446, 'ort_boxes_matched_iou90': 443}
+rfdetrm_640_pub 20.134375081397593 True
+2026-11-30 01:20:54.044 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/damom_640_pub.onnx
+2026-11-30 01:20:54.463 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-11-30 01:20:58.438 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/damom_640_pub.onnx
+2026-11-30 01:20:58.511 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+damom_640_pub {'images': 20, 'ort_boxes': 618, 'trt_boxes': 619, 'ort_boxes_matched_iou90': 616}
+damom_640_pub 15.388685511425138 True
+2026-11-30 01:21:09.116 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/rtdetrv2m_640_pub.onnx
+2026-11-30 01:21:09.728 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-11-30 01:21:15.477 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/rtdetrv2m_640_pub.onnx
+2026-11-30 01:21:15.593 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+rtdetrv2m_640_pub {'images': 20, 'ort_boxes': 657, 'trt_boxes': 656, 'ort_boxes_matched_iou90': 628}
+rtdetrv2m_640_pub 35.02172452863306 True
+2026-11-30 01:21:38.020 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yoloxm_640_pub.onnx
+2026-11-30 01:21:38.358 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-11-30 01:21:42.846 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yoloxm_640_pub.onnx
+2026-11-30 01:21:42.911 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+yoloxm_640_pub {'images': 20, 'ort_boxes': 435, 'trt_boxes': 435, 'ort_boxes_matched_iou90': 435}
+yoloxm_640_pub 13.350084074772894 True
+2026-11-30 01:21:52.339 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yoloxm_1280_e1_s0.onnx
+2026-11-30 01:21:52.657 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-11-30 01:22:11.945 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yoloxm_1280_e1_s0.onnx
+2026-11-30 01:22:12.007 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+yoloxm_1280_e1_s0 {'images': 20, 'ort_boxes': 421, 'trt_boxes': 421, 'ort_boxes_matched_iou90': 421}
+yoloxm_1280_e1_s0 50.981451058760285 True
+2026-11-30 01:22:43.370 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/deimm_640_e1_lr2.onnx
+2026-11-30 01:22:43.698 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-11-30 01:22:50.571 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/deimm_640_e1_lr2.onnx
+2026-11-30 01:22:50.708 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+deimm_640_e1_lr2 {'images': 20, 'ort_boxes': 455, 'trt_boxes': 458, 'ort_boxes_matched_iou90': 441}
+deimm_640_e1_lr2 33.866561483591795 True
+2026-11-30 01:23:12.392 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/deimm_1280_s0.onnx
+2026-11-30 01:23:12.786 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-11-30 01:23:40.355 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/deimm_1280_s0.onnx
+2026-11-30 01:23:40.495 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+deimm_1280_s0 {'images': 20, 'ort_boxes': 428, 'trt_boxes': 430, 'ort_boxes_matched_iou90': 415}
+deimm_1280_s0 81.49520598817617 True

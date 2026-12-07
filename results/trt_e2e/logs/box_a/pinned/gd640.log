@@ -1,0 +1,3 @@
+wrote /workspace/pinned/gd/mmgd_640_valid.json: 28800 boxes
+{"reported_median_ms": 39.63891905732453, "reported_p90_ms": 40.3078889939934, "stable_within_10pct": true}
+[{'median_ms': 27.973759651184082, 'p99_ms': 28.626943588256836, 'iters': 1000}, {'median_ms': 28.38535976409912, 'p99_ms': 28.983295440673828, 'iters': 1000}]

@@ -1,0 +1,4 @@
+[11/30/2026-02:17:13] [TRT] [W] ModelImporter.cpp:420: Make sure input orig_target_sizes has Int64 binding.
+[11/30/2026-02:17:13] [TRT] [W] ModelImporter.cpp:797: Make sure output labels has Int64 binding.
+pinned 182 layers to fp32
+built /workspace/pinned/deimv2_fp32norm/deimv2_l.plan (0.07 GB) in 770s

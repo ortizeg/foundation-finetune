@@ -1,0 +1,46 @@
+{
+  "model": "deimm_640_pub",
+  "protocol": {
+    "batch": 1,
+    "conf": 0.25,
+    "warmup_images": 10,
+    "passes": 3,
+    "images": 94,
+    "path": "PIL RGB in -> merged5 boxes out",
+    "runtime": "TensorRT 10.3 fp16 (Python runtime)"
+  },
+  "runs": [
+    {
+      "median_ms": 31.171103473752737,
+      "p90_ms": 31.76076291128993,
+      "mean_ms": 31.34498400415512,
+      "n": 282
+    },
+    {
+      "median_ms": 31.190030509606004,
+      "p90_ms": 31.590780010446906,
+      "mean_ms": 31.252696107848422,
+      "n": 282
+    }
+  ],
+  "stable_within_10pct": true,
+  "reported_median_ms": 31.190030509606004,
+  "reported_p90_ms": 31.590780010446906,
+  "environment": {
+    "python": "3.11.10",
+    "dtype": "fp16",
+    "torch": "2.5.1+cu124",
+    "cuda": "12.4",
+    "gpu": "Tesla T4",
+    "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+  },
+  "measured_at": "2026-11-30T01:20:31.828461+00:00",
+  "notes": "object-detection-eval detector class (published pre/post-processing) over a TensorRT fp16 engine; includes RGB->BGR",
+  "onnx": "deimm_640_pub.onnx",
+  "engine_check_vs_onnxruntime": {
+    "images": 20,
+    "ort_boxes": 452,
+    "trt_boxes": 453,
+    "ort_boxes_matched_iou90": 437
+  }
+}

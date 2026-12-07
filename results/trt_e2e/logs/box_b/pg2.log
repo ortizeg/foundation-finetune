@@ -1,0 +1,25 @@
+built /workspace/trt/pg448/text.plan (5.24 GB) in 542s
+95 {'tokens': 125, 'hit_limit': False, 'seconds': 3.720972143113613, 'boxes': 18}
+96 {'tokens': 139, 'hit_limit': False, 'seconds': 4.0656551867723465, 'boxes': 20}
+built /workspace/trt/pg896/text.plan (5.25 GB) in 762s
+95 {'tokens': 320, 'hit_limit': True, 'seconds': 11.533358484506607, 'boxes': 0}
+96 {'tokens': 320, 'hit_limit': True, 'seconds': 11.729559622704983, 'boxes': 0}
+PGDONE
+
+dl 0
+vision vs HF max 10.734375 mean 0.457763671875 ref abs mean 0.84375
+  is_causal = query.shape[2] > 1 and attention_mask is None and is_causal
+  height = width = int(seq**0.5)
+  x = x.reshape(bsz, int(seq / (scale_factor**2)), embed_dim * (scale_factor**2))
+pixel_values (13, 3, 384, 384) tokens 1157 mask all ones True
+built /workspace/trt/smol/vision.plan (0.87 GB) in 109s
+built /workspace/trt/smol/text.plan (3.43 GB) in 294s
+94 {'tokens': 638, 'hit_limit': False, 'seconds': 15.142117284238338, 'boxes': 21}
+95 {'tokens': 638, 'hit_limit': False, 'seconds': 14.998244859278202, 'boxes': 21}
+96 {'tokens': 667, 'hit_limit': False, 'seconds': 15.733417645096779, 'boxes': 22}
+{'file': 'boston-celtics-new-york-knicks-game-4-q1-05_58-05_53-0131_png.rf.182ef3fe1a00803e867ddffd97f44231.jpg', 'torch_tokens': 128, 'trt_tokens': 128, 'common_prefix': 12, 'identical': False}
+{'file': 'boston-celtics-new-york-knicks-game-1-q1-05_13-05_09-0077_png.rf.ec2e18e155d2c50ceb45c87c9e114c39.jpg', 'torch_tokens': 128, 'trt_tokens': 128, 'common_prefix': 16, 'identical': False}
+{'file': 'boston-celtics-orlando-magic-game-4-q1-01_33-01_25-0030_png.rf.7da90ecd47d182fe55fa56350321f2c0.jpg', 'torch_tokens': 128, 'trt_tokens': 128, 'common_prefix': 11, 'identical': False}
+{'file': 'boston-celtics-new-york-knicks-game-4-q1-05_58-05_53-0098_png.rf.e4a3826742468535e0d810f64fad25bc.jpg', 'torch_tokens': 128, 'trt_tokens': 128, 'common_prefix': 13, 'identical': False}
+{'file': 'boston-celtics-new-york-knicks-game-4-q1-05_58-05_53-0080_png.rf.15d608e4c9a660ebc81fb1dab618eb8b.jpg', 'torch_tokens': 128, 'trt_tokens': 128, 'common_prefix': 11, 'identical': False}
+ALLDONE

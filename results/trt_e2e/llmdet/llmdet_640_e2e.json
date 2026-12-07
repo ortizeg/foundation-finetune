@@ -1,0 +1,39 @@
+{
+  "model": "LLMDet-L (peft) TensorRT llmdet_640",
+  "protocol": {
+    "batch": 1,
+    "conf": 0.25,
+    "warmup_images": 10,
+    "passes": 3,
+    "images": 94,
+    "path": "PIL RGB in -> merged5 boxes out",
+    "runtime": "TensorRT 10.3.0 Python runtime"
+  },
+  "runs": [
+    {
+      "median_ms": 85.64068959094584,
+      "p90_ms": 87.41263300180435,
+      "mean_ms": 85.77779065718518,
+      "n": 282
+    },
+    {
+      "median_ms": 85.5397165287286,
+      "p90_ms": 87.07279106602073,
+      "mean_ms": 85.678515126037,
+      "n": 282
+    }
+  ],
+  "stable_within_10pct": true,
+  "reported_median_ms": 85.5397165287286,
+  "reported_p90_ms": 87.07279106602073,
+  "environment": {
+    "python": "3.11.10",
+    "dtype": "trt-llmdet_640",
+    "torch": "2.5.1+cu124",
+    "cuda": "12.4",
+    "gpu": "Tesla T4",
+    "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+  },
+  "measured_at": "2026-11-30T01:30:23.222947+00:00",
+  "notes": "TensorRT engine; PIL -> GPU resize/normalise (torch) -> engine (to-boxes, top-300) -> conf filter on host"
+}

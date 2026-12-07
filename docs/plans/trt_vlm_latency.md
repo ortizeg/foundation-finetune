@@ -1,0 +1,88 @@
+# Plan: TensorRT latency for the generative VLMs, end to end for every row
+
+Approved 2026-11-29, run the same day and night. Closes the "not timed" gap in
+FOUNDATION_FINETUNE.md section 9. Results: `results/trt_e2e/summary.json`
+(`python3 common/collect_trt_e2e.py`).
+
+## Why not TensorRT-LLM
+
+Checked from docs and source on 2026-11-29, nothing run: T4 (SM75) is in the
+support matrix through v0.14.0 and gone from v0.15.0; default builds from v0.16
+start at SM80. Qwen3-VL arrives long after that. Florence-2 and PaliGemma 2
+support requests were closed unmerged, and no SmolVLM support was found. A port
+to an old release would also use a different TensorRT than every other row.
+
+## Method
+
+Same runtime as the detectors: TensorRT 10.3.0 pip wheel, fp16, batch 1, T4.
+
+- Per VLM: a vision engine and a text engine (Florence-2: DaViT + BART encoder,
+  and a decoder step). The KV cache is device memory held by the caller; the
+  greedy loop runs in Python.
+- Same weights, input size, prompt, generation rules, parsing and conf 0.25 as
+  the PyTorch latency rows.
+- Detectors: the object-detection-eval detector classes with the ONNX Runtime
+  session swapped for a TensorRT engine (`common/det_e2e.py`); the foundation
+  detectors use their `models/<slug>/trt/` code.
+
+## Acceptance, per engine
+
+1. Dump `valid` with the TensorRT path and score it with `common/score.sh`
+   (test is not touched). Flag losses over 0.5 pt.
+2. Closed-set baselines without a TensorRT val dump: compare boxes with ONNX
+   Runtime on 20 val images (same class, IoU > 0.9).
+3. A latency is only quoted if the engine passes its check.
+
+Timing: `common/latency.py` (PIL in, merged5 boxes out, 94 test images, warmup
+10, two same-config runs). 3 passes; 1 pass for rows that take seconds.
+
+## Outcome
+
+- All rows in the summary have two runs within 10%.
+- Val loss over 0.5 pt: LLMDet native (-1.3) and @640 (-1.0), MM-Grounding-DINO
+  native (-1.5), SAM 3 (-0.7), OWLv2 (-0.6), YOLOE-26x @1280 (-0.7). All others
+  are within 0.5 pt of PyTorch.
+- Not timed: RTMDet-M (TensorRT cannot build its TopK, K > 3840) and DEIMv2-L
+  (below).
+
+### DEIMv2: the earlier fp16 engines are not trustworthy
+
+The earlier DEIMv2 GPU-compute numbers (M 11.08 ms, L 13.16 ms) came from
+engines whose outputs were never scored. fp16 rebuilds of the same exports score
+**0.217 (M)** and **0.000 (L)** on val against 0.688 and 0.705 in PyTorch.
+
+- M with norm / ReduceMean / Pow layers in fp32: 0.687, accepted. 9.44 ms GPU
+  compute, 22.8 ms end to end.
+- L: norm layers in fp32, 0.000; the whole backbone plus norm layers in fp32
+  (882 layers), 0.000. ONNX Runtime on the same ONNX scores 0.705, so the export
+  is right and TensorRT is not. Not timed. Evidence in
+  `results/trt_e2e/logs/deimv2_l_failed/`.
+
+## Deviations from the plan as approved
+
+- PaliGemma 2 448 uses two fixed-shape profiles (prefill, decode). At 896 that
+  build returned NaN (val 0.047; pinning Softmax did not help), so 896 uses a
+  flexible-shape engine. It is slower end to end (11.2 s) than PyTorch (10.5 s).
+- Qwen3-VL's two-profile build ran out of GPU memory; flexible-shape engine.
+- Two hosts, not one: PaliGemma 2 and SmolVLM2 ran on a second T4 (host B).
+- CPU setting: the main host exposes 32 CPUs under a 10.24-core quota, and
+  unpinned fast rows were throttled (p90 spikes; DEIM-M 39 ms unpinned, 34 ms
+  pinned). Fast rows were re-timed under `taskset -c 0-9`. LLMDet native, MM-G-DINO
+  native, SAM 3, OWLv2 and the VLMs ran unpinned; at 640 pinning moved LLMDet
+  and MM-G-DINO by under 2%.
+- YOLO26m @1280 was first exported with Ultralytics 8.4.163, which emitted raw
+  one-to-many outputs; re-exported with the training version (8.4.21) and checked
+  (val 0.763 vs 0.761).
+- Same-host GPU compute for the two 640 grounding engines is lower than the
+  earlier hosts recorded (MM-G-DINO 28.4 vs 50.9 ms, LLMDet 80.7 vs 106.6 ms).
+  The cause was not isolated.
+- The published-ONNX anchor re-time was not repeated.
+- A Python greedy loop is not an optimised LLM server.
+
+## Boxes and cost
+
+vast.ai T4, label `ffm-trtvlm-*`, all destroyed. Host A: $0.203/h for about
+12.5 h (about $2.5). Host B: $0.186/h for 5.3 h (about $1.0). Total about $3.6,
+not counting failed rentals.
+
+Box-side runner scripts: `common/trt_e2e_box/` (as run, including reruns).
