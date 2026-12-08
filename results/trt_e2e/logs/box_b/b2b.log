@@ -1,0 +1,14 @@
+built /workspace/trt/smol/vision.plan (0.87 GB) in 108s
+{'file': 'boston-celtics-new-york-knicks-game-4-q1-05_58-05_53-0131_png.rf.182ef3fe1a00803e867ddffd97f44231.jpg', 'torch_tokens': 128, 'trt_tokens': 128, 'common_prefix': 80, 'identical': False}
+{'file': 'boston-celtics-new-york-knicks-game-1-q1-05_13-05_09-0077_png.rf.ec2e18e155d2c50ceb45c87c9e114c39.jpg', 'torch_tokens': 128, 'trt_tokens': 128, 'common_prefix': 43, 'identical': False}
+{'file': 'boston-celtics-orlando-magic-game-4-q1-01_33-01_25-0030_png.rf.7da90ecd47d182fe55fa56350321f2c0.jpg', 'torch_tokens': 128, 'trt_tokens': 128, 'common_prefix': 78, 'identical': False}
+{'file': 'boston-celtics-new-york-knicks-game-4-q1-05_58-05_53-0098_png.rf.e4a3826742468535e0d810f64fad25bc.jpg', 'torch_tokens': 128, 'trt_tokens': 128, 'common_prefix': 11, 'identical': False}
+{'file': 'boston-celtics-new-york-knicks-game-4-q1-05_58-05_53-0080_png.rf.15d608e4c9a660ebc81fb1dab618eb8b.jpg', 'torch_tokens': 128, 'trt_tokens': 128, 'common_prefix': 128, 'identical': True}
+95 {'tokens': 636, 'hit_limit': False, 'seconds': 15.141358360648155, 'boxes': 21}
+96 {'tokens': 663, 'hit_limit': False, 'seconds': 15.832223862409592, 'boxes': 22}
+SMOLDONE
+pinned 26 layers to fp32
+built /workspace/trt/pg896/text.plan (5.25 GB) in 351s
+95 {'tokens': 320, 'hit_limit': True, 'seconds': 11.586606092751026, 'boxes': 0}
+96 {'tokens': 320, 'hit_limit': True, 'seconds': 11.516972728073597, 'boxes': 0}
+ALLDONE

@@ -1,0 +1,34 @@
+/workspace/ffm/models/deimv2/export_onnx_fixedrope.py:31: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ck = torch.load(a.resume, map_location="cpu")
+/workspace/DEIMv2/engine/backbone/dinov3/layers/block.py:133: TracerWarning: Converting a tensor to a Python integer might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  sample_subset_sizes = [max(int(b * (1 - self.sample_drop_ratio)), 1) for b in b_list]
+/workspace/DEIMv2/engine/backbone/dinov3/layers/attention.py:76: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  assert prefix >= 0
+/workspace/DEIMv2/engine/backbone/dinov3_adapter.py:154: TracerWarning: Converting a tensor to a Python integer might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  resize_H, resize_W = int(H_c * 2**(num_scales-i)), int(W_c * 2**(num_scales-i))
+/workspace/DEIMv2/engine/deim/deim_decoder.py:468: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if memory.shape[0] > 1:
+/workspace/DEIMv2/engine/deim/dfine_decoder.py:129: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if reference_points.shape[-1] == 2:
+/workspace/DEIMv2/engine/deim/dfine_decoder.py:133: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  elif reference_points.shape[-1] == 4:
+Training DINOv3 from scratch...
+Using Lite Spatial Prior Module with inplanes=32
+     --- Use Gateway@True ---
+     --- Use Share Bbox Head@False ---
+     --- Use Share Score Head@False ---
+     --- Wide Layer@1 ---
+froze 1 rope modules at 40x40
+exported /workspace/trt/fdet/deimv2/l.onnx, simplify True
+[11/30/2026-00:44:08] [TRT] [W] ModelImporter.cpp:420: Make sure input orig_target_sizes has Int64 binding.
+[11/30/2026-00:44:09] [TRT] [W] ModelImporter.cpp:797: Make sure output labels has Int64 binding.
+[11/30/2026-00:44:09] [TRT] [W] Detected layernorm nodes in FP16.
+[11/30/2026-00:44:09] [TRT] [W] Running layernorm after self-attention with FP16 Reduce or Pow may cause overflow. Forcing Reduce or Pow Layers in FP32 precision, or exporting the model to use INormalizationLayer (available with ONNX opset >= 17) can help preserving accuracy.
+built /workspace/pinned/deimv2/deimv2_m.plan (0.04 GB) in 1040s
+deimv2_m 25.111159891821444 True
+[11/30/2026-01:01:55] [TRT] [W] ModelImporter.cpp:420: Make sure input orig_target_sizes has Int64 binding.
+[11/30/2026-01:01:55] [TRT] [W] ModelImporter.cpp:797: Make sure output labels has Int64 binding.
+[11/30/2026-01:01:55] [TRT] [W] Detected layernorm nodes in FP16.
+[11/30/2026-01:01:55] [TRT] [W] Running layernorm after self-attention with FP16 Reduce or Pow may cause overflow. Forcing Reduce or Pow Layers in FP32 precision, or exporting the model to use INormalizationLayer (available with ONNX opset >= 17) can help preserving accuracy.
+built /workspace/pinned/deimv2/deimv2_l.plan (0.07 GB) in 1046s
+deimv2_l 23.85353692807257 False

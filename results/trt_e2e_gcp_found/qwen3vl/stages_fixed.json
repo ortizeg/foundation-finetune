@@ -1,0 +1,35 @@
+{
+  "reported_median_ms": 48902.89082199888,
+  "reported_stages": {
+    "engine_gpu_mean_ms": 45833.52494049072,
+    "engine_gpu_median_ms": 48124.37017440796,
+    "host_mean_ms": 742.0907653092872,
+    "host_median_ms": 778.5206475909217,
+    "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+  },
+  "runs": [
+    {
+      "median_ms": 48902.89082199888,
+      "p90_ms": 50817.644319000465,
+      "mean_ms": 46575.61570580001,
+      "n": 5,
+      "stages": {
+        "engine_gpu_mean_ms": 45833.52494049072,
+        "engine_gpu_median_ms": 48124.37017440796,
+        "host_mean_ms": 742.0907653092872,
+        "host_median_ms": 778.5206475909217,
+        "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+      }
+    }
+  ],
+  "protocol": {
+    "batch": 1,
+    "conf": 0.25,
+    "warmup_images": 1,
+    "passes": 1,
+    "images": 5,
+    "path": "PIL RGB in -> merged5 boxes out",
+    "runtime": "native PyTorch"
+  },
+  "notes": "5 images, 1 pass, stage split only"
+}

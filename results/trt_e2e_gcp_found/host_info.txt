@@ -1,0 +1,2 @@
+Tesla T4, 580.178.04, 1590 MHz
+Model name:                              Intel(R) Xeon(R) CPU @ 2.30GHz

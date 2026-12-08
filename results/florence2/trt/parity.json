@@ -1,0 +1,58 @@
+[
+  {
+    "file": "boston-celtics-new-york-knicks-game-4-q1-05_58-05_53-0131_png.rf.182ef3fe1a00803e867ddffd97f44231.jpg",
+    "torch_tokens": 117,
+    "trt_tokens": 117,
+    "common_prefix": 47,
+    "identical": false
+  },
+  {
+    "file": "boston-celtics-new-york-knicks-game-1-q1-05_13-05_09-0077_png.rf.ec2e18e155d2c50ceb45c87c9e114c39.jpg",
+    "torch_tokens": 122,
+    "trt_tokens": 122,
+    "common_prefix": 7,
+    "identical": false
+  },
+  {
+    "file": "boston-celtics-orlando-magic-game-4-q1-01_33-01_25-0030_png.rf.7da90ecd47d182fe55fa56350321f2c0.jpg",
+    "torch_tokens": 96,
+    "trt_tokens": 96,
+    "common_prefix": 23,
+    "identical": false
+  },
+  {
+    "file": "boston-celtics-new-york-knicks-game-4-q1-05_58-05_53-0098_png.rf.e4a3826742468535e0d810f64fad25bc.jpg",
+    "torch_tokens": 97,
+    "trt_tokens": 97,
+    "common_prefix": 50,
+    "identical": false
+  },
+  {
+    "file": "boston-celtics-new-york-knicks-game-4-q1-05_58-05_53-0080_png.rf.15d608e4c9a660ebc81fb1dab618eb8b.jpg",
+    "torch_tokens": 112,
+    "trt_tokens": 112,
+    "common_prefix": 112,
+    "identical": true
+  },
+  {
+    "file": "boston-celtics-orlando-magic-game-4-q1-01_33-01_25-0060_png.rf.8d1aef90ac7b22cffeebbf4628e27f27.jpg",
+    "torch_tokens": 102,
+    "trt_tokens": 102,
+    "common_prefix": 65,
+    "identical": false
+  },
+  {
+    "file": "boston-celtics-new-york-knicks-game-1-q1-05_13-05_09-0112_png.rf.9ff9df2fc40f4228f016ccc70dc6a320.jpg",
+    "torch_tokens": 127,
+    "trt_tokens": 127,
+    "common_prefix": 53,
+    "identical": false
+  },
+  {
+    "file": "boston-celtics-new-york-knicks-game-1-q1-05_13-05_09-0062_png.rf.08ec2c412f5c8343dcdb04a80d4d274b.jpg",
+    "torch_tokens": 102,
+    "trt_tokens": 102,
+    "common_prefix": 102,
+    "identical": true
+  }
+]

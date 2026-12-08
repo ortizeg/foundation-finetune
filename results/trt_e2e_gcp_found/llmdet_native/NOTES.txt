@@ -1,0 +1,4 @@
+GCP n1-standard-8 + T4 (us-central1-a, Xeon 2.3 GHz), pytorch/pytorch:2.5.1-cuda12.4-cudnn9-devel in Docker, TensorRT 10.3.0.
+Flow: common/trt_found_gcp/g_llmdet_yolo/run.sh (export --msda-plugin, polygraphy sanitize, run_trt.py --steps build,valid,e2e; GPU-compute step not run).
+Own CUDA stream in the runner, so reported_stages is valid (not affected by the default-stream hook bug).
+3 passes x 94 images, two runs within 10%. Accuracy: valid dump scored with common/score.sh (valid_metrics.json).

@@ -1,0 +1,454 @@
+{
+  "protocol": "batch 1, PIL RGB in -> merged5 boxes out, conf 0.25, TensorRT 10.3 fp16, Tesla T4, GCP n1-standard-8 (dedicated, on demand); second run reported; stage times are means over the reported run's images",
+  "anchor": {
+    "key": "yolo26m_640_pub",
+    "median_ms_per_vm": {
+      "vm0": 14.822978999973202,
+      "vm1": 16.288582500010307,
+      "vm2": 14.55034650007292,
+      "vm5": 16.13479150000785,
+      "vm6": 15.41011450001406,
+      "vm7": 16.191649999996116
+    },
+    "spread_pct": 11.946354679104559
+  },
+  "cpus": {
+    "vm0": "Intel(R) Xeon(R) CPU @ 2.30GHz",
+    "vm1": "Intel(R) Xeon(R) CPU @ 2.30GHz",
+    "vm2": "Intel(R) Xeon(R) CPU @ 2.30GHz",
+    "vm5": "Intel(R) Xeon(R) CPU @ 2.30GHz",
+    "vm6": "Intel(R) Xeon(R) CPU @ 2.30GHz",
+    "vm7": "Intel(R) Xeon(R) CPU @ 2.30GHz"
+  },
+  "rows": [
+    {
+      "key": "damom_640_pub",
+      "label": "DAMO-YOLO-M",
+      "input": "640",
+      "vm": "vm0",
+      "median_ms": 16.71606749982857,
+      "p90_ms": 17.576579000433412,
+      "mean_ms": 16.817179602833463,
+      "pre_ms": 2.3806550921946825,
+      "engine_ms": 8.542952354618789,
+      "post_ms": 2.8495398865301635,
+      "other_ms": 3.0440322694898274,
+      "runs_ms": [
+        16.969426500054396,
+        16.71606749982857
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 618,
+        "trt_boxes": 623,
+        "ort_boxes_matched_iou90": 615
+      },
+      "graft": false,
+      "cv2_resize": false,
+      "source": "trt_e2e_gcp/vm0/damom_640_pub.json"
+    },
+    {
+      "key": "rtmdetm_640_pub_nms",
+      "label": "RTMDet-M, GPU NMS",
+      "input": "640",
+      "vm": "vm0",
+      "median_ms": 23.926658499931364,
+      "p90_ms": 24.836484999923414,
+      "mean_ms": 24.021478322689898,
+      "pre_ms": 7.98198086169629,
+      "engine_ms": 11.255084648935878,
+      "post_ms": 0.8682138226946168,
+      "other_ms": 3.9161989893631137,
+      "runs_ms": [
+        24.27974100010033,
+        23.926658499931364
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 630,
+        "trt_boxes": 631,
+        "ort_boxes_matched_iou90": 625
+      },
+      "graft": true,
+      "cv2_resize": false,
+      "source": "trt_e2e_gcp/vm0/rtmdetm_640_pub_nms.json"
+    },
+    {
+      "key": "yoloxm_1280_e1_s0",
+      "label": "YOLOX-M",
+      "input": "1280",
+      "vm": "vm0",
+      "median_ms": 56.066771000132576,
+      "p90_ms": 57.030221999866626,
+      "mean_ms": 56.0531206666586,
+      "pre_ms": 17.944219744696372,
+      "engine_ms": 28.522843960996745,
+      "post_ms": 3.331455865241259,
+      "other_ms": 6.254601095724219,
+      "runs_ms": [
+        55.38730250009394,
+        56.066771000132576
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 421,
+        "trt_boxes": 421,
+        "ort_boxes_matched_iou90": 421
+      },
+      "graft": false,
+      "cv2_resize": false,
+      "source": "trt_e2e_gcp/vm0/yoloxm_1280_e1_s0.json"
+    },
+    {
+      "key": "deimm_1280_s0",
+      "label": "DEIM-M",
+      "input": "1280",
+      "vm": "vm1",
+      "median_ms": 97.09807800027193,
+      "p90_ms": 99.49358800031405,
+      "mean_ms": 97.22118359930211,
+      "pre_ms": 51.1190408085037,
+      "engine_ms": 40.03566042908286,
+      "post_ms": 0.6493111028532491,
+      "other_ms": 5.417171258862311,
+      "runs_ms": [
+        94.04524550018323,
+        97.09807800027193
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 428,
+        "trt_boxes": 431,
+        "ort_boxes_matched_iou90": 415
+      },
+      "graft": false,
+      "cv2_resize": false,
+      "source": "trt_e2e_gcp/vm1/deimm_1280_s0.json"
+    },
+    {
+      "key": "deimm_640_pub_cv2pre",
+      "label": "DEIM-M, cv2 resize",
+      "input": "640",
+      "vm": "vm1",
+      "median_ms": 19.391930000210778,
+      "p90_ms": 20.007424000141327,
+      "mean_ms": 19.405512031903367,
+      "pre_ms": 3.884003216316682,
+      "engine_ms": 9.988282081538092,
+      "post_ms": 0.6630710709242064,
+      "other_ms": 4.870155663124388,
+      "runs_ms": [
+        20.296524000059435,
+        19.391930000210778
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 452,
+        "trt_boxes": 463,
+        "ort_boxes_matched_iou90": 372
+      },
+      "graft": false,
+      "cv2_resize": true,
+      "source": "trt_e2e_gcp/vm1/deimm_640_pub_cv2pre.json"
+    },
+    {
+      "key": "rtdetrv2m_640_pub",
+      "label": "RT-DETRv2-M",
+      "input": "640",
+      "vm": "vm1",
+      "median_ms": 47.230973500063556,
+      "p90_ms": 47.73824500034607,
+      "mean_ms": 47.24274598582798,
+      "pre_ms": 24.12062834752328,
+      "engine_ms": 17.23076084042709,
+      "post_ms": 0.8445723156081524,
+      "other_ms": 5.046784482269452,
+      "runs_ms": [
+        46.43064299989419,
+        47.230973500063556
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 657,
+        "trt_boxes": 652,
+        "ort_boxes_matched_iou90": 627
+      },
+      "graft": false,
+      "cv2_resize": false,
+      "source": "trt_e2e_gcp/vm1/rtdetrv2m_640_pub.json"
+    },
+    {
+      "key": "rtdetrv2m_640_pub_cv2pre",
+      "label": "RT-DETRv2-M, cv2 resize",
+      "input": "640",
+      "vm": "vm2",
+      "median_ms": 15.921638000008898,
+      "p90_ms": 16.42434899986256,
+      "mean_ms": 15.951922560290756,
+      "pre_ms": 2.702571812057697,
+      "engine_ms": 9.068574808502458,
+      "post_ms": 0.7527218120566244,
+      "other_ms": 3.4280541276739775,
+      "runs_ms": [
+        16.04429600001822,
+        15.921638000008898
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 657,
+        "trt_boxes": 688,
+        "ort_boxes_matched_iou90": 480
+      },
+      "graft": false,
+      "cv2_resize": true,
+      "source": "trt_e2e_gcp/vm2/rtdetrv2m_640_pub_cv2pre.json"
+    },
+    {
+      "key": "yoloxm_1280_e1_s0_nms",
+      "label": "YOLOX-M, GPU NMS",
+      "input": "1280",
+      "vm": "vm2",
+      "median_ms": 51.363837499820875,
+      "p90_ms": 52.49486599996089,
+      "mean_ms": 51.39698976952638,
+      "pre_ms": 17.49355862413419,
+      "engine_ms": 28.57363800352306,
+      "post_ms": 0.6670859503554711,
+      "other_ms": 4.662707191513654,
+      "runs_ms": [
+        50.9125314999892,
+        51.363837499820875
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 421,
+        "trt_boxes": 421,
+        "ort_boxes_matched_iou90": 421
+      },
+      "graft": true,
+      "cv2_resize": false,
+      "source": "trt_e2e_gcp/vm2/yoloxm_1280_e1_s0_nms.json"
+    },
+    {
+      "key": "yoloxm_640_pub",
+      "label": "YOLOX-M",
+      "input": "640",
+      "vm": "vm2",
+      "median_ms": 16.641022499925384,
+      "p90_ms": 17.404178999640862,
+      "mean_ms": 16.71771900709381,
+      "pre_ms": 2.3917214361762946,
+      "engine_ms": 8.732011351060896,
+      "post_ms": 2.0594245957289923,
+      "other_ms": 3.534561624127626,
+      "runs_ms": [
+        16.560771499825933,
+        16.641022499925384
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 435,
+        "trt_boxes": 435,
+        "ort_boxes_matched_iou90": 435
+      },
+      "graft": false,
+      "cv2_resize": false,
+      "source": "trt_e2e_gcp/vm2/yoloxm_640_pub.json"
+    },
+    {
+      "key": "damom_640_pub_nms",
+      "label": "DAMO-YOLO-M, GPU NMS",
+      "input": "640",
+      "vm": "vm5",
+      "median_ms": 14.612660500006314,
+      "p90_ms": 15.027787000235548,
+      "mean_ms": 14.611332024826151,
+      "pre_ms": 2.2625035283692716,
+      "engine_ms": 8.791793964562997,
+      "post_ms": 0.8977782198686095,
+      "other_ms": 2.659256312025274,
+      "runs_ms": [
+        14.506965500231672,
+        14.612660500006314
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 618,
+        "trt_boxes": 632,
+        "ort_boxes_matched_iou90": 612
+      },
+      "graft": true,
+      "cv2_resize": false,
+      "source": "trt_e2e_gcp/vm5/damom_640_pub_nms.json"
+    },
+    {
+      "key": "rfdetrm_640_pub",
+      "label": "RF-DETR-M",
+      "input": "640",
+      "vm": "vm5",
+      "median_ms": 27.60646750016349,
+      "p90_ms": 28.36197099986748,
+      "mean_ms": 27.619689999989294,
+      "pre_ms": 9.1806555354677,
+      "engine_ms": 12.940404035461988,
+      "post_ms": 1.453155606392837,
+      "other_ms": 4.045474822666769,
+      "runs_ms": [
+        28.262267499940208,
+        27.60646750016349
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 446,
+        "trt_boxes": 444,
+        "ort_boxes_matched_iou90": 440
+      },
+      "graft": false,
+      "cv2_resize": false,
+      "source": "trt_e2e_gcp/vm5/rfdetrm_640_pub.json"
+    },
+    {
+      "key": "deimm_1280_s0_cv2pre",
+      "label": "DEIM-M, cv2 resize",
+      "input": "1280",
+      "vm": "vm6",
+      "median_ms": 51.63872900016031,
+      "p90_ms": 52.58911500004615,
+      "mean_ms": 51.67099474113647,
+      "pre_ms": 18.249670429077174,
+      "engine_ms": 28.084760645397374,
+      "post_ms": 0.59205091488914,
+      "other_ms": 4.744512751772774,
+      "runs_ms": [
+        52.821458000039456,
+        51.63872900016031
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 428,
+        "trt_boxes": 432,
+        "ort_boxes_matched_iou90": 411
+      },
+      "graft": false,
+      "cv2_resize": true,
+      "source": "trt_e2e_gcp/vm6/deimm_1280_s0_cv2pre.json"
+    },
+    {
+      "key": "deimm_640_e1_lr2",
+      "label": "DEIM-M (e1_lr2)",
+      "input": "640",
+      "vm": "vm6",
+      "median_ms": 41.20764449999115,
+      "p90_ms": 42.19732599995041,
+      "mean_ms": 41.219699202115535,
+      "pre_ms": 21.228279659582626,
+      "engine_ms": 14.961759446813508,
+      "post_ms": 0.6114617340341632,
+      "other_ms": 4.418198361685235,
+      "runs_ms": [
+        41.005291499914165,
+        41.20764449999115
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 455,
+        "trt_boxes": 457,
+        "ort_boxes_matched_iou90": 444
+      },
+      "graft": false,
+      "cv2_resize": false,
+      "source": "trt_e2e_gcp/vm6/deimm_640_e1_lr2.json"
+    },
+    {
+      "key": "deimm_640_pub",
+      "label": "DEIM-M",
+      "input": "640",
+      "vm": "vm7",
+      "median_ms": 40.66953099993498,
+      "p90_ms": 41.827841000213084,
+      "mean_ms": 40.79987297871844,
+      "pre_ms": 21.502268361701578,
+      "engine_ms": 14.826100166650647,
+      "post_ms": 0.6148024609938599,
+      "other_ms": 3.856701989372354,
+      "runs_ms": [
+        41.88588049998998,
+        40.66953099993498
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 452,
+        "trt_boxes": 452,
+        "ort_boxes_matched_iou90": 438
+      },
+      "graft": false,
+      "cv2_resize": false,
+      "source": "trt_e2e_gcp/vm7/deimm_640_pub.json"
+    },
+    {
+      "key": "yoloxm_640_pub_nms",
+      "label": "YOLOX-M, GPU NMS",
+      "input": "640",
+      "vm": "vm7",
+      "median_ms": 15.928482500044083,
+      "p90_ms": 16.391204999990805,
+      "mean_ms": 15.924353212767528,
+      "pre_ms": 2.5893804609959843,
+      "engine_ms": 8.448249216315917,
+      "post_ms": 0.6086178723380533,
+      "other_ms": 4.278105663117573,
+      "runs_ms": [
+        16.15286800006288,
+        15.928482500044083
+      ],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 435,
+        "trt_boxes": 435,
+        "ort_boxes_matched_iou90": 435
+      },
+      "graft": true,
+      "cv2_resize": false,
+      "source": "trt_e2e_gcp/vm7/yoloxm_640_pub_nms.json"
+    },
+    {
+      "key": "yolo26m_640_pub",
+      "label": "YOLO26m",
+      "input": "640",
+      "vm": "mean of 6 VMs",
+      "median_ms": 15.566410666679076,
+      "p90_ms": 16.09570483335195,
+      "mean_ms": 15.60479501654837,
+      "pre_ms": 3.373636088060941,
+      "engine_ms": 8.22770356560022,
+      "post_ms": 0.5791696063841598,
+      "other_ms": 3.4242857565030476,
+      "runs_ms": [],
+      "stable_within_10pct": true,
+      "check": {
+        "images": 20,
+        "ort_boxes": 433,
+        "trt_boxes": 433,
+        "ort_boxes_matched_iou90": 433
+      },
+      "graft": false,
+      "cv2_resize": false,
+      "source": "trt_e2e_gcp/vm0/yolo26m_640_pub.json"
+    }
+  ]
+}

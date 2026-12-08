@@ -1,0 +1,30 @@
+/workspace/v_mmgd/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:391: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a con
+  if text_attn_output.size() != (batch_size * self.num_heads, src_len, self.head_dim):
+/workspace/v_mmgd/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:885: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a con
+  if attention_masks.dim() == 3 and attention_masks.shape[0] == hidden_states.shape[0]:
+/workspace/v_mmgd/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:209: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a con
+  if (spatial_shapes[:, 0] * spatial_shapes[:, 1]).sum() != sequence_length:
+/workspace/v_mmgd/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:230: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a con
+  if num_coordinates == 2:
+/workspace/ffm/models/mmgdino/trt/deploy.py:139: TracerWarning: Converting a tensor to a Python integer might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to 
+  shapes = [(int(h), int(w)) for h, w in value_spatial_shapes_list]
+/workspace/ffm/models/mmgdino/trt/deploy.py:140: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any othe
+  ss = torch.tensor(shapes, dtype=torch.int32, device=value.device)
+/workspace/ffm/models/mmgdino/trt/deploy.py:144: TracerWarning: torch.tensor results are registered as constants in the trace. You can safely ignore this warning if you use this function to create tensors out of constant variables that would be the same every time you call this function. In any othe
+  lsi = torch.tensor(starts, dtype=torch.int32, device=value.device)
+/workspace/v_mmgd/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:58: TracerWarning: Converting a tensor to a Python float might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a consta
+  res = res / math.sqrt(vision_hidden_state.shape[-1])
+/workspace/v_mmgd/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:1552: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a co
+  if num_coordinates == 4:
+/workspace/v_mmgd/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:236: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a con
+  elif num_coordinates == 4:
+/workspace/v_mmgd/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:1613: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a co
+  if num_coordinates == 4:
+/workspace/v_mmgd/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:2538: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a co
+  if reference_coordinates == 4:
+{"check_image": "boston-celtics-new-york-knicks-game-1-q1-05_13-05_09-0000_png.rf.1368aef14df033c1300aa8514aba84fc.jpg", "max_score_diff": 0.0, "max_box_diff_px": 0.0, "class_match_of_300": 300, "top5": [{"bbox_xyxy": [1028.03, 208.04, 1137.34, 410.71], "class_id": 0, "confidence": 0.96274}, {"bbox_
+exported /workspace/trt/fdet/mmgd_native/m.raw.onnx in 39s, 538 MB
+layers=58339 forced_fp32=0
+built in 393s
+wrote /workspace/trt/fdet/mmgd_native/valid.json: 28500 boxes
+{"reported_median_ms": 174.05268699985754, "reported_p90_ms": 178.4739070001251, "stable_within_10pct": true}

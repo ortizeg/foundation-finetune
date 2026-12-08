@@ -1,0 +1,25 @@
+Qwen3-VL 4B full FT, TensorRT 10.3 fp16, Google n1-standard-8 + Tesla T4 (us-central1-c, Xeon 2.3 GHz), VM ffm-fgcp-2.
+Image: pytorch/pytorch:2.5.1-cuda12.4-cudnn9-devel via Docker (same as the vast boxes); venv torch 2.6.0, transformers 5.23.0.
+
+Engine used: FLEXIBLE-SHAPE text engine (dynamic query length, static 3584-position KV cache), same as the old vast row.
+  The two-profile static build (models/decoder_only_profiles.sh qwen 2090 3584) was tried FIRST and was killed by the Linux
+  OOM killer on HOST RAM (python anon-rss 29 GB on the 30 GB VM; 7.5 GB ONNX), not GPU memory. It was not retried after
+  adding a 48 GB swapfile (would need a second 2.5 h latency run); the flexible build (8.07 GB plan, 696 s) succeeded with
+  the same "skipping tactic ... out of memory" warnings as on vast. So the engine-kind question (static vs flexible) is OPEN, not disproved.
+
+Latency (results latency_trt_t4.json): median 47942 ms, p90 53620 ms, runs [48171, 47942], stable_within_10pct=True,
+  passes=1, images=94, warmup=3 (same protocol as the old run: 1 pass).
+  Old vast result: 44709 ms (runs 44670/44709). Output tokens/call mean 745, hit_limit 0.
+  Own per-stage medians (run_trt.py): {"preprocess_ms": 60, "vision_ms": 761, "prefill_ms": 2935, "decode_ms": 44846, "postprocess_ms": 92}
+
+Stage split: the latency JSON's reported_stages was recorded with the BUGGY trt_stages hook (default-stream handle 0: it measured enqueue time only:
+  engine_gpu 2.4 s) and is WRONG. Re-measured with the fixed hook on 5 test images, 1 pass (stages_fixed.json, stage-only; wrapper
+  common/trt_found_gcp/qwen3vl/stages_remeasure.py): total 48903 ms, engine_gpu mean 45834 ms,
+  host mean 742 ms (host = tokenisation, preprocessing, embedding copies, python loop).
+
+Val (valid_trt.json, scored with common/score.sh): mAP50-95 0.5410 vs PyTorch 0.5387 (+0.23 pt) vs old vast TRT 0.5398. Within 0.5 pt. 96 images, no token-limit hits.
+
+Environment quirks: (1) the bundle's merged5 jsonl had the Mac's absolute image paths; rewrote them on the VM to /workspace/data/merged5/<split>/<basename>
+  (other VMs from the same bundle have this too). (2) host RAM: build needs a swapfile or >30 GB (added 48 GB swap mid-build, not used meaningfully). (3) ssh
+  over IAP stalls while the build thrashes RAM.
+VM time ~4.9 h (boot ~02:55 UTC to delete ~07:50 UTC), ~$3.6 at about $0.73/h.

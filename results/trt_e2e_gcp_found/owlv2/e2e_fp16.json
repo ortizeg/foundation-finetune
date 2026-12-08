@@ -1,0 +1,115 @@
+{
+  "cv2pre": {
+    "model": "OWLv2-L/14 fine-tuned (full), TensorRT fp16",
+    "protocol": {
+      "batch": 1,
+      "conf": 0.25,
+      "warmup_images": 10,
+      "passes": 3,
+      "images": 94,
+      "path": "PIL RGB in -> merged5 boxes out",
+      "runtime": "TensorRT 10.3.0 Python runtime"
+    },
+    "runs": [
+      {
+        "median_ms": 457.47313799984113,
+        "p90_ms": 475.2683389997401,
+        "mean_ms": 458.54969323759275,
+        "n": 282,
+        "stages": {
+          "engine_gpu_mean_ms": 408.5989878769462,
+          "engine_gpu_median_ms": 407.53553771972656,
+          "host_mean_ms": 49.95070536064655,
+          "host_median_ms": 49.85131369809278,
+          "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+        }
+      },
+      {
+        "median_ms": 454.79191000003993,
+        "p90_ms": 459.7729789998084,
+        "mean_ms": 454.61260346808956,
+        "n": 282,
+        "stages": {
+          "engine_gpu_mean_ms": 405.2926603276679,
+          "engine_gpu_median_ms": 405.1993103027344,
+          "host_mean_ms": 49.31994314042169,
+          "host_median_ms": 49.163223442486924,
+          "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+        }
+      }
+    ],
+    "stable_within_10pct": true,
+    "reported_median_ms": 454.79191000003993,
+    "reported_p90_ms": 459.7729789998084,
+    "reported_stages": {
+      "engine_gpu_mean_ms": 405.2926603276679,
+      "engine_gpu_median_ms": 405.1993103027344,
+      "host_mean_ms": 49.31994314042169,
+      "host_median_ms": 49.163223442486924,
+      "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+    },
+    "environment": {
+      "python": "3.11.10",
+      "dtype": "fp16",
+      "torch": "2.5.1+cu124",
+      "cuda": "12.4",
+      "gpu": "Tesla T4",
+      "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+    },
+    "measured_at": "2026-12-08T03:57:14.359556+00:00",
+    "notes": "TensorRT 10.3 fp16 engine; cv2 pre-processing (fast_pre.py)"
+  },
+  "hfpre": {
+    "model": "OWLv2-L/14 fine-tuned (full), TensorRT fp16",
+    "protocol": {
+      "batch": 1,
+      "conf": 0.25,
+      "warmup_images": 10,
+      "passes": 3,
+      "images": 94,
+      "path": "PIL RGB in -> merged5 boxes out",
+      "runtime": "TensorRT 10.3.0 Python runtime"
+    },
+    "runs": [
+      {
+        "median_ms": 850.5997310001021,
+        "p90_ms": 858.5541759998705,
+        "mean_ms": 850.046448968108,
+        "n": 282,
+        "stages": {
+          "engine_gpu_mean_ms": 409.5615054732519,
+          "engine_gpu_median_ms": 409.4714660644531,
+          "host_mean_ms": 440.48494349485617,
+          "host_median_ms": 440.2933192824148,
+          "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+        }
+      }
+    ],
+    "stable_within_10pct": true,
+    "reported_median_ms": 850.5997310001021,
+    "reported_p90_ms": 858.5541759998705,
+    "reported_stages": {
+      "engine_gpu_mean_ms": 409.5615054732519,
+      "engine_gpu_median_ms": 409.4714660644531,
+      "host_mean_ms": 440.48494349485617,
+      "host_median_ms": 440.2933192824148,
+      "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+    },
+    "environment": {
+      "python": "3.11.10",
+      "dtype": "fp16",
+      "torch": "2.5.1+cu124",
+      "cuda": "12.4",
+      "gpu": "Tesla T4",
+      "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+    },
+    "measured_at": "2026-12-08T04:01:23.499926+00:00",
+    "notes": "TensorRT 10.3 fp16 engine; HF Owlv2ImageProcessor"
+  },
+  "stage_median_ms": {
+    "pre_cv2": 46.49500449977495,
+    "pre_hf": 432.1906069999386,
+    "engine_incl_h2d_d2h": 414.4092940000519,
+    "decode_filter": 0.209147999612469
+  }
+}

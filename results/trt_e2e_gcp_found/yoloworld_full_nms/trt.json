@@ -1,0 +1,101 @@
+{
+  "onnx": "yoloworld_full_nms.onnx",
+  "trt_version": "10.3.0",
+  "precision": "fp16",
+  "gpu": "Tesla T4",
+  "input": "images:1x3x1280x1280",
+  "gpu_compute_random_input": {
+    "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent; common/trt_time.time_engine, warmup 200, 1000 iters)",
+    "runs": [
+      {
+        "median_ms": 64.213134765625,
+        "p99_ms": 67.31574249267578,
+        "iters": 1000
+      },
+      {
+        "median_ms": 63.86704063415527,
+        "p99_ms": 65.9703369140625,
+        "iters": 1000
+      }
+    ],
+    "reported_median_ms": 63.86704063415527,
+    "reported_p99_ms": 65.9703369140625
+  },
+  "gpu_compute_real_input": {
+    "image": "boston-celtics-new-york-knicks-game-1-q1-07_41-07_34-0000_png.rf.2c5dcc6a770680bd7aca5744e5d30884.jpg",
+    "runs": [
+      {
+        "median_ms": 71.72916793823242,
+        "p99_ms": 74.16012573242188,
+        "iters": 1000
+      },
+      {
+        "median_ms": 72.14457702636719,
+        "p99_ms": 74.6727066040039,
+        "iters": 1000
+      }
+    ],
+    "reported_median_ms": 72.14457702636719
+  },
+  "e2e": {
+    "model": "yoloworld_full_nms",
+    "protocol": {
+      "batch": 1,
+      "conf": 0.25,
+      "warmup_images": 10,
+      "passes": 3,
+      "images": 94,
+      "path": "PIL RGB in -> merged5 boxes out",
+      "runtime": "TensorRT 10.3 fp16 (Python runtime)"
+    },
+    "runs": [
+      {
+        "median_ms": 79.98531949988319,
+        "p90_ms": 81.49525000044378,
+        "mean_ms": 79.92748108510749,
+        "n": 282,
+        "stages": {
+          "engine_gpu_mean_ms": 62.859201363637936,
+          "engine_gpu_median_ms": 62.830400466918945,
+          "host_mean_ms": 17.06827972146955,
+          "host_median_ms": 16.949979361605074,
+          "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+        }
+      },
+      {
+        "median_ms": 80.58813599973291,
+        "p90_ms": 81.88917999996193,
+        "mean_ms": 80.54709319144389,
+        "n": 282,
+        "stages": {
+          "engine_gpu_mean_ms": 63.59575555679646,
+          "engine_gpu_median_ms": 63.67043113708496,
+          "host_mean_ms": 16.951337634647437,
+          "host_median_ms": 16.9262164974607,
+          "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+        }
+      }
+    ],
+    "stable_within_10pct": true,
+    "reported_median_ms": 80.58813599973291,
+    "reported_p90_ms": 81.88917999996193,
+    "reported_stages": {
+      "engine_gpu_mean_ms": 63.59575555679646,
+      "engine_gpu_median_ms": 63.67043113708496,
+      "host_mean_ms": 16.951337634647437,
+      "host_median_ms": 16.9262164974607,
+      "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+    },
+    "environment": {
+      "python": "3.11.10",
+      "dtype": "fp16",
+      "torch": "2.5.1+cu124",
+      "cuda": "12.4",
+      "gpu": "Tesla T4",
+      "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+    },
+    "measured_at": "2026-12-08T04:19:43.690520+00:00",
+    "notes": "TensorRT 10.3 fp16 engine via TRT Python runtime; CPU letterbox (cv2) + /255, H2D, execute_async_v3, D2H, conf filter, unletterbox"
+  },
+  "valid_dump": "yoloworld_full_nms_trt_valid.json (96 images, conf 0.001)"
+}

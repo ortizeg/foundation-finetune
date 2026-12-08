@@ -1,0 +1,1 @@
+Reported row = cv2pre (e2e_fp16.json['cv2pre'], 2 runs x 3 passes); the HF-processor variant (hfpre, 1 run) is 850.6 ms because the HF image processor takes ~432 ms. val cv2pre 0.6165 (valid_cv2pre_metrics.json), hfpre 0.6187, PyTorch 0.6235 (-0.7 pt), old TRT 0.6174. GPU compute (trt_time_fp16.json) 431 ms vs 351 on the vast T4.

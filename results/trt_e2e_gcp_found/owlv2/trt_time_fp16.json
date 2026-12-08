@@ -1,0 +1,20 @@
+{
+  "onnx": "owlv2.onnx",
+  "trt_version": "10.3.0",
+  "precision": "fp16",
+  "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent)",
+  "gpu": "Tesla T4",
+  "runs": [
+    {
+      "median_ms": 431.7307891845703,
+      "p99_ms": 444.7375793457031,
+      "iters": 1000
+    },
+    {
+      "median_ms": 431.3731231689453,
+      "p99_ms": 439.046142578125,
+      "iters": 1000
+    }
+  ],
+  "reported_median_ms": 431.3731231689453
+}

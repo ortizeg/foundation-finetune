@@ -1,0 +1,6 @@
+Norm/ReduceMean/Pow layers pinned to fp32 (176 layers), as in the vast run; val 0.686.
+First e2e run's `reported_stages` (engine_gpu 2.3 ms) was wrong: common/trt_stages.py recorded
+CUDA events on ExternalStream(0), which does not bracket kernels run on torch's default stream
+(trt_gen.Engine). Re-run with common/trt_found_gcp/group_b/trt_stages_fixed.py (current_stream()
+when the handle is 0); engine_gpu now matches the wall time of the engine call (~10 ms).
+The first run is kept as *_firstrun_badstages.json.

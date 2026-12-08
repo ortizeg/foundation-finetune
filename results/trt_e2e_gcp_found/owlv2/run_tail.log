@@ -1,0 +1,14 @@
+[notice] To update, run: pip install --upgrade pip
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+decode check: max |score diff| 0.0 max |box diff| 0.004996032714842613
+exported /workspace/t4/owlv2.onnx 1245 MB nodes 1312 ops ['Add', 'And', 'Cast', 'Concat', 'Constant', 'ConstantOfShape', 'Conv', 'Div', 'Einsum', 'Elu', 'Equal', 'Erf', 'Expand', 'Gather', 'GatherElements', 'LayerNormalization', 'Less', 'MatMul', 'Max', 'Min', 'Mod', 'Mul', 'Not', 'ReduceL2', 'ReduceMax', 'Reshape', 'Shape', 'Sigmoid', 'Slice', 'Softmax', 'Split', 'Squeeze', 'Sub', 'TopK', 'Transp
+engine ready in 136s (624 MB)
+{"onnx": "owlv2.onnx", "trt_version": "10.3.0", "precision": "fp16", "scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent)", "gpu": "Tesla T4", "runs": [{"median_ms": 431.7307891845703, "p99_ms": 444.7375793457031, "iters": 1000}, {"median_ms": 431.3731231689453, "p99_ms": 439.046142578125, "iters": 1000}], "reported_median_ms": 431.3731231689453}
+ref check: max|score diff| 0.0283, top-50 box max diff 1858.02 px, label agree top-50 0.62
+valid_fp16_cv2pre.json: monitor mAP 0.6161
+valid_fp16_hfpre.json: monitor mAP 0.6182
+val pixel_values max |cv2 - HF| = 1.43e-06
+{"pre_cv2": 46.49500449977495, "pre_hf": 432.1906069999386, "engine_incl_h2d_d2h": 414.4092940000519, "decode_filter": 0.209147999612469}
+RUNDONE
+T4DONE

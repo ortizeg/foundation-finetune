@@ -1,0 +1,8 @@
+Downloading flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+Installing collected packages: flatbuffers, onnxruntime
+Successfully installed flatbuffers-25.12.19 onnxruntime-1.32.0
+
+Simplify onnx model True...
+pinned 176 layers to fp32
+built /workspace/trt/fdet/deimv2/deimv2_m.plan (0.04 GB) in 916s
+deimv2_m 27.063669000199297 True

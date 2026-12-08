@@ -1,0 +1,627 @@
+{
+  "protocol": "batch 1, PIL RGB in -> merged5 boxes out, conf 0.25, TensorRT 10.3 fp16, Tesla T4; two same-config runs, the second reported",
+  "hosts": {
+    "A": "vast.ai T4, Xeon Gold 6134, 10.24-core container quota",
+    "B": "vast.ai T4 (second box)"
+  },
+  "rows": [
+    {
+      "key": "yolo26m_640_pub",
+      "label": "YOLO26m @640 (published)",
+      "input": "640x640",
+      "host": "A",
+      "cpus": "10",
+      "note": "",
+      "source": "trt_e2e/det/yolo26m_640_pub.json",
+      "trt_ms": 12.198392883874476,
+      "trt_p90_ms": 14.877567999064922,
+      "runs_ms": [
+        12.100538471713662,
+        12.198392883874476
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": null,
+      "val_pytorch": null,
+      "val_trt": null,
+      "ort_check": {
+        "images": 20,
+        "ort_boxes": 433,
+        "trt_boxes": 433,
+        "ort_boxes_matched_iou90": 433
+      }
+    },
+    {
+      "key": "deimm_640_pub",
+      "label": "DEIM-M @640 (published)",
+      "input": "640x640",
+      "host": "A",
+      "cpus": "10",
+      "note": "",
+      "source": "trt_e2e/det/deimm_640_pub.json",
+      "trt_ms": 31.190030509606004,
+      "trt_p90_ms": 31.590780010446906,
+      "runs_ms": [
+        31.171103473752737,
+        31.190030509606004
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": null,
+      "val_pytorch": null,
+      "val_trt": null,
+      "ort_check": {
+        "images": 20,
+        "ort_boxes": 452,
+        "trt_boxes": 453,
+        "ort_boxes_matched_iou90": 437
+      }
+    },
+    {
+      "key": "yoloxm_640_pub",
+      "label": "YOLOX-M @640 (published)",
+      "input": "640x640",
+      "host": "A",
+      "cpus": "10",
+      "note": "",
+      "source": "trt_e2e/det/yoloxm_640_pub.json",
+      "trt_ms": 13.350084074772894,
+      "trt_p90_ms": 13.505332870408893,
+      "runs_ms": [
+        13.390084030106664,
+        13.350084074772894
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": null,
+      "val_pytorch": null,
+      "val_trt": null,
+      "ort_check": {
+        "images": 20,
+        "ort_boxes": 435,
+        "trt_boxes": 435,
+        "ort_boxes_matched_iou90": 435
+      }
+    },
+    {
+      "key": "rfdetrm_640_pub",
+      "label": "RF-DETR-M @640 (published)",
+      "input": "640x640",
+      "host": "A",
+      "cpus": "10",
+      "note": "",
+      "source": "trt_e2e/det/rfdetrm_640_pub.json",
+      "trt_ms": 20.134375081397593,
+      "trt_p90_ms": 20.26326605118811,
+      "runs_ms": [
+        20.232613431289792,
+        20.134375081397593
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": null,
+      "val_pytorch": null,
+      "val_trt": null,
+      "ort_check": {
+        "images": 20,
+        "ort_boxes": 446,
+        "trt_boxes": 446,
+        "ort_boxes_matched_iou90": 443
+      }
+    },
+    {
+      "key": "damom_640_pub",
+      "label": "DAMO-YOLO-M @640 (published)",
+      "input": "640x640",
+      "host": "A",
+      "cpus": "10",
+      "note": "",
+      "source": "trt_e2e/det/damom_640_pub.json",
+      "trt_ms": 15.388685511425138,
+      "trt_p90_ms": 15.704442979767919,
+      "runs_ms": [
+        15.47929656226188,
+        15.388685511425138
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": null,
+      "val_pytorch": null,
+      "val_trt": null,
+      "ort_check": {
+        "images": 20,
+        "ort_boxes": 618,
+        "trt_boxes": 619,
+        "ort_boxes_matched_iou90": 616
+      }
+    },
+    {
+      "key": "rtdetrv2m_640_pub",
+      "label": "RT-DETRv2-M @640 (published)",
+      "input": "640x640",
+      "host": "A",
+      "cpus": "10",
+      "note": "",
+      "source": "trt_e2e/det/rtdetrv2m_640_pub.json",
+      "trt_ms": 35.02172452863306,
+      "trt_p90_ms": 35.17073905095458,
+      "runs_ms": [
+        35.00535595230758,
+        35.02172452863306
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": null,
+      "val_pytorch": null,
+      "val_trt": null,
+      "ort_check": {
+        "images": 20,
+        "ort_boxes": 657,
+        "trt_boxes": 656,
+        "ort_boxes_matched_iou90": 628
+      }
+    },
+    {
+      "key": "deimm_640_e1_lr2",
+      "label": "DEIM-M @640 (e1_lr2)",
+      "input": "640x640",
+      "host": "A",
+      "cpus": "10",
+      "note": "",
+      "source": "trt_e2e/det/deimm_640_e1_lr2.json",
+      "trt_ms": 33.866561483591795,
+      "trt_p90_ms": 34.022371051833034,
+      "runs_ms": [
+        33.8645059382543,
+        33.866561483591795
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": null,
+      "val_pytorch": null,
+      "val_trt": null,
+      "ort_check": {
+        "images": 20,
+        "ort_boxes": 455,
+        "trt_boxes": 458,
+        "ort_boxes_matched_iou90": 441
+      }
+    },
+    {
+      "key": "deimm_1280_s0",
+      "label": "DEIM-M @1280 (1280_s0)",
+      "input": "1280x1280",
+      "host": "A",
+      "cpus": "10",
+      "note": "",
+      "source": "trt_e2e/det/deimm_1280_s0.json",
+      "trt_ms": 81.49520598817617,
+      "trt_p90_ms": 83.05862313136458,
+      "runs_ms": [
+        81.35675697121769,
+        81.49520598817617
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": null,
+      "val_pytorch": null,
+      "val_trt": null,
+      "ort_check": {
+        "images": 20,
+        "ort_boxes": 428,
+        "trt_boxes": 430,
+        "ort_boxes_matched_iou90": 415
+      }
+    },
+    {
+      "key": "yoloxm_1280_e1_s0",
+      "label": "YOLOX-M @1280 (e1_1280_s0)",
+      "input": "1280x1280",
+      "host": "A",
+      "cpus": "10",
+      "note": "",
+      "source": "trt_e2e/det/yoloxm_1280_e1_s0.json",
+      "trt_ms": 50.981451058760285,
+      "trt_p90_ms": 51.37343914248049,
+      "runs_ms": [
+        49.80864201206714,
+        50.981451058760285
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": null,
+      "val_pytorch": null,
+      "val_trt": null,
+      "ort_check": {
+        "images": 20,
+        "ort_boxes": 421,
+        "trt_boxes": 421,
+        "ort_boxes_matched_iou90": 421
+      }
+    },
+    {
+      "key": "yolo26m_1280_s0",
+      "label": "YOLO26m @1280 (1280_s0)",
+      "input": "1280x1280",
+      "host": "A",
+      "cpus": "10",
+      "note": "",
+      "source": "trt_e2e/yolo/yolo26m_1280_s0.json",
+      "trt_ms": 27.926427545025945,
+      "trt_p90_ms": 38.31620397977531,
+      "runs_ms": [
+        27.668495546095073,
+        27.926427545025945
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": null,
+      "val_pytorch": 0.7607446312904358,
+      "val_trt": 0.7632967233657837,
+      "ort_check": null
+    },
+    {
+      "key": "yoloe_full_640",
+      "label": "YOLOE-26x @640 (full)",
+      "input": "640x640",
+      "host": "A",
+      "cpus": "10",
+      "note": "",
+      "source": "trt_e2e/yolo/yoloe_full_640.json",
+      "trt_ms": 17.077341442927718,
+      "trt_p90_ms": 19.944189116358757,
+      "runs_ms": [
+        17.95457408297807,
+        17.077341442927718
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": 28.93463196232915,
+      "val_pytorch": 0.7082423567771912,
+      "val_trt": 0.7078466415405273,
+      "ort_check": null
+    },
+    {
+      "key": "yoloe_full",
+      "label": "YOLOE-26x @1280 (full)",
+      "input": "1280x1280",
+      "host": "A",
+      "cpus": "10",
+      "note": "",
+      "source": "trt_e2e/yolo/yoloe_full.json",
+      "trt_ms": 54.8338929656893,
+      "trt_p90_ms": 56.90862284973264,
+      "runs_ms": [
+        54.99008356127888,
+        54.8338929656893
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": 57.28909102617763,
+      "val_pytorch": 0.7739776372909546,
+      "val_trt": 0.7675095796585083,
+      "ort_check": null
+    },
+    {
+      "key": "yoloworld_full_nms",
+      "label": "YOLO-World-v2-x @1280 (full)",
+      "input": "1280x1280",
+      "host": "A",
+      "cpus": "10",
+      "note": "",
+      "source": "trt_e2e/yolo/yoloworld_full_nms.json",
+      "trt_ms": 68.46662296447903,
+      "trt_p90_ms": 70.15155488625169,
+      "runs_ms": [
+        67.30318546760827,
+        68.46662296447903
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": 80.58125647949055,
+      "val_pytorch": 0.7624379992485046,
+      "val_trt": 0.7589370608329773,
+      "ort_check": null
+    },
+    {
+      "key": "yoloworld_peft_nms",
+      "label": "YOLO-World-v2-x @1280 (peft)",
+      "input": "1280x1280",
+      "host": "A",
+      "cpus": "10",
+      "note": "",
+      "source": "trt_e2e/yolo/yoloworld_peft_nms.json",
+      "trt_ms": 67.23485002294183,
+      "trt_p90_ms": 68.97755386307836,
+      "runs_ms": [
+        67.13778467383236,
+        67.23485002294183
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": null,
+      "val_pytorch": 0.6854888796806335,
+      "val_trt": 0.6822240352630615,
+      "ort_check": null
+    },
+    {
+      "key": "deimv2_m",
+      "label": "DEIMv2-M (full)",
+      "input": "640x640",
+      "host": "A",
+      "cpus": "10",
+      "note": "norm layers pinned to fp32",
+      "source": "trt_e2e/deimv2/deimv2_m_e2e.json",
+      "trt_ms": 22.842061007395387,
+      "trt_p90_ms": 25.724956998601556,
+      "runs_ms": [
+        22.935888497158885,
+        22.842061007395387
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": 66.0408340045251,
+      "val_pytorch": 0.6883919835090637,
+      "val_trt": 0.6868959665298462,
+      "ort_check": null
+    },
+    {
+      "key": "llmdet_640",
+      "label": "LLMDet-large @640 (peft_640_s0)",
+      "input": "360x640",
+      "host": "A",
+      "cpus": "10",
+      "note": "",
+      "source": "trt_e2e/llmdet/llmdet_640_e2e.json",
+      "trt_ms": 85.5397165287286,
+      "trt_p90_ms": 87.07279106602073,
+      "runs_ms": [
+        85.64068959094584,
+        85.5397165287286
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": null,
+      "val_pytorch": 0.682144045829773,
+      "val_trt": 0.6723700165748596,
+      "ort_check": null
+    },
+    {
+      "key": "llmdet_native",
+      "label": "LLMDet-large (peft)",
+      "input": "750x1333",
+      "host": "A",
+      "cpus": "all",
+      "note": "",
+      "source": "trt_e2e/llmdet/llmdet_native_e2e.json",
+      "trt_ms": 334.21719702892005,
+      "trt_p90_ms": 337.7951260190457,
+      "runs_ms": [
+        327.9124869732186,
+        334.21719702892005
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": 734.93,
+      "val_pytorch": 0.7392569184303284,
+      "val_trt": 0.726477861404419,
+      "ort_check": null
+    },
+    {
+      "key": "mmgd_640",
+      "label": "MM-Grounding-DINO-B @640 (peft_640_s0)",
+      "input": "360x640",
+      "host": "A",
+      "cpus": "10",
+      "note": "",
+      "source": "trt_e2e/mmgdino/mmgd_640_e2e.json",
+      "trt_ms": 39.63891905732453,
+      "trt_p90_ms": 40.3078889939934,
+      "runs_ms": [
+        38.65461202803999,
+        39.63891905732453
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": null,
+      "val_pytorch": 0.5669870376586914,
+      "val_trt": 0.5659641027450562,
+      "ort_check": null
+    },
+    {
+      "key": "mmgd_native",
+      "label": "MM-Grounding-DINO-B (peft)",
+      "input": "800x1422",
+      "host": "A",
+      "cpus": "all",
+      "note": "",
+      "source": "trt_e2e/mmgdino/mmgd_native_e2e.json",
+      "trt_ms": 145.46525559853762,
+      "trt_p90_ms": 150.24921018630266,
+      "runs_ms": [
+        144.36084707267582,
+        145.46525559853762
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": 466.2,
+      "val_pytorch": 0.7131965756416321,
+      "val_trt": 0.698094367980957,
+      "ort_check": null
+    },
+    {
+      "key": "owlv2",
+      "label": "OWLv2-L/14 (full)",
+      "input": "1008x1008",
+      "host": "A",
+      "cpus": "all",
+      "note": "cv2 pre-processing; the HF image processor PyTorch used takes about 420 ms on this host",
+      "source": "trt_e2e/owlv2/e2e_fp16.json",
+      "trt_ms": 385.1080894237384,
+      "trt_p90_ms": 387.72693113423884,
+      "runs_ms": [
+        380.7768109254539,
+        385.1080894237384
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": 1825.8681194856763,
+      "val_pytorch": 0.6235140562057495,
+      "val_trt": 0.6174352765083313,
+      "ort_check": null
+    },
+    {
+      "key": "sam3",
+      "label": "SAM 3 (full)",
+      "input": "1008x1008",
+      "host": "A",
+      "cpus": "all",
+      "note": "",
+      "source": "trt_e2e/sam3/trt_fp16.json",
+      "trt_ms": 485.46906549017876,
+      "trt_p90_ms": 486.4813869353384,
+      "runs_ms": [
+        485.4903370141983,
+        485.46906549017876
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": 1137.504578975495,
+      "val_pytorch": 0.7085256576538086,
+      "val_trt": 0.701404333114624,
+      "ort_check": null
+    },
+    {
+      "key": "florence2",
+      "label": "Florence-2-large (full)",
+      "input": "768x768",
+      "host": "A",
+      "cpus": "all",
+      "note": "",
+      "source": "florence2/trt/latency_trt_t4.json",
+      "trt_ms": 654.8163300612941,
+      "trt_p90_ms": 721.30430303514,
+      "runs_ms": [
+        652.2916519315913,
+        654.8163300612941
+      ],
+      "passes": 3,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": 1298.0734105221927,
+      "val_pytorch": 0.6716020107269287,
+      "val_trt": 0.6720353960990906,
+      "ort_check": null
+    },
+    {
+      "key": "paligemma2_448",
+      "label": "PaliGemma 2 3B-448 (peft)",
+      "input": "448x448",
+      "host": "B",
+      "cpus": "all",
+      "note": "fixed-shape decode and prefill profiles",
+      "source": "paligemma2/trt/latency_trt_t4_448.json",
+      "trt_ms": 4078.47198843956,
+      "trt_p90_ms": 4608.071029186249,
+      "runs_ms": [
+        4044.369652867317,
+        4078.47198843956
+      ],
+      "passes": 1,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": 9924.690296524204,
+      "val_pytorch": 0.2929975390434265,
+      "val_trt": 0.2970440089702606,
+      "ort_check": null
+    },
+    {
+      "key": "paligemma2_896",
+      "label": "PaliGemma 2 3B-896 (peft_896)",
+      "input": "896x896",
+      "host": "B",
+      "cpus": "all",
+      "note": "flexible-shape engine (the fixed-shape build returned NaN)",
+      "source": "paligemma2/trt/latency_trt_t4_896.json",
+      "trt_ms": 11218.195348978043,
+      "trt_p90_ms": 12019.584208726883,
+      "runs_ms": [
+        11190.553117543459,
+        11218.195348978043
+      ],
+      "passes": 1,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": 10539.35286856722,
+      "val_pytorch": 0.44648686051368713,
+      "val_trt": 0.4484541416168213,
+      "ort_check": null
+    },
+    {
+      "key": "qwen3vl",
+      "label": "Qwen3-VL 4B (full)",
+      "input": "1920x1088",
+      "host": "A",
+      "cpus": "all",
+      "note": "flexible-shape engine (the fixed-shape build ran out of GPU memory)",
+      "source": "qwen3vl/trt/latency_trt_t4.json",
+      "trt_ms": 44708.64143851213,
+      "trt_p90_ms": 49119.56116417423,
+      "runs_ms": [
+        44670.024764491245,
+        44708.64143851213
+      ],
+      "passes": 1,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": 74712.41551311687,
+      "val_pytorch": 0.5386635065078735,
+      "val_trt": 0.5398353934288025,
+      "ort_check": null
+    },
+    {
+      "key": "smolvlm2",
+      "label": "SmolVLM2-2.2B (peft)",
+      "input": "SigLIP tiles",
+      "host": "B",
+      "cpus": "all",
+      "note": "accuracy is about zero under both runtimes",
+      "source": "smolvlm2/trt/latency_trt_t4.json",
+      "trt_ms": 15925.495125353336,
+      "trt_p90_ms": 17178.89190465212,
+      "runs_ms": [
+        15927.858643233776,
+        15925.495125353336
+      ],
+      "passes": 1,
+      "images": 94,
+      "stable_within_10pct": true,
+      "pytorch_ms": 21422.830025519943,
+      "val_pytorch": 0.0011758435284718871,
+      "val_trt": 0.0005371522856876254,
+      "ort_check": null
+    }
+  ],
+  "missing": []
+}

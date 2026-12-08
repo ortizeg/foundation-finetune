@@ -1,0 +1,1 @@
+e2e in trt_fp16.json['e2e'] (2 runs x 3 passes). val 0.6998 vs PyTorch 0.7085 (-0.87 pt), old TRT 0.7014. GPU compute 600 ms (vast e2e total was 485).

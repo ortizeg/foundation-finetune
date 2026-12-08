@@ -1,0 +1,20 @@
+rtmdetm_640_pub FAILED engine build failed
+built /workspace/trt/det/damom_640_pub.plan (0.06 GB) in 223s
+damom_640_pub {'images': 20, 'ort_boxes': 618, 'trt_boxes': 619, 'ort_boxes_matched_iou90': 616}
+damom_640_pub 16.30684151314199 True
+built /workspace/trt/det/rtdetrv2m_640_pub.plan (0.07 GB) in 191s
+rtdetrv2m_640_pub {'images': 20, 'ort_boxes': 657, 'trt_boxes': 656, 'ort_boxes_matched_iou90': 628}
+rtdetrv2m_640_pub 39.88967998884618 True
+built /workspace/trt/det/yoloxm_640_pub.plan (0.05 GB) in 215s
+yoloxm_640_pub {'images': 20, 'ort_boxes': 435, 'trt_boxes': 435, 'ort_boxes_matched_iou90': 435}
+yoloxm_640_pub 15.41183446533978 True
+built /workspace/trt/det/yoloxm_1280_e1_s0.plan (0.05 GB) in 243s
+yoloxm_1280_e1_s0 {'images': 20, 'ort_boxes': 421, 'trt_boxes': 421, 'ort_boxes_matched_iou90': 421}
+yoloxm_1280_e1_s0 56.22629856225103 True
+built /workspace/trt/det/deimm_640_e1_lr2.plan (0.04 GB) in 410s
+deimm_640_e1_lr2 {'images': 20, 'ort_boxes': 455, 'trt_boxes': 458, 'ort_boxes_matched_iou90': 441}
+deimm_640_e1_lr2 39.376838598400354 True
+built /workspace/trt/det/deimm_1280_s0.plan (0.04 GB) in 490s
+deimm_1280_s0 {'images': 20, 'ort_boxes': 428, 'trt_boxes': 430, 'ort_boxes_matched_iou90': 415}
+deimm_1280_s0 103.64187997765839 True
+ALLDONE

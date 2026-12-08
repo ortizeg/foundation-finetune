@@ -1,0 +1,2 @@
+[12/08/2026-03:19:43] [TRT] [W] Detected layernorm nodes in FP16.
+[12/08/2026-03:19:43] [TRT] [W] Running layernorm after self-attention with FP16 Reduce or Pow may cause overflow. Forcing Reduce or Pow Layers in FP32 precision, or exporting the model to use INormalizationLayer (available with ONNX opset >= 17) can help preserving accuracy.

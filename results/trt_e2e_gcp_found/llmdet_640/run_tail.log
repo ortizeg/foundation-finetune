@@ -1,0 +1,32 @@
+: 12557, After Folding: 11106 |  1451 Nodes Folded
+[I] Folding Constants | Pass 3
+[W] Attempting to run shape inference on a large model (976.0 MiB). This may require a large amount of memory.
+    If memory consumption becomes too high, the process may be killed. You may want to try disabling shape inference in that case. 
+[I]     Total Nodes | Original: 11106, After Folding: 10445 |   661 Nodes Folded
+[I] Folding Constants | Pass 4
+[I]     Total Nodes | Original: 10445, After Folding: 10371 |    74 Nodes Folded
+[I] Saving ONNX model to: llmdet_folded.onnx
+[I] New Model:
+    Name: main_graph | ONNX Opset: 17 | Other Opsets: {'trt': 1}
+    
+    ---- 2 Graph Input(s) ----
+    {pixel_values [dtype=float32, shape=(1, 3, 360, 640)],
+     orig_target_sizes [dtype=int64, shape=(1, 2)]}
+    
+    ---- 3 Graph Output(s) ----
+    {labels [dtype=int64, shape=(1, 'Unsqueezelabels_dim_1')],
+     boxes [dtype=float32, shape=(1, 'Unsqueezeboxes_dim_1', 4)],
+     scores [dtype=float32, shape=(1, 'Unsqueezescores_dim_1')]}
+    
+    ---- 8918 Initializer(s) ----
+    
+    ---- 10371 Node(s) ----
+    
+[I] PASSED | Runtime: 150.846s | Command: /workspace/v_llmdet/bin/polygraphy surgeon sanitize llmdet.onnx --fold-constants --num-passes 4 -o llmdet_folded.onnx
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:604] Reading dangerously large protocol message.  If the message turns out to be larger than 2147483647 bytes, parsing will be halted for security reasons.  To increase the limit (or to disable these warnings), see CodedInputStream::SetTotalBytesLimit() in google/protobuf/io/coded_stream.h.
+[libprotobuf WARNING google/protobuf/io/coded_stream.cc:81] The total number of bytes read was 1023707523
+[12/08/2026-03:35:22] [TRT] [W] ModelImporter.cpp:420: Make sure input orig_target_sizes has Int64 binding.
+[12/08/2026-03:35:23] [TRT] [W] ModelImporter.cpp:797: Make sure output labels has Int64 binding.
+built /workspace/trt/fdet/llmdet_640/llmdet_640.engine in 342s
+valid: 96 images, 28800 boxes
+{"runs": [{"median_ms": 108.86195749981198, "p90_ms": 111.88480100008746, "mean_ms": 108.48987907801923, "n": 282, "stages": {"engine_gpu_mean_ms": 98.15818332103973, "engine_gpu_median_ms": 98.50793838500977, "host_mean_ms": 10.3316957569795, "host_median_ms": 10.44952254513737, "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"}}, {"median_ms": 101.61276700023336, "p90_ms": 103.49888100017779, "mean_ms": 101.62668029787298, "n": 282, "stages": {"engine_gpu_mean_ms": 91.11785769631676, "engine_gpu_median_ms": 91.14579391479492, "host_mean_ms": 10.508822601556206, "host_median_ms": 10.494775106259112, "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"}}], "reported_median_ms": 101.61276700023336, "reported_p90_ms": 103.49888100017779}

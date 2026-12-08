@@ -1,0 +1,12 @@
+/workspace/v_mmgd/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:236: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a con
+  elif num_coordinates == 4:
+/workspace/v_mmgd/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:1613: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a co
+  if num_coordinates == 4:
+/workspace/v_mmgd/lib/python3.11/site-packages/transformers/models/mm_grounding_dino/modeling_mm_grounding_dino.py:2538: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a co
+  if reference_coordinates == 4:
+{"check_image": "boston-celtics-new-york-knicks-game-1-q1-05_13-05_09-0000_png.rf.1368aef14df033c1300aa8514aba84fc.jpg", "max_score_diff": 0.0, "max_box_diff_px": 0.0, "class_match_of_300": 300, "top5": [{"bbox_xyxy": [563.63, 322.76, 688.24, 531.53], "class_id": 0, "confidence": 0.95463}, {"bbox_xy
+exported /workspace/trt/fdet/mmgd_640/m.raw.onnx in 24s, 534 MB
+layers=58129 forced_fp32=0
+built in 304s
+wrote /workspace/trt/fdet/mmgd_640/valid.json: 28800 boxes
+{"reported_median_ms": 44.7963079998317, "reported_p90_ms": 45.50461900021219, "stable_within_10pct": true}

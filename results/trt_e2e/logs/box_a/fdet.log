@@ -1,0 +1,18 @@
+=== yolo start 21:35:55
+=== yolo exit 0 22:50:27
+=== llmdet_native start 22:50:27
+=== llmdet_native exit 0 23:09:39
+=== llmdet_640 start 23:09:39
+=== llmdet_640 exit 0 23:19:55
+=== mmgd_native start 23:19:55
+=== mmgd_native exit 0 23:28:18
+=== mmgd_640 start 23:28:18
+=== mmgd_640 exit 0 23:34:12
+=== owlv2 start 23:34:12
+=== owlv2 exit 141 23:34:23
+=== sam3 start 23:34:23
+=== sam3 exit 1 23:40:48
+=== deimv2 start 23:40:48
+=== deimv2 exit 1 23:41:27
+ALLDONE
+CHAINDONE

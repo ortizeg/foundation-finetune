@@ -1,0 +1,31 @@
+[
+ {
+  "name": "yolo26m_640_pub",
+  "detector": "yolo26",
+  "onnx": "/workspace/det/onnx/yolo26m_640_pub.onnx",
+  "labels": "/workspace/det/labels/merged5.json",
+  "size": 640
+ },
+ {
+  "name": "deimm_1280_s0",
+  "detector": "deim",
+  "onnx": "/workspace/det/onnx/deimm_1280_s0.onnx",
+  "labels": "/workspace/det/labels/merged5.json",
+  "size": 1280
+ },
+ {
+  "name": "rtdetrv2m_640_pub",
+  "detector": "rtdetrv2",
+  "onnx": "/workspace/det/onnx/rtdetrv2m_640_pub.onnx",
+  "labels": "/workspace/det/labels/merged5.json",
+  "size": 640
+ },
+ {
+  "name": "deimm_640_pub_cv2pre",
+  "detector": "deim",
+  "onnx": "/workspace/det/onnx/deimm_640_pub.onnx",
+  "labels": "/workspace/det/labels/merged5.json",
+  "size": 640,
+  "pre": "cv2"
+ }
+]

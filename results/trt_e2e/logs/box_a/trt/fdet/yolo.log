@@ -1,0 +1,101 @@
+2.5.1+cu124 10.3.0 8.4.163
+=== yoloe_full_640 640 21:36:00
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+Ultralytics 8.4.163 🚀 Python-3.11.10 torch-2.5.1+cu124 CPU (Intel Xeon Gold 6134 CPU @ 3.20GHz)
+YOLOe-26x summary (fused): 194 layers, 55,639,323 parameters, 0 gradients, 193.9 GFLOPs
+
+[34m[1mPyTorch:[0m starting from '/workspace/trt/yoloe_full_640.pt' with input shape (1, 3, 640, 640) BCHW and output shape(s) (1, 300, 6) (112.8 MB)
+
+[34m[1mONNX:[0m starting export with onnx 1.16.2 opset 17...
+[34m[1mONNX:[0m slimming with onnxslim 0.1.98...
+[34m[1mONNX:[0m export success ✅ 6.0s, saved as '/workspace/trt/yoloe_full_640.onnx' (212.6 MB)
+
+Export complete (7.8s)
+Results saved to [1m/workspace/trt/yoloe_full_640.onnx[0m
+Predict:         yolo predict task=detect model=/workspace/trt/yoloe_full_640.onnx imgsz=640 
+Validate:        yolo val task=detect model=/workspace/trt/yoloe_full_640.onnx imgsz=640 data=/workspace/data_yoloe.yaml  
+Visualize:       https://netron.app
+{"arm": "yoloe_full_640", "imgsz": 640, "names": {"0": "basketball player in a team uniform", "1": "orange basketball", "2": "referee in a striped shirt", "3": "basketball hoop and backboard", "4": "number"}, "model_class": "YOLOEModel", "head_class": "YOLOEDetect", "end2end": false, "onnx": {"file": "yoloe_full_640.onnx", "opset": 17, "inputs": {"images": [1, 3, 640, 640]}, "outputs": {"output0": [1, 300, 6]}, "n_nodes": 607, "op_counts": {"Conv": 166, "Mul": 151, "Sigmoid": 148, "Add": 40, "Concat": 33, "Reshape": 15, "Split": 12, "Transpose": 7, "MatMul": 6, "Slice": 4, "Unsqueeze": 4, "MaxPool": 3, "Softmax": 3, "GatherElements": 3, "Resize": 2, "TopK": 2, "Expand": 2, "Sub": 1, "ReduceMax": 1, "Flatten": 1, "Mod": 1, "Div": 1, "Cast": 1}, "size_mb": 212.6}}
+{"onnx": "yoloe_full_640.onnx", "trt_version": "10.3.0", "precision": "fp16", "gpu": "Tesla T4", "input": "images:1x3x640x640", "gpu_compute_random_input": {"scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent; common/trt_time.time_engine, warmup 200, 1000 iters)", "runs": [{"median_ms": 12.10321569442749, "p99_ms": 12.393535614013672, "iters": 1000}, {"median_ms": 12.147151947021484, "p99_ms": 12.392160415649414, "iters": 1000}], "reported_median_ms": 12.147151947021484, "reported_p99_ms": 12.392160415649414}, "gpu_compute_real_input": {"image": "boston-celtics-new-york-knicks-game-1-q1-07_41-07_34-0000_png.rf.2c5dcc6a770680bd7aca5744e5d30884.jpg", "runs": [{"median_ms": 12.96390438079834, "p99_ms": 13.252032279968262, "iters": 1000}, {"median_ms": 12.970079898834229, "p99_ms": 13.260767936706543, "iters": 1000}], "reported_median_ms": 12.970079898834229}, "valid_dump": "yoloe_full_640_trt_valid.json (96 images, conf 0.001)"}
+e2e 17.494048923254013 [{'median_ms': 20.259712473489344, 'p90_ms': 50.1670609228313, 'mean_ms': 27.592864415132777, 'n': 282}, {'median_ms': 17.494048923254013, 'p90_ms': 51.91084207035601, 'mean_ms': 26.240194279119265, 'n': 282}]
+=== yoloe_full 1280 21:43:53
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+Ultralytics 8.4.163 🚀 Python-3.11.10 torch-2.5.1+cu124 CPU (Intel Xeon Gold 6134 CPU @ 3.20GHz)
+YOLOe-26x summary (fused): 194 layers, 55,639,323 parameters, 0 gradients, 782.4 GFLOPs
+
+[34m[1mPyTorch:[0m starting from '/workspace/trt/yoloe_full.pt' with input shape (1, 3, 1280, 1280) BCHW and output shape(s) (1, 300, 6) (112.9 MB)
+
+[34m[1mONNX:[0m starting export with onnx 1.16.2 opset 17...
+[34m[1mONNX:[0m slimming with onnxslim 0.1.98...
+[34m[1mONNX:[0m export success ✅ 7.4s, saved as '/workspace/trt/yoloe_full.onnx' (213.1 MB)
+
+Export complete (13.7s)
+Results saved to [1m/workspace/trt/yoloe_full.onnx[0m
+Predict:         yolo predict task=detect model=/workspace/trt/yoloe_full.onnx imgsz=1280 
+Validate:        yolo val task=detect model=/workspace/trt/yoloe_full.onnx imgsz=1280 data=/workspace/data_yoloe.yaml  
+Visualize:       https://netron.app
+{"arm": "yoloe_full", "imgsz": 1280, "names": {"0": "basketball player in a team uniform", "1": "orange basketball", "2": "referee in a striped shirt", "3": "basketball hoop and backboard", "4": "number"}, "model_class": "YOLOEModel", "head_class": "YOLOEDetect", "end2end": false, "onnx": {"file": "yoloe_full.onnx", "opset": 17, "inputs": {"images": [1, 3, 1280, 1280]}, "outputs": {"output0": [1, 300, 6]}, "n_nodes": 607, "op_counts": {"Conv": 166, "Mul": 151, "Sigmoid": 148, "Add": 40, "Concat": 33, "Reshape": 15, "Split": 12, "Transpose": 7, "MatMul": 6, "Slice": 4, "Unsqueeze": 4, "MaxPool": 3, "Softmax": 3, "GatherElements": 3, "Resize": 2, "TopK": 2, "Expand": 2, "Sub": 1, "ReduceMax": 1, "Flatten": 1, "Mod": 1, "Div": 1, "Cast": 1}, "size_mb": 213.1}}
+{"onnx": "yoloe_full.onnx", "trt_version": "10.3.0", "precision": "fp16", "gpu": "Tesla T4", "input": "images:1x3x1280x1280", "gpu_compute_random_input": {"scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent; common/trt_time.time_engine, warmup 200, 1000 iters)", "runs": [{"median_ms": 42.97808074951172, "p99_ms": 43.87228775024414, "iters": 1000}, {"median_ms": 43.091745376586914, "p99_ms": 43.93404769897461, "iters": 1000}], "reported_median_ms": 43.091745376586914, "reported_p99_ms": 43.93404769897461}, "gpu_compute_real_input": {"image": "boston-celtics-new-york-knicks-game-1-q1-07_41-07_34-0000_png.rf.2c5dcc6a770680bd7aca5744e5d30884.jpg", "runs": [{"median_ms": 47.61048126220703, "p99_ms": 49.063968658447266, "iters": 1000}, {"median_ms": 47.747440338134766, "p99_ms": 49.07865524291992, "iters": 1000}], "reported_median_ms": 47.747440338134766}, "valid_dump": "yoloe_full_trt_valid.json (96 images, conf 0.001)"}
+e2e 55.50021363887936 [{'median_ms': 55.2520559867844, 'p90_ms': 56.95875198580325, 'mean_ms': 55.31684688873695, 'n': 282}, {'median_ms': 55.50021363887936, 'p90_ms': 57.33824102208018, 'mean_ms': 55.661542553302716, 'n': 282}]
+=== yoloworld_full 1280 21:56:54
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+Ultralytics 8.4.163 🚀 Python-3.11.10 torch-2.5.1+cu124 CPU (Intel Xeon Gold 6134 CPU @ 3.20GHz)
+WARNING ⚠️ YOLOWorld (original version) export is not supported to any format. YOLOWorldv2 models (i.e. 'yolov8s-worldv2.pt') only support export to (torchscript, onnx, openvino, engine, coreml) formats. See https://docs.ultralytics.com/models/yolo-world for details.
+WARNING ⚠️ This model has no one-to-one head; using one-to-many outputs.
+YOLOv8x-worldv2 summary (fused): 127 layers, 72,856,217 parameters, 0 gradients, 1087.8 GFLOPs
+
+[34m[1mPyTorch:[0m starting from '/workspace/trt/yoloworld_full.pt' with input shape (1, 3, 1280, 1280) BCHW and output shape(s) (1, 9, 33600) (139.5 MB)
+
+[34m[1mONNX:[0m starting export with onnx 1.16.2 opset 17...
+[34m[1mONNX:[0m slimming with onnxslim 0.1.98...
+[34m[1mONNX:[0m export success ✅ 7.5s, saved as '/workspace/trt/yoloworld_full.onnx' (276.5 MB)
+
+Export complete (11.8s)
+Results saved to [1m/workspace/trt/yoloworld_full.onnx[0m
+Predict:         yolo predict task=detect model=/workspace/trt/yoloworld_full.onnx imgsz=1280 
+Validate:        yolo val task=detect model=/workspace/trt/yoloworld_full.onnx imgsz=1280 data=/workspace/data_yoloworld.yaml  
+Visualize:       https://netron.app
+{"arm": "yoloworld_full", "imgsz": 1280, "names": {"0": "person", "1": "basketball", "2": "referee", "3": "basketball hoop", "4": "jersey number on a uniform"}, "model_class": "WorldModel", "head_class": "WorldDetect", "end2end": false, "onnx": {"file": "yoloworld_full.onnx", "opset": 17, "inputs": {"images": [1, 3, 1280, 1280]}, "outputs": {"output0": [1, 9, 33600]}, "n_nodes": 422, "op_counts": {"Conv": 108, "Mul": 105, "Sigmoid": 102, "Add": 27, "Concat": 19, "Reshape": 17, "Slice": 10, "Einsum": 7, "Split": 5, "Div": 5, "ReduceMax": 4, "Unsqueeze": 4, "MaxPool": 3, "Resize": 2, "Sub": 2, "Transpose": 1, "Softmax": 1}, "size_mb": 276.5}, "onnx_nms": {"file": "yoloworld_full_nms.onnx", "opset": 17, "inputs": {"images": [1, 3, 1280, 1280]}, "outputs": {"num_detections": [1, 1], "detection_boxes": [1, 300, 4], "detection_scores": [1, 300], "detection_classes": [1, 300]}, "n_nodes": 426, "op_counts": {"Conv": 108, "Mul": 105, "Sigmoid": 102, "Add": 27, "Concat": 19, "Reshape": 17, "Slice": 12, "Einsum": 7, "Split": 5, "Div": 5, "ReduceMax": 4, "Unsqueeze": 4, "MaxPool": 3, "Resize": 2, "Transpose": 2, "Sub": 2, "Softmax": 1, "EfficientNMS_TRT": 1}, "size_mb": 276.5}, "nms_graft": {"plugin": "EfficientNMS_TRT v1", "iou": 0.7, "score_threshold": 0.01, "max_output_boxes": 300, "box_coding": 1, "score_activation": 0, "class_agnostic": 0}}
+{"onnx": "yoloworld_full_nms.onnx", "trt_version": "10.3.0", "precision": "fp16", "gpu": "Tesla T4", "input": "images:1x3x1280x1280", "gpu_compute_random_input": {"scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent; common/trt_time.time_engine, warmup 200, 1000 iters)", "runs": [{"median_ms": 54.93780708312988, "p99_ms": 55.9793586730957, "iters": 1000}, {"median_ms": 55.399776458740234, "p99_ms": 56.7275505065918, "iters": 1000}], "reported_median_ms": 55.399776458740234, "reported_p99_ms": 56.7275505065918}, "gpu_compute_real_input": {"image": "boston-celtics-new-york-knicks-game-1-q1-07_41-07_34-0000_png.rf.2c5dcc6a770680bd7aca5744e5d30884.jpg", "runs": [{"median_ms": 59.15139198303223, "p99_ms": 60.371009826660156, "iters": 1000}, {"median_ms": 59.598833084106445, "p99_ms": 60.365631103515625, "iters": 1000}], "reported_median_ms": 59.598833084106445}, "valid_dump": "yoloworld_full_nms_trt_valid.json (96 images, conf 0.001)"}
+e2e 68.96332057658583 [{'median_ms': 67.23088945727795, 'p90_ms': 68.58235597610474, 'mean_ms': 67.34003575356901, 'n': 282}, {'median_ms': 68.96332057658583, 'p90_ms': 72.3302741535008, 'mean_ms': 69.62443169054463, 'n': 282}]
+{"onnx": "yoloworld_full.onnx", "trt_version": "10.3.0", "precision": "fp16", "gpu": "Tesla T4", "input": "images:1x3x1280x1280", "gpu_compute_random_input": {"scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent; common/trt_time.time_engine, warmup 200, 1000 iters)", "runs": [{"median_ms": 54.96108818054199, "p99_ms": 56.10505676269531, "iters": 1000}, {"median_ms": 55.431039810180664, "p99_ms": 56.30799865722656, "iters": 1000}], "reported_median_ms": 55.431039810180664, "reported_p99_ms": 56.30799865722656}}
+=== yoloworld_peft 1280 22:19:26
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+Ultralytics 8.4.163 🚀 Python-3.11.10 torch-2.5.1+cu124 CPU (Intel Xeon Gold 6134 CPU @ 3.20GHz)
+WARNING ⚠️ YOLOWorld (original version) export is not supported to any format. YOLOWorldv2 models (i.e. 'yolov8s-worldv2.pt') only support export to (torchscript, onnx, openvino, engine, coreml) formats. See https://docs.ultralytics.com/models/yolo-world for details.
+WARNING ⚠️ This model has no one-to-one head; using one-to-many outputs.
+YOLOv8x-worldv2 summary (fused): 127 layers, 72,856,217 parameters, 0 gradients, 1087.8 GFLOPs
+
+[34m[1mPyTorch:[0m starting from '/workspace/trt/yoloworld_peft.pt' with input shape (1, 3, 1280, 1280) BCHW and output shape(s) (1, 9, 33600) (139.5 MB)
+
+[34m[1mONNX:[0m starting export with onnx 1.16.2 opset 17...
+[34m[1mONNX:[0m slimming with onnxslim 0.1.98...
+[34m[1mONNX:[0m export success ✅ 7.5s, saved as '/workspace/trt/yoloworld_peft.onnx' (276.5 MB)
+
+Export complete (11.8s)
+Results saved to [1m/workspace/trt/yoloworld_peft.onnx[0m
+Predict:         yolo predict task=detect model=/workspace/trt/yoloworld_peft.onnx imgsz=1280 
+Validate:        yolo val task=detect model=/workspace/trt/yoloworld_peft.onnx imgsz=1280 data=/workspace/data_yoloworld.yaml  
+Visualize:       https://netron.app
+{"arm": "yoloworld_peft", "imgsz": 1280, "names": {"0": "person", "1": "basketball", "2": "referee", "3": "basketball hoop", "4": "jersey number on a uniform"}, "model_class": "WorldModel", "head_class": "WorldDetect", "end2end": false, "onnx": {"file": "yoloworld_peft.onnx", "opset": 17, "inputs": {"images": [1, 3, 1280, 1280]}, "outputs": {"output0": [1, 9, 33600]}, "n_nodes": 422, "op_counts": {"Conv": 108, "Mul": 105, "Sigmoid": 102, "Add": 27, "Concat": 19, "Reshape": 17, "Slice": 10, "Einsum": 7, "Split": 5, "Div": 5, "ReduceMax": 4, "Unsqueeze": 4, "MaxPool": 3, "Resize": 2, "Sub": 2, "Transpose": 1, "Softmax": 1}, "size_mb": 276.5}, "onnx_nms": {"file": "yoloworld_peft_nms.onnx", "opset": 17, "inputs": {"images": [1, 3, 1280, 1280]}, "outputs": {"num_detections": [1, 1], "detection_boxes": [1, 300, 4], "detection_scores": [1, 300], "detection_classes": [1, 300]}, "n_nodes": 426, "op_counts": {"Conv": 108, "Mul": 105, "Sigmoid": 102, "Add": 27, "Concat": 19, "Reshape": 17, "Slice": 12, "Einsum": 7, "Split": 5, "Div": 5, "ReduceMax": 4, "Unsqueeze": 4, "MaxPool": 3, "Resize": 2, "Transpose": 2, "Sub": 2, "Softmax": 1, "EfficientNMS_TRT": 1}, "size_mb": 276.5}, "nms_graft": {"plugin": "EfficientNMS_TRT v1", "iou": 0.7, "score_threshold": 0.01, "max_output_boxes": 300, "box_coding": 1, "score_activation": 0, "class_agnostic": 0}}
+{"onnx": "yoloworld_peft_nms.onnx", "trt_version": "10.3.0", "precision": "fp16", "gpu": "Tesla T4", "input": "images:1x3x1280x1280", "gpu_compute_random_input": {"scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent; common/trt_time.time_engine, warmup 200, 1000 iters)", "runs": [{"median_ms": 54.65193557739258, "p99_ms": 55.89756774902344, "iters": 1000}, {"median_ms": 55.32393455505371, "p99_ms": 56.580223083496094, "iters": 1000}], "reported_median_ms": 55.32393455505371, "reported_p99_ms": 56.580223083496094}, "gpu_compute_real_input": {"image": "boston-celtics-new-york-knicks-game-1-q1-07_41-07_34-0000_png.rf.2c5dcc6a770680bd7aca5744e5d30884.jpg", "runs": [{"median_ms": 59.15057563781738, "p99_ms": 60.31836700439453, "iters": 1000}, {"median_ms": 59.607872009277344, "p99_ms": 60.41398239135742, "iters": 1000}], "reported_median_ms": 59.607872009277344}, "valid_dump": "yoloworld_peft_nms_trt_valid.json (96 images, conf 0.001)"}
+e2e 68.90242092777044 [{'median_ms': 68.11692612245679, 'p90_ms': 70.03946299664676, 'mean_ms': 68.24064016728563, 'n': 282}, {'median_ms': 68.90242092777044, 'p90_ms': 70.25447394698858, 'mean_ms': 68.90349301298195, 'n': 282}]
+{"onnx": "yoloworld_peft.onnx", "trt_version": "10.3.0", "precision": "fp16", "gpu": "Tesla T4", "input": "images:1x3x1280x1280", "gpu_compute_random_input": {"scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent; common/trt_time.time_engine, warmup 200, 1000 iters)", "runs": [{"median_ms": 55.0167350769043, "p99_ms": 56.16668701171875, "iters": 1000}, {"median_ms": 55.555376052856445, "p99_ms": 56.67375946044922, "iters": 1000}], "reported_median_ms": 55.555376052856445, "reported_p99_ms": 56.67375946044922}}
+TRTDONE
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:01,  4.76it/s]Fetching 6 files:  67%|██████▋   | 4/6 [00:00<00:00,  5.22it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00,  7.77it/s]
+Ultralytics 8.4.163 🚀 Python-3.11.10 torch-2.5.1+cu124 CPU (Intel Xeon Gold 6134 CPU @ 3.20GHz)
+YOLO26m summary (fused): 130 layers, 20,353,307 parameters, 0 gradients, 275.4 GFLOPs
+
+[34m[1mPyTorch:[0m starting from '/workspace/ckpt_y26/best.pt' with input shape (1, 3, 1280, 1280) BCHW and output shape(s) (1, 9, 33600) (42.1 MB)
+
+[34m[1mONNX:[0m starting export with onnx 1.16.2 opset 17...
+[34m[1mONNX:[0m slimming with onnxslim 0.1.98...
+[34m[1mONNX:[0m export success ✅ 3.9s, saved as '/workspace/ckpt_y26/best.onnx' (78.4 MB)
+
+Export complete (6.7s)
+Results saved to [1m/workspace/ckpt_y26/best.onnx[0m
+Predict:         yolo predict task=detect model=/workspace/ckpt_y26/best.onnx imgsz=1280 
+Validate:        yolo val task=detect model=/workspace/ckpt_y26/best.onnx imgsz=1280 data=/workspace/data/merged5/yolo/data.yaml  
+Visualize:       https://netron.app
+{"onnx": "yolo26m_1280_s0.onnx", "trt_version": "10.3.0", "precision": "fp16", "gpu": "Tesla T4", "input": "images:1x3x1280x1280", "gpu_compute_random_input": {"scope": "GPU compute, device-resident IO (trtexec --noDataTransfers equivalent; common/trt_time.time_engine, warmup 200, 1000 iters)", "runs": [{"median_ms": 17.170047760009766, "p99_ms": 17.55583953857422, "iters": 1000}, {"median_ms": 17.186640739440918, "p99_ms": 17.5614070892334, "iters": 1000}], "reported_median_ms": 17.186640739440918, "reported_p99_ms": 17.5614070892334}, "gpu_compute_real_input": {"image": "boston-celtics-new-york-knicks-game-1-q1-07_41-07_34-0000_png.rf.2c5dcc6a770680bd7aca5744e5d30884.jpg", "runs": [{"median_ms": 18.513279914855957, "p99_ms": 18.877727508544922, "iters": 1000}, {"median_ms": 18.542879104614258, "p99_ms": 19.066879272460938, "iters": 1000}], "reported_median_ms": 18.542879104614258}, "valid_dump": "yolo26m_1280_s0_trt_valid.json (96 images, conf 0.001)"}
+e2e 31.441017519682646 [{'median_ms': 32.948529929853976, 'p90_ms': 51.4775721821934, 'mean_ms': 36.55058387188069, 'n': 282}, {'median_ms': 31.441017519682646, 'p90_ms': 52.286977879703045, 'mean_ms': 35.970640130149505, 'n': 282}]

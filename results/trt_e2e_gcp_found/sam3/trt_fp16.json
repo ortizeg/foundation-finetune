@@ -1,0 +1,78 @@
+{
+  "tag": "fp16",
+  "trt_version": "10.3.0",
+  "fp32_norm": false,
+  "gpu": "Tesla T4",
+  "gpu_compute_runs": [
+    {
+      "median_ms": 597.251953125,
+      "p99_ms": 664.365234375,
+      "iters": 300
+    },
+    {
+      "median_ms": 600.5011901855469,
+      "p99_ms": 610.7115478515625,
+      "iters": 300
+    }
+  ],
+  "e2e": {
+    "model": "SAM 3 (full) TensorRT fp16",
+    "protocol": {
+      "batch": 1,
+      "conf": 0.25,
+      "warmup_images": 10,
+      "passes": 3,
+      "images": 94,
+      "path": "PIL RGB in -> merged5 boxes out",
+      "runtime": "TensorRT 10.3.0 fp16"
+    },
+    "runs": [
+      {
+        "median_ms": 604.2785959998582,
+        "p90_ms": 608.6384939999334,
+        "mean_ms": 603.1689614361532,
+        "n": 282,
+        "stages": {
+          "engine_gpu_mean_ms": 591.7525186741606,
+          "engine_gpu_median_ms": 592.8583068847656,
+          "host_mean_ms": 11.416442761992572,
+          "host_median_ms": 11.393754269498459,
+          "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+        }
+      },
+      {
+        "median_ms": 605.5989235001107,
+        "p90_ms": 609.4916430001831,
+        "mean_ms": 604.2152241063881,
+        "n": 282,
+        "stages": {
+          "engine_gpu_mean_ms": 592.8171531731356,
+          "engine_gpu_median_ms": 594.1423950195312,
+          "host_mean_ms": 11.398070933252486,
+          "host_median_ms": 11.387221271339513,
+          "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+        }
+      }
+    ],
+    "stable_within_10pct": true,
+    "reported_median_ms": 605.5989235001107,
+    "reported_p90_ms": 609.4916430001831,
+    "reported_stages": {
+      "engine_gpu_mean_ms": 592.8171531731356,
+      "engine_gpu_median_ms": 594.1423950195312,
+      "host_mean_ms": 11.398070933252486,
+      "host_median_ms": 11.387221271339513,
+      "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+    },
+    "environment": {
+      "python": "3.11.10",
+      "dtype": "TRT fp16",
+      "torch": "2.7.1+cu126",
+      "cuda": "12.6",
+      "gpu": "Tesla T4",
+      "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+    },
+    "measured_at": "2026-12-08T04:27:28.697703+00:00",
+    "notes": "TensorRT engine; PIL -> GPU resize/normalise -> engine -> filter"
+  }
+}
