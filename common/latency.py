@@ -29,6 +29,7 @@ synchronise the GPU before returning (``torch.cuda.synchronize()``).
 
 from __future__ import annotations
 
+import os
 import platform
 import statistics
 import subprocess
@@ -64,22 +65,51 @@ def _environment(dtype: str) -> dict[str, Any]:
     return env
 
 
+def _stages_enabled() -> bool:
+    """TensorRT GPU-time capture (common/trt_stages.py); FFM_STAGES=0 turns it off."""
+    if os.environ.get("FFM_STAGES", "1") == "0":
+        return False
+    try:
+        from common import trt_stages
+    except ImportError:
+        return False
+    return trt_stages.install()
+
+
 def _one_run(predict: PredictFn, images: list[Image.Image], conf: float,
-             warmup: int, passes: int) -> dict[str, float]:
+             warmup: int, passes: int, stages: bool = False) -> dict[str, Any]:
+    if stages:
+        from common.trt_stages import harvest
     for im in images[:warmup]:
         predict(im, conf)
+    if stages:
+        harvest()
     times_ms: list[float] = []
+    engine_ms: list[float] = []
     for _ in range(passes):
         for im in images:
             t0 = time.perf_counter()
             predict(im, conf)
             times_ms.append((time.perf_counter() - t0) * 1000.0)
+            if stages:  # after the timer; the predict contract already synchronised the GPU
+                engine_ms.append(harvest())
+    out_stages = None
+    if stages and engine_ms and any(engine_ms):
+        host = [t - e for t, e in zip(times_ms, engine_ms, strict=True)]
+        out_stages = {"engine_gpu_mean_ms": statistics.fmean(engine_ms),
+                      "engine_gpu_median_ms": statistics.median(engine_ms),
+                      "host_mean_ms": statistics.fmean(host),
+                      "host_median_ms": statistics.median(host),
+                      "definition": "engine_gpu = TensorRT execute only (CUDA events); host = "
+                                    "total minus that: pre/post-processing, copies, tokenisation, "
+                                    "torch/ORT ops outside TensorRT, Python"}
     times_ms.sort()
     return {
         "median_ms": statistics.median(times_ms),
         "p90_ms": times_ms[int(0.9 * (len(times_ms) - 1))],
         "mean_ms": statistics.fmean(times_ms),
         "n": len(times_ms),
+        **({"stages": out_stages} if out_stages else {}),
     }
 
 
@@ -89,7 +119,8 @@ def time_predictor(predict: PredictFn, test_dir: Path, *, model_name: str, dtype
     """Time ``predict`` over the test split; return a JSON-ready result dict."""
     paths = sorted(p for p in Path(test_dir).iterdir() if p.suffix.lower() in {".jpg", ".png"})
     images = [Image.open(p).convert("RGB") for p in paths]  # decode outside the timer
-    run_results = [_one_run(predict, images, conf, warmup, passes) for _ in range(runs)]
+    stages = _stages_enabled()
+    run_results = [_one_run(predict, images, conf, warmup, passes, stages) for _ in range(runs)]
     medians = [r["median_ms"] for r in run_results]
     stable = (max(medians) - min(medians)) / min(medians) <= 0.10
     return {
@@ -101,6 +132,7 @@ def time_predictor(predict: PredictFn, test_dir: Path, *, model_name: str, dtype
         "stable_within_10pct": stable,
         "reported_median_ms": run_results[-1]["median_ms"],
         "reported_p90_ms": run_results[-1]["p90_ms"],
+        "reported_stages": run_results[-1].get("stages"),
         "environment": _environment(dtype),
         "measured_at": datetime.now(UTC).isoformat(),
         "notes": notes,
