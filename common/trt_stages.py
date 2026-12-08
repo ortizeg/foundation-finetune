@@ -30,8 +30,9 @@ def install() -> bool:
 
     def wrap_async(orig, handle_index):
         def run(self, *a, **k):
-            stream = torch.cuda.ExternalStream(a[handle_index] if len(a) > handle_index
-                                               else k["stream_handle"])
+            handle = a[handle_index] if len(a) > handle_index else k["stream_handle"]
+            # handle 0 is torch's default stream: ExternalStream(0) does not bracket its kernels
+            stream = torch.cuda.current_stream() if handle == 0 else torch.cuda.ExternalStream(handle)
             e0, e1 = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
             e0.record(stream)
             out = orig(self, *a, **k)
