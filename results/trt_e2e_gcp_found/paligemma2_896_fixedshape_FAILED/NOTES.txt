@@ -1,0 +1,3 @@
+FAILED ENGINE, not a timing row. The two-profile fixed-shape 896 text engine (chain.sh default) scored
+val mAP 0.0361 against 0.4465 in PyTorch (same NaN-type failure as on vast). Its 12.3 s latency is NOT quoted.
+Replaced by paligemma2_896/ (flexible-shape engine, --opt-min, prompt<=4150, cache<=4500).

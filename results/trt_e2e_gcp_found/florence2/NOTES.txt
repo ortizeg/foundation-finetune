@@ -1,0 +1,2 @@
+ffm-fgcp-3. Val 0.6697 vs PyTorch 0.6716. Latency 773.6 ms (3 passes; runs 780.5/773.6). Stage split (stages_fixed.json,
+re-measured with the fixed hook): engine_gpu median 239 ms, host median 530 ms.

@@ -1,0 +1,73 @@
+{
+  "model": "PaliGemma 2 3B-896 (peft), TensorRT",
+  "protocol": {
+    "batch": 1,
+    "conf": 0.25,
+    "warmup_images": 3,
+    "passes": 1,
+    "images": 94,
+    "path": "PIL RGB in -> merged5 boxes out",
+    "runtime": "TensorRT 10.3 fp16 (Python greedy loop)"
+  },
+  "runs": [
+    {
+      "median_ms": 12304.648727000313,
+      "p90_ms": 12365.852814999926,
+      "mean_ms": 11510.673700904246,
+      "n": 94,
+      "stages": {
+        "engine_gpu_mean_ms": 11042.809887338191,
+        "engine_gpu_median_ms": 11802.13704586029,
+        "host_mean_ms": 467.86381356605466,
+        "host_median_ms": 497.4448703770777,
+        "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+      }
+    },
+    {
+      "median_ms": 12322.586852499626,
+      "p90_ms": 12410.78956199999,
+      "mean_ms": 11751.926644276627,
+      "n": 94,
+      "stages": {
+        "engine_gpu_mean_ms": 11282.089874998052,
+        "engine_gpu_median_ms": 11831.310848236084,
+        "host_mean_ms": 469.8367692785749,
+        "host_median_ms": 492.84712051897804,
+        "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+      }
+    }
+  ],
+  "stable_within_10pct": true,
+  "reported_median_ms": 12322.586852499626,
+  "reported_p90_ms": 12410.78956199999,
+  "reported_stages": {
+    "engine_gpu_mean_ms": 11282.089874998052,
+    "engine_gpu_median_ms": 11831.310848236084,
+    "host_mean_ms": 469.8367692785749,
+    "host_median_ms": 492.84712051897804,
+    "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+  },
+  "environment": {
+    "python": "3.11.10",
+    "dtype": "fp16",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "gpu": "Tesla T4",
+    "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+  },
+  "measured_at": "2026-12-08T21:43:33.821775+00:00",
+  "notes": "TensorRT vision engine + one text engine (dynamic query and cache length), greedy loop in Python",
+  "output_tokens_per_call": {
+    "mean": 297.71649484536084,
+    "max": 320,
+    "n_calls": 194,
+    "hit_limit": 170
+  },
+  "stage_median_ms": {
+    "preprocess_ms": 74.20685399983995,
+    "vision_ms": 404.46891000033247,
+    "prefill_ms": 1564.7404640001241,
+    "decode_ms": 10280.286896500002,
+    "postprocess_ms": 0.04329100011091214
+  }
+}
