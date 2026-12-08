@@ -1,0 +1,2 @@
+ffm-fgcp-4 (clone of the ffm-fgcp-3 disk). Val 0.0005 (PyTorch 0.0012, vast TRT 0.0005): accuracy ~0 under every runtime.
+Latency 17122.7 ms (runs 17125.5/17122.7), vast 15925 ms. engine_gpu 16.3 s, host 0.84 s.
