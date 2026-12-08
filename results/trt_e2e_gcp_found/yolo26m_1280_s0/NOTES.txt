@@ -1,0 +1,6 @@
+GCP n1-standard-8 + T4 (us-central1-a, Xeon 2.3 GHz), pytorch/pytorch:2.5.1-cuda12.4-cudnn9-devel in Docker, TensorRT 10.3.0.
+Flow: models/yoloe/trt/t4_run.sh (ultralytics 8.4.163 export; yolo26m_1280_s0 exported with ultralytics 8.4.21, output [1,300,6] checked) then trt_eval.py; common/trt_found_gcp/g_llmdet_yolo/run.sh.
+trt.json: e2e block has reported_stages (own CUDA stream in trt_eval.Runner, valid with the old and fixed hook).
+3 passes x 94 images, two runs within 10%. Accuracy: valid dump (conf 0.001) scored with common/score.sh.
+First attempt of the yoloe and yolo26m steps failed on missing tensorrt_bindings / cv2 in the venv; fixed in run.sh and rerun.
+engine_gpu (16.1 ms) is below the separately measured GPU compute (22.4 ms real input): the in-loop run has idle gaps (cooler, higher clocks under the T4 70 W cap); the same pattern shows milder on YOLOE.

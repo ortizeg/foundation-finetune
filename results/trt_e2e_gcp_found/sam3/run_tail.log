@@ -1,0 +1,14 @@
+  elif pos_tensor.size(-1) == 4:
+  assert spatial_shapes.shape[0] == 1, (
+  assert deltas_x.shape[:3] == (bs, num_queries, W)
+  assert deltas_y.shape[:3] == (bs, num_queries, H)
+  assert B.shape[:4] == (bs, num_queries, H, W)
+  assert B.shape[2:] == (num_queries, H * W)
+  assert num_o2m == (num_o2o if apply_dac else 0)
+2026-12-08 04:07:45,129 wrote /workspace/trt/fdet/sam3/raw.onnx
+inlined 22 If nodes
+total 22; nodes 18153
+2026-12-08 04:13:34,599 built /workspace/trt/fdet/sam3/sam3_fp16.engine in 271s (911 MiB)
+2026-12-08 04:20:35,547 gpu compute: [{'median_ms': 597.251953125, 'p99_ms': 664.365234375, 'iters': 300}, {'median_ms': 600.5011901855469, 'p99_ms': 610.7115478515625, 'iters': 300}]
+2026-12-08 04:21:35,071 valid dump: 96 images, 26434 boxes
+{"tag": "fp16", "trt_version": "10.3.0", "fp32_norm": false, "gpu": "Tesla T4", "gpu_compute_runs": [{"median_ms": 597.251953125, "p99_ms": 664.365234375, "iters": 300}, {"median_ms": 600.5011901855469, "p99_ms": 610.7115478515625, "iters": 300}], "e2e": {"model": "SAM 3 (full) TensorRT fp16", "prot

@@ -1,0 +1,1 @@
+@640 (MMGD_MAX_SIZE=640, 360x640). val 0.5643 vs PyTorch 0.5670 (-0.27), old TRT 0.5660. engine_gpu 27.9 ms of 44.8.

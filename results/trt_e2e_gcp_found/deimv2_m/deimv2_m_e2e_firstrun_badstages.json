@@ -1,0 +1,60 @@
+{
+  "model": "deimv2_m",
+  "protocol": {
+    "batch": 1,
+    "conf": 0.25,
+    "warmup_images": 10,
+    "passes": 3,
+    "images": 94,
+    "path": "PIL RGB in -> merged5 boxes out",
+    "runtime": "TensorRT 10.3 fp16 (Python runtime)"
+  },
+  "runs": [
+    {
+      "median_ms": 26.925306000066485,
+      "p90_ms": 27.80225399965275,
+      "mean_ms": 27.080129872382525,
+      "n": 282,
+      "stages": {
+        "engine_gpu_mean_ms": 2.2001999409486217,
+        "engine_gpu_median_ms": 2.196992039680481,
+        "host_mean_ms": 24.879929931433903,
+        "host_median_ms": 24.721510052899248,
+        "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+      }
+    },
+    {
+      "median_ms": 27.063669000199297,
+      "p90_ms": 27.782566000496445,
+      "mean_ms": 27.122939312084135,
+      "n": 282,
+      "stages": {
+        "engine_gpu_mean_ms": 2.269526572514933,
+        "engine_gpu_median_ms": 2.2622560262680054,
+        "host_mean_ms": 24.853412739569205,
+        "host_median_ms": 24.81940544207464,
+        "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+      }
+    }
+  ],
+  "stable_within_10pct": true,
+  "reported_median_ms": 27.063669000199297,
+  "reported_p90_ms": 27.782566000496445,
+  "reported_stages": {
+    "engine_gpu_mean_ms": 2.269526572514933,
+    "engine_gpu_median_ms": 2.2622560262680054,
+    "host_mean_ms": 24.853412739569205,
+    "host_median_ms": 24.81940544207464,
+    "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+  },
+  "environment": {
+    "python": "3.11.10",
+    "dtype": "fp16",
+    "torch": "2.5.1+cu124",
+    "cuda": "12.4",
+    "gpu": "Tesla T4",
+    "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB, 1590 MHz"
+  },
+  "measured_at": "2026-12-08T04:48:17.106384+00:00",
+  "notes": "TensorRT fp16 engine; PIL resize + normalise on the host"
+}

@@ -1,0 +1,39 @@
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Note: Environment variable`HF_TOKEN` is set and is the current active token independently from the token you've just configured.
+  OLD_GPU, USE_FLASH_ATTN, MATH_KERNEL_ON = get_sdpa_settings()
+checkpoint: /root/.cache/huggingface/hub/models--facebook--sam3/snapshots/3c879f39826c281e95690f02c7821c4de09afae7/sam3.pt
+torch 2.7.1+cu126 cuda True
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+  OLD_GPU, USE_FLASH_ATTN, MATH_KERNEL_ON = get_sdpa_settings()
+2026-12-08 04:06:49,961 [ffm] patched vitdet.addmm_act (grad path unfused, fused dtype torch.bfloat16)
+2026-12-08 04:07:01,390 HTTP Request: HEAD https://huggingface.co/facebook/sam3/resolve/main/config.json "HTTP/1.1 200 OK"
+2026-12-08 04:07:01,444 HTTP Request: GET https://huggingface.co/facebook/sam3/resolve/main/config.json "HTTP/1.1 200 OK"
+2026-12-08 04:07:01,501 HTTP Request: HEAD https://huggingface.co/facebook/sam3/resolve/main/sam3.pt "HTTP/1.1 302 Found"
+2026-12-08 04:07:08,781 [ffm] loaded 1106 tensors from /workspace/trt/fdet/sam3/best.pt (0 left at base)
+2026-12-08 04:07:09,250 text consts: language_features(32, 5, 256):torch.float32, language_mask(5, 32):torch.bool, language_embeds(32, 5, 1024):torch.float32
+2026-12-08 04:07:09,259 rope -> real in 32 attention blocks
+  size = int(math.sqrt(xy_num))
+  assert size * size == xy_num
+  assert xk.shape[-2] != 0
+  assert freqs_cis.shape == (x.shape[-2], x.shape[-1])
+  assert embed_dim == embed_dim_to_check, (
+  assert head_dim * num_heads == embed_dim, (
+  assert key.shape == value.shape, (
+  assert key_padding_mask.shape == (
+  spatial_shapes = torch.tensor(
+  elif pos_tensor.size(-1) == 4:
+  assert spatial_shapes.shape[0] == 1, (
+  assert deltas_x.shape[:3] == (bs, num_queries, W)
+  assert deltas_y.shape[:3] == (bs, num_queries, H)
+  assert B.shape[:4] == (bs, num_queries, H, W)
+  assert B.shape[2:] == (num_queries, H * W)
+  assert num_o2m == (num_o2o if apply_dac else 0)
+2026-12-08 04:07:45,129 wrote /workspace/trt/fdet/sam3/raw.onnx
+inlined 22 If nodes
+total 22; nodes 18153
+2026-12-08 04:13:34,599 built /workspace/trt/fdet/sam3/sam3_fp16.engine in 271s (911 MiB)
+2026-12-08 04:20:35,547 gpu compute: [{'median_ms': 597.251953125, 'p99_ms': 664.365234375, 'iters': 300}, {'median_ms': 600.5011901855469, 'p99_ms': 610.7115478515625, 'iters': 300}]
+2026-12-08 04:21:35,071 valid dump: 96 images, 26434 boxes
+{"tag": "fp16", "trt_version": "10.3.0", "fp32_norm": false, "gpu": "Tesla T4", "gpu_compute_runs": [{"median_ms": 597.251953125, "p99_ms": 664.365234375, "iters": 300}, {"median_ms": 600.5011901855469, "p99_ms": 610.7115478515625, "iters": 300}], "e2e": {"model": "SAM 3 (full) TensorRT fp16", "protocol": {"batch": 1, "conf": 0.25, "warmup_images": 10, "passes": 3, "images": 94, "path": "PIL RGB i

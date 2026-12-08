@@ -1,0 +1,1 @@
+Native 800x1422, TRT 10.3 fp16 + MSDA plugin, same export flow as the vast run. val 0.6915 vs PyTorch 0.7132 (-2.2 pt) and old vast TRT 0.6981 (-1.5): a larger loss than before, same recipe (engine tactics differ per build). Needs flagging.

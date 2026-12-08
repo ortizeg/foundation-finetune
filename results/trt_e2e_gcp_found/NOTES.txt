@@ -1,0 +1,4 @@
+Group B (ffm-fgcp-1, n1-standard-8 + Tesla T4, Xeon 2.30 GHz, us-central1-b, driver 580.178.04, image
+pytorch/pytorch:2.5.1-cuda12.4-cudnn9-devel). Runner: common/trt_found_gcp/group_b/run.sh.
+This T4 runs the GPU slower than the vast T4: e.g. OWLv2 GPU-compute 431 ms (vast 351), SAM 3 600 ms;
+nvidia-smi showed sm clock 600 MHz at 67 W of a 70 W cap (sw power cap active) while under load.
