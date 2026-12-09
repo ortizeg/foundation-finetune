@@ -1,0 +1,15 @@
+One VM (ffm-gcp-det-2, n1-standard-8 + T4, us-central1-f, Intel Xeon 2.30 GHz), common/det_e2e.py with the object-detection-eval
+detector classes (YOLO26Detector / YOLOXDetector), CUDA-event hook (default-stream fix): all three rows share this VM so the
+1280 comparison is like for like. ONNX of yolo26m_1280_s0 exported on the VM with ultralytics 8.4.21 from
+ortizeg/ffm-yolo26m-yolo26m_1280_s0 (best.pt), output [1,300,6] asserted. No OOM kills (dmesg). Every row stable within 10%.
+
+Median ms (second run; runs in brackets) | pre / engine / post / other (mean) | engine_gpu / host (median) | boxes matching ONNX Runtime
+YOLO26m @640 (anchor)  15.4 [15.3,15.4] | 3.3 / 8.1 / 0.5 / 3.4   | 5.6 / 9.8   | 433/433
+YOLO26m @1280          54.7 [54.4,54.7] | 21.0 / 28.1 / 0.6 / 5.0 | 18.3 / 36.3 | 420/421
+YOLOX-M @1280          56.5 [56.7,56.5] | 19.1 / 29.1 / 3.2 / 5.0 | 18.5 / 38.0 | 421/421
+
+Like for like at 1280 the two models are 1.8 ms apart (YOLO26m lower), inside the 12% VM noise floor.
+The earlier foundation-harness row for YOLO26m @1280 (trt_e2e_gcp_found/yolo26m_1280_s0: 33.3 ms, engine_gpu 16.1, host 17.2)
+is 21.4 ms below the detector-class number; the GPU execute time differs by about 2 ms (16.1 vs 18.3), so about 19 ms of the gap is host-side
+harness work. The detector class's pre stage is 21 ms (CPU letterbox and float32 normalisation); what the Ultralytics-based Runner does differently was not inspected (AGPL source not read), so the split of that 19 ms is not attributed.
+Cost: about 40 minutes of one n1-standard-8 + T4 (about $0.5).
