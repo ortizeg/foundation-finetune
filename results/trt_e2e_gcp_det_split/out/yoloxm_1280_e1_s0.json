@@ -1,0 +1,86 @@
+{
+  "model": "yoloxm_1280_e1_s0",
+  "protocol": {
+    "batch": 1,
+    "conf": 0.25,
+    "warmup_images": 10,
+    "passes": 3,
+    "images": 94,
+    "path": "PIL RGB in -> merged5 boxes out",
+    "runtime": "TensorRT 10.3 fp16 (Python runtime)"
+  },
+  "runs": [
+    {
+      "median_ms": 54.83147600000393,
+      "p90_ms": 55.79421199990975,
+      "mean_ms": 54.75508985814921,
+      "n": 282,
+      "stages": {
+        "engine_gpu_mean_ms": 18.061720854847145,
+        "engine_gpu_median_ms": 18.27836799621582,
+        "host_mean_ms": 36.69336900330207,
+        "host_median_ms": 36.65246029039099,
+        "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+      }
+    },
+    {
+      "median_ms": 55.01269249998586,
+      "p90_ms": 56.23768000009477,
+      "mean_ms": 55.14219233689362,
+      "n": 282,
+      "stages": {
+        "engine_gpu_mean_ms": 18.341434999560633,
+        "engine_gpu_median_ms": 18.28438377380371,
+        "host_mean_ms": 36.80075733733299,
+        "host_median_ms": 36.674049363189624,
+        "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+      }
+    }
+  ],
+  "stable_within_10pct": true,
+  "reported_median_ms": 55.01269249998586,
+  "reported_p90_ms": 56.23768000009477,
+  "reported_stages": {
+    "engine_gpu_mean_ms": 18.341434999560633,
+    "engine_gpu_median_ms": 18.28438377380371,
+    "host_mean_ms": 36.80075733733299,
+    "host_median_ms": 36.674049363189624,
+    "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+  },
+  "environment": {
+    "python": "3.11.18",
+    "dtype": "fp16",
+    "torch": "2.5.1+cu124",
+    "cuda": "12.4",
+    "gpu": "Tesla T4",
+    "nvidia_smi": "Tesla T4, 580.196.07, 15360 MiB, 1590 MHz"
+  },
+  "measured_at": "2026-12-08T23:33:39.158285+00:00",
+  "notes": "object-detection-eval detector class (published pre/post-processing) over a TensorRT fp16 engine; includes RGB->BGR",
+  "stages": {
+    "pre": {
+      "mean_ms": 17.881576804965565,
+      "median_ms": 17.852585000014187,
+      "calls": 584
+    },
+    "engine": {
+      "mean_ms": 28.601474663135196,
+      "median_ms": 28.53742799993597,
+      "calls": 584
+    },
+    "post": {
+      "mean_ms": 3.2639365425545313,
+      "median_ms": 3.2531710000966996,
+      "calls": 584
+    },
+    "other_mean_ms": 5.3952043262383285,
+    "total_mean_ms": 55.14219233689362
+  },
+  "onnx": "yoloxm_1280_e1_s0.onnx",
+  "engine_check_vs_onnxruntime": {
+    "images": 20,
+    "ort_boxes": 421,
+    "trt_boxes": 421,
+    "ort_boxes_matched_iou90": 421
+  }
+}

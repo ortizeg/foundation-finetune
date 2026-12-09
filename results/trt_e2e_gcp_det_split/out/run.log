@@ -1,0 +1,50 @@
+2026-12-08 23:04:51.088 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yolo26m_640_pub.onnx
+2026-12-08 23:04:51.296 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-12-08 23:04:58.160 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yolo26m_640_pub.onnx
+built /workspace/out/yolo26m_640_pub.plan (0.04 GB) in 294s
+2026-12-08 23:09:54.804 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+yolo26m_640_pub {'images': 20, 'ort_boxes': 433, 'trt_boxes': 432, 'ort_boxes_matched_iou90': 433}
+yolo26m_640_pub 14.531210499967528 True
+2026-12-08 23:10:04.865 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/deimm_1280_s0.onnx
+2026-12-08 23:10:05.273 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-12-08 23:10:41.649 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/deimm_1280_s0.onnx
+[12/08/2026-23:10:42] [TRT] [W] ModelImporter.cpp:420: Make sure input orig_target_sizes has Int64 binding.
+[12/08/2026-23:10:42] [TRT] [W] ModelImporter.cpp:797: Make sure output labels has Int64 binding.
+[12/08/2026-23:10:42] [TRT] [W] Detected layernorm nodes in FP16.
+[12/08/2026-23:10:42] [TRT] [W] Running layernorm after self-attention with FP16 Reduce or Pow may cause overflow. Forcing Reduce or Pow Layers in FP32 precision, or exporting the model to use INormalizationLayer (available with ONNX opset >= 17) can help preserving accuracy.
+built /workspace/out/deimm_1280_s0.plan (0.04 GB) in 508s
+2026-12-08 23:19:11.336 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+deimm_1280_s0 {'images': 20, 'ort_boxes': 428, 'trt_boxes': 429, 'ort_boxes_matched_iou90': 415}
+deimm_1280_s0 90.10487400007605 True
+2026-12-08 23:20:06.930 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/deimm_1280_s0.onnx
+2026-12-08 23:20:07.364 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-12-08 23:20:29.629 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/deimm_1280_s0.onnx
+2026-12-08 23:20:29.768 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+deimm_1280_s0_cv2pre {'images': 20, 'ort_boxes': 428, 'trt_boxes': 432, 'ort_boxes_matched_iou90': 414}
+deimm_1280_s0_cv2pre 52.446586499854675 True
+2026-12-08 23:21:02.454 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/deimm_640_e1_lr2.onnx
+2026-12-08 23:21:02.896 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-12-08 23:21:09.076 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/deimm_640_e1_lr2.onnx
+[12/08/2026-23:21:10] [TRT] [W] ModelImporter.cpp:420: Make sure input orig_target_sizes has Int64 binding.
+[12/08/2026-23:21:10] [TRT] [W] ModelImporter.cpp:797: Make sure output labels has Int64 binding.
+[12/08/2026-23:21:10] [TRT] [W] Detected layernorm nodes in FP16.
+[12/08/2026-23:21:10] [TRT] [W] Running layernorm after self-attention with FP16 Reduce or Pow may cause overflow. Forcing Reduce or Pow Layers in FP32 precision, or exporting the model to use INormalizationLayer (available with ONNX opset >= 17) can help preserving accuracy.
+built /workspace/out/deimm_640_e1_lr2.plan (0.04 GB) in 406s
+2026-12-08 23:27:56.345 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+deimm_640_e1_lr2 {'images': 20, 'ort_boxes': 455, 'trt_boxes': 460, 'ort_boxes_matched_iou90': 441}
+deimm_640_e1_lr2 39.98619300000428 True
+2026-12-08 23:28:21.942 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yoloxm_1280_e1_s0.onnx
+2026-12-08 23:28:22.209 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-12-08 23:29:05.549 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yoloxm_1280_e1_s0.onnx
+built /workspace/out/yoloxm_1280_e1_s0.plan (0.05 GB) in 238s
+2026-12-08 23:33:05.026 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+yoloxm_1280_e1_s0 {'images': 20, 'ort_boxes': 421, 'trt_boxes': 421, 'ort_boxes_matched_iou90': 421}
+yoloxm_1280_e1_s0 55.01269249998586 True
+2026-12-08 23:33:39.216 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yoloxm_1280_e1_s0.onnx
+2026-12-08 23:33:39.472 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-12-08 23:34:06.394 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yoloxm_1280_e1_s0_nms.onnx
+[12/08/2026-23:34:07] [TRT] [W] onnxOpImporters.cpp:6119: Attribute class_agnostic not found in plugin node! Ensure that the plugin creator has a default value defined or the engine may fail to build.
+built /workspace/out/yoloxm_1280_e1_s0_nms.plan (0.05 GB) in 196s
+2026-12-08 23:37:24.558 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+yoloxm_1280_e1_s0_nms {'images': 20, 'ort_boxes': 421, 'trt_boxes': 421, 'ort_boxes_matched_iou90': 421}
+yoloxm_1280_e1_s0_nms 51.63419799987423 True
