@@ -1,0 +1,22 @@
+2026-12-09 18:11:26.843 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yolo26m_640_pub.onnx
+2026-12-09 18:11:27.062 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-12-09 18:11:34.358 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yolo26m_640_pub.onnx
+built /workspace/out/yolo26m_640_pub.plan (0.04 GB) in 306s
+2026-12-09 18:16:43.105 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+yolo26m_640_pub {'images': 20, 'ort_boxes': 433, 'trt_boxes': 429, 'ort_boxes_matched_iou90': 433}
+yolo26m_640_pub 15.224184499970761 True
+2026-12-09 18:16:53.784 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yoloxm_640_pub.onnx
+2026-12-09 18:16:54.037 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-12-09 18:17:05.313 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yoloxm_640_pub.onnx
+built /workspace/out/yoloxm_640_pub.plan (0.05 GB) in 212s
+2026-12-09 18:20:39.328 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+yoloxm_640_pub {'images': 20, 'ort_boxes': 435, 'trt_boxes': 435, 'ort_boxes_matched_iou90': 435}
+yoloxm_640_pub 16.289550000010422 True
+2026-12-09 18:20:50.398 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yoloxm_640_pub.onnx
+2026-12-09 18:20:50.634 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-12-09 18:20:57.177 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yoloxm_640_pub_nms.onnx
+[12/09/2026-18:20:58] [TRT] [W] onnxOpImporters.cpp:6119: Attribute class_agnostic not found in plugin node! Ensure that the plugin creator has a default value defined or the engine may fail to build.
+built /workspace/out/yoloxm_640_pub_nms.plan (0.05 GB) in 173s
+2026-12-09 18:23:51.728 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+yoloxm_640_pub_nms {'images': 20, 'ort_boxes': 435, 'trt_boxes': 435, 'ort_boxes_matched_iou90': 435}
+yoloxm_640_pub_nms 13.60894099991583 True

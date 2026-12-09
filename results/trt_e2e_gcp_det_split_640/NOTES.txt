@@ -1,0 +1,14 @@
+One VM (ffm-gcp-det-1, n1-standard-8 + T4, us-central1-b because us-central1-f was out of T4s and -a was too; Xeon 2.30 GHz, 8 vCPU,
+on demand). YOLOX-M @640 stock and with EfficientNMS_TRT grafted (GPU NMS), plus the YOLO26m @640 anchor, re-timed with the CUDA-event
+hook (common/trt_stages.py, default-stream fix) so each row carries engine_gpu vs host next to the three-way pre/engine/post split.
+Same bundle layout and runner as results/trt_e2e_gcp_det_split (box_run.sh, common/det_e2e.py from PR #13's base). All rows stable within
+10%; no OOM kills (dmesg); ONNX Runtime check on 20 val images: 433/433, 435/435, 435/435 boxes at IoU 0.9.
+
+Median ms | earlier six-VM run (the three-way table) | anchor-style noise floor 12%:
+  YOLO26m @640 (anchor)   15.2 | 15.6 (six-VM mean), 14.5 (det-split run)   pre 3.2 / engine 8.1 / post 0.6   engine_gpu 5.5 / host 9.7
+  YOLOX-M @640            16.3 | 16.6                                        pre 2.6 / engine 8.4 / post 2.0   engine_gpu 5.8 / host 10.5
+  YOLOX-M @640, GPU NMS   13.6 | 15.9                                        pre 2.2 / engine 7.6 / post 0.6   engine_gpu 4.9 / host 8.7
+The GPU-NMS row is 14% below the earlier six-VM value (15.9 ms on vm7), just outside the 12% VM-to-VM floor; in this run the NMS graft
+saves 2.7 ms (16.3 -> 13.6) end to end, versus 0.3 ms in the six-VM run. Treat the 640 NMS saving as 0.3 to 2.7 ms, not resolved.
+"engine" (three-way) includes host/device copies and Python around the execute call, so it is larger than engine_gpu (execute only).
+Raw files: out/*.json, out/run.log (plans excluded).
