@@ -145,10 +145,10 @@ way; the detectors use the three-way pre/engine/post split, so the two are not t
 | YOLOE-26x @1280 | 65.1 | 54.8 | -0.6 pt |
 | YOLO-World full / peft | 80.6 / 80.8 | 68.5 / 67.2 | -0.3 / -0.2 pt |
 | YOLO26m @1280 | 33.3 | 27.9 | +0.3 pt |
-| MM-Grounding-DINO native / @640 | 174.1 / 44.8 | see vast table | native -2.2 pt (vast -1.5), flagged |
-| OWLv2 | 454.8 | see vast table | see NOTES |
-| SAM 3 | 605.6 | see vast table | see NOTES |
-| DEIMv2-M | 27.8 | 22.8 | see NOTES |
+| MM-Grounding-DINO native / @640 | 174.1 / 44.8 | 145.5 / 39.6 | native -2.2 pt (vast -1.5), flagged; @640 -0.3 pt |
+| OWLv2 | 454.8 | 385.1 | -0.7 pt (vast -0.6); cv2 pre-processing, the HF processor variant is 850.6 ms |
+| SAM 3 | 605.6 | 485.5 | -0.9 pt (vast -0.7) |
+| DEIMv2-M | 27.8 | 22.8 | -0.2 pt (0.686 vs 0.688); norm layers pinned to fp32 |
 | Florence-2 | 773.6 | 654.8 | -0.19 pt |
 | PaliGemma 2 448 | 4299.8 | 4078.5 | +0.49 pt |
 | PaliGemma 2 896 | 9049.7 | 11218 | +0.22 pt |
