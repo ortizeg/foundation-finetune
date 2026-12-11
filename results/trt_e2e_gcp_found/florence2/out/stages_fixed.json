@@ -1,0 +1,28 @@
+{
+  "images": 10,
+  "passes": 1,
+  "reported_median_ms": 728.6968180000031,
+  "reported_stages": {
+    "engine_gpu_mean_ms": 642.3720551490784,
+    "engine_gpu_median_ms": 631.8356668949127,
+    "host_mean_ms": 97.1843421509225,
+    "host_median_ms": 97.36554160755361,
+    "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+  },
+  "runs": [
+    {
+      "median_ms": 728.6968180000031,
+      "p90_ms": 776.5430530000117,
+      "mean_ms": 739.5563973000009,
+      "n": 10,
+      "stages": {
+        "engine_gpu_mean_ms": 642.3720551490784,
+        "engine_gpu_median_ms": 631.8356668949127,
+        "host_mean_ms": 97.1843421509225,
+        "host_median_ms": 97.36554160755361,
+        "definition": "engine_gpu = TensorRT execute only (CUDA events); host = total minus that: pre/post-processing, copies, tokenisation, torch/ORT ops outside TensorRT, Python"
+      }
+    }
+  ],
+  "note": "stage-only re-measure with the corrected common/trt_stages.py"
+}

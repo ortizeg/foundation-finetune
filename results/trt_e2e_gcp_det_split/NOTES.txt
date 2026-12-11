@@ -1,0 +1,10 @@
+One VM (ffm-gcp-det-0, n1-standard-8 + T4, us-central1-f, Xeon 2.30 GHz). Only the detector rows of the new post plus the
+YOLO26m @640 anchor, re-timed with the CUDA-event hook (common/trt_stages.py, default-stream fix) so each carries engine_gpu
+vs host. The published 640 rows of the old post were not rerun. Every row stable within 10%; ONNX-check matches in out/*.json.
+
+Median ms (this run | earlier six-VM run): DEIM-M @1280 90.1 | 97.1; DEIM-M @1280 cv2 52.4 | 51.6; DEIM-M e1_lr2 40.0 | 41.2;
+YOLOX-M @1280 55.0 | 56.1; YOLOX-M @1280 GPU NMS 51.6 | 51.4; anchor YOLO26m @640 14.5 | 15.5. All within the 12% VM noise floor.
+engine_gpu / host (median ms): DEIM-M @1280 28.6/61.7; cv2 18.3/34.1; e1_lr2 12.1/27.9; YOLOX-M @1280 18.3/36.7; GPU NMS 18.2/33.4;
+anchor 5.3/9.2. Note the three-way "engine" stage (copies + execute) is larger than engine_gpu (execute only): the difference is
+host/device copies and Python around the call.
+Cost note: the VM sat idle about 17 hours after the job finished (the agent never pulled results or deleted it): about $12 wasted.

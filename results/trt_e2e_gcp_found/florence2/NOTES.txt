@@ -1,0 +1,4 @@
+ffm-fgcp-3. Val 0.6697 vs PyTorch 0.6716. Latency 773.6 ms (3 passes; runs 780.5/773.6).
+STAGE SPLIT: the reported_stages inside out/latency_trt_t4.json (engine_gpu 239 ms, host 530 ms) is WRONG: it came from the
+hook before the default-stream fix and only saw enqueue time. Use out/stages_fixed.json (fixed hook, 10 images):
+engine_gpu median 632 ms, host median 97 ms, i.e. mostly GPU time. (An earlier note here said 239/530; that was the bug.)

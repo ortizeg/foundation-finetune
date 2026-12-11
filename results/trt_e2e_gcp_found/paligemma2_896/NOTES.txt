@@ -1,0 +1,4 @@
+ffm-fgcp-5, n1-standard-8 + T4, us-central1-f. Flexible-shape text engine (trt_gen --opt-min --dyn ..., prompt <= 4150
+tokens, cache <= 4500; the vast build's limits were not saved, these are scaled from the 448 recipe). Val 0.4486 vs
+PyTorch 0.4465. Latency 9050 ms (two runs 9048/9050), FASTER than vast (11218 ms); engine limits differ, so not a
+like-for-like engine comparison. Host RAM: needs the 64 GB swapfile on a 30 GB VM.

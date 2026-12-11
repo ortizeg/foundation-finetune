@@ -129,3 +129,38 @@ in us-central1-a/b (2.3 GHz). The old files are kept in
 `results/trt_e2e_gcp/excluded_other_cpu/` and are not in the summary. Every row in
 `summary.json` now comes from a 2.3 GHz us-central1 VM (vm0, 1, 2, 5, 6, 7); the anchor
 (YOLO26m @640) ran on all six. Extra cost about $1.
+
+## Addendum 2026-12-08: foundation and VLM rows re-timed on Google T4s
+
+Same environment as the closed-set detectors (n1-standard-8 + 1 T4, us-central1, 2.3 GHz, TensorRT 10.3 fp16, the
+`common/latency.py` protocol). Raw files: `results/trt_e2e_gcp_found/<row>/` (each with a `NOTES.txt`); runners in
+`common/trt_found_gcp/`. Stage splits use the CUDA-event hook in `common/trt_stages.py` (engine_gpu against host, two
+way; the detectors use the three-way pre/engine/post split, so the two are not the same definition).
+
+| Row | Google T4 ms | vast TRT ms | Val vs PyTorch |
+|---|---|---|---|
+| LLMDet native | 423.4 | 334 | -1.3 pt |
+| LLMDet @640 | 101.6 | 85.5 | -0.7 pt |
+| YOLOE-26x @640 | 20.0 | 17.1 | 0 |
+| YOLOE-26x @1280 | 65.1 | 54.8 | -0.6 pt |
+| YOLO-World full / peft | 80.6 / 80.8 | 68.5 / 67.2 | -0.3 / -0.2 pt |
+| YOLO26m @1280 | 33.3 | 27.9 | +0.3 pt |
+| MM-Grounding-DINO native / @640 | 174.1 / 44.8 | see vast table | native -2.2 pt (vast -1.5), flagged |
+| OWLv2 | 454.8 | see vast table | see NOTES |
+| SAM 3 | 605.6 | see vast table | see NOTES |
+| DEIMv2-M | 27.8 | 22.8 | see NOTES |
+| Florence-2 | 773.6 | 654.8 | -0.19 pt |
+| PaliGemma 2 448 | 4299.8 | 4078.5 | +0.49 pt |
+| PaliGemma 2 896 | 9049.7 | 11218 | +0.22 pt |
+| SmolVLM2 | 17122.7 | 15925 | ~0 under both |
+| Qwen3-VL | 47942 | 44709 | +0.23 pt |
+
+- **Speed:** GPU-bound rows run 5 to 27% slower than on vast. The Google T4 sat at 600 to 1215 MHz under its 70 W cap;
+  the cause was not confirmed. PaliGemma 2 896 is the exception (faster), but its engine limits differ from the vast build.
+- **Failed engine kept as evidence:** `paligemma2_896_fixedshape_FAILED/` (val 0.036 against 0.4465). A latency is only
+  quoted when the engine passes its val check; the driver's own check did not test accuracy, so every row was scored by hand.
+- **Host RAM:** the 30 GB VMs killed the PaliGemma 2 448 text-engine build and Qwen3-VL's two-profile build. A 64 GB
+  swapfile fixed the first; Qwen3-VL stayed on the flexible-shape engine.
+- **Cost:** about $5 (LLMDet/YOLOE group) + $1.5 (MM-G-DINO/OWLv2/SAM 3/DEIMv2 group) + $3.6 (Qwen3-VL) + about $9 for
+  the VLM VMs, including about $8 for `ffm-fgcp-3` sitting idle for 11 hours after its agent stalled. All VMs, disks and the
+  snapshot and bucket bundle are deleted.

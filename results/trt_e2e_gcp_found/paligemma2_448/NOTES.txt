@@ -1,0 +1,2 @@
+ffm-fgcp-3 (us-central1-f). Fixed two-profile engine (1036 prompt / 1356 cache). The first text-engine build was killed for
+host RAM (30 GB VM); rebuilt with a 64 GB swapfile. Val 0.2979 vs PyTorch 0.293. Latency 4299.8 ms, runs 4304.6/4299.8.

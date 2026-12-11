@@ -1,0 +1,21 @@
+2026-12-09 18:56:18.037 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yolo26m_640_pub.onnx
+2026-12-09 18:56:18.239 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-12-09 18:56:25.289 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yolo26m_640_pub.onnx
+built /workspace/out/yolo26m_640_pub.plan (0.04 GB) in 300s
+2026-12-09 19:01:28.410 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+yolo26m_640_pub {'images': 20, 'ort_boxes': 433, 'trt_boxes': 432, 'ort_boxes_matched_iou90': 433}
+yolo26m_640_pub 15.396070000008422 True
+2026-12-09 19:01:39.122 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yolo26m_1280_s0.onnx
+2026-12-09 19:01:39.347 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-12-09 19:02:04.493 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yolo26m_1280_s0.onnx
+built /workspace/out/yolo26m_1280_s0.plan (0.04 GB) in 279s
+2026-12-09 19:06:45.152 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+yolo26m_1280_s0 {'images': 20, 'ort_boxes': 421, 'trt_boxes': 421, 'ort_boxes_matched_iou90': 420}
+yolo26m_1280_s0 54.69766450005409 True
+2026-12-09 19:07:19.392 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yoloxm_1280_e1_s0.onnx
+2026-12-09 19:07:19.631 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['CPUExecutionProvider'])
+2026-12-09 19:07:43.826 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:81 - Loading ONNX model from /workspace/det/onnx/yoloxm_1280_e1_s0.onnx
+built /workspace/out/yoloxm_1280_e1_s0.plan (0.05 GB) in 238s
+2026-12-09 19:11:43.393 +00:00 | INFO     | object_detection_eval.inference.onnx:__init__:87 - ONNX session ready (input=images, providers=['TensorRT 10.3.0 fp16'])
+yoloxm_1280_e1_s0 {'images': 20, 'ort_boxes': 421, 'trt_boxes': 421, 'ort_boxes_matched_iou90': 421}
+yoloxm_1280_e1_s0 56.50948749996587 True
